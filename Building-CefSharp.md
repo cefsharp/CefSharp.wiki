@@ -13,7 +13,7 @@ __Building CEF for use with CefSharp__
 CefSharp tries to follow the CEF trunk, this means that sometimes there won't be a release of CEF available for download so we build our own (a release build is included in the downloads). Should you for some reason wish/need to recompile CEF you'll need to follow these steps. Be warned this is no small undertaking.
 
 * Follow the [[Chromium Build Instructions|http://www.chromium.org/developers/how-tos/build-instructions-windows]] to set up the environment required to build Chromium, this include VS hotfixes, depot tools, Windows SDK and DirectX SDK.
-* Refer to [[CefSharp.h|/CefSharp/CefSharp.h]] for the revision numbers of CEF and Chromium used by CefSharp
+* Refer to [[CefSharp.h|https://github.com/chillitom/CefSharp/blob/master/CefSharp/CefSharp.h]] for the revision numbers of CEF and Chromium used by CefSharp
 * Checkout Chromium at the specific revision. See [[Get The Code|http://dev.chromium.org/developers/how-tos/get-the-code]] for details on acquiring the Chromium source code.
 * Checkout the relevant revision of CEF into the _src/_ directory of Chromium and run the _cef_create_projects.bat_ script. See [[http://code.google.com/p/chromiumembedded/]] for details.
 * Configure the _libcef_dll_wrapper_ project to build with the /MD or /MDd build flags as per [[these instructions|http://code.google.com/p/chromiumembedded/wiki/LinkingDifferentRunTimeLibraries]]
