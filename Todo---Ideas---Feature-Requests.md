@@ -4,7 +4,8 @@ Roughly ordered easiest to most difficult.
 * JS alert box handling, _see cef.h HandleJSAlert, HandleJSConfirm, HandleJSPrompt_
 * Expose main frame methods _Undo,Redo,Cut,Copy,Paste,Delete,SelectAll,Print,ViewSource,GetSource,GetText_ on CefWebBrowser
 * Expose Post data on Request object.
-* Printing support, HandlePrintOptions and HandlePrintHeaderFooter
+* Add support for authentication, see _HandleAuthenticationRequest_
+* Printing support, see _HandlePrintOptions_ and _HandlePrintHeaderFooter_
 * Context menu, allow uses to override the display of the context menu and its actions.
 * Download handlers
 * Test and demonstrate usage of the control from WPF.
