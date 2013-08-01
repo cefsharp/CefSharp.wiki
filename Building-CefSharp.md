@@ -1,4 +1,4 @@
-__Requirements__: _Visual Studio 2010_ or _2012_. (2008 is no longer supported, but can be used with older versions.)
+__Requirements__: _Visual Studio 2010_ or _2012_. (2008 is no longer supported, but can be used with [older CefSharp versions](https://github.com/cefsharp/CefSharp/tree/b8eaa573b37962973c1ccc5a37d86f1183b2e2f9).)
 
 __Building CefSharp__
 
