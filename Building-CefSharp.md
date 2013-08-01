@@ -1,4 +1,4 @@
-__Requirements__: _Visual Studio 2008_
+__Requirements__: _Visual Studio 2010_ or _2012_. (2008 is no longer supported, but can be used with older versions.)
 
 __Building CefSharp__
 
@@ -6,11 +6,11 @@ The CefSharp project comes with all the files you need to be able to build, run 
 
 To build simply open CefSharp.sln and run Build All.
 
-N.B. you can safely ignore the missing _cefclient_ project, this just references _CEF_'s example project, I've left it in the solution for quick reference, it isn't a requirement of any of the _CefSharp_ projects and _CefSharp_ will build just fine without it.
+To run one of the example applications, right click on either the CefSharp.Wpf.Example or CefSharp.WinForms.Example project and choose "Set as Startup Project". Then press F5.
 
 __Building CEF for use with CefSharp__
 
-CefSharp tries to follow the CEF trunk, this means that sometimes there won't be a release of CEF available for download so we build our own (a release build is included in the downloads). Should you for some reason wish/need to recompile CEF you'll need to follow these steps. Be warned this is no small undertaking.
+CefSharp tries to follow the CEF trunk, this means that sometimes there won't be a release of CEF available for download so we build our own (a release build is included in the downloads). Should you for some reason wish/need to recompile CEF you'll need to follow these steps. Be warned though that this is no small undertaking...
 
 * Follow the [[Chromium Build Instructions|http://www.chromium.org/developers/how-tos/build-instructions-windows]] to set up the environment required to build Chromium, this include VS hotfixes, depot tools, Windows SDK and DirectX SDK.
 * Refer to [[CefSharp.h|https://github.com/chillitom/CefSharp/blob/master/CefSharp/CefSharp.h]] for the revision numbers of CEF and Chromium used by CefSharp
@@ -20,4 +20,3 @@ CefSharp tries to follow the CEF trunk, this means that sometimes there won't be
 * Configure the _libcef_dll_wrapper_ project to build with the /MD or /MDd build flags as per [[these instructions|http://code.google.com/p/chromiumembedded/wiki/LinkingDifferentRunTimeLibraries]]
 * Build the _libcef_dll_wrapper_ project and pick up the _libcef.lib_, _libcef_dll_wrapper.lib_ and _libcef.dll_ files from the build directory.
 * Congratulate yourself.
-
