@@ -8,6 +8,7 @@ Here is a listing of the minimum required files:
 - icudt.dll (Unicode DLL for Chromium, must also be present)
 - CefSharp.dll (managed .NET assembly which contains the core CefSharp functionality)
 - CefSharp.WinForms.dll OR CefSharp.WPF.dll (depending on your project type)
+- VC2012 Redistributable Package (for running CefSharp on non developer machines)
 
 You then need to initialize CEF with "PackLoadingDisabled = true", using code similar to the following:
 
