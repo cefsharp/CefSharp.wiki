@@ -7,8 +7,9 @@ Aug 3, 2013, Chromium 27.0.1453.73
 #### CEF1-based versions
 
 ###### 1.25.3
-WIP (not yet released, only available [on GitHub](https://github.com/cefsharp/CefSharp)), Chromium 25.0.1364.1123
+August 14, 2013, Chromium 25.0.1364.1123
 
+- Added signing to CefSharp.WinForms and CefSharp.Wpf [@dabide]
 - Add support for parameters of type 'Object' accepting any type of value. [@EMonk72]
 - Fix object binding to allow multiple methods with same name. [@EMonk72]
 - Reimplemented Javascript-to-.NET binding to support a range of options including C#-style param arrays and optional parameters
