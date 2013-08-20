@@ -5,6 +5,10 @@ Aug 3, 2013, Chromium 27.0.1453.73
 - First alpha version of CEF3-based port. Core functionality (normal browsing, back/forward buttons etc) working on WPF. Windows Forms version entirely missing at the moment (not yet ported to CEF3), as well as Javascript integration. [@plundberg]
 
 #### CEF1-based versions
+###### 1.25.4
+WIP (not yet released)
+
+- #150: All schemes are registered as non-standard. Not truly fixed, but let's at least remove the is_standard flag for a while to decrease the confusion. [@plundberg with @alexwarren]
 
 ###### 1.25.3
 August 14, 2013, Chromium 25.0.1364.1123
