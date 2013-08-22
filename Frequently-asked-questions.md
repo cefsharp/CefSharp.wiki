@@ -24,7 +24,7 @@ You then need to initialize CEF with "PackLoadingDisabled = true", using code si
 
 This means that the Chrome Developer Tools will be unavailable, which is normally OK for a production-mode application but not quite what you want when developing (web) applications. To make the Chrome dev tools work, add the following files also to the output:
 
-- chrome.pak
+- devtools_resources.pak
 - locales (directory. Must contain en-US.pak at minimum)
 
 The following files are optional and are used for audio, video, and WebGL:
