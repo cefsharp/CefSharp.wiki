@@ -1,4 +1,4 @@
-1. **Why do I get an error about "Could not load file or assembly 'CefSharp.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run.**
+**1. Why do I get an error about "Could not load file or assembly 'CefSharp.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run.**
 
 This is a common error which is caused by not all files being present in the output directory (bin\Debug or bin\Release, depending on which configuration you are running in Visual Studio). CefSharp.dll is a .NET-based DLL which is dependent on other .dll files, which in turn depends further on other .dll and other files...
 
@@ -34,3 +34,7 @@ The following files are optional and are used for audio, video, and WebGL:
 - avutil-51.dll
 - libEGL.dll
 - libGLESv2.dll
+
+**2. Why does the Visual Studio WPF designer not work when I add a WebView to my app?**
+
+This is unfortunate, and a consequence of the fact that CefSharp is written in C++ code which in turn references CEF DLL:s. That scenario isn't so well-supported by the Visual Studio designer. [This forum thread](https://groups.google.com/forum/#!topic/cefsharp/rGGXh6wAkCU) explains it a bit further and also gives a possible workaround. I think (unfortunately) that the easiest workaround is to just accept the fact that it's not easy to support and just live with it, but there are also other approaches if you really feel you need it.
