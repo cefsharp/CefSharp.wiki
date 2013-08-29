@@ -9,6 +9,7 @@ Aug 3, 2013, Chromium 27.0.1453.73
 WIP (not yet released)
 
 - #150: All schemes are registered as non-standard. Not truly fixed, but let's at least remove the is_standard flag for a while to decrease the confusion. [@plundberg with @alexwarren]
+- #161: Make the WPF WebView be transparent (using the alpha channel), so that you can allow HTML content to be rendered on top of WPF content, allowing for some nifty, more complex scenarios. [@dcartwright]
 
 ###### 1.25.3
 August 14, 2013, Chromium 25.0.1364.1123
