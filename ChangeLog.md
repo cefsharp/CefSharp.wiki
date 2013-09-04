@@ -6,7 +6,7 @@ Aug 3, 2013, Chromium 27.0.1453.73
 
 #### CEF1-based versions
 ###### 1.25.4
-September 4, 2013, Chromium 25.0.1364.1123 (no binary release yet, source only)
+September 4, 2013, Chromium 25.0.1364.1123
 
 - #150: All schemes are registered as non-standard. Not truly fixed, but let's at least remove the is_standard flag for a while to decrease the confusion. [@plundberg with @alexwarren]
 - #161: Make the WPF WebView be transparent (using the alpha channel), so that you can allow HTML content to be rendered on top of WPF content, allowing for some nifty, more complex scenarios. [@dcartwright]
