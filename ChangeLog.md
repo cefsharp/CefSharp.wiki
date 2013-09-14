@@ -5,6 +5,11 @@ Aug 3, 2013, Chromium 27.0.1453.73
 - First alpha version of CEF3-based port. Core functionality (normal browsing, back/forward buttons etc) working on WPF. Windows Forms version entirely missing at the moment (not yet ported to CEF3), as well as Javascript integration. [@plundberg]
 
 #### CEF1-based versions
+###### 1.25.5
+Not yet released, Chromium 25.0.1364.1123
+- #165: Add bindings for SetZoomLevel in WPF. [@peters with @plundberg]
+- #166: Fixed blurriness in CefSharp.Wpf when running in DPI settings different than 100% (i.e. when the user has modified the "font size" in the Windows display settings). [@plundberg]
+
 ###### 1.25.4
 September 4, 2013, Chromium 25.0.1364.1123
 
