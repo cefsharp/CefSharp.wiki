@@ -7,6 +7,7 @@ Aug 3, 2013, Chromium 27.0.1453.73
 #### CEF1-based versions
 ###### 1.25.5
 Not yet released, Chromium 25.0.1364.1123
+- #162: Fixed support for HTML <select> drop-downs which probably broke in 1.25.1. [@ChadyG]
 - #165: Add bindings for SetZoomLevel in WPF. [@peters with @plundberg]
 - #166: Fixed blurriness in CefSharp.Wpf when running in DPI settings different than 100% (i.e. when the user has modified the "font size" in the Windows display settings). [@plundberg]
 
