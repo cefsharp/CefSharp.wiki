@@ -1,4 +1,30 @@
-**1. Why do I get an error about "Could not load file or assembly 'CefSharp.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run.**
+**1. How do you call Javascript methods from .NET?**
+
+Like this (taken from [this class](https://github.com/cefsharp/CefSharp/blob/CefSharp1/CefSharp.Example/ExamplePresenter.cs)):
+
+    private void OnWebViewTestExecuteScriptActivated(object sender, EventArgs e)
+    {
+        var script = String.Format("document.body.style.background = '{0}'",
+                                   colors[color_index++]);
+        if (color_index >= colors.Length)
+        {
+            color_index = 0;
+        }
+
+        webView.ExecuteScript(script);
+    }
+
+If you need to evaluate code which returns a value, use the `EvaluateScript()` method instead. Note that only trivial values can be returned that way (like int, bool, string etc) - not a complex (user-defined) type which you have defined yourself. This is because there is no (easy) way to expose a random Javascript object to the .NET world, at least not today.
+
+**2. How do you expose a .NET class to Javascript?**
+
+Like this:
+
+    CEF.RegisterJsObject("bound", new BoundObject());
+
+This will make this object available to all `WebView` instances in your application. If you instead want to make it available to only one specific view, use the `WebView.RegisterJsObject()` method instead.
+
+**3. Why do I get an error about "Could not load file or assembly 'CefSharp.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run.**
 
 This is a common error which is caused by not all files being present in the output directory (bin\Debug or bin\Release, depending on which configuration you are running in Visual Studio). CefSharp.dll is a .NET-based DLL which is dependent on other .dll files, which in turn depends further on other .dll and other files...
 
@@ -35,6 +61,6 @@ The following files are optional and are used for audio, video, and WebGL:
 - libEGL.dll
 - libGLESv2.dll
 
-**2. Why does the Visual Studio WPF designer not work when I add a WebView to my app?**
+**4. Why does the Visual Studio WPF designer not work when I add a WebView to my app?**
 
 This is unfortunate, and a consequence of the fact that CefSharp is written in C++ code which in turn references CEF DLL:s. That scenario isn't so well-supported by the Visual Studio designer. [This forum thread](https://groups.google.com/forum/#!topic/cefsharp/rGGXh6wAkCU) explains it a bit further and also gives a possible workaround. I think (unfortunately) that the easiest workaround is to just accept the fact that it's not easy to support and just live with it, but there are also other approaches if you really feel you need it.
