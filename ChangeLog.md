@@ -12,6 +12,7 @@ WIP (not yet released)
 - #159: Started working on making JS bindings available again. ``ExecuteScript()`` now works, but ``EvaluateScript()`` as well a proper JS bindings are not yet operational. [@plundberg]
 - #160: Added support for x64. [@plundberg]
 - #161: Make the WPF WebView be transparent (using the alpha channel), so that you can allow HTML content to be rendered on top of WPF content, allowing for some nifty, more complex scenarios. [@dcartwright]
+- #184: Additional SchemeHandlerResponse options. [@provegard]
 
 ###### 3.27.0-a0
 August 3, 2013, Chromium 27.0.1453.73
