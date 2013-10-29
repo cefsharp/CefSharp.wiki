@@ -22,6 +22,7 @@ August 3, 2013, Chromium 27.0.1453.73
 ###### 1.25.6
 WIP (not yet released)
 - #80: Fixed the "process not closing in Windows XP" bug. [@rastating]
+- #184: Additional SchemeHandlerResponse options. [@provegard]
 
 ###### 1.25.5
 October 2, 2013, Chromium 25.0.1364.1123
