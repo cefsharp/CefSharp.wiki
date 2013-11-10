@@ -65,7 +65,8 @@
 1. **How do I include the Visual Studio C++ 2012 redistributables on the target app??**
 
     CefSharp requires the VS C++ redistributables to run. You can either set the "Visual Studio C++" redistributables as pre-requisites of the installer (i.e. ClickOnce) or by copying over to your project the contents of these two folders:
-C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.CRT
-C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.MFC
+
+        C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.CRT
+        C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.MFC
 
     With the 2nd approach you won't need to install the prerequisite "Visual C++ 2012 Runtime Files" to your client.
