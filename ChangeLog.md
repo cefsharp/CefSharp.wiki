@@ -1,5 +1,5 @@
 #### CEF3-based versions
-###### 3.29.0-beta.0
+###### 3.29.0-pre.0
 WIP (not yet released)
 - Second public beta version of CEF3-based port. [@plundberg]
 - Upgraded to [CEF 3.1547.1412](http://www.magpcss.net/cef_downloads), which provides Chromium 29 support as well as support for x64. [@plundberg]
@@ -9,10 +9,11 @@ WIP (not yet released)
 - #138: Added a [separate browser subprocess](https://code.google.com/p/chromiumembedded/wiki/GeneralUsage#Separate_Sub-Process_Executable) .exe file, which is normally a much more preferable approach than just executing your .NET application's .exe file again. (which is the default with CEF) [@plundberg]
 - #150: All schemes were registered as non-standard, as pointed out by @alexwarren. This has now been fixed; the API for registering custom schemes also had to go through a bit of a breakage in the meanwhile since the way this works with CEF made it impossible to use the previous semantics. [@plundberg]
 - #157: Made it possible to customize BrowserSettings directly in XAML. [@plundberg, as suggested by Clemens Hoffmann]
-- #159: Started working on making JS bindings available again. ``ExecuteScript()`` now works, but ``EvaluateScript()`` as well a proper JS bindings are not yet operational. [@plundberg]
 - #160: Added support for x64. [@plundberg]
 - #161: Make the WPF WebView be transparent (using the alpha channel), so that you can allow HTML content to be rendered on top of WPF content, allowing for some nifty, more complex scenarios. [@dcartwright]
 - #184: Additional SchemeHandlerResponse options. [@provegard]
+- #209: Support for `ExecuteScriptAsync()` and `EvaluateScript()` in the WPF WebView, making it possible to support more trivial JS integration scenarios. [@plundberg]
+- #210: Added support for Windows Forms again. [@uowzd01]
 
 ###### 3.27.0-a0
 August 3, 2013, Chromium 27.0.1453.73
