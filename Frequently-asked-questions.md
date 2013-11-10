@@ -68,4 +68,4 @@
 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.CRT
 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.MFC
 
-With the 2nd approach you won't need to install the prerequisite "Visual C++ 2012 Runtime Files" to your client.
+    With the 2nd approach you won't need to install the prerequisite "Visual C++ 2012 Runtime Files" to your client.
