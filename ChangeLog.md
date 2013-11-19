@@ -1,6 +1,10 @@
 #### CEF3-based versions
-###### 3.29.0-pre.0
+###### 3.29.0-pre.1
 WIP (not yet released)
+
+
+###### 3.29.0-pre.0
+November 12, 2013, Chromium 29.0 / CEF 3.1547.1412
 - Second public beta version of CEF3-based port. [@plundberg]
 - Upgraded to [CEF 3.1547.1412](http://www.magpcss.net/cef_downloads), which provides Chromium 29 support as well as support for x64. [@plundberg]
 - Breaking change: Changed ISchemeHandler to use asynchronous processing of requests (to avoid having to perform network traffic/heavy processing on the UI thread) instead of synchronous processing. [@plundberg]
