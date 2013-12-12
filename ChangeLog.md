@@ -33,7 +33,7 @@ WIP (not yet released)
 - #80: Fixed the "process not closing in Windows XP" bug. [@rastating]
 - #184: Additional SchemeHandlerResponse options. [@provegard]
 - #202: Fix IME input problem. [@shen6041]
-- #216: Fixed a problem with <select> controls not being displayed properly when using non-standard DPI, in WPF. [@ta-stott-oe]
+- #216: Fixed a problem with \<select\> controls not being displayed properly when using non-standard DPI, in WPF. [@ta-stott-oe]
 
 ###### 1.25.5
 October 2, 2013, Chromium 25.0.1364.1123
