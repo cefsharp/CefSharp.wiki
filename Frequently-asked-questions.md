@@ -20,9 +20,28 @@
 
     Like this:
 
-        CEF.RegisterJsObject("bound", new BoundObject());
+        public class BoundObject
+        {
+            public string MyProperty { get; set; }
+            public void MyMethod()
+            {
+                // Do something really cool here.
+            }
+        }
 
+        ...
+
+        // Somewhere else, where you set up CefSharp:
+        CEF.RegisterJsObject("bound", new BoundObject());
+     
     This will make this object available to all `WebView` instances in your application. If you instead want to make it available to only one specific view, use the `WebView.RegisterJsObject()` method instead.
+
+    In the actual JS code, you would use the object like this:
+
+    `window.bound.myProperty` - use this syntax to access the property (only reading it works at the moment)  
+    `window.bound.myMethod()` - use this to call the method.
+
+    Please note that the methods and properties are changed into Javascript-casing, i.e. the first letter is downcased, to make its usage be more smooth together with the rest of your Javascript code.
 
 1. **Why do I get an error about "Could not load file or assembly 'CefSharp.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run.**
 
