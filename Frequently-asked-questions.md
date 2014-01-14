@@ -89,3 +89,7 @@
         C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.MFC
 
     With the 2nd approach you won't need to install the prerequisite "Visual C++ 2012 Runtime Files" to your client.
+
+1. **How do I override Javascript `window.alert` actions and similar?
+
+    As far as CefSharp1 is concerned, the WebView controls provide a property called `JsDialogHandler`. This property can be set to a class of yours, which can be used to override the behavior of these dialogs.
