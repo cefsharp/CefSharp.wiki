@@ -33,6 +33,7 @@ WIP (not yet released)
 - #80: Fixed the "process not closing in Windows XP" bug. [@rastating]
 - #184: Additional SchemeHandlerResponse options. [@provegard]
 - #202: Fix IME input problem. [@shen6041]
+- #211: Handle Chinese IME input. [@shen6041]
 - #216: Fixed a problem with \<select\> controls not being displayed properly when using non-standard DPI, in WPF. [@ta-stott-oe]
 - #219: Dropdown values not following the mouse. [@plundberg, issue created and lots of feedback provided by @jimbourekas]
 
