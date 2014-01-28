@@ -93,3 +93,9 @@
 1. **How do I override Javascript `window.alert` actions and similar?**
 
     As far as CefSharp1 is concerned, the WebView controls provide a property called `JsDialogHandler`. This property can be set to a class of yours, which can be used to override the behavior of these dialogs.
+
+1. **Where are the CefSharp3 binaries?**
+
+    CefSharp3 is currently considered an "alpha version"; it works reasonably well (especially for WPF), but there are issues and unimplemented features. Having that said, for many use cases it works now already. If you want to give it a try, the best way is to use [this NuGet package](http://packages.nuget.org/packages/CefSharp.Wpf). Make sure you enable the "Include Prereleases" in your NuGet settings, otherwise you'll get CefSharp1 instead.
+
+    For a very simple example project using this NuGet package, see the [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample) repository. Clone it/download the source if you want a really small and simple example of how CefSharp3 can be used. (Only WPF at the moment, unfortunately.)
