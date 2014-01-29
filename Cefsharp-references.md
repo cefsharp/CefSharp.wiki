@@ -1,4 +1,5 @@
 CefSharp is today being used in the following companies and/or projects, among others:
 
 * _[Chivalry: Medieval Warfare](http://www.tornbanner.com/chivalry/)_ from **Torn Banner Studios** uses it in its launcher to display news and other relevant information to users
+* _[MarkPad - a visual Markdown editor](http://code52.org/DownmarkerWPF/)_ from **Code52.org** sources at https://github.com/Code52/DownmarkerWPF/tree/master/lib 
 * **TODO**: add your company here :)
