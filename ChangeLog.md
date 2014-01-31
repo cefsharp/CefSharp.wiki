@@ -3,6 +3,7 @@
 WIP (not yet released)
 
 - Third public beta of CEF3-based port. [@plundberg]
+- #200: Fixed support for popups, which are used for rendering e.g. &lt;select&gt; tags. [@plundberg]
 - #202: Fix IME input problem. [@shen6041]
 
 ###### 3.29.0-pre.0
