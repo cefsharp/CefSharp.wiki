@@ -1,6 +1,6 @@
 __Requirements__: _Visual Studio 2010_ or _2012_. (2008/.NET 3.5 is no longer supported, but can be used with [older CefSharp versions](https://github.com/cefsharp/CefSharp/tree/b8eaa573b37962973c1ccc5a37d86f1183b2e2f9).)
 
-__Building CefSharp__
+### Building CefSharp
 
 The CefSharp project comes with all the files you need to be able to build, run and use the project including the libcef dll and lib files.
 
@@ -10,7 +10,7 @@ To run one of the example applications, right click on either the CefSharp.Wpf.E
 
 *Note*: Only the Release folder contains the required CEF dependency files. You either have to switch to the "Release" target in Visual Studio (usually located quite close to the main menu of the program), or copy the files manually from $(SolutionDir)\Release to $(SolutionDir)\Debug, to be able to run in Debug mode.
 
-__Building CEF for use with CefSharp__
+### Building CEF for use with CefSharp
 
 CefSharp tries to follow the CEF trunk, this means that sometimes there won't be a release of CEF available for download so we build our own (a release build is included in the downloads). Should you for some reason wish/need to recompile CEF you'll need to follow these steps. Be warned though that this is no small undertaking...
 
