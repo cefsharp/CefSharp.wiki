@@ -37,6 +37,7 @@ WIP (not yet released)
 - #211: Handle Chinese IME input. [@shen6041]
 - #216: Fixed a problem with \<select\> controls not being displayed properly when using non-standard DPI, in WPF. [@ta-stott-oe]
 - #219: Dropdown values not following the mouse. [@plundberg, issue created and lots of feedback provided by @jimbourekas]
+- #242: Keyboard input is sent to wrong WebView instance sometimes. [@plundberg with Sören Höglund]
 
 ###### 1.25.5
 October 2, 2013, Chromium 25.0.1364.1123
