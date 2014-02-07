@@ -32,6 +32,7 @@ August 3, 2013, Chromium 27.0.1453.73
 ###### 1.25.8
 WIP (not yet released)
 - #246: Don't break when calling aliased methods of CLR object. [@mmv]
+- #247: Better handling of returning of value types (i.e. structs). [@mmv]
 
 ###### 1.25.7
 February 5, 2014, Chromium 25.0.1364.1123
