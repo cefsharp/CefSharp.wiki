@@ -41,7 +41,7 @@
     `window.bound.myProperty` - use this syntax to access the property (only reading it works at the moment)  
     `window.bound.myMethod()` - use this to call the method.
 
-    Please note that the methods and properties are changed into Javascript-casing, i.e. the first letter is downcased, to make its usage be more smooth together with the rest of your Javascript code.
+    _**Please note** that the methods and properties are changed into Javascript-casing_, i.e. the first letter is downcased, to make its usage be more smooth together with the rest of your Javascript code.
 
 1. **Why do I get an error about "Could not load file or assembly 'CefSharp.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run.**
 
