@@ -1,13 +1,14 @@
 #### CEF3-based versions
-###### 3.29.0-pre.1
+###### 3.29.0
 WIP (not yet released)
 
-- Third public beta of CEF3-based port. [@plundberg]
+- Third public beta of CEF3-based port. [@perlun]
 - #107: WinForms - Added support for IMenuHandler again [@perlun]
-- #200: Fixed support for popups, which are used for rendering e.g. &lt;select&gt; tags. [@plundberg]
+- #200: Fixed support for popups, which are used for rendering e.g. &lt;select&gt; tags. [@perlun]
 - #202: Fix IME input problem. [@shen6041]
 - #259: Win32 "Debug" build fail with LNK1181 error [@jornh]
 - #272: VS2012/libcef_dll_wrapper.lib is missing in folder CEF/Win32/Debug/ [@MartinMa]
+- #274: Update Example app Home.html. [@jornh]
 
 ###### 3.29.0-pre.0
 November 12, 2013, Chromium 29.0 / CEF 3.1547.1412
