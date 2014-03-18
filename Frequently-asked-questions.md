@@ -70,12 +70,13 @@
     - *devtools_resources.pak*
     - *locales* directory. (Must contain en-US.pak at minimum)
 
-    The following files are optional and are used for audio, video, and WebGL:
+    The following files are optional and are used for audio, video, and WebGL (with CEF1):
     - *avcodec-54.dll*
     - *avformat-54.dll*
     - *avutil-51.dll*
     - *libEGL.dll*
     - *libGLESv2.dll*
+    **Note**: For CEF3 - the list has changed. See the [full CEF3 list here](https://github.com/cefsharp/cef-binary/blob/master/cef_binary_3.y.z_windows32/README.txt#L65) in the *cef-binary* repo
 
     If WebGL is not enabled automatically, place the following files from the CEF Binary Release, in the Release/Debug directory:
     - *d3dcompiler_43.dll*
@@ -100,6 +101,6 @@
 
 1. **Where are the CefSharp3 binaries?**
 
-    CefSharp3 is currently considered an "alpha version"; it works reasonably well (especially for WPF), but there are issues and unimplemented features. Having that said, for many use cases it works now already. If you want to give it a try, the best way is to use [this NuGet package](http://packages.nuget.org/packages/CefSharp.Wpf). Make sure you enable the "Include Prereleases" in your NuGet settings, otherwise you'll get CefSharp1 instead.
+    CefSharp3 is currently considered a "beta version"; it works reasonably well (especially for WPF), but there are issues and unimplemented features. Having that said, for many use cases it works now already. If you want to give it a try, the best way is to use [this NuGet package](http://packages.nuget.org/packages/CefSharp.Wpf). Make sure you enable the "Include Prereleases" in your NuGet settings, otherwise you'll get CefSharp1 instead.
 
     For a very simple example project using this NuGet package, see the [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample) repository. Clone it/download the source if you want a really small and simple example of how CefSharp3 can be used. (Only WPF at the moment, unfortunately.)
