@@ -7,6 +7,7 @@ WIP (not yet released)
 - #200: Fixed support for popups, which are used for rendering e.g. &lt;select&gt; tags. [@plundberg]
 - #202: Fix IME input problem. [@shen6041]
 - #259: Win32 "Debug" build fail with LNK1181 error [@jornh]
+- #272: VS2012/libcef_dll_wrapper.lib is missing in folder CEF/Win32/Debug/ [@MartinMa]
 
 ###### 3.29.0-pre.0
 November 12, 2013, Chromium 29.0 / CEF 3.1547.1412
