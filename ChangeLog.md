@@ -4,6 +4,7 @@ WIP (not yet released)
 
 - Third public beta of CEF3-based port. [@perlun]
 - #107: WinForms - Added support for IMenuHandler again [@perlun]
+- #166: CefSharp for WPF gives blurry screen. [@JanEggers and @perlun]
 - #200: Fixed support for popups, which are used for rendering e.g. &lt;select&gt; tags. [@perlun]
 - #202: Fix IME input problem. [@shen6041]
 - #259: Win32 "Debug" build fail with LNK1181 error [@jornh]
