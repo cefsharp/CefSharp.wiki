@@ -7,6 +7,7 @@ WIP (not yet released)
 - #166: CefSharp for WPF gives blurry screen. [@JanEggers and @perlun]
 - #200: Fixed support for popups, which are used for rendering e.g. &lt;select&gt; tags. [@perlun]
 - #202: Fix IME input problem. [@shen6041]
+- #243: Caret can sometimes be visible for more than one WebView at the same time. [[@plundberg, Sören Höglund and @JanEggers]
 - #259: Win32 "Debug" build fail with LNK1181 error [@jornh]
 - #272: VS2012/libcef_dll_wrapper.lib is missing in folder CEF/Win32/Debug/ [@MartinMa]
 - #274: Update Example app Home.html. [@jornh]
