@@ -1,8 +1,8 @@
 #### CEF3-based versions
-###### 3.29.0
+###### 31.0.0
 WIP (not yet released)
 
-- Third public beta of CEF3-based port. [@perlun]
+- First non-beta CEF3-based release. [@perlun]
 - #107: WinForms - Added support for IMenuHandler again [@perlun]
 - #145: Selecting text using the mouse does not work. [@JanEggers]
 - #166: CefSharp for WPF gives blurry screen. [@JanEggers and @perlun]
@@ -14,6 +14,7 @@ WIP (not yet released)
 - #272: VS2012/libcef_dll_wrapper.lib is missing in folder CEF/Win32/Debug/ [@MartinMa]
 - #274: Update Example app Home.html. [@jornh]
 - #280: Refactored much of the C++ stuff into C# instead, to make CefSharp more maintainable. [@JanEggers]
+- #291: Improved WebView resource cleanup. [@JanEggers]
 
 ###### 3.29.0-pre.0
 November 12, 2013, Chromium 29.0 / CEF 3.1547.1412
