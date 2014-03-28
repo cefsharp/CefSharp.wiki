@@ -15,6 +15,7 @@ WIP (not yet released)
 - #274: Update Example app Home.html. [@jornh]
 - #280: Refactored much of the C++ stuff into C# instead, to make CefSharp more maintainable. [@JanEggers]
 - #291: Improved WebView resource cleanup. [@JanEggers]
+- #295: Adding cookie expiration granularity to setcookies. [@brock8503]
 
 ###### 3.29.0-pre.0
 November 12, 2013, Chromium 29.0 / CEF 3.1547.1412
