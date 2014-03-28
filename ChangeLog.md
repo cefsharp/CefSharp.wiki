@@ -14,6 +14,7 @@ WIP (not yet released)
 - #272: VS2012/libcef_dll_wrapper.lib is missing in folder CEF/Win32/Debug/ [@MartinMa]
 - #274: Update Example app Home.html. [@jornh]
 - #280: Refactored much of the C++ stuff into C# instead, to make CefSharp more maintainable. [@JanEggers]
+- #288: Upgraded to Chromium 31 and changed CEF dependency to use native NuGet packages. [@jornh]
 - #291: Improved WebView resource cleanup. [@JanEggers]
 - #295: Adding cookie expiration granularity to setcookies. [@brock8503]
 
