@@ -1,6 +1,6 @@
 #### CEF3-based versions
 ###### 31.0.0
-WIP (not yet released)
+WIP (not yet released) - estimated date see the [milestone](https://github.com/cefsharp/CefSharp/issues?milestone=3) page, Chromium 31.0 / CEF 3.1650.1562
 
 - First non-beta CEF3-based release. [@perlun]
 - #107: WinForms - Added support for IMenuHandler again [@perlun]
@@ -18,6 +18,7 @@ WIP (not yet released)
 - #280: Refactored much of the C++ stuff into C# instead, to make CefSharp more maintainable. [@JanEggers]
 - #291: Improved WebView resource cleanup. [@JanEggers]
 - #295: Adding cookie expiration granularity to setcookies. [@brock8503]
+- #304: Calling browser close in ManagedCefBrowserAdapter destructor [@brock8503]
 
 ###### 3.29.0-pre.0
 November 12, 2013, Chromium 29.0 / CEF 3.1547.1412
