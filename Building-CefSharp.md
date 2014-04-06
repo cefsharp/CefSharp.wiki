@@ -7,6 +7,16 @@ __Requirements__:
 
 ### Building CefSharp
 
+#### Building with the `master` Branch
+Since commit [d3a1f1d](https://github.com/cefsharp/CefSharp/commit/d3a1f1dcd12218d9f89b4bd338c93ec75e29e001) the native upstream stuff in the `CEF/` folder is now all gone from the `master` branch.
+
+It now relies on that you do a *NuGet Restore* to pull in the `cef.sdk` and `cef.redist` native [CEF packages](https://www.nuget.org/packages?q=Tags%3A%22CEF%22) into your `packages/` folder before you can build CefSharp.
+
+After a successful NuGet `Restore` to build simply open CefSharp3.sln and run Build All.
+
+To run one of the example applications, right click on either the CefSharp.Wpf.Example or CefSharp.WinForms.Example project and choose "Set as Startup Project". Then press F5.
+
+#### Building with the `CefSharp1` Branch
 The CefSharp project comes with all the files you need to be able to build, run and use the project including the libcef dll and lib files.
 
 To build simply open CefSharp.sln and run Build All.
