@@ -1,6 +1,7 @@
 #### CEF3-based versions
 ###### 31.0.0
 - #322: Add Reload(bool ignoreCache) method overload [@amaitland]
+- #328: Add Missing key bindings, Ctrl-A, Z and Y [@amaitland]
 
 --
 ###### 31.0.0-pre1
