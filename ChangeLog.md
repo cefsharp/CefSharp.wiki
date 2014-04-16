@@ -1,5 +1,10 @@
 #### CEF3-based versions
 ###### 31.0.0
+- #322: Add Reload(bool ignoreCache) method overload [@amaitland]
+
+--
+###### 31.0.0-pre1
+April 15, 2014, Chromium 31.0 / CEF 3.1650.1562
 - Moving over to maintaining the changelog at the [Releases](https://github.com/cefsharp/CefSharp/releases) page, to keep things simple.
 
 ###### 3.29.0-pre.0
