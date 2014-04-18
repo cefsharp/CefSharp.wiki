@@ -7,8 +7,29 @@
 
 --
 ###### 31.0.0-pre1
-April 15, 2014, Chromium 31.0 / CEF 3.1650.1562
-- Moving over to maintaining the changelog at the [Releases](https://github.com/cefsharp/CefSharp/releases) page, to keep things simple.
+*April 15, 2014, Chromium 31.0 / CEF 3.1650.1562*
+
+Third prerelease based on CEF3. [@perlun]
+#107: WinForms - Added support for IMenuHandler again [@perlun]
+#145: Selecting text using the mouse does not work. [@JanEggers]
+#166: CefSharp for WPF gives blurry screen. [@JanEggers and @perlun]
+#200: Fixed support for popups, which are used for rendering e.g. <select> tags. [@perlun]
+#202: Fix IME input problem. [@shen6041]
+#212: Rendering multiple WebView controls within a single WPF app was broken. [@JanEggers and @perlun]
+#237: Upgrade to latest CEF3 version (Chromium 31). [@jornh]
+#243: Caret can sometimes be visible for more than one WebView at the same time. [@perlun, Sören Höglund and @JanEggers]
+#250: Support VS2013. [@jornh]
+#259: Win32 "Debug" build fail with LNK1181 error [@jornh]
+#272: VS2012/libcef_dll_wrapper.lib is missing in folder CEF/Win32/Debug/ [@MartinMa]
+#274: Update Example app Home.html. [@jornh]
+#280: Refactored much of the C++ stuff into C# instead, to make CefSharp more maintainable. [@JanEggers]
+#291: Improved WebView resource cleanup. [@JanEggers]
+#295: Adding cookie expiration granularity to setcookies. [@brock8503]
+#304: Calling browser close in ManagedCefBrowserAdapter destructor [@brock8503]
+#306: WPF ZoomIn/Out Functionality. [@amaitland]
+#312: WinForms WebView, should at least display a page on init. [@jornh]
+#320: Added Ctrl-X Cut support [@amaitland]
+#321: Key Modifier not being sent to Browser [@amaitland]
 
 ###### 3.29.0-pre.0
 November 12, 2013, Chromium 29.0 / CEF 3.1547.1412
