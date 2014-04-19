@@ -5,6 +5,7 @@
 - #329: WPF Added ViewSource DelegateCommand [@amaitland]
 - #330: Wpf Cleanup and Add License [@amaitland]
 - #335: Add Print() [@jornh]
+
 --
 ###### 31.0.0-pre1
 April 15, 2014, Chromium 31.0 / CEF 3.1650.1562
