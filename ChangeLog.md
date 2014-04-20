@@ -1,6 +1,8 @@
 #### CEF3-based versions
 ###### 31.0.0
 WIP on `master` not yet released
+
+- #305: Create MainView and set address quickly fails to load. [@JanEggers]
 - #322: Add Reload(bool ignoreCache) method overload [@amaitland]
 - #328: Add Missing key bindings, Ctrl-A, Z and Y [@amaitland]
 - #329: WPF Added ViewSource DelegateCommand [@amaitland]
@@ -10,6 +12,7 @@ WIP on `master` not yet released
 --
 ###### 31.0.0-pre1
 April 15, 2014, Chromium 31.0 / CEF 3.1650.1562
+
 - Third prerelease based on CEF3. [@perlun]
 - #107: WinForms - Added support for IMenuHandler again [@perlun]
 - #145: Selecting text using the mouse does not work. [@JanEggers]
@@ -34,6 +37,7 @@ April 15, 2014, Chromium 31.0 / CEF 3.1650.1562
 
 ###### 3.29.0-pre.0
 November 12, 2013, Chromium 29.0 / CEF 3.1547.1412
+
 - Second public beta version of CEF3-based port. [@plundberg]
 - Upgraded to [CEF 3.1547.1412](http://www.magpcss.net/cef_downloads), which provides Chromium 29 support as well as support for x64. [@plundberg]
 - Breaking change: Changed ISchemeHandler to use asynchronous processing of requests (to avoid having to perform network traffic/heavy processing on the UI thread) instead of synchronous processing. [@plundberg]
