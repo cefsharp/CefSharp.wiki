@@ -10,6 +10,7 @@ WIP on `master` not yet released
 - #329: WPF Added ViewSource DelegateCommand [@amaitland]
 - #330: Wpf Cleanup and Add License [@amaitland]
 - #335: Add Print() [@jornh]
+- #339: Adding a name check to avoid unwanted cookie exceptions. [@brock8503]
 - #344: Changed WPF Example TabControl to ItemsSource + added keyboard shortcuts etc. [@amaitland + @perlun]
 
 --
