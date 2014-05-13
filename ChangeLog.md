@@ -7,6 +7,7 @@ WIP on `master` not yet released
 - #301: Fixed warnings [@JanEggers]
 - #305: Create MainView and set address quickly fails to load. [@JanEggers]
 - #322: Add Reload(bool ignoreCache) method overload [@amaitland]
+- #326: Implemented all CEF3 BrowserSettings [@fraenke75]
 - #328: Add Missing key bindings, Ctrl-A, Z and Y [@amaitland]
 - #329: WPF Added ViewSource DelegateCommand [@amaitland]
 - #330: Wpf Cleanup and Add License [@amaitland]
