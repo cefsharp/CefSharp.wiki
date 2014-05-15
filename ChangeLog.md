@@ -4,6 +4,7 @@ WIP on `master` not yet released
 
 - #213: Drop-down list `(<select>)` not displayed correctly in WPF with 125% or 150% display setting [@brock8503]
 - #236: Fix the WinForms example to support the Enter key for navigating to a new web page [@amaitland]
+- #278: Text Search in Browser not supported is fixed [@amaitland]
 - #301: Fixed warnings [@JanEggers]
 - #305: Create MainView and set address quickly fails to load. [@JanEggers]
 - #322: Add Reload(bool ignoreCache) method overload [@amaitland]
