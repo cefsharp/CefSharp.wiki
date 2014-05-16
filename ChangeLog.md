@@ -15,6 +15,7 @@ WIP on `master` not yet released
 - #335: Add Print() [@jornh]
 - #339: Adding a name check to avoid unwanted cookie exceptions. [@brock8503]
 - #344: Changed WPF Example TabControl to ItemsSource + added keyboard shortcuts etc. [@amaitland + @perlun]
+- #354: Add OnBeforeBrowse method [@amaitland]
 
 --
 ###### 31.0.0-pre1
