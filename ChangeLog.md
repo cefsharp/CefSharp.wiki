@@ -16,6 +16,7 @@ WIP on `master` not yet released
 - #339: Adding a name check to avoid unwanted cookie exceptions. [@brock8503]
 - #344: Changed WPF Example TabControl to ItemsSource + added keyboard shortcuts etc. [@amaitland + @perlun]
 - #354: Add OnBeforeBrowse method [@amaitland]
+- #214: CEF3: OnApplicationExit throws AccessViolationException with WinForms [@JanEggers]
 
 --
 ###### 31.0.0-pre1
