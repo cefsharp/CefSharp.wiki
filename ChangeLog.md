@@ -7,6 +7,7 @@ WIP on `master` not yet released
 - #236: Fix the WinForms example to support the Enter key for navigating to a new web page [@amaitland]
 - #278: Text Search in Browser not supported is fixed [@amaitland]
 - #301: Fixed warnings [@JanEggers]
+- #302: Explicit implement internal interface. [@JanEggers]
 - #305: Create MainView and set address quickly fails to load. [@JanEggers]
 - #322: Add Reload(bool ignoreCache) method overload [@amaitland]
 - #326: Implemented all CEF3 BrowserSettings [@fraenke75]
