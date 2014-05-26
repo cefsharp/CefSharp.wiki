@@ -9,6 +9,7 @@ WIP on `master` not yet released
 - #301: Fixed warnings [@JanEggers]
 - #302: Explicit implement internal interface. [@JanEggers]
 - #305: Create MainView and set address quickly fails to load. [@JanEggers]
+- #318: Added CefRequestHandler.OnBeforePluginLoad [@fraenke75]
 - #322: Add Reload(bool ignoreCache) method overload [@amaitland]
 - #326: Implemented all CEF3 BrowserSettings [@fraenke75]
 - #328: Add Missing key bindings, Ctrl-A, Z and Y [@amaitland]
