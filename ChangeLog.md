@@ -20,6 +20,7 @@ WIP on `master` not yet released
 - #344: Changed WPF Example TabControl to ItemsSource + added keyboard shortcuts etc. [@amaitland + @perlun]
 - #354: Add OnBeforeBrowse method [@amaitland]
 - #358: Add Stop to WPF WebView [@amaitland]
+- #365: Support for manually specifying command line args via ::OnCommandLineProcessing [@Timobile]
 
 --
 ###### 31.0.0-pre1
