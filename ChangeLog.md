@@ -47,6 +47,7 @@ April 15, 2014, Chromium 31.0 / CEF 3.1650.1562
 - #312: WinForms WebView, should at least display a page on init. [@jornh]
 - #320: Added Ctrl-X Cut support [@amaitland]
 - #321: Key Modifier not being sent to Browser [@amaitland]
+- #373: Add GetSource() and GetText() including XxxAsync() versions [@amaitland]
 
 ###### 3.29.0-pre.0
 November 12, 2013, Chromium 29.0 / CEF 3.1547.1412
