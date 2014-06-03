@@ -21,6 +21,7 @@ WIP on `master` not yet released
 - #354: Add OnBeforeBrowse method [@amaitland]
 - #358: Add Stop to WPF WebView [@amaitland]
 - #365: Support for manually specifying command line args via ::OnCommandLineProcessing [@Timobile]
+- #377: No sync over async  [@jornh]
 
 --
 ###### 31.0.0-pre1
