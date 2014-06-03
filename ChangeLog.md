@@ -22,6 +22,7 @@ WIP on `master` not yet released
 - #358: Add Stop to WPF WebView [@amaitland]
 - #365: Support for manually specifying command line args via ::OnCommandLineProcessing [@Timobile]
 - #377: No sync over async  [@jornh]
+- #383: CEF3: Keyboard input is sent to wrong WebView instance [@amaitland]
 
 --
 ###### 31.0.0-pre1
