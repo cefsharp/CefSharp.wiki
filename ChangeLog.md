@@ -24,6 +24,7 @@ WIP on `master` not yet released
 - #365: Support for manually specifying command line args via ::OnCommandLineProcessing [@Timobile]
 - #372: Add OnPluginCrashed to RequestHandler [@amaitland]
 - #377: No sync over async  [@jornh]
+- #384: Rename WebView to ChromiumWebBrowser [@perlun]
 
 --
 ###### 31.0.0-pre1
