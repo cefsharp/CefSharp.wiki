@@ -1,12 +1,12 @@
 ### Quick FAQ TOC
 
 * <a href="#Call_JS">1. How do you call Javascript methods from .NET?</a>
-* <a href="Expose_dotNET">2. How do you expose a .NET class to Javascript?</a>
-* <a href="Runtime_dependencies">3. "Could not load file or assembly 'CefSharp.dll' or one of its dependencies.</a>
-* <a href="Wpf_designer">4. Why does the Visual Studio WPF designer not work when I add a WebView to my app?</a>
-* <a href="Including_vcredist">5. How do I include the Visual Studio C++ 2012 redistributables on the target app?</a>
-* <a href="Override_dialogs">6. How do I override Javascript `window.alert` actions and similar?</a>
-* <a href="CefSharp_binaries">7. Where are the CefSharp3 binaries?</a>
+* <a href="#Expose_dotNET">2. How do you expose a .NET class to Javascript?</a>
+* <a href="#Runtime_dependencies">3. "Could not load file or assembly 'CefSharp.dll' or one of its dependencies.</a>
+* <a href="#Wpf_designer">4. Why does the Visual Studio WPF designer not work when I add a WebView to my app?</a>
+* <a href="#Including_vcredist">5. How do I include the Visual Studio C++ 2012 redistributables on the target app?</a>
+* <a href="#Override_dialogs">6. How do I override Javascript `window.alert` actions and similar?</a>
+* <a href="#CefSharp_binaries">7. Where are the CefSharp3 binaries?</a>
 
 
 <a name="Call_JS">
