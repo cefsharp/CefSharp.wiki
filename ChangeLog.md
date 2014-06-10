@@ -6,6 +6,7 @@ WIP on `master` not yet released
 - #214: CEF3: OnApplicationExit throws AccessViolationException with WinForms [@JanEggers]
 - #236: Fix the WinForms example to support the Enter key for navigating to a new web page [@amaitland]
 - #242: CEF3: Keyboard input is sent to wrong WebView instance [@amaitland]
+- #276: Load Error in CefSharp3. [@amaitland]
 - #278: Text Search in Browser not supported is fixed [@amaitland]
 - #301: Fixed warnings [@JanEggers]
 - #302: Explicit implement internal interface. [@JanEggers]
