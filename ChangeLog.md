@@ -18,6 +18,7 @@ WIP on `master` not yet released
 - #329: WPF Added ViewSource DelegateCommand [@amaitland]
 - #330: Wpf Cleanup and Add License [@amaitland]
 - #335: Add Print() [@jornh]
+- #336: Support Duplicate Headers. [@shaunmarx and @amaitland]
 - #339: Adding a name check to avoid unwanted cookie exceptions. [@brock8503]
 - #342: Added support for overriding file browse dialogs by implementing the. [@DeanNorth, @amaitland and @jornh]
 - #344: Changed WPF Example TabControl to ItemsSource + added keyboard shortcuts etc. [@amaitland and @perlun]
