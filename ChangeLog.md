@@ -28,6 +28,7 @@ WIP on `master` not yet released
 - #372: Add OnPluginCrashed to RequestHandler [@amaitland]
 - #377: No sync over async  [@jornh]
 - #384: Rename WebView to ChromiumWebBrowser [@perlun]
+- #398: Resharped! [@JanEggers]
 
 --
 ###### 31.0.0-pre1
