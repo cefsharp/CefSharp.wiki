@@ -112,13 +112,13 @@ If WebGL is not enabled automatically, place the following files from the CEF Bi
 This is unfortunate, and a consequence of the fact that CefSharp is written in C++ code which in turn references CEF DLL:s. That scenario isn't so well-supported by the Visual Studio designer. [This forum thread](https://groups.google.com/forum/#!topic/cefsharp/rGGXh6wAkCU) explains it a bit further and also gives a possible workaround. I think (unfortunately) that the easiest workaround is to just accept the fact that it's not easy to support and just live with it, but there are also other approaches if you really feel you need it.
 
 <a name="Including_vcredist">
-#### 5. How do I include the Visual Studio C++ 2012 redistributables on the target app?
+#### 5. How do I include the [Visual Studio C++ 2012 redistributables](http://support.microsoft.com/kb/2019667) on the target app?
 
 CefSharp requires the VS C++ redistributables to run. You can either set the "Visual Studio C++" redistributables as pre-requisites of the installer (i.e. ClickOnce) or by copying over to your project the contents of this folder:
 
     C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.CRT
 
-With the 2nd approach you won't need to install the prerequisite "Visual C++ 2012 Runtime Files" to your client.
+With the 2nd approach you won't need to install the prerequisite "Visual C++ 2012 Runtime Files" to your client. For the time being the plan is to stay on VC2012 for official CefSharp binary releases. We might switch to 2114/15 when feasible. If you build your own from source what you deploy of course has to match your build environment.
 
 <a name="Override_dialogs">
 #### 6. How do I override Javascript `window.alert` actions and similar?
