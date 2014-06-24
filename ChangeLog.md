@@ -29,6 +29,7 @@ WIP on `master` not yet released
 - #377: No sync over async  [@jornh]
 - #384: Rename WebView to ChromiumWebBrowser [@perlun]
 - #387: Implement DownloadHandler actually matching CEF3 API [@amaitland]
+- #388: Overriding JsDialogHandler is not hiding Javascript alerts [@jornh and @amaitland]
 - #398: Resharped! [@JanEggers]
 
 --
