@@ -31,6 +31,7 @@ WIP on `master` not yet released
 - #387: Implement DownloadHandler actually matching CEF3 API [@amaitland]
 - #388: Overriding JsDialogHandler is not hiding Javascript alerts [@jornh and @amaitland]
 - #398: Resharped! [@JanEggers]
+- #407: Add/license disclaimer [@amaitland]
 
 --
 ###### 31.0.0-pre1
