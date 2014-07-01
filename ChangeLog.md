@@ -11,6 +11,7 @@ WIP on `master` not yet released
 - #301: Fixed warnings [@JanEggers]
 - #302: Explicit implement internal interface. [@JanEggers]
 - #305: Create MainView and set address quickly fails to load. [@JanEggers]
+- #313: Exposing flushcookie api. [@brock8503]
 - #318: Added CefRequestHandler.OnBeforePluginLoad [@fraenke75]
 - #322: Add Reload(bool ignoreCache) method overload [@amaitland]
 - #326: Implemented all CEF3 BrowserSettings [@fraenke75]
