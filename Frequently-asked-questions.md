@@ -61,7 +61,9 @@ window.bound.myProperty; // use this syntax to access the property (only reading
 window.bound.myMethod(); // use this to call the method.
 ```
 
-_**Please note** that the methods and properties are changed into Javascript-casing_, i.e. the first letter is downcased, to make its usage be more smooth together with the rest of your Javascript code.
+_**Please note:** that the methods and properties are changed into Javascript-casing_, i.e. the first letter is downcased, to make its usage be more smooth together with the rest of your Javascript code.
+
+_**Please note 2:** For the `master` branch aka CefSharp3 this is still Work in Progress_, see the [#310] PR for latest status. So until this is ready as a binary release either take source of the WIP branch for a spin, or fall back to latest 1.25.x release.
 
 <a name="Runtime_dependencies">
 #### 3. Why do I get an error about "Could not load file or assembly 'CefSharp.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run.
