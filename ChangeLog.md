@@ -33,6 +33,7 @@ WIP on `master` not yet released
 - #388: Overriding JsDialogHandler is not hiding Javascript alerts [@jornh and @amaitland]
 - #398: Resharped! [@JanEggers]
 - #407: Add/license disclaimer [@amaitland]
+- #413: Set Headers now iterates over key [@rlmcneary2]
 
 --
 ###### 31.0.0-pre1
