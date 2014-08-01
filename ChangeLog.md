@@ -34,6 +34,7 @@ WIP on `master` not yet released
 - #398: Resharped! [@JanEggers]
 - #407: Add/license disclaimer [@amaitland]
 - #413: Set Headers now iterates over key [@rlmcneary2]
+- #433: Fix crash when responding to cancelled request, take 2 [@numbersint]
 
 --
 ###### 31.0.0-pre1
