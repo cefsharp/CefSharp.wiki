@@ -31,6 +31,7 @@ WIP on `master` not yet released
 - #384: Rename WebView to ChromiumWebBrowser [@perlun]
 - #387: Implement DownloadHandler actually matching CEF3 API [@amaitland]
 - #388: Overriding JsDialogHandler is not hiding Javascript alerts [@jornh and @amaitland]
+- #396: Add OnRenderProcessTerminated - Resolves issue #207 [@amaitland]
 - #398: Resharped! [@JanEggers]
 - #407: Add/license disclaimer [@amaitland]
 - #413: Set Headers now iterates over key [@rlmcneary2]
