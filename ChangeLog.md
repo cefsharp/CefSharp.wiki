@@ -37,6 +37,7 @@ WIP on `master` not yet released
 - #413: Set Headers now iterates over key [@rlmcneary2]
 - #423: Implemented Cut, Copy, Paste and other text based actions for WPF [@taylorjonl]
 - #433: Fix crash when responding to cancelled request, take 2 [@numbersint]
+- #440: Add DevToolsUrl Property  [@amaitland]
 - #443: Implemented OnStatusMessage and event for WPF and WinForms for CefSharp3 [@TheCloudlessSky]
 
 --
