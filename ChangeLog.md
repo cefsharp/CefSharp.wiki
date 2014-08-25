@@ -39,6 +39,7 @@ WIP on `master` not yet released
 - #433: Fix crash when responding to cancelled request, take 2 [@numbersint]
 - #440: Add DevToolsUrl Property  [@amaitland]
 - #443: Implemented OnStatusMessage and event for WPF and WinForms for CefSharp3 [@TheCloudlessSky]
+- #449: Fixed access violation when closing popup... [@JanEggers]
 
 --
 ###### 31.0.0-pre1
