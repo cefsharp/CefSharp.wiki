@@ -4,7 +4,7 @@ This guide will show how to get a WinForms or WPF example app running for the fi
 
 Included in the repository are two Visual Studio projects which are good examples of how to leverage CefSharp: CefSharp.WinForms.Example and CefSharp.WPF.Example
 
-It is not necessary to build CefSharp from source, as there are NuGet packages available(_**TODO link**_).  However, we will build from source since the example projects are part of the same Visual Studio solution and have the necessary references already setup.  See [Building CefSharp](https://github.com/cefsharp/CefSharp/wiki/Building-CefSharp) for list of supported versions of Visual Studio.
+It is not necessary to build CefSharp from source, as there are [NuGet packages](https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#7-where-are-the-cefsharp3-binaries) available.  However, we will build from source since the example projects are part of the same Visual Studio solution and have the necessary references already setup.  See [Building CefSharp](https://github.com/cefsharp/CefSharp/wiki/Building-CefSharp) for list of supported versions of Visual Studio.
 
 ## Install VC 2012 Redistributable Package x86
 CefSharp requires VC 2012 Redistributable Package x86 be installed.
@@ -32,7 +32,7 @@ If successful, you should see a simple web browser application with two tabs: on
 If it fails, see Copying Dependencies section below, and also review [Building CefSharp](https://github.com/cefsharp/CefSharp/wiki/Building-CefSharp) for anything that might affect you.
 
 ## NuGet Packages
-Now that you hopefully have gotten the examples to run, you probably don't want to build CefSharp from source in your own project.  As mentioned before, CefSharp binaries are available via NuGet: https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#7-where-are-the-cefsharp3-binaries
+Now that you hopefully have gotten the examples to run, you probably don't want to build CefSharp from source in your own project.  As mentioned before, CefSharp binaries are available via [NuGet](https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#7-where-are-the-cefsharp3-binaries).
 
 You are more likely to encounter missing dependency issues in your own project, and may need to copy them manually or add them to the project with Copy Always set.  Referencing one of the NuGet packages such as CefSharp.Wpf will also automatically pull in the NuGet packages for the native dependencies.  So you should be able to find all required files under the **packages** folder of your own project referencing a CefSharp package, and copy them to your bin directory.
 
