@@ -57,4 +57,4 @@ If any are missing, they can be usually be found under
 
 If these files under the **packages** folder are missing, then it is probably an issue with retrieving the nuget packages.  Ensure you followed the instructions for Restoring the packages.
 
-Additional files may be required based on the features in the HTML pages you are rendering.  See the **Windows** section of the native CEF's project page [GeneralUsage](https://code.google.com/p/chromiumembedded/wiki/GeneralUsage)
+Additional files may be required based on the features in the HTML pages you are rendering.  See the **Windows** section of the native CEF's project page [GeneralUsage](https://code.google.com/p/chromiumembedded/wiki/GeneralUsage#Windows)
