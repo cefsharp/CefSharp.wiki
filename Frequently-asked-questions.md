@@ -120,7 +120,7 @@ CefSharp requires the VS C++ redistributables to run. You can either set the "Vi
 
     C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.CRT
 
-With the 2nd approach you won't need to install the prerequisite "Visual C++ 2012 Runtime Files" to your client. For the time being the plan is to stay on VC2012 for official CefSharp binary releases. We might switch to 2114/15 when feasible. If you build your own from source what you deploy of course has to match your build environment.
+With the 2nd approach you won't need to install the prerequisite "Visual C++ 2012 Runtime Files" to your client. For the time being the plan is to stay on VC2012 for official CefSharp binary releases. We might switch to 2014/15 when feasible. If you build your own from source what you deploy of course has to match your build environment.
 
 <a name="Override_dialogs">
 #### 6. How do I override Javascript `window.alert` actions and similar?
