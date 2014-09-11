@@ -40,6 +40,7 @@ WIP on `master` not yet released
 - #440: Add DevToolsUrl Property  [@amaitland]
 - #443: Implemented OnStatusMessage and event for WPF and WinForms for CefSharp3 [@TheCloudlessSky]
 - #449: Fixed access violation when closing popup... [@JanEggers]
+- #465: Remove call to Application.Current.Dispatcher.CheckAccess() - seems ther... [@amaitland]
 
 --
 ###### 31.0.0-pre1
