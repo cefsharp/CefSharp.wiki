@@ -41,6 +41,7 @@ WIP on `master` not yet released
 - #443: Implemented OnStatusMessage and event for WPF and WinForms for CefSharp3 [@TheCloudlessSky]
 - #449: Fixed access violation when closing popup... [@JanEggers]
 - #465: Remove call to Application.Current.Dispatcher.CheckAccess() - seems ther... [@amaitland]
+- #469: Call RemoveSourceHook before dispose of managedCefBrowserAdapter [@amaitland]
 
 --
 ###### 31.0.0-pre1
