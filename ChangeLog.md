@@ -34,6 +34,7 @@ WIP on `master` not yet released
 - #396: Add OnRenderProcessTerminated - Resolves issue #207 [@amaitland]
 - #398: Resharped! [@JanEggers]
 - #407: Add/license disclaimer [@amaitland]
+- #412: Enhancement and Minor api changes take 2 [@amaitland]
 - #413: Set Headers now iterates over key [@rlmcneary2]
 - #423: Implemented Cut, Copy, Paste and other text based actions for WPF [@taylorjonl]
 - #433: Fix crash when responding to cancelled request, take 2 [@numbersint]
