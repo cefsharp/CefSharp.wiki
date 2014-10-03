@@ -47,7 +47,7 @@ WIP on `master` not yet released
 - #471: Fix/Implement WPF Load(url) Method [@amaitland]
 - #488: Provide access to settings boolean ignore_certificate_errors [@karlhiramoto]
 - #492: Upgrade to Cef 1750 [@peters and @amaitland]
-
+- #499: First 1750 feature - ShowDevTools/CloseDevTools [@amaitland]
 --
 ###### 31.0.0-pre1
 April 15, 2014, Chromium 31.0 / CEF 3.1650.1562
