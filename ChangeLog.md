@@ -45,6 +45,7 @@ WIP on `master` not yet released
 - #465: Remove call to Application.Current.Dispatcher.CheckAccess() - seems ther... [@amaitland]
 - #469: Call RemoveSourceHook before dispose of managedCefBrowserAdapter [@amaitland]
 - #488: Provide access to settings boolean ignore_certificate_errors [@karlhiramoto]
+- #492: Upgrade to Cef 1750 [@peters and @amaitland]
 
 --
 ###### 31.0.0-pre1
