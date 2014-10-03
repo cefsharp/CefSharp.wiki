@@ -1,5 +1,5 @@
 #### CEF3-based versions
-###### 31.0.0
+###### 33.0.0
 WIP on `master` not yet released
 
 - #213: Drop-down list `(<select>)` not displayed correctly in WPF with 125% or 150% display setting [@brock8503]
