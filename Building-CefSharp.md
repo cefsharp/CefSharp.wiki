@@ -1,7 +1,7 @@
 __Requirements__:
-* Visual Studio 2010: **Supported**
+* Visual Studio 2013: **Supported**
 * Visual Studio 2012: **Supported**
-* Visual Studio 2013: **Supported**, since [#288](../issues/288) got merged.
+* Visual Studio 2010: **Supported**, if you rebuild the `cef.sdk` NuGet via [cef-binary](https://github.com/cefsharp/cef-binary)'s `build.ps1` yourself first
 * Visual Studio 2008/.NET 3.5: **Not supported** any more, but can be used with [older CefSharp versions](https://github.com/cefsharp/CefSharp/tree/b8eaa573b37962973c1ccc5a37d86f1183b2e2f9)  if you really must have .NET 3.5 support.
 * Visual Studio 2005: Dream on... :)
 
