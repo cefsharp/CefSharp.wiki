@@ -27,6 +27,7 @@ WIP on `master` not yet released
 - #358: Add Stop to WPF WebView [@amaitland]
 - #365: Support for manually specifying command line args via ::OnCommandLineProcessing [@Timobile]
 - #372: Add OnPluginCrashed to RequestHandler [@amaitland]
+- #375: NuDoq / bring xml documentation to the web [@jornh]
 - #377: No sync over async  [@jornh]
 - #384: Rename WebView to ChromiumWebBrowser [@perlun]
 - #387: Implement DownloadHandler actually matching CEF3 API [@amaitland]
