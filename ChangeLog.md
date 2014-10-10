@@ -4,6 +4,11 @@ WIP on `Js_Binding` not yet released
 - _Pending_
 
 --
+###### 33.0.1
+WIP on `master` not yet released 
+- _Pending_
+
+--
 ###### 33.1.0-pre01
 October 10, 2014, Chromium 33.0 / CEF 3.1750.1738
 
