@@ -9,6 +9,7 @@ October 10, 2014, Chromium 33.0 / CEF 3.1750.1738
 
 First pre release based on CEF3 to include Js Binding.
 - #310: WIP on JS bindings [@perlun, @JanEggers, and @amaitland]
+- #472 RegisterJSObject analyzes all properties before being used [@amaitland]
 - #482 WCF timeout [@Bodekaer]
 
 --
