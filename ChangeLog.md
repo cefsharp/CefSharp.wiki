@@ -1,4 +1,17 @@
 #### CEF3-based versions
+###### 33.1.0-pre02
+WIP on `Js_Binding` not yet released 
+- _Pending_
+
+--
+###### 33.1.0-pre01
+October 10, 2014, Chromium 33.0 / CEF 3.1750.1738
+
+First pre release based on CEF3 to include Js Binding.
+- #310: WIP on JS bindings [@perlun, @JanEggers, and @amaitland]
+- #482 WCF timeout [@Bodekaer]
+
+--
 ###### 33.0.0
 October 10, 2014, Chromium 33.0 / CEF 3.1750.1738
 
