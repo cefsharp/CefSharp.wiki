@@ -1,6 +1,6 @@
 #### CEF3-based versions
 ###### 33.0.0
-WIP on `master` not yet released
+October 10, 2014, Chromium 33.0 / CEF 3.1750.1738
 
 - #213: Drop-down list `(<select>)` not displayed correctly in WPF with 125% or 150% display setting [@brock8503]
 - #214: CEF3: OnApplicationExit throws AccessViolationException with WinForms [@JanEggers]
