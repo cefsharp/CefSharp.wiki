@@ -7,6 +7,8 @@ WIP on `Js_Binding` not yet released
 ###### 33.0.1
 WIP on `master` not yet released 
 - #504: x86 release build now generates CefSharp.XML [@jankurianski]
+- #505: All projects now target .NET 4 Client Profile. [@jankurianski]
+
 
 --
 ###### 33.1.0-pre01
