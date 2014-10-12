@@ -6,7 +6,7 @@ WIP on `Js_Binding` not yet released
 --
 ###### 33.0.1
 WIP on `master` not yet released 
-- _Pending_
+- #504: x86 release build now generates CefSharp.XML [@jankurianski]
 
 --
 ###### 33.1.0-pre01
