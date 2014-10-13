@@ -16,3 +16,14 @@ Dock = DockStyle.Fill
 
 ### BrowserSubProcess.exe
 Rendering happens in separate application, they communicate through IPC.
+
+### Still having problems?
+When submitting an Issue on GitHub please provide detailed information about your issue and your environment.
+- Operating System
+- x86 or x64?
+- WinForms or WPF
+- What version are you using? Nuget? build from a branch? If so which branch? 
+- A stack trace if available
+- Any Exception information
+- Does the cef log provide any relevant information? (By default there should be a `debug.log` file in your bin directory)
+- Any other background information that's relevant? Are you doing something out of the ordinary?
