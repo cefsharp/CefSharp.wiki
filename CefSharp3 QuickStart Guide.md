@@ -1,5 +1,5 @@
 ### Platform Target
-You **must** select either **x86** or **x64** when using the `NuGet` packages. If you select AnyCPU the NuGet magic won't work currently.
+You **must** select either **x86** or **x64** when using the `NuGet` packages. If you select **AnyCPU** the NuGet magic won't work currently.
 
 ### Add `NuGet` Packages
 
