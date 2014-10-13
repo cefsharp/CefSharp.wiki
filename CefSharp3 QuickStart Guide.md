@@ -13,3 +13,6 @@ Make sure the relevant files have been copied to your `bin` directory
 Dock = DockStyle.Fill
 
 ### WPF Related
+
+### BrowserSubProcess.exe
+Rendering happens in separate application, they communicate through IPC.
