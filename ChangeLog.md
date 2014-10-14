@@ -8,7 +8,7 @@ WIP on `Js_Binding` not yet released
 WIP on `master` not yet released 
 - #504: x86 release build now generates CefSharp.XML [@jankurianski]
 - #505: All projects now target .NET 4 Client Profile. [@jankurianski]
-
+- #512: WinForms: don't report size changed when Size is 0x0. [@jankurianski]
 
 --
 ###### 33.1.0-pre01
