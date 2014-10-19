@@ -6,6 +6,7 @@ WIP on `Js_Binding` not yet released
 --
 ###### 33.0.1
 WIP on `master` not yet released 
+- #279: Fix the WinForms example to be a tabbed browser [@amaitland]
 - #504: x86 release build now generates CefSharp.XML [@jankurianski]
 - #505: All projects now target .NET 4 Client Profile. [@jankurianski]
 - #512: WinForms: don't report size changed when Size is 0x0. [@jankurianski]
