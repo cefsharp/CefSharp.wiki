@@ -15,6 +15,8 @@
 
 Please see <a href="#CefSharpJsBinding">9. Where is the version of CefSharp3 that supports Js Binding?</a> for info on obtaining a version of `CefSharp3` that includes Js Binding.
 
+Simple code may look something like this:
+
 ```csharp
 var script = string.Format("document.body.style.background = '{0}'", colors[color_index++]);
 if (color_index >= colors.Length)
@@ -30,6 +32,8 @@ webBrowser.ExecuteScriptAsync(script);
 
 Please see <a href="#CefSharpJsBinding">9. Where is the version of CefSharp3 that supports Js Binding?</a> for info on obtaining a version of `CefSharp3` that includes Js Binding.
 
+If you need to evaluate code which returns a value, use the `Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)` method. Javascript code is executed asynchronously and as such uses the .Net `Task` class to return a response, which contains error message, result and a success (bool) flag.
+
 ```csharp
 var task = webBrowser.EvaluateScriptAsync(s);
 
@@ -43,7 +47,7 @@ task.ContinueWith(t =>
 }, TaskScheduler.FromCurrentSynchronizationContext());
 ```
 
-If you need to evaluate code which returns a value, use the `Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)` method. Note that only trivial values can be returned (like int, bool, string etc) - not a complex (user-defined) type which you have defined yourself. This is because there is no (easy) way to expose a random Javascript object to the .NET world, at least not today.
+**Note** that only trivial values can be returned (like int, bool, string etc) - not a complex (user-defined) type which you have defined yourself. This is because there is no (easy) way to expose a random Javascript object to the .NET world, at least not today.
 
 <a name="Expose_dotNET">
 #### 3. How do you expose a .NET class to Javascript?
