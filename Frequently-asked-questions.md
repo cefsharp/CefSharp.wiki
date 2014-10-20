@@ -148,6 +148,9 @@ CefSharp3 is released as `Nuget` packages. Please see https://github.com/cefshar
 
 For a very simple example project using this NuGet package, see the [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample) repository. Clone it/download the source if you want a really small and simple example of how CefSharp3 can be used.
 
+_**Please Note:** Platform Target<br> 
+You *must* select either `x86` or `x64` when using these packages. If you select `AnyCPU` the NuGet magic won't work currently._
+
 <a name="CefSharpJsBinding">
 #### 9. Where is the version of CefSharp3 that supports Js Binding?
 
