@@ -109,7 +109,7 @@ This means that the Chrome Developer Tools will be unavailable, which is normall
 - *devtools_resources.pak*
 - *locales* directory. (Must contain en-US.pak at minimum)
 
-**Note**: For CEF3 - the list can be obtained changed. See the [full CEF3 list here](https://github.com/cefsharp/cef-binary/blob/master/README.txt#L86) in the *cef-binary* repo
+**Note**: For CEF3 - the list of optional dependencies can be obtained from [full CEF3 list here](https://github.com/cefsharp/cef-binary/blob/master/README.txt#L86) in the *cef-binary* repo
 
 **Note**: For CEF1 the following files are optional and are used for audio, video, and WebGL:
 - *avcodec-54.dll*
