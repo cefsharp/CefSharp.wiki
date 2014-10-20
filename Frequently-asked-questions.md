@@ -4,7 +4,7 @@
 * <a href="#CallJSWithResult">2. How do you call Javascript method that results a result?</a>
 * <a href="#Expose_dotNET">3. How do you expose a .NET class to Javascript?</a>
 * <a href="#Runtime_dependencies">4. "Could not load file or assembly 'CefSharp.dll' or one of its dependencies.</a>
-* <a href="#Wpf_designer">5. Why does the Visual Studio WPF designer not work when I add a WebView to my app?</a>
+* <a href="#Wpf_designer">5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?</a>
 * <a href="#Including_vcredist">6. How do I include the Visual Studio C++ 2012 redistributables on the target app?</a>
 * <a href="#Override_dialogs">7. How do I override Javascript `window.alert` actions and similar?</a>
 * <a href="#CefSharp_binaries">8. Where are the CefSharp3 binaries?</a>
