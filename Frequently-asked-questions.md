@@ -94,9 +94,9 @@ Here is a listing of the minimum required files:
 You then need to initialize CEF with "PackLoadingDisabled = true", using code similar to the following:
 
 ```csharp
-var settings = new CefSharp.Settings
+var settings = new CefSharp.CefSettings
 {
-    PackLoadingDisabled = true,
+    PackLoadingDisabled = true
 };
 
 if (Cef.Initialize(settings))
