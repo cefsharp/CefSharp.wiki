@@ -30,7 +30,7 @@ Before you can do anything at all with CefSharp you MUST ensure that you've init
 
 In the main repository there is a "Simple Winforms Example" that should serve as a template to how this is done correctly.  In essence however it boils down to creating a settings object, ensuring that the browser sub process property is set correctly, then calling the main initialization function using these settings.
 
-The following code (Taken from Program.cs in the example) will do this for you:
+The following code will do this for you:
 
     Cef.Initialize(new CefSettings());
 
