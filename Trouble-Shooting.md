@@ -32,8 +32,7 @@ In the main repository there is a "Simple Winforms Example" that should serve as
 
 The following code (Taken from Program.cs in the example) will do this for you:
 
-    var settings = new CefSettings();
-    Cef.Initialize(settings);
+    Cef.Initialize(new CefSettings());
 
 Remember to also include "using CefSharp;" at the beginning of your code file, so that the correct references can be resolved.
 
