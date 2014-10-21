@@ -49,12 +49,7 @@ You can easily add this to your "Program.cs" file in a win-forms application as 
         [STAThread]
         static void Main()
         {
-          var settings = new CefSettings
-          {
-            BrowserSubprocessPath = "CefSharp.BrowserSubprocess.exe"
-          };
-    
-          Cef.Initialize(settings);
+          Cef.Initialize(new CefSettings());
     
           Application.EnableVisualStyles();
           Application.SetCompatibleTextRenderingDefault(false);
