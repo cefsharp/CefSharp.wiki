@@ -10,6 +10,14 @@ Initially the page is going to be split into sections, starting with coverage of
 
 Even though the page is going to be split however, much of what applies to Windows Forms does also apply to WPF.  This means that WPF users should also refer to the Win-Forms specific notes too as these will still be beneficial to helping them solve their issues.
 
+### General Troubleshooting
+
+**1)** Platform Target
+You **must** select either **x86** or **x64** when using the `NuGet` packages. If you select **AnyCPU** the NuGet magic won't work currently.
+
+**2)** Dependencies still not showing up after adding the `Nuget` packages?
+Try closing Visual Studio (not just the solution) and then reopen, some of the `Nuget` black magic used to import the `VC++` dll's doesn't always play nice with Visual Studio.
+
 ### Trouble Shooting Windows Forms installations
 
 The biggest problem that seems to be encountered by developers using CefSharp in their own applications is that the browser does not appear when programmed to do so.
