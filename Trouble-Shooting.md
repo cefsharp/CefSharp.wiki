@@ -62,3 +62,49 @@ You can easily add this to your "Program.cs" file in a win-forms application as 
 
 Remembering to substitute 'Form1' for the name of your main form class.
 
+**2)** _Where are you calling the initial invocation of the browser?_
+
+Many people might realistically not want the browser to show anything when thier application starts.
+
+As a result they may decide to create (or new) a copy of the browser object when a specific action occurs (EG: on a button press)
+
+If you initialize an instance of "ChromiumWebBrowser" in this manner, it may not always work.
+
+The BEST place to initialize the web browser object is in your forms constructor (Typically the same place that visual studio places the call to 'InitializeComponent()' when templateing an application for you.
+
+If you need to have the browser not display at startup, then you simply need to pass in an empty string when creating the object, and all you'll receive is a blank browser window.
+
+As above, the simple win-forms demo shows how to do this correctly, using the following bit of code:
+
+    browser = new ChromiumWebBrowser("www.google.com")
+    {
+      Dock = DockStyle.Fill,
+    };
+    toolStripContainer.ContentPanel.Controls.Add(browser);
+
+Replace the 'www.google.com' string with something like 'string.Empty' if you don't want to load anything initially.
+
+_You'll notice in the above example, that the browser is loaded into a 'toolStripContainer' this is also an important point to note, and is covered in the next check point._
+
+When newing up an instance of the browser as shown above, you'll want to ensure 2 things.
+
+a) Make your browser instance global to your class but NOT global to your application, this way you can call the various methods in the browser from anywhere in your form
+
+b) You MUST set the dock property correctly, this is the second most common reason why a browser window does NOT appear, usually if this is the reason and you manage to re-size the container the browser is rendered in, the browser page will suddenly appear.  AT start up the browser needs to know the size of it's display area, if it can't figure it out it won't draw anything.
+
+**3)** _Where are you trying to render the browser?_
+
+There are many examples out there on the internet that show the browser being added to an application's window by adding it directly to the controls collection of the form.
+
+In the older versions of CefSharp this was the main window, and on the whole of it this does still work.
+
+However, in some edge cases when doing things this way the browser does not render correctly, often re-appearing when the form is re-sized.
+
+It's therefore recommended that you render the browser into a win-forms panel or similar object, there are 2 very good reasons for this.
+
+a) The panel allows you to control the browser size, it will never overflow a panel component, but if attached to a form will attempt to use the full form surface often appearing behind regular win-form controls.
+
+b) You can hide the browser (For example if you didn't want to show it at start up) by simply hiding the panel
+
+Rendering into a common component gives you much more control over the render surface allowing you to do many more things not possible when adding direct to the forms controls.
+
