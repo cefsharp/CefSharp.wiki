@@ -96,9 +96,9 @@ b) You MUST set the dock property correctly, this is the second most common reas
 
 There are many examples out there on the internet that show the browser being added to an application's window by adding it directly to the controls collection of the form.
 
-In the older versions of CefSharp this was the main window, and on the whole of it this does still work.
+In the older versions of CefSharp this was the main accepted way of doing things, and on the whole of it this does still work.
 
-However, in some edge cases when doing things this way the browser does not render correctly, often re-appearing when the form is re-sized.
+However, in some edge cases when doing things this way the browser does not render correctly, often re-appearing when the form is re-sized leading to the belief that the problem cause is actually point number 2 above.
 
 It's therefore recommended that you render the browser into a win-forms panel or similar object, there are 2 very good reasons for this.
 
@@ -108,3 +108,26 @@ b) You can hide the browser (For example if you didn't want to show it at start 
 
 Rendering into a common component gives you much more control over the render surface allowing you to do many more things not possible when adding direct to the forms controls.
 
+**4)** _Have you included 'CefSharp.BrowserSubprocess.exe' in your output folder?_
+
+This one usually seems quite mysterious.
+
+Everything appears to work correctly, all the required code is present, and yet still nothing appears.  No exceptions are thrown and everything looks normal.
+
+If the EXE is missing from your output folder, but all the DLL's and other dependencies are present then the win-forms subsystem will not throw any kind of error indicating anything is wrong, this is one of those problems that can have you going around in ever decreasing circles until the penny suddenly drops.
+
+While your checking for the existence of the EXE stub, it's also worth making sure that you have all the other dependencies there too, some of them are optional and are only used when you ask the browser to do certain things.
+
+Usually however if a DLL dependency is missing, this does result in a missing file exception being thrown.
+
+_Still no joy?_
+
+If you checked all 4 points above and still can't get the browser output to appear, then there are a couple of other things you can check for a possible cause.
+
+a) In your application output folder be that Debug or Release, you'll find a plain text file called 'Debug.Log' in many cases that will actually have in it the error that Cef encountered when trying to initialize.
+
+b) The developer tools.  Add a button to your form and make a call to "_browser.ShowDevTools()_".  If you can see a document has loaded and you have a DOM in there, then your problem is a display output one and your most likley problem is one of not setting 'Dock' correctly, or some other setting is causing the browser to render offscreen/headless.  If you get a blank tool window, or no tool window at all, then CefSharp has failed to initialize correctly, so you have a set-up issue to troubleshoot.
+
+### Troubleshooting WPF installations
+
+Coming soon.
