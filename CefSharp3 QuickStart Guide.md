@@ -17,6 +17,9 @@ Dock = DockStyle.Fill
 ### BrowserSubProcess.exe
 Rendering happens in separate application, they communicate through IPC.
 
+### Compiling own Version for Deployment?
+If you compile a version yourself, please make sure that you build `CefSharp` in release mode when deploying, the `VCRedist` doesn't include all the necessary pieces to run a `Debug` build.
+
 ### Still having problems?
 When submitting an Issue on GitHub please provide detailed information about your issue and your environment.
 - Operating System
