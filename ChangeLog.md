@@ -12,7 +12,7 @@ WIP on `master` not yet released
 - #512: WinForms: don't report size changed when Size is 0x0. [@jankurianski]
 - #513: WinForms Bug - OnSizeChanged [@amaitland]
 - #514: Update version to 33.0.1 [@amaitland]
-
+- #526: Nuget - Error if using platform other than `x86` or `x64` [@amaitland]
 --
 ###### 33.1.0-pre01
 October 10, 2014, Chromium 33.0 / CEF 3.1750.1738
