@@ -4,7 +4,7 @@ WIP on `Js_Binding` not yet released
 - _Pending_
 
 --
-###### 33.0.1
+###### 33.0.2
 WIP on `master` not yet released 
 - #279: Fix the WinForms example to be a tabbed browser [@amaitland]
 - #504: x86 release build now generates CefSharp.XML [@jankurianski]
