@@ -28,7 +28,7 @@ webBrowser.ExecuteScriptAsync(script);
 ```
 
 <a name="CallJSWithResult">
-#### 2. How do you call Javascript method that results a result?
+#### 2. How do you call Javascript method that returns a result?
 
 Please see <a href="#CefSharpJsBinding">9. Where is the version of CefSharp3 that supports Js Binding?</a> for info on obtaining a version of `CefSharp3` that includes Js Binding.
 
