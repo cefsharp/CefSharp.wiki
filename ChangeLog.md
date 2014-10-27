@@ -3,9 +3,14 @@
 WIP on `Js_Binding` not yet released 
 - _Pending_
 
+###### 33.0.3
+WIP on `master` not yet released 
+- _Pending_
+
 --
 ###### 33.0.2
-WIP on `master` not yet released 
+October 27, 2014, Chromium 33.0 / CEF 3.1750.1738
+
 - #279: Fix the WinForms example to be a tabbed browser [@amaitland]
 - #504: x86 release build now generates CefSharp.XML [@jankurianski]
 - #505: All projects now target .NET 4 Client Profile. [@jankurianski]
