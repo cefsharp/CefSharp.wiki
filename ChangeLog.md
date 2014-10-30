@@ -1,7 +1,8 @@
 #### CEF3-based versions
 ###### 33.1.0-pre02
 WIP on `Js_Binding` not yet released 
-- #476: Create an 'IgnoreAttribute' so we can hide properties and methods from RegisterJsObject method 
+- #476: Create an 'IgnoreAttribute' so we can hide properties and methods from RegisterJsObject method [@amaitland]
+- #536: Fix: js bindings must be kept by browser, not by process  [@sylvain-hamel]
 
 ###### 33.0.3
 WIP on `master` not yet released 
