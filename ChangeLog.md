@@ -6,7 +6,8 @@ WIP on `Js_Binding` not yet released
 
 ###### 33.0.3
 WIP on `master` not yet released 
-- #533 Enhancement - Display bitness in Examples [@amaitland]
+- #533" Enhancement - Display bitness in Examples [@amaitland]
+- #544: Added commands for cut, copy, paste, select all, redo, and undo [@JCasterline]
 
 --
 ###### 33.0.2
