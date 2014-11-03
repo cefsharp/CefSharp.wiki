@@ -6,7 +6,7 @@ WIP on `Js_Binding` not yet released
 
 ###### 33.0.3
 WIP on `master` not yet released 
-- _Pending_
+- #533 Enhancement - Display bitness in Examples [@amaitland]
 
 --
 ###### 33.0.2
