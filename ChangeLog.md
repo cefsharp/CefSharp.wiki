@@ -8,6 +8,7 @@ WIP on `Js_Binding` not yet released
 WIP on `master` not yet released 
 - #533" Enhancement - Display bitness in Examples [@amaitland]
 - #544: Added commands for cut, copy, paste, select all, redo, and undo [@JCasterline]
+- #561: Update ManagedCefBrowserAdapter.h to check for a null pointer in OnInitialized method [@ kropewnicki]
 
 --
 ###### 33.0.2
