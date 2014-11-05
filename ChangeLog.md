@@ -7,6 +7,7 @@ WIP on `Js_Binding` not yet released
 ###### 33.0.3
 WIP on `master` not yet released 
 - #533: Enhancement - Display bitness in Examples [@amaitland]
+- #540: Add navigation type to IRequest [@ Evgest]
 - #543: Fixed #542: Forward Ctrl key state for WPF [@ralphmayr]
 - #544: Added commands for cut, copy, paste, select all, redo, and undo [@JCasterline]
 - #555: Fixed mouse leave event issue (focus not entirely gone) [@Bodekaer]
