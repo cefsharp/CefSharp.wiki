@@ -1,18 +1,16 @@
 #### CEF3-based versions
-###### 33.1.0-pre02
-WIP on `Js_Binding` not yet released 
-- #476: Create an 'IgnoreAttribute' so we can hide properties and methods from RegisterJsObject method [@amaitland]
-- #536: Fix: js bindings must be kept by browser, not by process  [@sylvain-hamel]
-
-###### 33.0.3
+###### 37.0.0-pre01
 WIP on `master` not yet released 
+- #476: Create an 'IgnoreAttribute' so we can hide properties and methods from RegisterJsObject method [@amaitland]
 - #533: Enhancement - Display bitness in Examples [@amaitland]
+- #536: Fix: js bindings must be kept by browser, not by process  [@sylvain-hamel]
 - #539: Cleanup Loading and NavState code [@amaitland]
 - #540: Add navigation type to IRequest [@ Evgest]
 - #543: Fixed #542: Forward Ctrl key state for WPF [@ralphmayr]
 - #544: Added commands for cut, copy, paste, select all, redo, and undo [@JCasterline]
 - #555: Fixed mouse leave event issue (focus not entirely gone) [@Bodekaer]
-- #561: Update ManagedCefBrowserAdapter.h to check for a null pointer in OnInitialized method [@ kropewnicki]
+- #561: Update ManagedCefBrowserAdapter.h to check for a null pointer in OnInitialized method [@kropewnicki]
+- #573: Upgrade to Cef 2062 with JSB 
 
 --
 ###### 33.0.2
