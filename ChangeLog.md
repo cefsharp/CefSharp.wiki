@@ -12,6 +12,7 @@ WIP on `master` not yet released
 - #561: Update ManagedCefBrowserAdapter.h to check for a null pointer in OnInitialized method [@kropewnicki]
 - #573: Upgrade to Cef 2062 with JSB 
 - #590: CefRenderProcess process creates too many channels and does not close them [@sylvain-hamel]
+- #596: Send MouseWheel events with WPF support [@sylvain-hamel, @amaitland]
 
 --
 ###### 33.0.2
