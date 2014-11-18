@@ -13,6 +13,7 @@ WIP on `master` not yet released
 - #573: Upgrade to Cef 2062 with JSB 
 - #590: CefRenderProcess process creates too many channels and does not close them [@sylvain-hamel]
 - #596: Send MouseWheel events with WPF support [@sylvain-hamel, @amaitland]
+- #604: Added CefSharp.Offscreen, CefSharp.Offscreen.Example projects.  [@jankurianski]
 
 --
 ###### 33.0.2
