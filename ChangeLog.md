@@ -15,6 +15,7 @@ WIP on `master` not yet released
 - #596: Send MouseWheel events with WPF support [@sylvain-hamel, @amaitland]
 - #604: Added CefSharp.Offscreen, CefSharp.Offscreen.Example projects.  [@jankurianski]
 - #610: Feature - GetResourceHandler [@amaitland]
+- #618: Fix #553 by handling Initial resize and OnSizeChanged [@sylvain-hamel]
 
 --
 ###### 33.0.2
