@@ -15,6 +15,7 @@ WIP on `master` not yet released
 - #596: Send MouseWheel events with WPF support [@sylvain-hamel, @amaitland]
 - #604: Added CefSharp.Offscreen, CefSharp.Offscreen.Example projects.  [@jankurianski]
 - #610: Feature - GetResourceHandler [@amaitland]
+- #612: Set reader quotas to max value. Any reason not to? [@bjarteskogoy]
 - #618: Fix #553 by handling Initial resize and OnSizeChanged [@sylvain-hamel]
 - #623: Prevent WPF control from dying in design time. [@bjarteskogoy]
 
