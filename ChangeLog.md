@@ -16,6 +16,7 @@ WIP on `master` not yet released
 - #604: Added CefSharp.Offscreen, CefSharp.Offscreen.Example projects.  [@jankurianski]
 - #610: Feature - GetResourceHandler [@amaitland]
 - #618: Fix #553 by handling Initial resize and OnSizeChanged [@sylvain-hamel]
+- #623: Prevent WPF control from dying in design time. [@bjarteskogoy]
 
 --
 ###### 33.0.2
