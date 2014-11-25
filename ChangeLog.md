@@ -19,6 +19,7 @@ WIP on `master` not yet released
 - #618: Fix #553 by handling Initial resize and OnSizeChanged [@sylvain-hamel]
 - #623: Prevent WPF control from dying in design time. [@bjarteskogoy]
 - #630: Slightly modified fix for #622 based on PR #626 [@sylvain-hamel and @amaitland]
+- #635: Added null checks for managedCefBrowserAdapter [@dhasi]
 
 --
 ###### 33.0.2
