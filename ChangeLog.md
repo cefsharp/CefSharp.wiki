@@ -20,6 +20,7 @@ WIP on `master` not yet released
 - #623: Prevent WPF control from dying in design time. [@bjarteskogoy]
 - #629: Update ResourceHandler.cs [@Jayman1305]
 - #630: Slightly modified fix for #622 based on PR #626 [@sylvain-hamel and @amaitland]
+- #634: Have appveyor set nuget dependency versions based on tags [@jornh]
 - #635: Added null checks for managedCefBrowserAdapter [@dhasi]
 
 --
