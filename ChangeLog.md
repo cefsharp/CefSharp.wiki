@@ -23,6 +23,7 @@ WIP on `master` not yet released
 - #634: Have appveyor set nuget dependency versions based on tags [@jornh]
 - #635: Added null checks for managedCefBrowserAdapter [@dhasi]
 - #638: Add NavStateChanged EventHandler to WPF control [@amaitland]
+- #639: Add IFocusHandler  [@jankurianski]
 - #643: Feature: Expose OnCertificateError to allow host application to decide whether or not it should continue [@sylvain-hamel] 
 
 --
