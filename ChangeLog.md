@@ -22,6 +22,7 @@ WIP on `master` not yet released
 - #630: Slightly modified fix for #622 based on PR #626 [@sylvain-hamel and @amaitland]
 - #634: Have appveyor set nuget dependency versions based on tags [@jornh]
 - #635: Added null checks for managedCefBrowserAdapter [@dhasi]
+- #643: Feature: Expose OnCertificateError to allow host application to decide whether or not it should continue [@sylvain-hamel] 
 
 --
 ###### 33.0.2
