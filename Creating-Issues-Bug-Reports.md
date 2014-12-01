@@ -1,6 +1,6 @@
 ### Please take the time to read this article in it's entirety
 
-So we're increasingly getting a large number of 'it doesn't work, please tell me how to fix it' issues that provide none of the detail required for us to actually help you! A few things to note:
+So we're increasingly getting a large number of _'it doesn't work, please tell me how to fix it'_ issues that provide none of the detail required for us to actually help you! A few things to note:
 
 - We do appreciate cultural/languages differences, that being said **never** demand that someone help you, this is not a commercial application with paid support!
 - We have **very** limited active contributors so please spend as much time looking into your own problem as possible, the more you help yourself, the quicker things will get fixed
