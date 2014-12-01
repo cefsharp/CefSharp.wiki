@@ -1,4 +1,4 @@
-# Please take the time to read this article in it's entirety
+### Please take the time to read this article in it's entirety
 
 So we're increasingly getting a large number of 'it doesn't work, please tell me how to fix it' issues that provide none of the detail required for us to actually help you! A few things to note:
 
@@ -10,7 +10,7 @@ So we're increasingly getting a large number of 'it doesn't work, please tell me
 - `CefSharp` simply takes the building blocks provided by `Cef` and attempts to provide a usable .Net implementation, the upstream `Cef` forum is a valuable resource, if your issues seems fairly low level, then please conduct some research before posting.
 - Ideally each issue is a useful resource for references purposes (Don't take offense if someone edits your description).
 
-# What detail is required you ask?
+### What detail is required you ask?
 
 And the answer is **lots**. Please include all of the following:
 
