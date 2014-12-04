@@ -4,6 +4,7 @@
 WIP on `master` not yet released 
 - #632: Implement Focused property [@sylvain-hamel]
 - #645: Fix #641 - Memory leak: JavascriptRootObjectWrapper is not released on Reload [@sylvain-hamel]
+- #667: Use the typed enum CefEventFlags for modifiers in keyboard events. [@jankurianski]
 
 --
 ###### 37.0.0-pre01
