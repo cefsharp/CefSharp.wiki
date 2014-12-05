@@ -1,7 +1,10 @@
 #### CEF3-based versions
 
-###### 37.0.0-pre02
+###### 37.0.0
 WIP on `master` not yet released 
+
+###### 37.0.0-pre02
+December 5, 2014, Chromium 37.0 / CEF 3.2062.1876
 - #632: Implement Focused property [@sylvain-hamel]
 - #645: Fix #641 - Memory leak: JavascriptRootObjectWrapper is not released on Reload [@sylvain-hamel]
 - #667: Use the typed enum CefEventFlags for modifiers in keyboard events. [@jankurianski]
