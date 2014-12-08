@@ -2,6 +2,7 @@
 
 ###### 37.0.0
 WIP on `master` not yet released 
+- #673: Feature - CefDragHandler  [@daveaton, @amaitland]
 
 --
 ###### 37.0.0-pre02
