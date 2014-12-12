@@ -7,6 +7,7 @@ WIP on `master` not yet released
 - #675: Javascript Binding - Only call Connect for main browser (not popups) [@amaitland]
 - #678: Implement CefBrowserHost::SetFocus for WinForms [@jankurianski]
 - #681: documentation correction -> new CefSettings not new Settings [@ghuntley]
+- #683: WinForms - Create ManagedCefBrowserAdapter in Constructor [@amaitland]
 
 --
 ###### 37.0.0-pre02
