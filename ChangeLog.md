@@ -2,6 +2,7 @@
 
 ###### 37.0.0
 WIP on `master` not yet released 
+- #664: Add DPI-Aware Manifests for High DPI Support [@jimnoble]
 - #673: Feature - CefDragHandler  [@daveaton, @amaitland]
 - #674: Rework ResourceHandler [@amaitland]
 - #675: Javascript Binding - Only call Connect for main browser (not popups) [@amaitland]
