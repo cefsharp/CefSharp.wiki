@@ -1,7 +1,11 @@
 #### CEF3-based versions
 
-###### 37.0.0
+###### 37.0.1
 WIP on `master` not yet released 
+
+--
+###### 37.0.0
+December 18, 2014, Chromium 37.0 / CEF 3.2062.1898
 - #664: Add DPI-Aware Manifests for High DPI Support [@jimnoble]
 - #673: Feature - CefDragHandler  [@daveaton, @amaitland]
 - #674: Rework ResourceHandler [@amaitland]
