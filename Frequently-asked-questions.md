@@ -8,12 +8,9 @@
 * <a href="#Including_vcredist">6. How do I include the Visual Studio C++ 2012 redistributables on the target app?</a>
 * <a href="#Override_dialogs">7. How do I override Javascript `window.alert` actions and similar?</a>
 * <a href="#CefSharp_binaries">8. Where are the CefSharp3 binaries?</a>
-* <a href="#CefSharpJsBinding">9. Where is the version of CefSharp3 that supports Js Binding?</a>
 
 <a name="CallJS">
 #### 1. How do you call Javascript methods from .NET?
-
-Please see <a href="#CefSharpJsBinding">9. Where is the version of CefSharp3 that supports Js Binding?</a> for info on obtaining a version of `CefSharp3` that includes Js Binding.
 
 Simple code may look something like this:
 
@@ -29,8 +26,6 @@ webBrowser.ExecuteScriptAsync(script);
 
 <a name="CallJSWithResult">
 #### 2. How do you call Javascript method that returns a result?
-
-Please see <a href="#CefSharpJsBinding">9. Where is the version of CefSharp3 that supports Js Binding?</a> for info on obtaining a version of `CefSharp3` that includes Js Binding.
 
 If you need to evaluate code which returns a value, use the `Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)` method. Javascript code is executed asynchronously and as such uses the .Net `Task` class to return a response, which contains error message, result and a success (bool) flag.
 
@@ -109,7 +104,7 @@ This means that the Chrome Developer Tools will be unavailable, which is normall
 - *devtools_resources.pak*
 - *locales* directory. (Must contain en-US.pak at minimum)
 
-**Note**: For CEF3 - the list of optional dependencies can be obtained from [full CEF3 list here](https://github.com/cefsharp/cef-binary/blob/master/README.txt#L86) in the *cef-binary* repo
+**Note**: For CEF3 - the list of optional dependencies can be obtained from [full CEF3 list here](https://github.com/cefsharp/cef-binary/blob/master/README.txt#L88) in the *cef-binary* repo
 
 **Note**: For CEF1 the following files are optional and are used for audio, video, and WebGL:
 - *avcodec-54.dll*
@@ -134,24 +129,19 @@ CefSharp requires the VS C++ redistributables to run. You can either set the "Vi
 
     C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.CRT
 
-With the 2nd approach you won't need to install the prerequisite "Visual C++ 2012 Runtime Files" to your client. For the time being the plan is to stay on VC2012 for official CefSharp binary releases. We might switch to 2014/15 when feasible. If you build your own from source what you deploy of course has to match your build environment.
+With the 2nd approach you won't need to install the prerequisite "Visual C++ 2012 Runtime Files" to your client. For the time being the plan is to stay on VC2012 for official CefSharp binary releases. We might switch to VC2015 when feasible. If you build your own from source what you deploy of course has to match your build environment.
 
 <a name="Override_dialogs">
 #### 7. How do I override Javascript `window.alert` actions and similar?
 
-As far as CefSharp1 is concerned, the WebView controls provide a property called `JsDialogHandler`. This property can be set to a class of yours, which can be used to override the behavior of these dialogs.
+The `ChromiumWebBrowser` controls provide a property called `JsDialogHandler`. This property can be set to a class of yours, which can be used to override the behavior of these dialogs.
 
 <a name="CefSharp_binaries">
 #### 8. Where are the CefSharp3 binaries?
 
 CefSharp3 is released as `Nuget` packages. Please see https://github.com/cefsharp/CefSharp/blob/master/README.md#nuget-packages for the latest stable and pre-release versions.
 
-For a very simple example project using this NuGet package, see the [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample) repository. Clone it/download the source if you want a really small and simple example of how CefSharp3 can be used.
+For a very simple example projects using the NuGet packages, see the [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample) repository. Clone it/download the source if you want a really small and simple example of how CefSharp3 can be used.
 
 _**Please Note:** Platform Target<br> 
 You *must* select either `x86` or `x64` when using these packages. If you select `AnyCPU` the NuGet magic won't work currently._ See [steps to configure your solution here](https://github.com/cefsharp/CefSharp/issues/576#issuecomment-61926661).
-
-<a name="CefSharpJsBinding">
-#### 9. Where is the version of CefSharp3 that supports Js Binding?
-
-CefSharp3 has officially been released without one feature, that being JavaScript Binding. To obtain a version that includes JavaScript binding use the latest pre-release package. More information is available at https://github.com/cefsharp/CefSharp/blob/master/README.md#nuget-packages
