@@ -25,5 +25,6 @@ The GitHub windows client is probably the simplest interface, once your more com
 - https://help.github.com/articles/adding-repositories-with-github-for-windows
 - https://help.github.com/articles/getting-started-with-github-for-windows
 - https://help.github.com/articles/synchronizing-repositories
+- https://guides.github.com/activities/contributing-to-open-source/
 
 Contributions to this guide are welcome! Please help fill in all the blanks.
