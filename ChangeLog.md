@@ -3,6 +3,8 @@
 ###### 37.0.1
 WIP on `master` not yet released 
 
+- #717: Add a FromStream method to ResourceHandler. [@MantisCore]
+
 --
 ###### 37.0.0
 December 18, 2014, Chromium 37.0 / CEF 3.2062.1898
