@@ -8,6 +8,7 @@
 * <a href="#Including_vcredist">6. How do I include the Visual Studio C++ 2012 redistributables on the target app?</a>
 * <a href="#Override_dialogs">7. How do I override Javascript `window.alert` actions and similar?</a>
 * <a href="#CefSharp_binaries">8. Where are the CefSharp3 binaries?</a>
+* <a href="#XPSupport">9. Windows XP Support</a>
 
 <a name="CallJS"/>
 #### 1. How do you call Javascript methods from .NET?
@@ -147,3 +148,16 @@ For a very simple example projects using the NuGet packages, see the [CefSharp.M
 
 _**Please Note:** Platform Target<br> 
 You *must* select either `x86` or `x64` when using these packages. If you select `AnyCPU` the NuGet magic won't work currently._ See [steps to configure your solution here](https://github.com/cefsharp/CefSharp/issues/576#issuecomment-61926661).
+
+<a name="XPSupport"/>
+#### 9. Windows XP Support
+
+We no longer officially support `Windows XP`. That being said `CefSharp` should work in most cases
+- Please make sure you've got the latest service pack and patches are applied
+- Make sure the correct `Visual C++` version is installed.
+- Disable GPU Acceleration (see https://github.com/cefsharp/CefSharp/issues/627#issuecomment-64232089)
+- Make sure your building in `Release` mode.
+- Look in the `Debug.log` file in your bin directory (increasing logging verbosity maybe required see https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/CefExample.cs#L22)
+- Upgrade to the latest GPU Drivers if you haven't already.
+
+Please investigate the issue in it's entirety before posting when related to `Windows XP`. (Search through old issues on GitHub and the Google Group as someone may have already resolved the same issue). 
