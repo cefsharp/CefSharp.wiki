@@ -75,6 +75,12 @@ bound.myMethod(); // use this to call the method.
 
 _**Please note:** that the methods and properties are changed into Javascript-casing_, i.e. the first letter is downcased, to make its usage be more smooth together with the rest of your Javascript code.
 
+_**JS Binding differences between CefSharp 1 and 3:**_
+- Global `Cef.RegisterJsObject` has been removed, for now you have to bind using the method directly on `ChromiumWebBrowser`.
+- Need to Register objects directly after Browser is created as there's no on the fly binding as yet
+- Complex objects are supported for properties so you can now do `bound.subObject.myFunction()` and `bound.subObject.myProperty = 1`.
+- Complex object support for functions is limited to trivial values (like int, bool, string etc)
+
 <a name="Runtime_dependencies"/>
 #### 4. Why do I get an error about "Could not load file or assembly 'CefSharp.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run.
 
