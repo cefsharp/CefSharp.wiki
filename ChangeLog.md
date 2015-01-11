@@ -3,6 +3,7 @@
 ###### 37.0.1
 WIP on `master` not yet released 
 
+- #715: Extend IJsDialogHandler To Include OnBeforeUnload Dialogs [@daveaton]
 - #717: Add a FromStream method to ResourceHandler. [@MantisCore]
 
 --
