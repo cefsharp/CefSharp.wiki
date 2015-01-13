@@ -31,7 +31,8 @@ webBrowser.ExecuteScriptAsync(script);
 If you need to evaluate code which returns a value, use the `Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)` method. Javascript code is executed asynchronously and as such uses the .Net `Task` class to return a response, which contains error message, result and a success (bool) flag.
 
 ```csharp
-var task = webBrowser.EvaluateScriptAsync(s);
+// Get Document Height
+var task = webBrowser.EvaluateScriptAsync("(function() { var body = document.body, html = document.documentElement; return  Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight ); })();");
 
 task.ContinueWith(t =>
 {
