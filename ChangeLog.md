@@ -1,8 +1,9 @@
 #### CEF3-based versions
 
-###### 37.0.1
+###### 39.0.0
 WIP on `master` not yet released 
 
+- #693: Cef 2171 - Upgrade to Chromium 39 [@Bodekaer, @amaitland, @bjarteskogoy, @myrnazhou]
 - #715: Extend IJsDialogHandler To Include OnBeforeUnload Dialogs [@daveaton]
 - #717: Add a FromStream method to ResourceHandler. [@MantisCore]
 - #731: Change c++ file copyright symbol (©) encoding to work on non-english system [@binsys]
