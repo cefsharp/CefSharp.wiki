@@ -1,6 +1,6 @@
-Using the chrome embedded framework is not an easy task by any stretch of the imagination.  It's a complex process fitting something as powerful and feature rich as the entire Chrome browser into as small as possible windows DLL for others to make use of in their own programs.
+Using the chromium embedded framework is not an easy task by any stretch of the imagination.  It's a complex process fitting something as powerful and feature rich as the entire Chrome browser into as small as possible Windows DLL for others to make use of in their own programs.
 
-Beacuse of this complexity things frequently can go wrong, and to many developers who are just used to plugging components together it can seem like the world in front of them has just fallen into a huge crater.
+Because of this complexity things frequently can go wrong, and to many developers who are just used to plugging components together it can seem like the world in front of them has just fallen into a huge crater.
 
 It doesn't have to be like this though, The CefSharp community realize that folks are going to have issues, and they do what they can to help, since they do this voluntarily however they may not always be there when you need them to be.
 
@@ -18,7 +18,7 @@ You **must** select either **x86** or **x64** when using the `NuGet` packages. I
 **2)** Dependencies still not showing up after adding the `Nuget` packages?
 Try closing Visual Studio (not just the solution) and then reopen, some of the `Nuget` black magic used to import the `VC++` dll's doesn't always play nice with Visual Studio.
 
-### Trouble Shooting Windows Forms installations
+### Troubleshooting Windows Forms installations
 
 The biggest problem that seems to be encountered by developers using CefSharp in their own applications is that the browser does not appear when programmed to do so.
 
@@ -130,13 +130,13 @@ b) The developer tools.  Add a button to your form and make a call to "_browser.
 
 Coming soon.
 
+### Troubleshooting Graphics, Video or Performance Problems
+
+GPU acceleration is on by default.  This creates a dependency on graphics cards and their drivers, which are notoriously unreliable.  If you experience slow or quirky rendering, try:
+
+* Disable GPU VSync: ```settings.CefCommandLineArgs.Add("disable-gpu-vsync", "1");```
+* Disable GPU acceleration: ```settings.CefCommandLineArgs.Add("disable-gpu", "1");```
+* Try your app on a different machine, preferably with a different video card.
+
 ### Still having problems?
-When submitting an Issue on GitHub please provide detailed information about your issue and your environment.
-- Operating System
-- x86 or x64?
-- WinForms or WPF
-- What version are you using? Nuget? build from a branch? If so which branch? 
-- A stack trace if available
-- Any Exception information
-- Does the cef log provide any relevant information? (By default there should be a `debug.log` file in your bin directory)
-- Any other background information that's relevant? Are you doing something out of the ordinary?
+[Create an issue using this template](https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.md#what-should-i-include-when-creating-an-issue)
