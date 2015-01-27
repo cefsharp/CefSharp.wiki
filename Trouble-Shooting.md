@@ -136,6 +136,7 @@ GPU acceleration is on by default.  This creates a dependency on graphics cards 
 
 * Disable GPU VSync: ```settings.CefCommandLineArgs.Add("disable-gpu-vsync", "1");```
 * Disable GPU acceleration: ```settings.CefCommandLineArgs.Add("disable-gpu", "1");```
+* Confirm the command line args have filtered through by starting your app and navigating to this URL: ```chrome://version```
 * Try your app on a different machine, preferably with a different video card.
 
 ### Still having problems?
