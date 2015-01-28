@@ -8,6 +8,7 @@ WIP on `master` not yet released
 - #717: Add a FromStream method to ResourceHandler. [@MantisCore]
 - #731: Change c++ file copyright symbol (©) encoding to work on non-english system [@binsys]
 - #759: Fix OffScreen's Address field [@jankurianski]
+- #768: Implement CefGeolocationHandler::OnRequestGeolocationPermission [@pushplay]
 
 --
 ###### 37.0.0
