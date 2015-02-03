@@ -9,6 +9,7 @@ WIP on `master` not yet released
 - #731: Change c++ file copyright symbol (©) encoding to work on non-english system [@binsys]
 - #759: Fix OffScreen's Address field [@jankurianski]
 - #768: Implement CefGeolocationHandler::OnRequestGeolocationPermission [@pushplay]
+- #774: Enhancement - FocusHandler Take4 [@amaitland]
 
 --
 ###### 37.0.0
