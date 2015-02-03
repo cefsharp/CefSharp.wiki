@@ -1,7 +1,7 @@
 ### Simple Guide to Forking and Creating a Pull Request(PR) for the CefSharp project.
 
 #### Style and Code Guidelines
-Please read over https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.md to get a sense of coding style, *biggest one to note is spaces instead of tabs __also for C++__ which is not the default Visual Studio setting* when starting out.
+Please read over https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.md (in particular from the [Pull Requests/feature branches](https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.md#pull-requestsfeature-branches) section and on) to get a sense of coding style, *biggest one to note is spaces instead of tabs __also for C++__ which is not the default Visual Studio setting* when starting out.
 
 #### Basic Forking and PR Creation Steps
 - Fork CefSharp (view the https://github.com/cefsharp/CefSharp repository on GitHub, there is a button top right "Fork")
