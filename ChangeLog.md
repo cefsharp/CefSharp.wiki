@@ -7,6 +7,7 @@ WIP on `master` not yet released
 - #715: Extend IJsDialogHandler To Include OnBeforeUnload Dialogs [@daveaton]
 - #717: Add a FromStream method to ResourceHandler. [@MantisCore]
 - #731: Change c++ file copyright symbol (©) encoding to work on non-english system [@binsys]
+- #756: Added Drag Drop support to allow dragging objects into the browser (PR to master) [@Bodekaer]
 - #759: Fix OffScreen's Address field [@jankurianski]
 - #768: Implement CefGeolocationHandler::OnRequestGeolocationPermission [@pushplay]
 - #774: Enhancement - FocusHandler Take4 [@amaitland]
