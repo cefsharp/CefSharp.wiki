@@ -11,6 +11,7 @@ WIP on `master` not yet released
 - #759: Fix OffScreen's Address field [@jankurianski]
 - #768: Implement CefGeolocationHandler::OnRequestGeolocationPermission [@pushplay]
 - #774: Enhancement - FocusHandler Take4 [@amaitland]
+- #786: Cleanup/Implement Dispose Pattern [@rassilon]
 
 --
 ###### 37.0.0
