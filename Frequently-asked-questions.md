@@ -1,17 +1,21 @@
 ### Quick FAQ TOC
 
+This FAQ has <= 10 items. It tries to showcase some cool CefSharp features and some of the most common gotcha's. 
+
+For more hints see the growing list of issues labeled as [`faq-able!`](https://github.com/cefsharp/CefSharp/issues?q=label%3Afaq-able!)
+
 * <a href="#CallJS">1. How do you call a Javascript method from .NET?</a>
-* <a href="#CallJSWithResult">2. How do you call Javascript method that results a result?</a>
+* <a href="#CallJSWithResult">2. How do you call a Javascript method that return a result?</a>
 * <a href="#Expose_dotNET">3. How do you expose a .NET class to Javascript?</a>
-* <a href="#Runtime_dependencies">4. "Could not load file or assembly 'CefSharp.dll' or one of its dependencies.</a>
+* <a href="#Runtime_dependencies">4. "Could not load file or assembly 'CefSharp.Core.dll' or one of its dependencies.</a>
 * <a href="#Wpf_designer">5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?</a>
 * <a href="#Including_vcredist">6. How do I include the Visual Studio C++ 2012 redistributables on the target app?</a>
 * <a href="#Override_dialogs">7. How do I override Javascript `window.alert` actions and similar?</a>
 * <a href="#CefSharp_binaries">8. Where are the CefSharp3 binaries?</a>
-* <a href="#XPSupport">9. Windows XP Support</a>
+* <a href="#XPSupport">9. Windows XP Support?</a>
 
 <a name="CallJS"/>
-#### 1. How do you call Javascript methods from .NET?
+#### 1. How do you call a Javascript methods from .NET?
 
 Simple code may look something like this:
 
@@ -26,7 +30,7 @@ webBrowser.ExecuteScriptAsync(script);
 ```
 
 <a name="CallJSWithResult"/>
-#### 2. How do you call Javascript method that returns a result?
+#### 2. How do you call a Javascript method that return a result?
 
 If you need to evaluate code which returns a value, use the `Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)` method. Javascript code is executed asynchronously and as such uses the .Net `Task` class to return a response, which contains error message, result and a success (bool) flag.
 
@@ -83,9 +87,9 @@ _**JS Binding differences between CefSharp 1 and 3:**_
 - Complex object support for functions is limited to trivial values (like int, bool, string etc)
 
 <a name="Runtime_dependencies"/>
-#### 4. Why do I get an error about "Could not load file or assembly 'CefSharp.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run.
+#### 4. Why do I get an error about "Could not load file or assembly 'CefSharp.Core.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run.
 
-This is a common error which is caused by not all files being present in the output directory (bin\Debug or bin\Release, depending on which configuration you are running in Visual Studio). CefSharp.dll is a .NET-based DLL which is dependent on other .dll files, which in turn depends further on other .dll and other files...
+This is a common error which is caused by not all files being present in the output directory (bin\Debug or bin\Release, depending on which configuration you are running in Visual Studio). CefSharp.Core.dll is a .NET-based DLL which is dependent on other .dll files, which in turn depends further on other .dll and other files...
 
 Here is a listing of the minimum required files:
 - *libcef.dll* (The core Chromium DLL, which basically contains the web browser + the CEF embeddability interface which we depend on)
