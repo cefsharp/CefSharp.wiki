@@ -12,6 +12,7 @@ WIP on `master` not yet released
 - #768: Implement CefGeolocationHandler::OnRequestGeolocationPermission [@pushplay]
 - #774: Enhancement - FocusHandler Take4 [@amaitland]
 - #786: Cleanup/Implement Dispose Pattern [@rassilon]
+- #789: Winforms example issue with mouse over titles  [@amaitland]
 
 --
 ###### 37.0.0
