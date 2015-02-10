@@ -106,7 +106,7 @@ var settings = new CefSharp.CefSettings
     PackLoadingDisabled = true
 };
 
-if (Cef.Initialize(settings))
+if (! Cef.Initialize(settings))
 {
     throw new Exception("Failed to initialze CefSharp");
 }
