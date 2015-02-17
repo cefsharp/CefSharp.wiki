@@ -5,4 +5,5 @@ CefSharp is today being used in the following companies and/or projects, among o
 * _[GitHub for Windows](http://windows.github.com/)_ from **GitHub, Inc.** according to license information on the Tools > About > Licenses > CefSharp screen (checked in version 1.2.8.0).
 * _[ServiceStack.Gap](https://github.com/ServiceStack/ServiceStack.Gap)_ to provide a desktop UI for self hosted web applications.
 * _[blink(1) Windows Control](https://github.com/todbot/blink1/tree/master/windows/Blink1Control)_ from **THINGM** for desktop UI to control Blink(1).
+* Check the HelloWorld Folder at [https://github.com/Dirkster99/KB](https://github.com/Dirkster99/KB) for more WPF CefSharp samples
 * **TODO**: add your project or company here :)
