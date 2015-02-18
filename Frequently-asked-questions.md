@@ -91,43 +91,15 @@ _**JS Binding differences between CefSharp 1 and 3:**_
 
 This is a common error which is caused by not all files being present in the output directory (bin\Debug or bin\Release, depending on which configuration you are running in Visual Studio). CefSharp.Core.dll is a .NET-based DLL which is dependent on other .dll files, which in turn depends further on other .dll and other files...
 
-Here is a listing of the minimum required files:
+Here is a *possibly incomplete* listing of required files, explaining what they do:
 - *libcef.dll* (The core Chromium DLL, which basically contains the web browser + the CEF embeddability interface which we depend on)
 - *icudt.dll* (Unicode DLL for Chromium, must also be present)
-- *CefSharp.dll* (managed .NET assembly which contains the core CefSharp functionality)
-- *CefSharp.WinForms.dll* OR *CefSharp.WPF.dll* (depending on your project type)
+- *CefSharp.BrowserSubprocess.exe* and *CefSharp.BrowserSubprocess.Core.dll* (managed .NET assemblies which contains the standalone CefSharp processes)
+- *CefSharp.Core.dll* and *CefSharp.dll* (managed .NET assemblies which contains common CefSharp functionality)
+- *CefSharp.WinForms.dll* OR *CefSharp.Wpf.dll* (depending on your project type)
 - *VC2012 Redistributable Package* See FAQ #6 below (for running CefSharp on non developer machines)
 
-You then need to initialize CEF with "PackLoadingDisabled = true", using code similar to the following:
-
-```csharp
-var settings = new CefSharp.CefSettings
-{
-    PackLoadingDisabled = true
-};
-
-if (! Cef.Initialize(settings))
-{
-    throw new Exception("Failed to initialze CefSharp");
-}
-```
-
-This means that the Chrome Developer Tools will be unavailable, which is normally OK for a production-mode application but not quite what you want when developing (web) applications. To make the Chrome dev tools work, add the following files also to the output:
-- *devtools_resources.pak*
-- *locales* directory. (Must contain en-US.pak at minimum)
-
-**Note**: For CEF3 - the list of optional dependencies can be obtained from [full CEF3 list here](https://github.com/cefsharp/cef-binary/blob/master/README.txt#L88) in the *cef-binary* repo
-
-**Note**: For CEF1 the following files are optional and are used for audio, video, and WebGL:
-- *avcodec-54.dll*
-- *avformat-54.dll*
-- *avutil-51.dll*
-- *libEGL.dll*
-- *libGLESv2.dll*
-
-If WebGL is not enabled automatically, place the following files from the CEF Binary Release, in the Release/Debug directory:
-- *d3dcompiler_43.dll*
-- *d3dcompiler_46.dll*
+**Note**: For CEF3 - the full list of optional dependencies can be obtained from [full CEF3 list here](https://github.com/cefsharp/cef-binary/blob/master/README.txt#L88) in the *cef-binary* repo
 
 <a name="Wpf_designer"/>
 #### 5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?
