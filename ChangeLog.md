@@ -14,6 +14,7 @@ WIP on `master` not yet released
 - #786: Cleanup/Implement Dispose Pattern [@rassilon]
 - #789: Winforms example issue with mouse over titles  [@amaitland]
 - #809: Check for null object to prevent NullException in SetFocus [@RadicalLinux]
+- #813: WPF Rendering - Implement WritableBitmap and Minor Optimisations [@amaitland]
 
 --
 ###### 37.0.0
