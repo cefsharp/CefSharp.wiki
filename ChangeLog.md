@@ -17,6 +17,7 @@ WIP on `master` not yet released
 - #809: Check for null object to prevent NullException in SetFocus [@RadicalLinux]
 - #813: WPF Rendering - Implement WritableBitmap and Minor Optimisations [@amaitland]
 - #827: Fixed memory leak issues [@dmrzn]
+- #834: Expose Cross-Origin Whitelist from Cef.XXX as static methods [@rassilon]
 
 --
 ###### 37.0.0
