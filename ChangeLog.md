@@ -12,6 +12,7 @@ WIP on `master` not yet released
 - #768: Implement CefGeolocationHandler::OnRequestGeolocationPermission [@pushplay]
 - #774: Enhancement - FocusHandler Take4 [@amaitland]
 - #786: Cleanup/Implement Dispose Pattern [@rassilon]
+- #787: Notify CEF when our owning form moves (WM_MOVE or WM_MOVING) [@rassilon]
 - #789: Winforms example issue with mouse over titles  [@amaitland]
 - #809: Check for null object to prevent NullException in SetFocus [@RadicalLinux]
 - #813: WPF Rendering - Implement WritableBitmap and Minor Optimisations [@amaitland]
