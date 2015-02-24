@@ -15,6 +15,7 @@ WIP on `master` not yet released
 - #789: Winforms example issue with mouse over titles  [@amaitland]
 - #809: Check for null object to prevent NullException in SetFocus [@RadicalLinux]
 - #813: WPF Rendering - Implement WritableBitmap and Minor Optimisations [@amaitland]
+- #827: Fixed memory leak issues [@dmrzn]
 
 --
 ###### 37.0.0
