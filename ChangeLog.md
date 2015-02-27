@@ -3,6 +3,9 @@
 ###### 39.0.0
 WIP on `master` not yet released 
 
+--
+###### 39.0.0-pre03
+February 27, 2015, Chromium 39.0 / CEF 3.2171.1979
 - #693: Cef 2171 - Upgrade to Chromium 39 [@Bodekaer, @amaitland, @bjarteskogoy, @myrnazhou]
 - #715: Extend IJsDialogHandler To Include OnBeforeUnload Dialogs [@daveaton]
 - #717: Add a FromStream method to ResourceHandler. [@MantisCore]
