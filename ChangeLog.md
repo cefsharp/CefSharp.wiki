@@ -3,6 +3,8 @@
 ###### 39.0.0
 WIP on `master` not yet released 
 
+- #856: Enhance StreamAdapter to more effeciently deal with MemoryStream [@rassilon]
+
 --
 ###### 39.0.0-pre03
 February 27, 2015, Chromium 39.0 / CEF 3.2171.1979
