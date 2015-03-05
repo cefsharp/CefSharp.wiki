@@ -100,6 +100,9 @@ First pre release based on CEF3 to include Js Binding.
 - #472 RegisterJSObject analyzes all properties before being used [@amaitland]
 - #482 WCF timeout [@Bodekaer]
 
+**Breaking Changes**
+- Rename `WebView` to `ChromiumWebBrowser`
+
 --
 ###### 33.0.0
 October 10, 2014, Chromium 33.0 / CEF 3.1750.1738
