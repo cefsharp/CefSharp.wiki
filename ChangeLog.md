@@ -9,6 +9,10 @@ WIP on `master` not yet released
 - #857: Rename IResourceHandler to IResourceHandlerFactory. [@rassilon]
 - #863: Added svg mime type to ResourceHandler [@Jayman1305]
 
+**Breaking Changes**
+- Rename `IResourceHandler` to `IResourceHandlerFactory`
+- Rename `ChromiumWebBrowser.ResourceHandler` to `ChromiumWebBrowser.ResourceHandlerFactory`
+
 --
 ###### 39.0.0-pre03
 February 27, 2015, Chromium 39.0 / CEF 3.2171.1979
