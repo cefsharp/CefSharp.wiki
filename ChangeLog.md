@@ -102,6 +102,7 @@ First pre release based on CEF3 to include Js Binding.
 
 **Breaking Changes**
 - Rename `WebView` to `ChromiumWebBrowser`
+- Rename `LoadCompleted` to `FrameLoadEnd`
 
 --
 ###### 33.0.0
