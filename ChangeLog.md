@@ -6,6 +6,7 @@ WIP on `master` not yet released
 - #842: Use device scale factor to support higher DPI on WPF [@bjarteskogoy]
 - #852: Feature/device scale factor [@bjarteskogoy]
 - #856: Enhance StreamAdapter to more effeciently deal with MemoryStream [@rassilon]
+- #863: Added svg mime type to ResourceHandler [@Jayman1305]
 
 --
 ###### 39.0.0-pre03
