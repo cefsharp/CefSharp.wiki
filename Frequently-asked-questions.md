@@ -137,7 +137,7 @@ You *must* select either `x86` or `x64` when using these packages. If you select
 
 We no longer officially support `Windows XP`. That being said `CefSharp` should work in most cases
 - Please make sure you've got the latest service pack and patches are applied
-- Make sure the correct `Visual C++` version is installed.
+- Make sure the correct `Visual C++ Redistributable` version is installed.
 - Disable GPU Acceleration (see https://github.com/cefsharp/CefSharp/issues/627#issuecomment-64232089)
 - Make sure your building in `Release` mode.
 - Look in the `Debug.log` file in your bin directory (increasing logging verbosity maybe required see https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/CefExample.cs#L22)
