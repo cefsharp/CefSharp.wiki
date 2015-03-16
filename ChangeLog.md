@@ -8,6 +8,7 @@ WIP on `master` not yet released
 - #856: Enhance StreamAdapter to more effeciently deal with MemoryStream [@rassilon]
 - #857: Rename IResourceHandler to IResourceHandlerFactory. [@rassilon]
 - #863: Added svg mime type to ResourceHandler [@Jayman1305]
+- #883: Wpf List Box Ctrl+A Issue [@myrnazhou]
 
 **Breaking Changes**
 - Rename `IResourceHandler` to `IResourceHandlerFactory`
