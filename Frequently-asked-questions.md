@@ -145,7 +145,7 @@ We no longer officially support `Windows XP`. That being said `CefSharp` should 
 
 Please investigate the issue in it's entirety before posting when related to `Windows XP`. (Search through old issues on GitHub and the Google Group as someone may have already resolved the same issue). 
 
-#### 10\. Rebuilding the Chromium Embedded Framework from Source
+#### 10\. How do I build the Chromium Embedded Framework from Source
 
 Requirements :
 - [Depot Tools](http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up)
@@ -183,7 +183,10 @@ Note that this script will also download the corresponding version of chromium w
 
 This script will run for a long time ( hours ) and when it is done you will find the chromium and cef sources in your c:\cefsources folder, binary distributions of cef in C:\crsource\chromium\src\cef\binary_distrib
 
-####To generate Visual Studio 2013 project files 
+You can patch cef if you would like, by dropping patches in the C:\crsource\chromium\src\cef\patch\patches
+and editing C:\crsource\chromium\src\cef\patch\patch.cfg
+
+#####To generate Visual Studio 2013 project files 
 at your command prompt : cd C:\cefsources\chromium\src\cef
 
 and run the cef_create_projects.bat batch file
