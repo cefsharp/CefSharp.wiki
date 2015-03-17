@@ -30,6 +30,12 @@ If you need to download a different branch of cef, use :
 
 python automate-git.py --download-dir=/source --branch=branch_number_here
 
+example
+
+python automate-git.py --download-dir=/source --branch=2272
+
+will download and build the cef branch # 2272
+
 Note that this script will also download the corresponding version of chromium which is needed to rebuild cef from source.
 
 This script will run for a long time ( hours ) and when it is done you will find the chromium and cef sources in your c:\cefsources folder, binary distributions of cef in C:\crsource\chromium\src\cef\binary_distrib
