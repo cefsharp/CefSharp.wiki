@@ -1,6 +1,6 @@
 Requirements :
 - [Depot Tools](http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up)
-- Visual Studio 2013 Community or Professional
+- Visual Studio 2013 Community or Professional Update 4
 - Windows 8.1 SDK
 - Lots of Drive Space and Memory!
 - and last but not least a lot of time on your hands
