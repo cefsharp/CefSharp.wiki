@@ -148,11 +148,45 @@ Please investigate the issue in it's entirety before posting when related to `Wi
 #### 10\. Rebuilding the Chromium Embedded Framework from Source
 
 Requirements :
+- [Depot Tools](http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up)
 - Visual Studio 2013 Community or Professional
 - Windows 8.1 SDK
 - Lots of Drive Space and Memory!
 - and last but not least a lot of time on your hand 
 
+Once Depot Tools is installed, you shodul be ready to kickstart the Git Automated Workflow.
+
 The downloading/building of cef is very much automated but generating the vs project files is a manual process.
 
-1. To begin the process of downloading and building cef, download the [automate.git.py script] (https://bitbucket.org/chromiumembedded/cef/raw/master/tools/automate/automate-git.py)
+1. To begin the process of downloading and building cef, create a directory on a drive of your computer ( c:\cefsource for example ) download the [automate.git.py script] (https://bitbucket.org/chromiumembedded/cef/raw/master/tools/automate/automate-git.py) and save it to c:\cefsource
+2. Open a command prompt ( run as administrator ) and go to the cefsource directory
+   cd c:\cefsource
+   SET some GYP environment variables by typing
+
+   set GYP_GENERATORS=ninja,msvs-ninja
+   set GYP_MSVS_VERSION=2013
+
+You are now ready to run the automated GIT workflow
+
+At your command prompt, type ( note that python was automatically installed when you installed Depot Tools ) : 
+
+python automate-git.py --download-dir=/source
+
+this will run the automate-git.py script and start downloading the sources needed to build cef into a source folder of your c:\cefsource folder.
+The version of cef that will be downloaded is the Dev Channel (trunk)
+
+Note that this script will also download the corresponding version of chromium which is needed to rebuild cef from source.
+
+This script will run for a long time ( hours ) and when it is done you will find the chromium and cef sources in your c:\cefsources folder, binary distributions of cef in C:\crsource\chromium\src\cef\binary_distrib
+
+##To generate Visual Studio 2013 project files 
+at your command prompt : cd C:\cefsources\chromium\src\cef
+
+and run the cef_create_projects.bat batch file
+
+when that batch file has finished running, you will find the Visual Studio 2013 solution cef.sln under
+C:\cefsources\chromium\src\cef
+
+
+
+
