@@ -9,7 +9,7 @@ Once Depot Tools is installed, you should be ready to run the Git Automated Work
 
 The downloading/building of cef is very much automated but generating the vs 2013 project files is a manual process.
 
-1. To begin the process of downloading and building cef, create a directory on a drive of your computer ( c:\cefsource for example in these instructions), download the <a target="_blank" href="https://bitbucket.org/chromiumembedded/cef/raw/master/tools/automate/automate-git.py">automate.git.py</a> and save it to c:\cefsource
+1. To begin the process of downloading and building cef, create a directory on a drive of your computer ( c:\cefsource for example in these instructions), download the <a target="_blank" href="https://bitbucket.org/chromiumembedded/cef/raw/master/tools/automate/automate-git.py">automate.git.py</a> python script and save it to c:\cefsource
 2. Open a dos command prompt ( run as administrator ) and go to the cefsource directory
    cd c:\cefsource
    SET some GYP environment variables by typing
