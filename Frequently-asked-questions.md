@@ -144,3 +144,15 @@ We no longer officially support `Windows XP`. That being said `CefSharp` should 
 - Upgrade to the latest GPU Drivers if you haven't already.
 
 Please investigate the issue in it's entirety before posting when related to `Windows XP`. (Search through old issues on GitHub and the Google Group as someone may have already resolved the same issue). 
+
+#### 10\. Rebuilding the Chromium Embedded Framework from Source
+
+Requirements :
+- Visual Studio 2013 Community or Professional
+- Windows 8.1 SDK
+- Lots of Drive Space and Memory!
+- and last but not least a lot of time on your hand 
+
+The downloading/building of cef is very much automated but generating the vs project files is a manual process.
+
+1. To begin the process of downloading and building cef, download the automate.git.py script (https://bitbucket.org/chromiumembedded/cef/raw/master/tools/automate/automate-git.py)
