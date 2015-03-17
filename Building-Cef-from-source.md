@@ -3,7 +3,7 @@ Requirements :
 - Visual Studio 2013 Community or Professional
 - Windows 8.1 SDK
 - Lots of Drive Space and Memory!
-- and last but not least a lot of time on your hand 
+- and last but not least a lot of time on your hands
 
 Once Depot Tools is installed, you should be ready to run the Git Automated Workflow.
 
