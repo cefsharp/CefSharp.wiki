@@ -179,7 +179,7 @@ Note that this script will also download the corresponding version of chromium w
 
 This script will run for a long time ( hours ) and when it is done you will find the chromium and cef sources in your c:\cefsources folder, binary distributions of cef in C:\crsource\chromium\src\cef\binary_distrib
 
-##To generate Visual Studio 2013 project files 
+####To generate Visual Studio 2013 project files 
 at your command prompt : cd C:\cefsources\chromium\src\cef
 
 and run the cef_create_projects.bat batch file
