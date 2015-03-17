@@ -1,4 +1,5 @@
-#Building the Chromium Embedded Framework (Cef) from Source
+<a name="BuildCef">
+#### 10\. How do I build the Chromium Embedded Framework from Source
 
 Requirements :
 - [Depot Tools](http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up)
@@ -7,7 +8,7 @@ Requirements :
 - Lots of Drive Space and Memory!
 - and last but not least a lot of time on your hand 
 
-Once Depot Tools is installed, you should be ready to run the Git Automated Workflow. It is critical to follow all of the steps outlined in the [Depot Tools](http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up) instructions, in order to get the automated git workflow to work.
+Once Depot Tools is installed, you should be ready to run the Git Automated Workflow.
 
 The downloading/building of cef is very much automated but generating the vs 2013 project files is a manual process.
 
@@ -40,9 +41,9 @@ You can patch cef if you would like, by dropping patches in the C:\crsource\chro
 and editing C:\crsource\chromium\src\cef\patch\patch.cfg
 
 #####To generate Visual Studio 2013 project files 
-at your command prompt : cd C:\cefsources\chromium\src\cef
+at your dos command prompt type : cd C:\cefsources\chromium\src\cef
 
-and run the cef_create_projects.bat batch file
+and run the cef_create_projects.bat batch file ( by typing cef_create_projects.bat and pressing Enter)
 
 when that batch file has finished running, you will find the Visual Studio 2013 solution cef.sln under
-C:\cefsources\chromium\src\cef
+C:\cefsources\chromium\src\cef and all of the cef visual studio project files.
