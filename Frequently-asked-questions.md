@@ -1,6 +1,6 @@
 ### Quick FAQ TOC
 
-This FAQ has <= 10 items. It tries to showcase some cool CefSharp features and some of the most common gotcha's. 
+This FAQ has 10 items. It tries to showcase some cool CefSharp features and some of the most common gotcha's. 
 
 For more hints see the growing list of issues labeled as [`faq-able!`](https://github.com/cefsharp/CefSharp/issues?q=label%3Afaq-able!)
 
@@ -13,7 +13,7 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 * <a href="#Override_dialogs">7. How do I override Javascript `window.alert` actions and similar?</a>
 * <a href="#CefSharp_binaries">8. Where are the CefSharp3 binaries?</a>
 * <a href="#XPSupport">9. Windows XP Support?</a>
-
+* <a href="#BuildCef">10. How do I build the Chromium Embedded Framework from Source</a>
 <a name="CallJS"/>
 #### 1. How do you call a Javascript methods from .NET?
 
@@ -145,6 +145,7 @@ We no longer officially support `Windows XP`. That being said `CefSharp` should 
 
 Please investigate the issue in it's entirety before posting when related to `Windows XP`. (Search through old issues on GitHub and the Google Group as someone may have already resolved the same issue). 
 
+<a name="BuildCef">
 #### 10\. How do I build the Chromium Embedded Framework from Source
 
 Requirements :
