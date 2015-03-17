@@ -3,6 +3,7 @@
 ###### 39.0.0
 WIP on `master` not yet released 
 
+- #791: Focus improvements, take 5 [@rassilon]
 - #842: Use device scale factor to support higher DPI on WPF [@bjarteskogoy]
 - #852: Feature/device scale factor [@bjarteskogoy]
 - #856: Enhance StreamAdapter to more effeciently deal with MemoryStream [@rassilon]
