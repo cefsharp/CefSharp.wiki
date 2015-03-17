@@ -155,4 +155,4 @@ Requirements :
 
 The downloading/building of cef is very much automated but generating the vs project files is a manual process.
 
-1. To begin the process of downloading and building cef, download the automate.git.py script (https://bitbucket.org/chromiumembedded/cef/raw/master/tools/automate/automate-git.py)
+1. To begin the process of downloading and building cef, download the [automate.git.py script] (https://bitbucket.org/chromiumembedded/cef/raw/master/tools/automate/automate-git.py)
