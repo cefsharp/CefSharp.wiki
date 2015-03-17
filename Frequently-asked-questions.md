@@ -1,6 +1,6 @@
 ### Quick FAQ TOC
 
-This FAQ has 10 items. It tries to showcase some cool CefSharp features and some of the most common gotcha's. 
+This FAQ has < 10 items. It tries to showcase some cool CefSharp features and some of the most common gotcha's. 
 
 For more hints see the growing list of issues labeled as [`faq-able!`](https://github.com/cefsharp/CefSharp/issues?q=label%3Afaq-able!)
 
