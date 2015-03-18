@@ -12,6 +12,7 @@ WIP on `master` not yet released
 - #883: Wpf List Box Ctrl+A Issue [@myrnazhou]
 - #885: Added a TitleChanged event handler [@perlun]
 - #889: Passing IsMainFrame as parameter to the OnBeforeBrowse [@myrnazhou]
+- #890: Make DefaultFocusHandler public class [@rassilon]
 
 **Breaking Changes**
 - Rename `IResourceHandler` to `IResourceHandlerFactory`
