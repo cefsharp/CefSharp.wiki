@@ -11,6 +11,7 @@ WIP on `master` not yet released
 - #863: Added svg mime type to ResourceHandler [@Jayman1305]
 - #883: Wpf List Box Ctrl+A Issue [@myrnazhou]
 - #885: Added a TitleChanged event handler [@perlun]
+- #887: Javascript Callbacks - Take 2  [@arsher, @amaitland]
 - #889: Passing IsMainFrame as parameter to the OnBeforeBrowse [@myrnazhou]
 - #890: Make DefaultFocusHandler public class [@rassilon]
 
