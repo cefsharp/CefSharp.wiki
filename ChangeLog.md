@@ -10,6 +10,7 @@ WIP on `master` not yet released
 - #857: Rename IResourceHandler to IResourceHandlerFactory. [@rassilon]
 - #863: Added svg mime type to ResourceHandler [@Jayman1305]
 - #883: Wpf List Box Ctrl+A Issue [@myrnazhou]
+- #884: Pass URL of source frame to OnBeforePopup [@rassilon]
 - #885: Added a TitleChanged event handler [@perlun]
 - #887: Javascript Callbacks - Take 2  [@arsher, @amaitland]
 - #889: Passing IsMainFrame as parameter to the OnBeforeBrowse [@myrnazhou]
@@ -19,8 +20,9 @@ WIP on `master` not yet released
 **Breaking Changes**
 - Rename `IResourceHandler` to `IResourceHandlerFactory`
 - Rename `ChromiumWebBrowser.ResourceHandler` to `ChromiumWebBrowser.ResourceHandlerFactory`
-- Added isMainFrame param to OnBeforeBrowse
-- Added isMainFrame param to OnBeforeResourceLoad
+- Added `isMainFrame` param to `OnBeforeBrowse`
+- Added `isMainFrame` param to `OnBeforeResourceLoad`
+- Added `sourceUrl` param to `OnBeforePopup`
 
 --
 ###### 39.0.0-pre03
