@@ -16,6 +16,7 @@ WIP on `master` not yet released
 - #889: Passing IsMainFrame as parameter to the OnBeforeBrowse [@myrnazhou]
 - #890: Make DefaultFocusHandler public class [@rassilon]
 - #892: Don't change .Address when popups display [@rassilon]
+- #908: Upgrade to 3.2171.2069 [@rassilon, @amaitland]
 
 **Breaking Changes**
 - Rename `IResourceHandler` to `IResourceHandlerFactory`
