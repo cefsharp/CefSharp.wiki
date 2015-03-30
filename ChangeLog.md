@@ -17,6 +17,7 @@ WIP on `master` not yet released
 - #890: Make DefaultFocusHandler public class [@rassilon]
 - #892: Don't change .Address when popups display [@rassilon]
 - #908: Upgrade to 3.2171.2069 [@rassilon, @amaitland]
+- #911: Cleanup OnBeforeResourceLoad [@amaitland]
 
 **Breaking Changes**
 - Rename `IResourceHandler` to `IResourceHandlerFactory`
@@ -24,6 +25,7 @@ WIP on `master` not yet released
 - Added `isMainFrame` param to `OnBeforeBrowse`
 - Added `isMainFrame` param to `OnBeforeResourceLoad`
 - Added `sourceUrl` param to `OnBeforePopup`
+- Remove `IResponse` param from `OnBeforeResourceLoad`
 
 --
 ###### 39.0.0-pre03
