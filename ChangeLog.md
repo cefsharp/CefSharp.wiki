@@ -1,8 +1,11 @@
 #### CEF3-based versions
 
-###### 39.0.0
+###### 39.0.1
 WIP on `master` not yet released 
 
+--
+###### 39.0.0
+April 07, 2015, Chromium 39.0 / CEF 3.2171.2069
 - #791: Focus improvements, take 5 [@rassilon]
 - #842: Use device scale factor to support higher DPI on WPF [@bjarteskogoy]
 - #852: Feature/device scale factor [@bjarteskogoy]
