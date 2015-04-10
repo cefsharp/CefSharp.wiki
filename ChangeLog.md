@@ -3,6 +3,12 @@
 ###### 39.0.1
 WIP on `master` not yet released 
 
+- #913: Resolve: IsLoaded is unreliable [@amaitland]
+- #916: WPF Popup - Change to absolute positioning [@svantreeck]
+- #923: Added parameter for lowercasing JS functions (or not) [@exinferis]
+- #929: Add OnContextInitialized Delegate [@amaitland]
+- #934: Fixed #583: Make sure IME input is forwarded [@ralphmayr]
+
 --
 ###### 39.0.0
 April 07, 2015, Chromium 39.0 / CEF 3.2171.2069
