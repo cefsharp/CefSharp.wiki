@@ -6,8 +6,9 @@ WIP on `master` not yet released
 - #913: Resolve: IsLoaded is unreliable [@amaitland]
 - #916: WPF Popup - Change to absolute positioning [@svantreeck]
 - #923: Added parameter for lowercasing JS functions (or not) [@exinferis]
-- #929: Add OnContextInitialized Delegate [@amaitland]
+- #929: Add OnContextInitialized Delegate
 - #934: Fixed #583: Make sure IME input is forwarded [@ralphmayr]
+- #951: Rename lowerCaseJavascriptNames to camelCaseJavascriptNames [@amaitland]
 
 --
 ###### 39.0.0
