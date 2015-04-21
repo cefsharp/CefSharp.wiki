@@ -9,6 +9,7 @@ WIP on `master` not yet released
 - #929: Add OnContextInitialized Delegate
 - #934: Fixed #583: Make sure IME input is forwarded [@ralphmayr]
 - #951: Rename lowerCaseJavascriptNames to camelCaseJavascriptNames [@amaitland]
+- #959: Add BrowserSubProcess dependency checking. [@pushplay]
 
 --
 ###### 39.0.0
