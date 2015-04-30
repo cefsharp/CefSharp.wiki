@@ -9,8 +9,10 @@ WIP on `master` not yet released
 - #929: Add OnContextInitialized Delegate
 - #934: Fixed #583: Make sure IME input is forwarded [@ralphmayr]
 - #951: Rename lowerCaseJavascriptNames to camelCaseJavascriptNames [@amaitland]
+- #954: Call GetZoomLevel On CEF UI Thread [@rassilon]
 - #959: Add BrowserSubProcess dependency checking. [@pushplay]
-
+- #963: Clipboard ops don't work from WinForms menubar [@rassilon]
+ 
 --
 ###### 39.0.0
 April 07, 2015, Chromium 39.0 / CEF 3.2171.2069
