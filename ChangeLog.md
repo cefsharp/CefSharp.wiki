@@ -12,6 +12,7 @@ WIP on `master` not yet released
 - #954: Call GetZoomLevel On CEF UI Thread [@rassilon]
 - #959: Add BrowserSubProcess dependency checking. [@pushplay]
 - #963: Clipboard ops don't work from WinForms menubar [@rassilon]
+- #986: Add Visual Studio 2015 support [@Erguotou]
  
 --
 ###### 39.0.0
