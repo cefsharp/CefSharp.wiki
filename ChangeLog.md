@@ -3,6 +3,7 @@
 ###### 39.0.2
 WIP on `master` not yet released 
 
+--
 ###### 39.0.1
 April 30, 2015, Chromium 39.0 / CEF 3.2171.2069
 
