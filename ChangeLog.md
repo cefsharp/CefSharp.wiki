@@ -1,7 +1,10 @@
 #### CEF3-based versions
 
-###### 39.0.1
+###### 39.0.2
 WIP on `master` not yet released 
+
+###### 39.0.1
+April 30, 2015, Chromium 39.0 / CEF 3.2171.2069
 
 - #913: Resolve: IsLoaded is unreliable [@amaitland]
 - #916: WPF Popup - Change to absolute positioning [@svantreeck]
