@@ -4,6 +4,7 @@
 WIP on `master` not yet released 
 
 - #993: NullReferenceException in ChromiumWebBrowser if not yet in VisualTree [@jamespearce2006]
+- #1003: WPF - Handle case where Bitmap in WpfBitmapInfo is null [@jamespearce2006]
 
 --
 ###### 39.0.1
