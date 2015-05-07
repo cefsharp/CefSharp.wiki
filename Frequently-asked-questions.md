@@ -135,9 +135,9 @@ You *must* select either `x86` or `x64` when using these packages. If you select
 <a name="XPSupport"/>
 #### 9. Windows XP Support
 
-We no longer support `Windows XP/2003`. The official `Nuget` packages are no longer compatible. You may have some luck compiling from source. (Remembering that the `CefSharp.Example.*` projects are compiled using `.Net 4.5`, so you'll have to re-target them and update code accordingly).
+We no longer support `Windows XP/2003`. The official `Nuget` packages are no longer compatible. You may have some luck compiling from source. (Remembering that the `CefSharp.Example.*` projects are compiled using `.Net 4.5`, so you'll have to re-target them and update code accordingly should you wish to use the provided examples).
 
-Please don't create issues related to`Windows XP`. The following https://github.com/cefsharp/CefSharp/wiki/Windows-XP---No-Longer-Supported `Wiki` page may be useful and can be edited by anyone with a `GitHub` account, so feel free to contribute any information you think may prove useful.
+Please don't create issues related to `Windows XP`. The following https://github.com/cefsharp/CefSharp/wiki/Windows-XP---No-Longer-Supported `Wiki` page may be useful and can be edited by anyone with a `GitHub` account, so feel free to contribute any information you think may prove useful.
 
 
 
