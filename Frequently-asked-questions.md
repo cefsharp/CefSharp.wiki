@@ -135,15 +135,9 @@ You *must* select either `x86` or `x64` when using these packages. If you select
 <a name="XPSupport"/>
 #### 9. Windows XP Support
 
-We no longer officially support `Windows XP`. That being said `CefSharp` should work in most cases
-- Please make sure you've got the latest service pack and patches are applied
-- Make sure the correct `Visual C++ Redistributable` version is installed.
-- Disable GPU Acceleration (see https://github.com/cefsharp/CefSharp/issues/627#issuecomment-64232089)
-- Make sure your building in `Release` mode.
-- Look in the `Debug.log` file in your bin directory (increasing logging verbosity maybe required see https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/CefExample.cs#L22)
-- Upgrade to the latest GPU Drivers if you haven't already.
+We no longer officially support `Windows XP`. The official `Nuget` packages are no longer compatible. You may have some luck compiling from source. (Remembering that the `CefSharp.Example.*` projects are compiled using `.Net 4.5`, so you'll have to re-target them and update code accordingly).
 
-Please investigate the issue in it's entirety before posting when related to `Windows XP`. (Search through old issues on GitHub and the Google Group as someone may have already resolved the same issue). 
+Please don't create issues related to`Windows XP`. The following https://github.com/cefsharp/CefSharp/wiki/Windows-XP---No-Longer-Supported `Wiki` page may be useful and can be edited by anyone with a `GitHub` account, so feel free to contribute any information you think may prove useful.
 
 
 
