@@ -12,7 +12,7 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 * <a href="#Including_vcredist">6. How do I include the Visual Studio C++ 2012 redistributables on the target app?</a>
 * <a href="#Override_dialogs">7. How do I override Javascript `window.alert` actions and similar?</a>
 * <a href="#CefSharp_binaries">8. Where are the CefSharp3 binaries?</a>
-* <a href="#XPSupport">9. Windows XP Support?</a>
+* <a href="#XPSupport">9. Windows XP/2003 Support?</a>
 
 <a name="CallJS"/>
 #### 1. How do you call a Javascript methods from .NET?
@@ -133,7 +133,7 @@ _**Please Note:** Platform Target<br>
 You *must* select either `x86` or `x64` when using these packages. If you select `AnyCPU` the NuGet magic won't work currently._ See [steps to configure your solution here](https://github.com/cefsharp/CefSharp/issues/576#issuecomment-61926661).
 
 <a name="XPSupport"/>
-#### 9. Windows XP Support
+#### 9. Windows XP/2003 Support
 
 We no longer support `Windows XP/2003`. The official `Nuget` packages are no longer compatible. You may have some luck compiling from source. (Remembering that the `CefSharp.Example.*` projects are compiled using `.Net 4.5`, so you'll have to re-target them and update code accordingly should you wish to use the provided examples).
 
