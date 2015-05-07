@@ -8,3 +8,6 @@
 - Upgrade to the latest GPU Drivers if you haven't already.
 
 Search through old issues on GitHub and the Google Group as someone may have already resolved the same issue.
+
+Useful Links
+- https://groups.google.com/forum/#!searchin/cefsharp/xp/cefsharp/J5gX7OKf7Rc/EoB3h0UmfYYJ
