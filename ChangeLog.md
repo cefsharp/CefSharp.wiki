@@ -7,6 +7,7 @@ WIP on `master` not yet released
 - #1003: WPF - Handle case where Bitmap in InteropBitmapInfo is null [@jamespearce2006]
 - #1018: Update DependencyChecker IsWindowsXp Flag to evaluate Environment [@hvdijk]
 - #1019: Allow app to disable transparent background in windowless mode [@jamespearce2006]
+- #1033: Auto-close blank popups when download is complete [@jamespearce2006]
 
 --
 ###### 39.0.1
