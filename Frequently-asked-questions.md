@@ -80,6 +80,8 @@ bound.myMethod(); // use this to call the method.
 
 _**Please note:** that the methods and properties are changed into Javascript-casing_, i.e. the first letter is downcased, to make its usage be more smooth together with the rest of your Javascript code.
 
+_**Please note:** RegisterJsObject should be called exactly after ChromiumWebBrowser has been created. All object passed to RegisterJsObject further will not be available from JavaScript.
+
 _**JS Binding differences between CefSharp 1 and 3:**_
 - Global `Cef.RegisterJsObject` has been removed, for now you have to bind using the method directly on `ChromiumWebBrowser`.
 - Need to Register objects directly after Browser is created as there's no on the fly binding as yet
