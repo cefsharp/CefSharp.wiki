@@ -78,15 +78,12 @@ bound.myProperty; // use this syntax to access the property (only reading it wor
 bound.myMethod(); // use this to call the method.
 ```
 
-_**Please note:** that the methods and properties are changed into Javascript-casing_, i.e. the first letter is downcased, to make its usage be more smooth together with the rest of your Javascript code.
-
-_**Please note:**_ RegisterJsObject should be called exactly after ChromiumWebBrowser has been created. All object passed to RegisterJsObject further will not be available from JavaScript.
-
-_**JS Binding differences between CefSharp 1 and 3:**_
-- Global `Cef.RegisterJsObject` has been removed, for now you have to bind using the method directly on `ChromiumWebBrowser`.
-- Need to Register objects directly after Browser is created as there's no on the fly binding as yet
+_**Please note:**_
+- By default methods and properties are changed into _CamelCase_, i.e. the first letter is lower-cased, to make its usage be more smooth together with the rest of your Javascript code. For `39.0.1` and greater this is optional and this behavior can be specified using the `camelCaseJavascriptNames` boolean param
+- `RegisterJsObject` should be called directly after you create an instance of `ChromiumWebBrowser`. After the internal `CEF` browser instance has been created subsequent calls to `RegisterJsObject` will be ignored (there's no on the fly binding as yet `RegisterJsObject` see #602)
 - Complex objects are supported for properties so you can now do `bound.subObject.myFunction()` and `bound.subObject.myProperty = 1`.
 - Complex object support for functions is limited to trivial values (like int, bool, string etc)
+- For those upgrading from `CefSharp` the global `CEF.RegisterJsObject` has been removed, for now you have to bind using the method directly on `ChromiumWebBrowser`.
 
 <a name="Runtime_dependencies"/>
 #### 4. Why do I get an error about "Could not load file or assembly 'CefSharp.Core.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run.
