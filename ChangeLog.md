@@ -1,7 +1,11 @@
 #### CEF3-based versions
 
-###### 39.0.2
+###### 39.0.3
 WIP on `master` not yet released 
+
+--
+###### 39.0.2
+May 25, 2015, Chromium 39.0 / CEF 3.2171.2069
 
 - #993: NullReferenceException in ChromiumWebBrowser if not yet in VisualTree [@jamespearce2006]
 - #1003: WPF - Handle case where Bitmap in InteropBitmapInfo is null [@jamespearce2006]
