@@ -13,6 +13,7 @@ May 25, 2015, Chromium 39.0 / CEF 3.2171.2069
 - #1019: Allow app to disable transparent background in windowless mode [@jamespearce2006]
 - #1033: Auto-close blank popups when download is complete [@jamespearce2006]
 - #1044: SetCursor CefCursorType parameter [@cuddlyogre]
+- #1049: Make SourceHook virtual for Wpf ChromiumWebBrowser [@Antonyo]
 
 --
 ###### 39.0.1
