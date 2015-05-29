@@ -116,7 +116,7 @@ b) The developer tools.  Add a button to your form and make a call to "_browser.
 
 #### Blurry text
 
-Try enabling ClearType in WPF (source: #1045):
+Try enabling ClearType in WPF (source: [#1045](https://github.com/cefsharp/CefSharp/issues/1045)):
 
 ```
 browser.BrowserSettings = new BrowserSettings()
