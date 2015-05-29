@@ -114,7 +114,16 @@ b) The developer tools.  Add a button to your form and make a call to "_browser.
 
 ### Troubleshooting WPF installations
 
-Coming soon.
+#### Blurry text
+
+Try enabling ClearType in WPF (source: #1045):
+
+```
+browser.BrowserSettings = new BrowserSettings()
+{
+    OffScreenTransparentBackground = false
+};
+```
 
 ### Troubleshooting Graphics, Video or Performance Problems
 
