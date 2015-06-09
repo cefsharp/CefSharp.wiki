@@ -8,6 +8,10 @@ WIP on `master` not yet released
 June 9, 2015, Chromium 41.0 / CEF 3.2272.32
 - #1063: CefSharp 41.0.0-pre01 Release Notification [@amaitland]
 
+**Breaking Changes**
+- `IDialogHandler.OnFileDialog` API updated to reflect `new CEF API`
+- `IRequestHandler.OnBeforeResourceLoad` changed return type to `CefReturnValue`
+
 --
 ###### 39.0.2
 May 25, 2015, Chromium 39.0 / CEF 3.2171.2069
