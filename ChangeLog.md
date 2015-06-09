@@ -1,7 +1,12 @@
 #### CEF3-based versions
 
-###### 39.0.3
+###### 41.0.0
 WIP on `master` not yet released 
+
+--
+###### 41.0.0-pre01
+June 9, 2015, Chromium 41.0 / CEF 3.2272.32
+- #1063: CefSharp 41.0.0-pre01 Release Notification [@amaitland]
 
 --
 ###### 39.0.2
