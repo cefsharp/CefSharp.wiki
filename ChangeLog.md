@@ -6,7 +6,7 @@ WIP on `master` not yet released:
 - #1067, #1068: Working example of `IKeyboardHandler.OnPreKeyEvent` that invokes WinForms keyboard based accelerators added to `CefSharp.WinForms.Example`.  [@rassilon]
 
 **Breaking Changes**
-- `IKeyboardHandler` made isKeyboardShortcut a ref paramenter as initially intended.
+- `IKeyboardHandler` made isKeyboardShortcut a ref parameter as initially intended.
 
 --
 ###### 41.0.0-pre01
