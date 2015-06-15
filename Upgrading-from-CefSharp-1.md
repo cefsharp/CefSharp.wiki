@@ -1,6 +1,6 @@
 Things to note when Upgrading from CefSharp 1
 
-Switch CefSharp Version [on VS2013 it works. couldn't made it work on VS2012]
+Switch CefSharp Version
 - Remove CefSharp1 References (CefSharp, CefSharp.WinForms)
 - Delete all libs / locales of CefSharp1
 - Close Visual Studio completely and then reopen
