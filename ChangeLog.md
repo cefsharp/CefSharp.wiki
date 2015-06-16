@@ -1,12 +1,13 @@
 #### CEF3-based versions
 
 ###### 41.0.0
-WIP on `master` not yet released:
+WIP on `cefsharp/41` not yet released:
 
 - #1067, #1068: Working example of `IKeyboardHandler.OnPreKeyEvent` that invokes WinForms keyboard based accelerators added to `CefSharp.WinForms.Example`.  [@rassilon]
 
 **Breaking Changes**
 - `IKeyboardHandler` made isKeyboardShortcut a ref parameter as initially intended.
+- Removed `IsLoadingChanged` (Was marked as obsolete, use `NavStateChanged` instead)
 
 --
 ###### 41.0.0-pre01
