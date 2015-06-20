@@ -7,7 +7,7 @@ Please read over https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.m
 - Fork CefSharp (view the https://github.com/cefsharp/CefSharp repository on GitHub, there is a button top right "Fork")
 - Clone a local copy of your fork using a Git client (URL will look something like https://github.com/username/CefSharp.git) or if you have GitHub Windows client, then just click the "Clone in Desktop" button on your CefSharp fork
 - Commit changes to your local copy
-- When your happy, push your local changes to your fork
+- When you're happy, push your local changes to your fork
 - Visit your GitHub webpage (https://github.com/username/CefSharp), it will prompt you to create a pull request containing the changes you just made.
 - Review the PR before submitting, make sure the code looks consistent and no unnecessary changes were added.
 
