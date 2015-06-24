@@ -1,7 +1,11 @@
 #### CEF3-based versions
 
+###### 43.0.0
+WIP on `master` not yet released:
+
+--
 ###### 41.0.0
-WIP on `cefsharp/41` not yet released:
+June 24, 2015, Chromium 41.0 / CEF 3.2272.32
 
 - #1067, #1068: Working example of `IKeyboardHandler.OnPreKeyEvent` that invokes WinForms keyboard based accelerators added to `CefSharp.WinForms.Example`.  [@rassilon]
 
