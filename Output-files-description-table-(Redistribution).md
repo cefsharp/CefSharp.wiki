@@ -1,4 +1,4 @@
-These are the files that are included when you have compiled the project:
+These are the files that are included when you have compiled a project using CefSharp:
 
 Filename | Always required | Description
 -------------|-------------|-----------------
