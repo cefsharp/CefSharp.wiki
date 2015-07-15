@@ -7,6 +7,7 @@ CefSharp.BrowserSubprocess.Core.dll|**Yes**|Browser subprocess stuff
 CefSharp.Core.dll|**Yes**|Core library for CefSharp
 CefSharp.dll|**Yes**|Core library for CefSharp
 CefSharp.Wpf.dll|No|WPF controls for CefSharp
+CefSharp.WinForms.dll|No|WinForms controls for CefSharp
 d3dcompiler_43.dll|**Yes, XP**|cef library
 d3dcompiler_47.dll|**Yes, Vista+**|cef library
 ffmpegsumo.dll|No|HTML5 audio and video support
