@@ -1,0 +1,26 @@
+These are the files that are included when you have compiled the project:
+
+Filename | Always required | Description
+-------------|-------------|-----------------
+CefSharp.BrowserSubprocess.exe|**Yes**|Browser subprocess executable
+CefSharp.BrowserSubprocess.Core.dll|**Yes**|Browser subprocess stuff
+CefSharp.Core.dll|**Yes**|Core library for CefSharp
+CefSharp.dll|**Yes**|Core library for CefSharp
+CefSharp.Wpf.dll|No|WPF controls for CefSharp
+d3dcompiler_43.dll|**Yes, XP**|cef library
+d3dcompiler_47.dll|**Yes, Vista+**|cef library
+ffmpegsumo.dll|No|HTML5 audio and video support
+libcef.dll|**Yes**|Core cef library
+libEGL.dll|No|HTML5 accelerated content support
+libGLESv2.dll|No|HTML5 accelerated content support
+pdf.dll|No|PDF and printing support
+icudtl.dll|**Yes**|Unicode support
+cef.pak|No|WebKit image and inspector resources
+cef_100_percent.pak|No|WebKit image and inspector resources
+cef_200_percent.pak|No|WebKit image and inspector resources
+devtools_resources.pak|No|WebKit image and inspector resources
+locales\\*.pak|No|Localized strings for WebKit UI controls
+
+This list might be out of date or incomplete, for further reference see:
+- [cef redistribution readme](https://bitbucket.org/chromiumembedded/cef/src/aefb5ccce879f308f0bcc3ac719c86defe2f9715/tools/distrib/win/README.redistrib.txt?at=master)
+- [CefSharp DependencyChecker source](https://github.com/cefsharp/CefSharp/blob/master/CefSharp/DependencyChecker.cs)
