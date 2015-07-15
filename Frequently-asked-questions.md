@@ -13,6 +13,7 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 * <a href="#Override_dialogs">7. How do I override Javascript `window.alert` actions and similar?</a>
 * <a href="#CefSharp_binaries">8. Where are the CefSharp3 binaries?</a>
 * <a href="#XPSupport">9. Windows XP/2003 Support?</a>
+* <a href="#Files_required">10. What files do I need to include when I redistribute an application that uses CefSharp?</a>
 
 <a name="CallJS"/>
 #### 1. How do you call a Javascript methods from .NET?
@@ -90,15 +91,9 @@ _**Please note:**_
 
 This is a common error which is caused by not all files being present in the output directory (bin\Debug or bin\Release, depending on which configuration you are running in Visual Studio). CefSharp.Core.dll is a .NET-based DLL which is dependent on other .dll files, which in turn depends further on other .dll and other files...
 
-Here is a *possibly incomplete* listing of required files, explaining what they do:
-- *libcef.dll* (The core Chromium DLL, which basically contains the web browser + the CEF embeddability interface which we depend on)
-- *icudt.dll* (Unicode DLL for Chromium, must also be present)
-- *CefSharp.BrowserSubprocess.exe* and *CefSharp.BrowserSubprocess.Core.dll* (managed .NET assemblies which contains the standalone CefSharp processes)
-- *CefSharp.Core.dll* and *CefSharp.dll* (managed .NET assemblies which contains common CefSharp functionality)
-- *CefSharp.WinForms.dll* OR *CefSharp.Wpf.dll* (depending on your project type)
-- *VC2012 Redistributable Package* See FAQ #6 below (for running CefSharp on non developer machines)
+A list of required files can be found here: [Output files description (Redistribution)](https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution))
 
-**Note**: For CEF3 - the full list of optional dependencies can be obtained from [full CEF3 list here](https://github.com/cefsharp/cef-binary/blob/master/README.txt#L88) in the *cef-binary* repo
+In addition to those files *VC2012 Redistributable Package* is required in order to run CefSharp on non developer machines. See FAQ #6 below.
 
 <a name="Wpf_designer"/>
 #### 5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?
@@ -138,6 +133,9 @@ We no longer support `Windows XP/2003`. The official `Nuget` packages are no lon
 
 Please don't create issues related to `Windows XP`. The following https://github.com/cefsharp/CefSharp/wiki/Windows-XP--No-Longer-Supported `Wiki` page may be useful and can be edited by anyone with a `GitHub` account, so feel free to contribute any information you think may prove useful.
 
+<a name="Files_required"/>
+#### 10. What files do I need to include when I redistribute an application that uses CefSharp?
 
+See: [Output files description (Redistribution)](https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution))
 
 
