@@ -17,7 +17,7 @@ libGLESv2.dll|No|HTML5 accelerated content support
 pdf.dll|No|PDF and printing support
 icudtl.dll|**Yes**|Unicode support
 cef.pak|No|WebKit image and inspector resources
-cef_100_percent.pak|No|WebKit image and inspector resources
+cef_100_percent.pak|No*|WebKit image and inspector resources
 cef_200_percent.pak|No|WebKit image and inspector resources
 devtools_resources.pak|No|WebKit image and inspector resources
 locales\\*.pak|No|Localized strings for WebKit UI controls
@@ -25,3 +25,5 @@ locales\\*.pak|No|Localized strings for WebKit UI controls
 This list might be out of date or incomplete, for further reference see:
 - [cef redistribution readme](https://bitbucket.org/chromiumembedded/cef/src/aefb5ccce879f308f0bcc3ac719c86defe2f9715/tools/distrib/win/README.redistrib.txt?at=master)
 - [CefSharp DependencyChecker source](https://github.com/cefsharp/CefSharp/blob/master/CefSharp/DependencyChecker.cs)
+
+*Scroll bars will be red without this file
