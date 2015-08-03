@@ -4,6 +4,14 @@
 WIP on `master` not yet released:
 
 --
+###### 41.0.1
+August 04, 2015, Chromium 41.0 / CEF 3.2272.32
+
+- #1107 : Sign the OffScreen project (using existing snk file)  [@mkosieradzki]
+- #1132 : Fixed NullReferenceException on ControlExtensions.IsActiveControl call [@RomanDidenko]
+- #1167 : VS2015 BrowserSettings options not available in 41? [@amaitland]
+
+--
 ###### 41.0.0
 June 24, 2015, Chromium 41.0 / CEF 3.2272.32
 
