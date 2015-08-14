@@ -15,7 +15,7 @@ libcef.dll|**Yes**|Core cef library
 libEGL.dll|No|HTML5 accelerated content support
 libGLESv2.dll|No|HTML5 accelerated content support
 pdf.dll|No|PDF and printing support
-icudtl.dll|**Yes**|Unicode support
+icudtl.dat|**Yes**|Unicode support
 cef.pak|No|WebKit image and inspector resources
 cef_100_percent.pak|No*|WebKit image and inspector resources
 cef_200_percent.pak|No|WebKit image and inspector resources
