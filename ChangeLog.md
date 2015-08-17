@@ -3,7 +3,7 @@
 ###### 43.0.0
 WIP on `master` not yet released:
 
-- CEF version based on the `2357` branch: https://bitbucket.org/chromiumembedded/cef/branch/2357
+- CEF version based on the `2357` branch (Chromium `43`): https://bitbucket.org/chromiumembedded/cef/branch/2357
 
 **Breaking Changes**
 
