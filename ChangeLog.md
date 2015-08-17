@@ -5,16 +5,18 @@ WIP on `master` not yet released:
 
 **Breaking Changes**
 
-*** `ISchemeHandlerFactory` ***
-- `ISchemeHandler Create()` -> `ISchemeHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)`
-- **Upgrade notes:** update parameters.  Code logic does not need to change.
+*** ISchemeHandlerFactory ***
+**Old:** `ISchemeHandler Create()`
+**New:** `ISchemeHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)`
+**Upgrade notes:** update parameters.  Code logic does not need to change.
 
 *** `ISchemeHandler` ***
-- `ProcessRequestAsync` turns into 2 methods: `ProcessRequestAsync` and `GetResponse`:
- - `bool ProcessRequestAsync(IRequest request, ISchemeHandlerResponse response, OnRequestCompletedHandler requestCompletedCallback)`
- - -> `bool ProcessRequestAsync(IRequest request, ICallback callback)`
- - -> `Stream GetResponse(IResponse response, out long responseLength, out string redirectUrl)`
-- **Upgrade notes:** Need to store response stream in class, then call `callback.Continue()` instead of the old `requestCompletedCallback`.  See here for example of new usage: https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/CefSharpSchemeHandler.cs
+`ProcessRequestAsync` turns into 2 methods: `ProcessRequestAsync` and `GetResponse`.
+
+**Old:** `bool ProcessRequestAsync(IRequest request, ISchemeHandlerResponse response, OnRequestCompletedHandler requestCompletedCallback)`
+**New:** `bool ProcessRequestAsync(IRequest request, ICallback callback)`
+**New:** `Stream GetResponse(IResponse response, out long responseLength, out string redirectUrl)`
+**Upgrade notes:** Need to store response stream in class, then call `callback.Continue()` instead of the old `requestCompletedCallback`.  See here for example of new usage: https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/CefSharpSchemeHandler.cs
 
 --
 ###### 41.0.1
