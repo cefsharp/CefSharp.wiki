@@ -8,7 +8,7 @@ WIP on `master` not yet released:
 **Breaking Changes**
 
 **CEF**
-- Built-in PDF viewer removed.  See #1144 for workaround.
+- Built-in PDF viewer removed.  See [#1144](https://github.com/cefsharp/CefSharp/issues/1144) for workaround.
 
 **Deployment**
 - New CEF binary files need to be included with `libcef.dll`, etc.:
