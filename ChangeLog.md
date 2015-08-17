@@ -3,7 +3,17 @@
 ###### 43.0.0
 WIP on `master` not yet released:
 
+- CEF version based on the `2357` branch: https://bitbucket.org/chromiumembedded/cef/branch/2357
+
 **Breaking Changes**
+
+**CEF**
+- Built-in PDF viewer removed.  See #1144 for workaround.
+
+**Deployment**
+- New CEF binary files need to be included with `libcef.dll`, etc.:
+ - `natives_blob.bin`
+ - `snapshot_blob.bin`
 
 **ISchemeHandlerFactory**
 
