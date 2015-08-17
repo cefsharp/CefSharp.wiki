@@ -4,6 +4,7 @@
 WIP on `master` not yet released:
 
 **Breaking Changes**
+
 *** `ISchemeHandlerFactory` ***
 - `ISchemeHandler Create()` -> `ISchemeHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)`
 - **Upgrade notes:** update parameters.  Code logic does not need to change.
