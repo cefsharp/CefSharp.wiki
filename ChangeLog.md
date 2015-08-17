@@ -21,7 +21,7 @@ Old: `ISchemeHandler Create()`
 
 New: `ISchemeHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)`
 
-To upgrade: paste new parameters.  Code logic does not need to change.
+To upgrade: add new parameters.  Code logic does not need to change.
 
 **ISchemeHandler**
 
