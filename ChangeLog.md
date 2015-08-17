@@ -25,6 +25,14 @@ New: `Stream GetResponse(IResponse response, out long responseLength, out string
 
 To upgrade: store the response stream in a class field, then call `callback.Continue()` instead of the old `requestCompletedCallback`.  See here for example of new usage: https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/CefSharpSchemeHandler.cs
 
+**IKeyboardHandler**
+
+Old: `public bool OnKeyEvent(IWebBrowser browserControl, KeyType type, int windowsKeyCode, CefEventFlags modifiers, bool isSystemKey)`
+
+New: `bool OnPreKeyEvent(IWebBrowser browserControl, IBrowser browser, KeyType type, int windowsKeyCode, int nativeKeyCode, CefEventFlags modifiers, bool isSystemKey, ref bool isKeyboardShortcut);`
+
+To upgrade: add new parameters `IBrowser browser` and `int nativeKeyCode`.  Code logic does not need to change.
+
 --
 ###### 41.0.1
 August 04, 2015, Chromium 41.0 / CEF 3.2272.32
