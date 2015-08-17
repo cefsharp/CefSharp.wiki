@@ -41,7 +41,7 @@ Old: `public bool OnKeyEvent(IWebBrowser browserControl, KeyType type, int windo
 
 New: `bool OnPreKeyEvent(IWebBrowser browserControl, IBrowser browser, KeyType type, int windowsKeyCode, int nativeKeyCode, CefEventFlags modifiers, bool isSystemKey, ref bool isKeyboardShortcut);`
 
-To upgrade: add new parameters `IBrowser browser` and `int nativeKeyCode`.  Code logic does not need to change.
+To upgrade: add new parameters `IBrowser browser`, `int nativeKeyCode` and `ref bool isKeyboardShortcut`.  Code logic does not need to change.
 
 --
 ###### 41.0.1
