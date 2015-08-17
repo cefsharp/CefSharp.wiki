@@ -4,6 +4,7 @@
 WIP on `master` not yet released:
 
 - CEF version based on the `2357` branch (Chromium `43`): https://bitbucket.org/chromiumembedded/cef/branch/2357
+- WCF can now be disabled via `CefSharpSettings.WcfEnabled = false;`.  Disables JavaScript object binding.  Native Chrome `IPC` used instead for all `IPC`, `ExecuteScriptAsync` and `EvaluateScriptAsync`.
 
 **Breaking Changes**
 
