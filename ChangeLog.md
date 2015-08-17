@@ -11,7 +11,7 @@ Old: `ISchemeHandler Create()`
 
 New: `ISchemeHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)`
 
-Upgrade notes: update parameters.  Code logic does not need to change.
+To upgrade: paste new parameters.  Code logic does not need to change.
 
 **ISchemeHandler**
 
@@ -23,7 +23,7 @@ New: `bool ProcessRequestAsync(IRequest request, ICallback callback)`
 
 New: `Stream GetResponse(IResponse response, out long responseLength, out string redirectUrl)`
 
-Upgrade notes: Need to store response stream in class, then call `callback.Continue()` instead of the old `requestCompletedCallback`.  See here for example of new usage: https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/CefSharpSchemeHandler.cs
+To upgrade: store the response stream in a class field, then call `callback.Continue()` instead of the old `requestCompletedCallback`.  See here for example of new usage: https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/CefSharpSchemeHandler.cs
 
 --
 ###### 41.0.1
