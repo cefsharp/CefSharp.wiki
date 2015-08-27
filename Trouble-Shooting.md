@@ -134,5 +134,24 @@ GPU acceleration is on by default.  This creates a dependency on graphics cards 
 * Confirm the command line args have filtered through by starting your app and navigating to this URL: ```chrome://version```
 * Try your app on a different machine, preferably with a different video card.
 
+### Application freezing on shutdown
+
+No-nos:
+
+* Do not create `COM` objects on CEF callback threads.  This will cause shutdown to freeze.
+* If you call `Cef.Shutdown()` explicitly, do not do so on a background thread - this may cause a freeze.  It must be called on the main thread.
+* Calling `Application.Exit()` and then `Environment.Exit()` will cause a hang - just wait for `Application.Exit()` to finish.
+
+Things to try:
+
+* Call `Cef.Initialize()` very early in your application, rather than letting it be called by the first browser control you create.
+* Use WinDbg to diagnose what is causing the hang: https://github.com/cefsharp/CefSharp/issues/872#issuecomment-82978118
+
+Related issues:
+
+* https://github.com/cefsharp/CefSharp/issues/820
+* https://github.com/cefsharp/CefSharp/issues/872
+* https://github.com/cefsharp/CefSharp/issues/990
+
 ### Still having problems?
 [Create an issue using this template](https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.md#what-should-i-include-when-creating-an-issue)
