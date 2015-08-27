@@ -112,6 +112,10 @@ a) In your application output folder be that `Debug` or `Release`, you'll find a
 
 b) The developer tools.  Add a button to your form and make a call to "_browser.ShowDevTools()_".  If you can see a document has loaded and you have a DOM in there, then your problem is a display output one and your most likely problem is one of not setting 'Dock' correctly, or some other setting is causing the browser to render offscreen/headless.  If you get a blank tool window, or no tool window at all, then `CefSharp` has failed to initialize correctly, so you have a set-up issue to troubleshoot.
 
+#### Tooltips don't appear
+
+You need to modify your `app.manifest` to include a dependency on `Microsoft.Windows.Common-Controls` like in the `WinForms` example app: https://github.com/cefsharp/CefSharp/blob/master/CefSharp.WinForms.Example/app.manifest#L15
+
 ### Troubleshooting WPF installations
 
 #### Blurry text
