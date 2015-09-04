@@ -140,4 +140,5 @@ See: [Output files description (Redistribution)](https://github.com/cefsharp/Cef
 
 #### 11. Build process can't copy CEF files
 
-Sometimes build process can't copy CEF files and retrying many times and finally fail. This happens when CefSharp.BrowserSubprocess.exe is still running even though the application was closed. Solution is to manually kill the CefSharp.BrowserSubprocess.exe using i.e. Task Manager.
+Sometimes build process can't copy CEF files and retrying many times and finally fail. This happens when CefSharp.BrowserSubprocess.exe is still running even though the application was closed.  
+Solution is to manually kill the CefSharp.BrowserSubprocess.exe using i.e. Task Manager.
