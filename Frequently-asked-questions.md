@@ -14,7 +14,7 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 * <a href="#CefSharp_binaries">8. Where are the CefSharp3 binaries?</a>
 * <a href="#XPSupport">9. Windows XP/2003 Support?</a>
 * <a href="#Files_required">10. What files do I need to include when I redistribute an application that uses CefSharp?</a>
-* < hreaf="#BuildCantCopyCef">11. Build process can't copy CEF files</a>
+* <a href="#BuildCantCopyCef">11. Build process can't copy CEF files</a>
 
 <a name="CallJS"/>
 #### 1. How do you call a Javascript methods from .NET?
