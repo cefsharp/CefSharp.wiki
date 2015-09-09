@@ -28,4 +28,4 @@ This list might be out of date or incomplete, for further reference see:
 
 *Scrollbars will be red without this file
 
-[Visual C++ Redistributable Packages for Visual Studio 2013](http://www.microsoft.com/en-us/download/details.aspx?id=40784) are also needed. They should match target platfrom (i.e. when targeting x86, x86 redistributable packages are needed).
+[Visual C++ Redistributable Packages for Visual Studio 2013](http://www.microsoft.com/en-us/download/details.aspx?id=40784) are also needed and possibly [Visual C++ Redistributable for Visual Studio 2012 Update 4](http://www.microsoft.com/en-us/download/details.aspx?id=30679). They should match target platfrom (i.e. when targeting x86, x86 redistributable packages are needed).
