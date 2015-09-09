@@ -27,3 +27,5 @@ This list might be out of date or incomplete, for further reference see:
 - [CefSharp DependencyChecker source](https://github.com/cefsharp/CefSharp/blob/master/CefSharp/DependencyChecker.cs)
 
 *Scrollbars will be red without this file
+
+[Visual C++ Redistributable Packages for Visual Studio 2013](http://www.microsoft.com/en-us/download/details.aspx?id=40784) are also needed. They should match target platfrom (i.e. when targeting x86, x86 redistributable packages are needed).
