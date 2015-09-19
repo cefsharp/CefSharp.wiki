@@ -10,45 +10,12 @@ WIP on `master` not yet released:
 WIP on `cefsharp/43` not yet released:
 
 - CEF version based on the `2357` branch (Chromium `43`): https://bitbucket.org/chromiumembedded/cef/branch/2357
-- WCF can now be disabled via `CefSharpSettings.WcfEnabled = false;`.  Disables JavaScript object binding.  Native Chrome `IPC` used instead for all `IPC`, `ExecuteScriptAsync` and `EvaluateScriptAsync`.
-
-**Breaking Changes**
-
-**CEF**
+- Major rewrite of public facing `API`
 - Built-in PDF viewer removed.  See [#1144](https://github.com/cefsharp/CefSharp/issues/1144) for workaround.
-
-**Deployment**
 - New CEF binary files need to be included with `libcef.dll`, etc.:
  - `natives_blob.bin`
  - `snapshot_blob.bin`
-
-**ISchemeHandlerFactory**
-
-Old: `ISchemeHandler Create()`
-
-New: `ISchemeHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)`
-
-To upgrade: add new parameters.  Code logic does not need to change.
-
-**ISchemeHandler**
-
-`ProcessRequestAsync` turns into 2 methods: `ProcessRequestAsync` and `GetResponse`.
-
-Old: `bool ProcessRequestAsync(IRequest request, ISchemeHandlerResponse response, OnRequestCompletedHandler requestCompletedCallback)`
-
-New: `bool ProcessRequestAsync(IRequest request, ICallback callback)`
-
-New: `Stream GetResponse(IResponse response, out long responseLength, out string redirectUrl)`
-
-To upgrade: store the response stream in a class field, then call `callback.Continue()` instead of the old `requestCompletedCallback`.  See here for example of new usage: https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/CefSharpSchemeHandler.cs
-
-**IKeyboardHandler**
-
-Old: `public bool OnKeyEvent(IWebBrowser browserControl, KeyType type, int windowsKeyCode, CefEventFlags modifiers, bool isSystemKey)`
-
-New: `bool OnPreKeyEvent(IWebBrowser browserControl, IBrowser browser, KeyType type, int windowsKeyCode, int nativeKeyCode, CefEventFlags modifiers, bool isSystemKey, ref bool isKeyboardShortcut);`
-
-To upgrade: add new parameters `IBrowser browser`, `int nativeKeyCode` and `ref bool isKeyboardShortcut`.  Code logic does not need to change.
+- There are `> 700` commits included in this release, the changes are too numerious to mention in this changelog alone, see the `CefSharp 43` release specific wiki page at https://github.com/cefsharp/CefSharp/wiki/CefSharp-43
 
 --
 ###### 41.0.1
