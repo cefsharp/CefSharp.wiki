@@ -5,6 +5,17 @@ WIP on `master` not yet released:
 
 - CEF version based on the `2454` branch (Chromium `45`): https://bitbucket.org/chromiumembedded/cef/branch/2454
 - Upgrade to **VC++ 2013**
+- Add support for `VS2015`
+- Internal `PDF Viewer` works again
+- Add `Cef.EnableHighDPISupport()'
+- Support for Widevine CDM added
+- #720  : Video Fullscreen does not work [@amaitland]
+- #1255 : Feature default exception strings browser subprocess [@illfang]
+- #1272 : Only Enable WCF when JSB is active [@amaitland]
+- #1275 : Feature Request - Print to PDF [@arsher]
+
+**Breaking Changes**
+- Rename IComplectionHandler to ICompletionCallback
 
 --
 ###### 43.0.0
