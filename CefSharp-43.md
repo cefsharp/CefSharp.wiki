@@ -42,7 +42,7 @@ public SchemeHandlerFactory: ISchemeHandlerFactory
 }
 ```
 
-**ISchemeHandler **
+**ISchemeHandler**
 ```c#
 //NOTE: ISchemeHandler renamed to IResourceHandler (shares code with ResourceHandler implementation)
 public class CefSharpSchemeHandler : IResourceHandler
@@ -92,11 +92,65 @@ public class CefSharpSchemeHandler : IResourceHandler
 }
 ```
 
-**IKeyboardHandler**
+**Handler Interfaces**
+Most handler interfaces, IKeyboardHandler, IRequestHandler, etc no provide access to the underlying CefBrowser through the IBrowser interface.
+Whilst IBrowser wraps a managed resource, please don't call Dispose(), CefSharp will take care of this.
+Some handlers will also expose IFrame interface which wraps CefFrame, again, don't Dispose(). You will also note the appearance of many callback
+interfaces, for example IRequestCallback. You can now perform tasks in an async operation.
 
-Old: `public bool OnKeyEvent(IWebBrowser browserControl, KeyType type, int windowsKeyCode, CefEventFlags modifiers, bool isSystemKey)`
+Example of the updated IKeyboardHandler interface
+```c#
+public class KeyboardHandler : IKeyboardHandler
+{
+	//Old:
+	public bool OnKeyEvent(IWebBrowser browserControl, KeyType type, int windowsKeyCode, CefEventFlags modifiers, bool isSystemKey)
+	{
+		return false;
+	}
+	
+	//New:
+	public bool OnPreKeyEvent(IWebBrowser browserControl, IBrowser browser, KeyType type, int windowsKeyCode, int nativeKeyCode, CefEventFlags modifiers, bool isSystemKey, ref bool isKeyboardShortcut)
+	{
+		return false;
+	}
+}
+```
 
-New: `bool OnPreKeyEvent(IWebBrowser browserControl, IBrowser browser, KeyType type, int windowsKeyCode, int nativeKeyCode, CefEventFlags modifiers, bool isSystemKey, ref bool isKeyboardShortcut);`
+See https://github.com/cefsharp/CefSharp/blob/cefsharp/43/CefSharp.Example/RequestHandler.cs
 
-To upgrade: add new parameters `IBrowser browser`, `int nativeKeyCode` and `ref bool isKeyboardShortcut`.  Code logic does not need to change.
+```c#
+public class RequestHandler : IRequestHandler
+{
+	//NOTE: In some cases new methods have been added, check the interface documentation for more details.
+	//e.g. https://github.com/cefsharp/CefSharp/blob/cefsharp/43/CefSharp/IRequestHandler.cs#L43
+	bool IRequestHandler.OnOpenUrlFromTab(IWebBrowser browserControl, IBrowser browser, IFrame frame, string targetUrl, WindowOpenDisposition targetDisposition, bool userGesture)
+	{
+		return false;
+	}
+
+	//NOTE: The IWebBrowser control variable is now called browserControl, you now have access to IBrowser, IFrame and in this instance IRequestCallback
+	CefReturnValue IRequestHandler.OnBeforeResourceLoad(IWebBrowser browserControl, IBrowser browser, IFrame frame, IRequest request, IRequestCallback callback)
+	{
+		//NOTE: If you do not wish to implement this method returning false is the default behaviour
+		// We also suggest you explicitly Dispose of the callback as it wraps an unmanaged resource.
+		//callback.Dispose();
+		//return false;
+
+		//NOTE: When executing the callback in an async fashion need to check to see if it's disposed
+		if (!callback.IsDisposed)
+		{
+			using (callback)
+			{
+				//Do some stuff here
+
+				//Callback in async fashion
+				//callback.Continue(true);
+				//return CefReturnValue.ContinueAsync;
+			}
+		}
+
+		return CefReturnValue.Continue;
+	}
+}
+```
 
