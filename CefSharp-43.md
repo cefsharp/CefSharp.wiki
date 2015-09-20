@@ -1,4 +1,4 @@
-CefSharp 43 provides much better access to the underlying `CEF API` and as such there are many changes over version `41`. A number of changes will be required when updating. This document provides some information.
+CefSharp 43 provides much better access to the underlying `CEF API` and as such there are many changes over version `41`. A number of changes will be required when updating. This document provides some information, if you have something to add then please be aware that any registered `GitHub` user an contribute.
 
 - Expose `IFrame` and `IBrowser` interfaces.
 - Access to the underlying popup browser wrappers.
@@ -16,6 +16,7 @@ PR's tagged as `breaking change` can be found at https://github.com/cefsharp/Cef
 - WCF can now be disabled via `CefSharpSettings.WcfEnabled = false;`.  Disables JavaScript object binding.  Native Chrome `IPC` used instead for all `IPC`, `ExecuteScriptAsync` and `EvaluateScriptAsync`.
 
 ### Breaking Changes
+Most of the public facing `API` has breaking changes, the scheme handler implementation was totally rewritten to simplify the underlying code, give you access to underlying `API`. The Handler interfaces have also undergone major changes, the key concepts are outlined below. There are unfortunately too many changes to list them all.
 
 #### ISchemeHandlerFactory
 ```c#
