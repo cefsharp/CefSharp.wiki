@@ -6,8 +6,11 @@ WIP on `master` not yet released:
 - CEF version based on the `2454` branch (Chromium `45`): https://bitbucket.org/chromiumembedded/cef/branch/2454
 - Upgrade to **VC++ 2013**
 
+--
 ###### 43.0.0
-WIP on `cefsharp/43` not yet released:
+September 20, 2015, Chromium 43.0 / CEF 3.2357.1287
+
+[cefsharp/43](https://github.com/cefsharp/CefSharp/tree/cefsharp/43)
 
 - CEF version based on the `2357` branch (Chromium `43`): https://bitbucket.org/chromiumembedded/cef/branch/2357
 - Major rewrite of public facing `API`
