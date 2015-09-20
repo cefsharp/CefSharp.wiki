@@ -17,7 +17,7 @@ PR's tagged as `breaking change` can be found at https://github.com/cefsharp/Cef
 
 ### Breaking Changes
 
-**ISchemeHandlerFactory**
+#### ISchemeHandlerFactory
 ```c#
 //To upgrade: add new parameters.  Code logic does not need to change.
 public SchemeHandlerFactory: ISchemeHandlerFactory
@@ -42,7 +42,7 @@ public SchemeHandlerFactory: ISchemeHandlerFactory
 }
 ```
 
-**ISchemeHandler**
+#### ISchemeHandler
 ```c#
 //NOTE: ISchemeHandler renamed to IResourceHandler (shares code with ResourceHandler implementation)
 public class CefSharpSchemeHandler : IResourceHandler
@@ -92,7 +92,7 @@ public class CefSharpSchemeHandler : IResourceHandler
 }
 ```
 
-**Handler Interfaces**
+#### Handler Interfaces
 Most handler interfaces, IKeyboardHandler, IRequestHandler, etc no provide access to the underlying CefBrowser through the IBrowser interface.
 Whilst IBrowser wraps a managed resource, please don't call Dispose(), CefSharp will take care of this.
 Some handlers will also expose IFrame interface which wraps CefFrame, again, don't Dispose(). You will also note the appearance of many callback
