@@ -15,8 +15,9 @@ PR's tagged as `breaking change` can be found at https://github.com/cefsharp/Cef
 
 - WCF can now be disabled via `CefSharpSettings.WcfEnabled = false;`.  Disables JavaScript object binding.  Native Chrome `IPC` used instead for all `IPC`, `ExecuteScriptAsync` and `EvaluateScriptAsync`.
 
-**Breaking Changes**
+### Breaking Changes
 
+**ISchemeHandlerFactory**
 ```c#
 //To upgrade: add new parameters.  Code logic does not need to change.
 public SchemeHandlerFactory: ISchemeHandlerFactory
@@ -41,17 +42,55 @@ public SchemeHandlerFactory: ISchemeHandlerFactory
 }
 ```
 
-**ISchemeHandler**
+**ISchemeHandler **
+```c#
+//NOTE: ISchemeHandler renamed to IResourceHandler (shares code with ResourceHandler implementation)
+public class CefSharpSchemeHandler : IResourceHandler
+{
+	//Old:
+	public bool ProcessRequestAsync(IRequest request, ISchemeHandlerResponse response, OnRequestCompletedHandler requestCompletedCallback)
+	{
+		//Processing goes here...
+		return true;
+	}
+	
+	//New: 
+	//To upgrade: store the response stream in a class field, then call callback.Continue() instead of the old `requestCompletedCallback`.
+	//See here for example of new usage: https://github.com/cefsharp/CefSharp/blob/cefsharp/43/CefSharp.Example/CefSharpSchemeHandler.cs
+	public bool ProcessRequestAsync(IRequest request, ICallback callback)
+    {
+		Task.Run(() =>
+		{
+			// Base to dispose of callback as it wraps a managed resource
+			using (callback)
+			{ 
+				//Perform processing here
+				
+				// When processing complete call continue
+				callback.Continue();
+			}
+		});
 
-`ProcessRequestAsync` turns into 2 methods: `ProcessRequestAsync` and `GetResponse`.
+		return true;
+	}
 
-Old: `bool ProcessRequestAsync(IRequest request, ISchemeHandlerResponse response, OnRequestCompletedHandler requestCompletedCallback)`
+	public Stream GetResponse(IResponse response, out long responseLength, out string redirectUrl)
+	{
+		//How long is your stream?
+		responseLength = stream.Length;
+		//Set to null if not redirecting to a different url
+		redirectUrl = null;
 
-New: `bool ProcessRequestAsync(IRequest request, ICallback callback)`
-
-New: `Stream GetResponse(IResponse response, out long responseLength, out string redirectUrl)`
-
-To upgrade: store the response stream in a class field, then call `callback.Continue()` instead of the old `requestCompletedCallback`.  See here for example of new usage: https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/CefSharpSchemeHandler.cs
+		//Set response related stuff here
+		response.StatusCode = (int)HttpStatusCode.OK;
+		response.StatusText = "OK";
+		response.MimeType = mimeType;
+		
+		//Return your populated stream
+		return stream;
+	}	
+}
+```
 
 **IKeyboardHandler**
 
