@@ -10,7 +10,7 @@ WIP on `master` not yet released:
 ###### 43.0.0
 September 20, 2015, Chromium 43.0 / CEF 3.2357.1287
 
-[cefsharp/43](https://github.com/cefsharp/CefSharp/tree/cefsharp/43)
+`GitHub` branch [cefsharp/43](https://github.com/cefsharp/CefSharp/tree/cefsharp/43)
 
 - CEF version based on the `2357` branch (Chromium `43`): https://bitbucket.org/chromiumembedded/cef/branch/2357
 - Major rewrite of public facing `API`
