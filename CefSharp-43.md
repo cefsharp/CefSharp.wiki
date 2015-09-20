@@ -14,8 +14,7 @@ CefSharp 43 provides much better access to the underlying `CEF API` and as such 
   - `FrameLoadStartEventArgs.IsMainFrame` use `FrameLoadStartEventArgs.Frame.IsMain` instead
   - `FrameLoadEndEventArgs.IsMainFrame` use `FrameLoadEndEventArgs.Frame.IsMain` instead
 
-PR's tagged as `breaking change` can be found at https://github.com/cefsharp/CefSharp/issues?utf8=%E2%9C%93&q=label%3Abreaking-change+is%3Amerged+milestone%3A43.0.0
-
+- PR's tagged as `breaking change` can be found at https://github.com/cefsharp/CefSharp/issues?utf8=%E2%9C%93&q=label%3Abreaking-change+is%3Amerged+milestone%3A43.0.0
 - WCF can now be disabled via `CefSharpSettings.WcfEnabled = false;`.  Disables JavaScript object binding.  Native Chrome `IPC` used instead for all `IPC`, `ExecuteScriptAsync` and `EvaluateScriptAsync`.
 
 ### Breaking Changes
