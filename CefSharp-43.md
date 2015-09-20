@@ -8,10 +8,13 @@ CefSharp 43 provides much better access to the underlying `CEF API` and as such 
 - Breaking changes for many handlers
 - Built-in PDF viewer removed.  See [#1144](https://github.com/cefsharp/CefSharp/issues/1144) for workaround.
 
-- List methods that will be deprecated
-- Include information on any areas that were rewritten, e.g. resource handling
+- The following are now deprecated:
+  - `IWebBrowser.CanReload`, use `IWebBrowser.IsLoading` instead (will be removed from the three 
+`ChromiumWebBrowser` instances).
+  - `FrameLoadStartEventArgs.IsMainFrame` use `FrameLoadStartEventArgs.Frame.IsMain` instead
+  - `FrameLoadEndEventArgs.IsMainFrame` use `FrameLoadEndEventArgs.Frame.IsMain` instead
 
-PR's tagged as `breaking change` can be found at https://github.com/cefsharp/CefSharp/issues?utf8=%E2%9C%93&q=label%3Abreaking-change+is%3Amerged
+PR's tagged as `breaking change` can be found at https://github.com/cefsharp/CefSharp/issues?utf8=%E2%9C%93&q=label%3Abreaking-change+is%3Amerged+milestone%3A43.0.0
 
 - WCF can now be disabled via `CefSharpSettings.WcfEnabled = false;`.  Disables JavaScript object binding.  Native Chrome `IPC` used instead for all `IPC`, `ExecuteScriptAsync` and `EvaluateScriptAsync`.
 
