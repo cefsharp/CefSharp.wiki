@@ -16,6 +16,7 @@ CefSharp 43 provides much better access to the underlying `CEF API` and as such 
 
 - PR's tagged as `breaking change` can be found at https://github.com/cefsharp/CefSharp/issues?utf8=%E2%9C%93&q=label%3Abreaking-change+is%3Amerged+milestone%3A43.0.0
 - WCF can now be disabled via `CefSharpSettings.WcfEnabled = false;`.  Disables JavaScript object binding.  Native Chrome `IPC` used instead for all `IPC`, `ExecuteScriptAsync` and `EvaluateScriptAsync`.
+- Changed to using `process-per-tab` model (One `Render Process` per `ChromiumWebBrowser` instance). This is to workaround a problem with the native `IPC` and `JavascriptBinding`.
 
 ### Breaking Changes
 Most of the public facing `API` has breaking changes, the scheme handler implementation was totally rewritten to simplify the underlying code, give you access to underlying `API`. The Handler interfaces have also undergone major changes, the key concepts are outlined below. There are unfortunately too many changes to list them all.
