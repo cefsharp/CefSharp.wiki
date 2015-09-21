@@ -9,6 +9,7 @@ WIP on `master` not yet released:
 - Internal `PDF Viewer` works again
 - Add `Cef.EnableHighDPISupport()'
 - Support for Widevine CDM added
+- `NPAPI` support removed from `Chromium`
 - `FFMPEG` now statically compiled (`ffmpegsumo.dll` has been removed as a result)
 - #720  : Video Fullscreen does not work [@amaitland]
 - #1255 : Feature default exception strings browser subprocess [@illfang]
