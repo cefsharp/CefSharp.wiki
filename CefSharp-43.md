@@ -158,3 +158,15 @@ public class RequestHandler : IRequestHandler
 }
 ```
 
+#### BrowserSettings
+The settings have been simplified and now closely mimic the behavior of `CEF`.
+
+```c#
+browserSettings.ImageLoadingDisabled = true;
+
+becomes
+
+browserSettings.ImageLoading = CefState.Disabled;
+(The enum has three states CefState.Default, CefState.Enabled, CefState.Disabled
+```
+
