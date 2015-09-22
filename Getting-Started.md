@@ -44,7 +44,7 @@ Depending on the failure, there is sometimes a **debug.log** file created in the
 The following files, in addition to the usual .NET project files, should be present in the bin directory.  They should live side-by-side in the same directory as the CefSharp.Wpf.Example.exe file, except for en-US.pak which is in a locales subdirectory:
 * cef.pak
 * devtools_resources.pak
-* icudt.dll
+* icudt.dat
 * libcef.dll
 * /locales/en-US.pak
 
