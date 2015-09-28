@@ -15,7 +15,6 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 * <a href="#XPSupport">9. Windows XP/2003 Support?</a>
 * <a href="#Files_required">10. What files do I need to include when I redistribute an application that uses CefSharp?</a>
 * <a href="#BuildCantCopyCef">11. Build process can't copy CEF files</a>
-* <a href="#ChangeHeaderReferer">11. Change header referer with IRequestHandler</a>
 
 <a name="CallJS"/>
 #### 1. How do you call a Javascript methods from .NET?
@@ -145,31 +144,3 @@ See: [Output files description (Redistribution)](https://github.com/cefsharp/Cef
 
 Sometimes build process can't copy CEF files and retrying many times and finally fail. This happens when CefSharp.BrowserSubprocess.exe is still running even though the application was closed.  
 Solution is to manually kill the CefSharp.BrowserSubprocess.exe using i.e. Task Manager.
-
-<a name="ChangeHeaderReferer"/>
-#### 12. Change header referer IRequestHandler 
-
-Using the OnBeforeResourceLoad you can manipulate the browser's header data
-```csharp
-CefReturnValue IRequestHandler.OnBeforeResourceLoad(IWebBrowser browserControl, IBrowser browser, IFrame frame, IRequest request, IRequestCallback callback)
-        {
-            string Referer = "http://google.com";
-            var newHeader = request.Headers;
-            bool contain = false;
-            var keys = request.Headers.Keys.GetEnumerator();
-            while (keys.MoveNext())
-            {
-                if (keys.Current.Equals("Referer"))
-                {
-                    contain = true;
-                }
-            }
-            if (contain)
-                newHeader.Set("Referer", Referer);
-            else
-                newHeader.Add("Referer", Referer);
-            request.Headers = newHeader;
-            return CefReturnValue.Continue;
-        }
-```
-Request Handler : https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/RequestHandler.cs
