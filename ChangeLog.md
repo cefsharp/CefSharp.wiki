@@ -17,7 +17,8 @@ WIP on `master` not yet released:
 - #1275 : Feature Request - Print to PDF [@arsher]
 - #1282 : Add GetGeolocationAsync Implementation [@amaitland]
 - #1283 : Update cef.sdk.profs import to use SolutionDir [@Haraguroicha]
-- #1300 : Add IRequestHandler.OnResourceResponse [@amaitland] 
+- #1284 : Add support for JSB in Popups [@amaitland]
+- #1300 : Add IRequestHandler.OnResourceResponse
 
 **Breaking Changes**
 - Rename IComplectionHandler to ICompletionCallback
