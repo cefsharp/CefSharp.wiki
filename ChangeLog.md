@@ -17,6 +17,7 @@ WIP on `master` not yet released:
 - #1275 : Feature Request - Print to PDF [@arsher]
 - #1282 : Add GetGeolocationAsync Implementation [@amaitland]
 - #1283 : Update cef.sdk.profs import to use SolutionDir [@Haraguroicha]
+- #1300 : Add IRequestHandler.OnResourceResponse [@amaitland] 
 
 **Breaking Changes**
 - Rename IComplectionHandler to ICompletionCallback
