@@ -153,7 +153,7 @@ Using the OnBeforeResourceLoad you can manipulate the browser's header data
 ```csharp
 CefReturnValue IRequestHandler.OnBeforeResourceLoad(IWebBrowser browserControl, IBrowser browser, IFrame frame, IRequest request, IRequestCallback callback)
         {
-            string Referer = "http://googole.com";
+            string Referer = "http://google.com";
             var newHeader = request.Headers;
             bool contain = false;
             var keys = request.Headers.Keys.GetEnumerator();
