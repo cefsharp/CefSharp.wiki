@@ -6,6 +6,7 @@ WIP on `master` not yet released:
 - CEF version based on the `2454` branch (Chromium `45`): https://bitbucket.org/chromiumembedded/cef/branch/2454
 - Upgrade to **VC++ 2013**
 - Add support for `VS2015`
+- Remove support for `VS2012`
 - Internal `PDF Viewer` works again
 - Add `Cef.EnableHighDPISupport()'
 - Support for Widevine CDM added
