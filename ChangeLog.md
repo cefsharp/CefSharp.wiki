@@ -18,10 +18,12 @@ WIP on `master` not yet released:
 - #1282 : Add GetGeolocationAsync Implementation [@amaitland]
 - #1283 : Update cef.sdk.profs import to use SolutionDir [@Haraguroicha]
 - #1284 : Add support for JSB in Popups [@amaitland]
-- #1300 : Add IRequestHandler.OnResourceResponse
+- #1300 : Add IRequestHandler.OnResourceResponse [@amaitland]
+- #1306 : Upgrade to CEF 3.2454.1326  [@amaitland]
 
 **Breaking Changes**
 - Rename IComplectionHandler to ICompletionCallback
+- Removed IRequestHandler.OnBeforePluginLoad (was moved in the `CEF API`)
 
 --
 ###### 43.0.0
