@@ -20,9 +20,10 @@ WIP on `master` not yet released:
 - #1283 : Update cef.sdk.profs import to use SolutionDir [@Haraguroicha]
 - #1284 : Add support for JSB in Popups [@amaitland]
 - #1300 : Add IRequestHandler.OnResourceResponse [@amaitland]
-- #1306 : Upgrade to CEF 3.2454.1326  [@amaitland]
+- #1306 : Upgrade to CEF 3.2454.1326 [@amaitland]
 - #1318 : Feature multi binding test [@illfang]
 - #1320 : Quickfix format test HTML files [@illfang]
+- #1322 : Implement IDragHandler.OnDraggableRegionsChanged [@amaitland]
 
 **Breaking Changes**
 - Rename IComplectionHandler to ICompletionCallback
