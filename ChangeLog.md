@@ -16,6 +16,7 @@ WIP on `master` not yet released:
 - #1255 : Feature default exception strings browser subprocess [@illfang]
 - #1272 : Only Enable WCF when JSB is active [@amaitland]
 - #1275 : Feature Request - Print to PDF [@arsher]
+- #1276 : Make ICookieManager.FlushStore Async [@amaitland]
 - #1282 : Add GetGeolocationAsync Implementation [@amaitland]
 - #1283 : Update cef.sdk.profs import to use SolutionDir [@Haraguroicha]
 - #1284 : Add support for JSB in Popups [@amaitland]
