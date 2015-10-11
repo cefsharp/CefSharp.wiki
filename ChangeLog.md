@@ -24,6 +24,7 @@ WIP on `master` not yet released:
 - #1318 : Feature multi binding test [@illfang]
 - #1320 : Quickfix format test HTML files [@illfang]
 - #1322 : Implement IDragHandler.OnDraggableRegionsChanged [@amaitland]
+- #1323 : Implement IContextMenuHandler.RunContextMenu [@amaitland]
 
 **Breaking Changes**
 - Rename IComplectionHandler to ICompletionCallback
