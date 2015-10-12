@@ -31,6 +31,7 @@ WIP on `master` not yet released:
 **Breaking Changes**
 - Rename IComplectionHandler to ICompletionCallback
 - Removed IRequestHandler.OnBeforePluginLoad (was moved in the `CEF API`)
+- Rename `ICookieManager.FlushStore` to `ICookieManager.FlushStoreAsync` (now uses a Task to execute)
 
 --
 ###### 43.0.0
