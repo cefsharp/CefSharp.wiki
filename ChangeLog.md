@@ -24,8 +24,9 @@ WIP on `master` not yet released:
 - #1306 : Upgrade to CEF 3.2454.1326 [@amaitland]
 - #1318 : Feature multi binding test [@illfang]
 - #1320 : Quickfix format test HTML files [@illfang]
+- #1321 : Add support for JSB with frames [@illfang, @amaitland] 
 - #1322 : Implement IDragHandler.OnDraggableRegionsChanged [@amaitland]
-- #1323 : Implement IContextMenuHandler.RunContextMenu 
+- #1323 : Implement IContextMenuHandler.RunContextMenu  [@amaitland]
 - #1325 : Implement IPluginHandler.OnBeforePluginLoad [@amaitland]
 
 **Breaking Changes**
