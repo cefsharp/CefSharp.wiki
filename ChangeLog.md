@@ -28,6 +28,7 @@ WIP on `master` not yet released:
 - #1322 : Implement IDragHandler.OnDraggableRegionsChanged [@amaitland]
 - #1323 : Implement IContextMenuHandler.RunContextMenu  [@amaitland]
 - #1325 : Implement IPluginHandler.OnBeforePluginLoad [@amaitland]
+- #1335 : Missing callback registry for browsers created without registered js objects [@illfang]
 
 **Breaking Changes**
 - Rename IComplectionHandler to ICompletionCallback
