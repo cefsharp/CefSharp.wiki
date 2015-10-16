@@ -1,6 +1,6 @@
 ### Quick FAQ TOC
 
-This FAQ has < 10 items. It tries to showcase some cool CefSharp features and some of the most common gotcha's. 
+This FAQ has ~ 10 items. It tries to showcase some cool CefSharp features and some of the most common gotcha's. 
 
 For more hints see the growing list of issues labeled as [`faq-able!`](https://github.com/cefsharp/CefSharp/issues?q=label%3Afaq-able!)
 
@@ -15,6 +15,7 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 * <a href="#XPSupport">9. Windows XP/2003 Support?</a>
 * <a href="#Files_required">10. What files do I need to include when I redistribute an application that uses CefSharp?</a>
 * <a href="#BuildCantCopyCef">11. Build process can't copy CEF files</a>
+* <a href="#IndexedDBQuotaError">12. Why does IndexedDB return a QuotaExceededError?</a>
 
 <a name="CallJS"/>
 #### 1. How do you call a Javascript methods from .NET?
@@ -144,3 +145,18 @@ See: [Output files description (Redistribution)](https://github.com/cefsharp/Cef
 
 Sometimes build process can't copy CEF files and retrying many times and finally fail. This happens when CefSharp.BrowserSubprocess.exe is still running even though the application was closed.  
 Solution is to manually kill the CefSharp.BrowserSubprocess.exe using i.e. Task Manager.
+
+<a name="IndexedDBQuotaError"/>
+#### 12. Why does IndexedDB return a QuotaExceededError?
+
+When working with IndexedDB you must set the CefSettings CachePath to a directory where the current user has write access. In most cases you can use code like this to create a cache directory and pass the setting to Cef during Initialize():
+```csharp
+// On Win7 this will create a directory in AppData.
+var cache = System.IO.Path.Combine(Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData), System.IO.Path.Combine("MyApplication","cache"));
+if (!System.IO.Directory.Exists (cache))
+    System.IO.Directory.CreateDirectory (cache);
+
+// Set the CachePath during initialization.
+var settings = new CefSettings(){CachePath = cache};
+Cef.Initialize (settings);
+```
