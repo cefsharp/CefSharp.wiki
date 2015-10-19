@@ -19,21 +19,30 @@ WIP on `master` not yet released:
 - #1276 : Make ICookieManager.FlushStore Async [@amaitland]
 - #1282 : Add GetGeolocationAsync Implementation [@amaitland]
 - #1283 : Update cef.sdk.profs import to use SolutionDir [@Haraguroicha]
-- #1284 : Add support for JSB in Popups [@amaitland]
 - #1300 : Add IRequestHandler.OnResourceResponse [@amaitland]
 - #1306 : Upgrade to CEF 3.2454.1326 [@amaitland]
 - #1318 : Feature multi binding test [@illfang]
 - #1320 : Quickfix format test HTML files [@illfang]
-- #1321 : Add support for JSB with frames [@illfang, @amaitland] 
 - #1322 : Implement IDragHandler.OnDraggableRegionsChanged [@amaitland]
 - #1323 : Implement IContextMenuHandler.RunContextMenu  [@amaitland]
 - #1325 : Implement IPluginHandler.OnBeforePluginLoad [@amaitland]
-- #1335 : Missing callback registry for browsers created without registered js objects [@illfang]
 
 **Breaking Changes**
 - Rename IComplectionHandler to ICompletionCallback
 - Removed IRequestHandler.OnBeforePluginLoad (was moved in the `CEF API`)
 - Rename `ICookieManager.FlushStore` to `ICookieManager.FlushStoreAsync` (now uses a Task to execute)
+
+--
+###### 43.0.1
+WIP on `cefsharp/43` not yet released:
+
+- #1170 : OffScreen Don't create Browser when assigning to OnBeforePopup [@amaitland]
+- #1284 : Add support for JSB in Popups [@amaitland]
+- #1321 : Add support for JSB with frames [@illfang, @amaitland] 
+- #1335 : Missing callback registry for browsers created without registered js objects [@illfang]
+- #1336 : IJavascriptCallback.ExecuteAsync never returns when callback no longer exists [@gregmartinhtc]
+
+See [milestone](https://github.com/cefsharp/CefSharp/issues?utf8=%E2%9C%93&q=milestone%3A43.0.1) for full list of issues
 
 --
 ###### 43.0.0
