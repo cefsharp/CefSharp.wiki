@@ -41,6 +41,7 @@ WIP on `cefsharp/43` not yet released:
 - #1321 : Add support for JSB with frames [@illfang, @amaitland] 
 - #1335 : Missing callback registry for browsers created without registered js objects [@illfang]
 - #1336 : IJavascriptCallback.ExecuteAsync never returns when callback no longer exists [@gregmartinhtc]
+- #1358 : Fix offscreen browser browser settings nullptr  [@illfang]
 
 See [milestone](https://github.com/cefsharp/CefSharp/issues?utf8=%E2%9C%93&q=milestone%3A43.0.1) for full list of issues
 
