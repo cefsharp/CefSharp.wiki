@@ -26,6 +26,7 @@ WIP on `master` not yet released:
 - #1322 : Implement IDragHandler.OnDraggableRegionsChanged [@amaitland]
 - #1323 : Implement IContextMenuHandler.RunContextMenu  [@amaitland]
 - #1325 : Implement IPluginHandler.OnBeforePluginLoad [@amaitland]
+- #1355 : Feature optimized promise creation [@illfang]
 
 **Breaking Changes**
 - Rename IComplectionHandler to ICompletionCallback
