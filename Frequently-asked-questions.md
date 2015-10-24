@@ -16,6 +16,7 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 * <a href="#Files_required">10. What files do I need to include when I redistribute an application that uses CefSharp?</a>
 * <a href="#BuildCantCopyCef">11. Build process can't copy CEF files</a>
 * <a href="#IndexedDBQuotaError">12. Why does IndexedDB return a QuotaExceededError?</a>
+* <a href="#JSEvent">13. How do you handle a Javascript event in C#?</a>
 
 <a name="CallJS"/>
 #### 1. How do you call a Javascript methods from .NET?
@@ -160,3 +161,32 @@ if (!System.IO.Directory.Exists (cache))
 var settings = new CefSettings(){CachePath = cache};
 Cef.Initialize (settings);
 ```
+
+<a href="#JSEvent"/>
+#### 13. How do you handle a Javascript event in C#?
+
+Register a C# object as a callback when you init the browser:
+```csharp
+browser.RegisterJsObject("jsObject", MY_OBJ_REF, false);
+```
+*"jsObject" is the name of the object that will be created as a top-level object accessible to any JS scripts running on the webpage. You can use whatever you like, but ensure it does not conflict with an existing JS object, and that the names match in C# and JS.
+*Note that `MY_OBJ_REF` can be `this` or an instance of any C# object that contains the event handler you want to fire.
+
+Register for the JS event every time a document loads; do the following in the `FrameLoadEnd` handler:
+```csharp
+ browser.ExecuteScriptAsync(@"
+     document.body.onmouseup = function(){
+         jsObject.OnSelected(window.getSelection().toString());
+     }
+ ");
+```
+*Notice we call the `OnSelected` C# method with a single string argument. You can use any number of arguments, or none, but they must all be primitive types.
+*Ensure you cast complex JS objects to strings or convert them to JSON when passing them.
+
+Define this inside the class of MY_OBJ_REF:
+```csharp
+ public void OnSelected(string selected){
+     MessageBox.Show("The user selected some text [" + selected + "]");
+ }
+```
+Since CefSharp will be searching for the method `OnSelected` by its name, ensure your obfuscator does NOT rename the method to something else, or it will not be executed.
