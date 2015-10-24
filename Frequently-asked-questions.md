@@ -188,7 +188,8 @@ browser.RegisterJsObject("bound", obj);
 browser.FrameLoadEnd += obj.OnDocumentLoad;
 ```
 _**Please note:**_
-- "bound" is the name of the object that will be created as a top-level object accessible to any JS scripts running on the webpage. You can use whatever you like, but ensure it does not conflict with an existing JS object, and that the names match in C# and JS.
+- `RegisterJsObject` should be called directly after you create an instance of `ChromiumWebBrowser`
+- `"bound"` is the name of the object that will be created as a top-level object accessible to any JS scripts running on the webpage. You can use whatever you like, but ensure it does not conflict with an existing JS object, and that the names match in C# and JS.
 - This sample injects JS code into the webpage on-the-fly using the `FrameLoadEnd` event. If you have control of the webpage, you can simply add the JS code into the webpage.
 - We call the `OnSelected` C# method with a single string argument. You can use any number of arguments, or none, but they must all be primitive types.
 - Ensure you cast complex JS objects to strings or convert them to JSON when passing them.
