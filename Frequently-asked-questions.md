@@ -165,29 +165,31 @@ Cef.Initialize (settings);
 <a name="JSEvent"/>
 #### 13. How do you handle a Javascript event in C#?
 
-Register a C# object as a callback when you init the browser:
 ```csharp
-browser.RegisterJsObject("jsObject", MY_OBJ_REF, false);
+public class BoundObject
+{
+    public void OnDocumentLoad(object sender, FrameLoadEndEventArgs e){
+        browser.ExecuteScriptAsync(@"
+            document.body.onmouseup = function(){
+                jsObject.OnSelected(window.getSelection().toString());
+            }
+        ");
+    }
+    public void OnSelected(string selected){
+        MessageBox.Show("The user selected some text [" + selected + "]");
+    }
+}
+
+// ...
+
+// After your ChromiumWebBrowser has been created
+BoundObject obj = new BoundObject();
+browser.RegisterJsObject("bound", obj);
+browser.FrameLoadEnd += obj.OnDocumentLoad;
 ```
 _**Please note:**_
-- "jsObject" is the name of the object that will be created as a top-level object accessible to any JS scripts running on the webpage. You can use whatever you like, but ensure it does not conflict with an existing JS object, and that the names match in C# and JS.
-- Note that `MY_OBJ_REF` can be `this` or an instance of any C# object that contains the event handler you want to fire.
-
-Register for the JS event every time a document loads; do the following in the `FrameLoadEnd` handler:
-```csharp
- browser.ExecuteScriptAsync(@"
-     document.body.onmouseup = function(){
-         jsObject.OnSelected(window.getSelection().toString());
-     }
- ");
-```
-- Notice we call the `OnSelected` C# method with a single string argument. You can use any number of arguments, or none, but they must all be primitive types.
+- "bound" is the name of the object that will be created as a top-level object accessible to any JS scripts running on the webpage. You can use whatever you like, but ensure it does not conflict with an existing JS object, and that the names match in C# and JS.
+- This sample injects JS code into the webpage on-the-fly using the `FrameLoadEnd` event. If you have control of the webpage, you can simply add the JS code into the webpage.
+- We call the `OnSelected` C# method with a single string argument. You can use any number of arguments, or none, but they must all be primitive types.
 - Ensure you cast complex JS objects to strings or convert them to JSON when passing them.
-
-Define this inside the class of MY_OBJ_REF:
-```csharp
- public void OnSelected(string selected){
-     MessageBox.Show("The user selected some text [" + selected + "]");
- }
-```
 - Since CefSharp will be searching for the method `OnSelected` by its name, ensure your obfuscator does NOT rename the method to something else, or it will not be executed.
