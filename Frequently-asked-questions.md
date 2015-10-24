@@ -171,7 +171,7 @@ public class BoundObject
     public void OnDocumentLoad(object sender, FrameLoadEndEventArgs e){
         browser.ExecuteScriptAsync(@"
             document.body.onmouseup = function(){
-                jsObject.OnSelected(window.getSelection().toString());
+                bound.OnSelected(window.getSelection().toString());
             }
         ");
     }
