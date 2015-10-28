@@ -44,6 +44,7 @@ WIP on `cefsharp/43` not yet released:
 - #1336 : IJavascriptCallback.ExecuteAsync never returns when callback no longer exists [@gregmartinhtc]
 - #1356 : Feature sanitized and verbose js exception strings [@illfang]
 - #1358 : Fix offscreen browser browser settings nullptr [@illfang]
+- #1380 : Fix ensure context binding of root object [@illfang]
 
 See [milestone](https://github.com/cefsharp/CefSharp/issues?utf8=%E2%9C%93&q=milestone%3A43.0.1) for full list of issues
 
