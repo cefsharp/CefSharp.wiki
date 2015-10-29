@@ -168,24 +168,31 @@ Cef.Initialize (settings);
 ```csharp
 public class BoundObject
 {
-    public void OnDocumentLoad(object sender, FrameLoadEndEventArgs e){
+    public void OnFrameLoadEnd (object sender, FrameLoadEndEventArgs e)
+    {
+      if(e.Frame.IsMain)
+      {
         browser.ExecuteScriptAsync(@"
-            document.body.onmouseup = function(){
-                bound.OnSelected(window.getSelection().toString());
-            }
+          document.body.onmouseup = function()
+          {
+            bound.onSelected(window.getSelection().toString());
+          }
         ");
+      }
     }
-    public void OnSelected(string selected){
+
+    public void OnSelected(string selected)
+    {
         MessageBox.Show("The user selected some text [" + selected + "]");
     }
 }
 
 // ...
 
-// After your ChromiumWebBrowser has been created
-BoundObject obj = new BoundObject();
+// After your ChromiumWebBrowser has been instantiated (for WPF directly after `InitializeComponent();` in the control constructor).
+var obj = new BoundObject();
 browser.RegisterJsObject("bound", obj);
-browser.FrameLoadEnd += obj.OnDocumentLoad;
+browser.FrameLoadEnd += obj.OnFrameLoadEnd ;
 ```
 _**Please note:**_
 - `RegisterJsObject` should be called directly after you create an instance of `ChromiumWebBrowser`
