@@ -27,6 +27,7 @@ WIP on `master` not yet released:
 - #1323 : Implement IContextMenuHandler.RunContextMenu  [@amaitland]
 - #1325 : Implement IPluginHandler.OnBeforePluginLoad [@amaitland]
 - #1355 : Feature optimized promise creation [@illfang]
+- #1372 : ExecuteScriptAsync Execute method with params [@amaitland]
 
 **Breaking Changes**
 - Rename IComplectionHandler to ICompletionCallback
