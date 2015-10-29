@@ -38,7 +38,7 @@ WIP on `master` not yet released:
 
 --
 ###### 43.0.1
-WIP on `cefsharp/43` not yet released:
+October 29, 2015, Chromium 43.0 / CEF 3.2357.1287
 
 - #1170 : OffScreen Don't create Browser when assigning to OnBeforePopup [@amaitland]
 - #1284 : Add support for JSB in Popups [@amaitland]
