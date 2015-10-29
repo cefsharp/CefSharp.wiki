@@ -28,6 +28,8 @@ WIP on `master` not yet released:
 - #1325 : Implement IPluginHandler.OnBeforePluginLoad [@amaitland]
 - #1355 : Feature optimized promise creation [@illfang]
 - #1372 : ExecuteScriptAsync Execute method with params [@amaitland]
+- #1386 : Feature Request - Add CefSettings.UserDataPath [@amaitland]
+- #1387 : Bad response StatusCode with redirection [@amaitland]
 
 **Breaking Changes**
 - Rename IComplectionHandler to ICompletionCallback
