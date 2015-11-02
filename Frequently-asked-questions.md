@@ -78,7 +78,7 @@ browser.RegisterJsObject("bound", new BoundObject());
 In the actual JS code, you would use the object like this:
 
 ```javascript
-bound.myProperty; // use this syntax to access the property (only reading it works at the moment)  
+bound.myProperty; // use this syntax to access the property
 bound.myMethod(); // use this to call the method.
 ```
 
