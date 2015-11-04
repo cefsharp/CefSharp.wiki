@@ -3,6 +3,16 @@
 ###### 47.0.0
 WIP on `master` not yet released:
 
+- CEF version based on the `2526` branch (Chromium `45`): https://bitbucket.org/chromiumembedded/cef/branch/2526
+- #1392 Allow User Specified RenderOptions (WPF) [@JoViehmann]
+
+--
+###### 45.0.0
+WIP on `cefsharp/45` not yet released:
+
+See `-pre01` release below for more details
+- #1399 Add missing XML documentation comments [@Atvaark]
+
 --
 ###### 45.0.0-pre01
 November 01, 2015, Chromium 45.0 / CEF 3.2454.1344
