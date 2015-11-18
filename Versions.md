@@ -3,7 +3,7 @@ There are two major versions of CefSharp at the moment - CefSharp **1** and CefS
 Some of the key advantages of CEF3 towards CEF1 (executive overview):
 
 - Supports both x86 and x64 (CEF1 is x86 only).
-- Supports a more recent version of Chromium (currently v39, CEF1 is only Chromium 25 and will never support a newer version).
+- Supports a more recent version of Chromium (currently v43, CEF1 is only Chromium 25 and will never support a newer version).
 
 CEF1 and CEF3 are very different on an architectural level. CEF1 is "single-process", but CEF3 is "multi-process" where each browser instance (for example, "tab" in a tabbed browser) lives in its own process, if we simplify the picture a bit. For more details, see [this page](https://bitbucket.org/chromiumembedded/cef/wiki/Architecture.md) on the CEF web site: 
 
