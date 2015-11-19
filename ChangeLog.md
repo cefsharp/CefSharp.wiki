@@ -5,7 +5,6 @@ WIP on `master` not yet released:
 
 - CEF version based on the `2526` branch (Chromium `47`): https://bitbucket.org/chromiumembedded/cef/branch/2526
 - #1392 Allow User Specified RenderOptions (WPF) [@JoViehmann]
-- #1426 Add Support for executing a JavascriptCallback with a Struct as a param [@amaitland]
 
 --
 ###### 45.0.0
@@ -13,6 +12,7 @@ WIP on `cefsharp/45` not yet released:
 
 See `-pre01` release below for more details
 - #1399 Add missing XML documentation comments [@Atvaark]
+- #1426 Add Support for executing a JavascriptCallback with a Struct as a param [@amaitland]
 
 --
 ###### 45.0.0-pre01
