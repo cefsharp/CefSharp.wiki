@@ -16,4 +16,4 @@ Follow these steps to quickly get started with CefSharp.
 ---------------
 
 5. Call `Init()` just after the call to `InitializeComponent()`.
-6. Press F5 and you will get a browser filling the window with Google!
+6. Press F5 and you will get a browser filling the window with the Google homepage!
