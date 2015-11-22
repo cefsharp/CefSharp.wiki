@@ -55,3 +55,5 @@ Your code should look like this:
 **9)** Press F5 and you will see the Google homepage!
 
 ![step](http://hgupta9.github.io/CefsharpSite/steps/step9.png)
+
+If you get an error, ensure you have VC Runtime 2012 and 2013 installed.
