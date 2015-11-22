@@ -32,10 +32,12 @@ Follow these steps to quickly get started with CefSharp.
 ![step](http://hgupta9.github.io/CefsharpSite/steps/c7.png)
 
 **8)** Copy this into your import section:
+
 	using CefSharp;
 	using CefSharp.WinForms;     
 
 Copy this into your code section:
+
 	public ChromiumWebBrowser browser;
 	public void InitBrowser(){
 		Cef.Initialize(new CefSettings());
