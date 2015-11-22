@@ -7,7 +7,7 @@ Follow these steps to quickly get started with CefSharp.
 
 ---------------
        public ChromiumWebBrowser browser;
-       public void Init(){
+       public void InitBrowser(){
                Cef.Initialize(new CefSettings());
                browser = new ChromiumWebBrowser ("www.google.com");
                this.Controls.Add(browser);
@@ -15,5 +15,5 @@ Follow these steps to quickly get started with CefSharp.
        }
 ---------------
 
-5. Call `Init()` just after the call to `InitializeComponent()`.
+5. Call `InitBrowser()` just after the call to `InitializeComponent()`.
 6. Press F5 and you will get a browser filling the window with the Google homepage!
