@@ -12,7 +12,7 @@ Follow these steps to quickly get started with CefSharp.
 
 ![step](http://hgupta9.github.io/CefsharpSite/steps/c3.png)
 
-**4)** Download the latest CefSharp binaries and select these DLLs :+1: 
+**4)** Download the latest CefSharp binaries and select these DLLs :
 - `CefSharp.dll`
 - `CefSharp.Core.dll`
 - `CefSharp.WinForms.dll`
