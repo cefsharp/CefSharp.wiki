@@ -13,6 +13,7 @@ Follow these steps to quickly get started with CefSharp.
                this.Controls.Add(browser);
                browser.Dock = DockStyle.Fill;
        }
+---------------
 
-Call `Init()` just after the call to `InitializeComponent()`.
-Press F5 and you will get a browser filling the window with Google!
+5. Call `Init()` just after the call to `InitializeComponent()`.
+6. Press F5 and you will get a browser filling the window with Google!
