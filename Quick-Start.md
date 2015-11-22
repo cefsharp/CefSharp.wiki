@@ -2,34 +2,34 @@ Follow these steps to quickly get started with CefSharp.
 
 **1)** Create a new project
 
-![step](http://hgupta9.github.io/CefsharpSite/steps/c1.png)
+![step](http://hgupta9.github.io/CefsharpSite/steps/step1.png)
 
 **2)** Select Windows Forms Application (C#)
 
-![step](http://hgupta9.github.io/CefsharpSite/steps/c2.png)
+![step](http://hgupta9.github.io/CefsharpSite/steps/step2.png)
 
 **3)** Right click your project & select "Add Reference"
 
-![step](http://hgupta9.github.io/CefsharpSite/steps/c3.png)
+![step](http://hgupta9.github.io/CefsharpSite/steps/step3.png)
 
 **4)** Download the latest CefSharp binaries and select these DLLs :
 - `CefSharp.dll`
 - `CefSharp.Core.dll`
 - `CefSharp.WinForms.dll`
 
-![step](http://hgupta9.github.io/CefsharpSite/steps/c4.png)
+![step](http://hgupta9.github.io/CefsharpSite/steps/step4.png)
 
 **5)** Select all the following files provided with the CefSharp release
 
-![step](http://hgupta9.github.io/CefsharpSite/steps/c5.png)
+![step](http://hgupta9.github.io/CefsharpSite/steps/step5.png)
 
 **6)** Copy those files into your Project's Debug folder (inside Bin)
 
-![step](http://hgupta9.github.io/CefsharpSite/steps/c6.png)
+![step](http://hgupta9.github.io/CefsharpSite/steps/step6.png)
 
 **7)** Right click your main form and select "View Code"
 
-![step](http://hgupta9.github.io/CefsharpSite/steps/c7.png)
+![step](http://hgupta9.github.io/CefsharpSite/steps/step7.png)
 
 **8)** Copy this into your import section:
 
@@ -50,6 +50,8 @@ Call `InitBrowser()` just after the call to `InitializeComponent()`.
 
 Your code should look like this:
 
-![step](http://hgupta9.github.io/CefsharpSite/steps/c8.png)
+![step](http://hgupta9.github.io/CefsharpSite/steps/step8.png)
 
 **9)** Press F5 and you will see the Google homepage!
+
+![step](http://hgupta9.github.io/CefsharpSite/steps/step9.png)
