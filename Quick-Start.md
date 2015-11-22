@@ -1,5 +1,7 @@
 Follow these steps to quickly get started with CefSharp.
 
+### Project ###
+
 **1)** Create a new project
 
 ![step](http://hgupta9.github.io/CefsharpSite/steps/step1.png)
@@ -7,6 +9,8 @@ Follow these steps to quickly get started with CefSharp.
 **2)** Select Windows Forms Application (C#)
 
 ![step](http://hgupta9.github.io/CefsharpSite/steps/step2.png)
+
+### DLLs ###
 
 **3)** Right click your project & select "Add Reference"
 
@@ -26,6 +30,8 @@ Follow these steps to quickly get started with CefSharp.
 **6)** Copy those files into your Project's Debug folder (inside Bin)
 
 ![step](http://hgupta9.github.io/CefsharpSite/steps/step6.png)
+
+### Code ###
 
 **7)** Right click your main form and select "View Code"
 
@@ -51,6 +57,8 @@ Call `InitBrowser()` just after the call to `InitializeComponent()`.
 Your code should look like this:
 
 ![step](http://hgupta9.github.io/CefsharpSite/steps/step8.png)
+
+### Test ###
 
 **9)** Press F5 and you will see the Google homepage!
 
