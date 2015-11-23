@@ -1,67 +1,16 @@
-Follow these steps to quickly get started with CefSharp.
+To get started with `CefSharp` there are a number of articles available that demonstrate how to get up and running quickly using the official `Nuget` packages. Downloading and building from `source` is not covered in this article.
 
-### Project ###
+#### WinForms C# ####
+http://www.codeproject.com/Articles/881315/Display-HTML-in-WPF-and-CefSharp-Tutorial-Part
 
-**1)** Create a new project
+http://www.codeproject.com/Articles/990346/Using-HTML-as-UI-Elements-in-a-WinForms-Applicatio
 
-![step](http://hgupta9.github.io/CefsharpSite/steps/step1.png)
+#### WinForms VB.Net ####
+http://thechriskent.com/2014/08/18/embedded-chromium-in-winforms/
 
-**2)** Select Windows Forms Application (C#)
+#### WPF C# ####
+http://www.codeguru.com/columns/dotnet/if-you-like-it-put-an-html5-ui-on-it.html
 
-![step](http://hgupta9.github.io/CefsharpSite/steps/step2.png)
+#### WPF VB.Net ####
+http://www.codeproject.com/Tips/648678/Embedding-Chrome-in-a-WPF-VB-NET-Application-using
 
-### DLLs ###
-
-**3)** Right click your project & select "Add Reference"
-
-![step](http://hgupta9.github.io/CefsharpSite/steps/step3.png)
-
-**4)** Download the latest CefSharp binaries and select these DLLs :
-- `CefSharp.dll`
-- `CefSharp.Core.dll`
-- `CefSharp.WinForms.dll`
-
-![step](http://hgupta9.github.io/CefsharpSite/steps/step4.png)
-
-**5)** Select all the following files provided with the CefSharp release
-
-![step](http://hgupta9.github.io/CefsharpSite/steps/step5.png)
-
-**6)** Copy those files into your Project's Debug folder (inside Bin)
-
-![step](http://hgupta9.github.io/CefsharpSite/steps/step6.png)
-
-### Code ###
-
-**7)** Right click your main form and select "View Code"
-
-![step](http://hgupta9.github.io/CefsharpSite/steps/step7.png)
-
-**8)** Copy this into your import section:
-
-	using CefSharp;
-	using CefSharp.WinForms;     
-
-Copy this into your code section:
-
-	public ChromiumWebBrowser browser;
-	public void InitBrowser(){
-		Cef.Initialize(new CefSettings());
-		browser = new ChromiumWebBrowser ("www.google.com");
-		this.Controls.Add(browser);
-		browser.Dock = DockStyle.Fill;
-	}
-
-Call `InitBrowser()` just after the call to `InitializeComponent()`.
-
-Your code should look like this:
-
-![step](http://hgupta9.github.io/CefsharpSite/steps/step8.png)
-
-### Test ###
-
-**9)** Press F5 and you will see the Google homepage!
-
-![step](http://hgupta9.github.io/CefsharpSite/steps/step9.png)
-
-If you get an error, ensure you have VC Runtime 2012 and 2013 installed.
