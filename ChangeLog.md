@@ -23,7 +23,7 @@ November 01, 2015, Chromium 45.0 / CEF 3.2454.1344
 - Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/45
 - Upgrade to **VC++ 2013**
 - Add support for compiling the source with `VS2015`
-- Remove support for `VS2012`
+- Remove support for compiling from source with `VS2012`
 - Internal `PDF Viewer` works again
 - Add `Cef.EnableHighDPISupport()`
 - Support for Widevine CDM added
