@@ -5,6 +5,8 @@ http://www.codeproject.com/Articles/881315/Display-HTML-in-WPF-and-CefSharp-Tuto
 
 http://www.codeproject.com/Articles/990346/Using-HTML-as-UI-Elements-in-a-WinForms-Applicatio
 
+http://www.codeproject.com/Articles/1058700/Embedding-Chrome-in-your-Csharp-App-using-CefSharp
+
 #### WinForms VB.Net ####
 http://thechriskent.com/2014/08/18/embedded-chromium-in-winforms/
 
