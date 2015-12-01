@@ -97,7 +97,7 @@ public class CefSharpSchemeHandler : IResourceHandler
 ```
 
 #### Handler Interfaces
-Most handler interfaces, `IKeyboardHandler`, `IRequestHandler`, etc no provide access to the underlying `CefBrowser` through the `IBrowser` interface.
+Most handler interfaces, `IKeyboardHandler`, `IRequestHandler`, etc no provide access to the underlying `CefBrowser` through the `IBrowser` interface. `IMenuHandler` was renamed to `IContextMenuHandler` (matches the underlying ` CefContextMenuHandler` naming).
 Whilst `IBrowser` wraps a managed resource, please don't call `Dispose()`, `CefSharp` will take care of this.
 Some handlers will also expose `IFrame` interface which wraps `CefFrame`, again, don't `Dispose()`. You will also note the appearance of many callback
 interfaces, for example `IRequestCallback`. You can now perform tasks in an async operation. We do reccomend you `Dispose()` of the callbacks when your finished as they wrap an `unmanaged` resource. (Easiest way is a `using()` block.
