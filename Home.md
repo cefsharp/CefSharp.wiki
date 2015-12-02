@@ -24,7 +24,7 @@ Welcome to the CefSharp Wiki!
 * [[Building Nupkg Files]] - To use the bleeding edge version, not yet released on NuGet
 * [[Todo / Ideas / Feature Requests]] -- check here for easy ways to get involved
 
-### Misc technical stuff
+### For Advanced Contributors
 
 * [Multi-threading for CEF/Chromium](https://www.chromium.org/developers/design-documents/threading)
 * [MSDN Destructors and Finalizers in Visual C++](https://msdn.microsoft.com/en-us/library/ms177197%28v=vs.100%29.aspx)
