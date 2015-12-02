@@ -1,8 +1,34 @@
-Welcome to the CefSharp documentation. Feel free to make small changes if you find information which is inaccurate.
+Welcome to the CefSharp Wiki!
+
+### For New Users
+
+* [[Quick Start]] - Steps to quickly include CefSharp in your C# WinForms/WPF app
+* [[Frequently Asked Questions]] - Common issues such as JS integration, errors, etc
+* [[Trouble Shooting]] - Common issues such as freezing, graphics/rendering issues, etc
+* [[CefSharp References]] - Companies and projects which using CefSharp in production
+* [[Output files description table (Redistribution)]] - For list if files to be included in your app
+
+### For Existing Users
+
+* [[Windows XP No Longer Supported]]
+* [[CefSharp 43]] - Upgrading from CefSharp 41 to the latest
+* [[Upgrading from CefSharp 1]]
+
+### For Contributors
+
+* [CONTRIBUTING.md](https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.md) - The latest coding guidelines
+* [[Forking and Pull Requests]] - How to fork CefSharp, make improvements, and submit your changes
+* [[Getting Started]] and [[Building CefSharp]] - To build CefSharp from source (without NuGet)
+* [[Building Nupkg Files]] - To use the bleeding edge version, not yet released on NuGet
+* [[Todo / Ideas / Feature Requests]] -- check here for easy ways to get involved
+
+### Misc technical stuff
 
 * [[Versions]] - Information about the different CefSharp versions currently being distributed.
 * [[ChangeLog]] - More detailed log about the changes between the different versions
-* [[Building CefSharp]] - If you want to build the project from source, here's how.
-* [[Frequently Asked Questions]] - FAQ
-* [[CefSharp References]] - Companies and projects which are using CefSharp in production
-* [[Todo / Ideas / Feature Requests]] -- check here for easy ways to get involved
+* https://www.chromium.org/developers/design-documents/threading - CEF/Chromium Related
+* [MSDN Destructors and Finalizers in Visual C++](https://msdn.microsoft.com/en-us/library/ms177197%28v=vs.100%29.aspx)
+* [C++ Declare Extension Method](http://stackoverflow.com/questions/995038/how-do-i-declare-a-method-in-c-cli-that-will-be-seen-as-an-extension-method-in)
+
+
+
