@@ -18,8 +18,8 @@ Welcome to the CefSharp Wiki!
 
 ### For Contributors
 
-* [CONTRIBUTING.md](https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.md) - The latest coding guidelines
 * [[Forking and Pull Requests]] - How to fork CefSharp, make improvements, and submit your changes
+* [CONTRIBUTING.md](https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.md) - The latest coding guidelines
 * [[Getting Started]] and [[Building CefSharp]] - To build CefSharp from source (without NuGet)
 * [[Building Nupkg Files]] - To use the bleeding edge version, not yet released on NuGet
 * [[Todo / Ideas / Feature Requests]] -- check here for easy ways to get involved
@@ -29,4 +29,3 @@ Welcome to the CefSharp Wiki!
 * [Multi-threading for CEF/Chromium](https://www.chromium.org/developers/design-documents/threading)
 * [MSDN Destructors and Finalizers in Visual C++](https://msdn.microsoft.com/en-us/library/ms177197%28v=vs.100%29.aspx)
 * [C++ Declare Extension Method](http://stackoverflow.com/questions/995038/how-do-i-declare-a-method-in-c-cli-that-will-be-seen-as-an-extension-method-in)
-
