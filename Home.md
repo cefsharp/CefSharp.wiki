@@ -1,6 +1,8 @@
-Welcome to the CefSharp Wiki!
+Welcome to the CefSharp Wiki! 
 
 ### For New Users
+
+Check out the [CefSharp Website](http://cefsharp.github.io/) for a quick overview of the project.
 
 * [[Quick Start]] - Steps to quickly include CefSharp in your C# WinForms/WPF app
 * [[Frequently Asked Questions]] - Common issues such as JS integration, errors, etc
