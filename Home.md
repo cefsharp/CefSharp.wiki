@@ -6,7 +6,7 @@ Welcome to the CefSharp Wiki!
 * [[Frequently Asked Questions]] - Common issues such as JS integration, errors, etc
 * [[Trouble Shooting]] - Common issues such as freezing, graphics/rendering issues, etc
 * [[CefSharp References]] - Companies and projects which using CefSharp in production
-* [[Output files description table (Redistribution)]] - For list if files to be included in your app
+* [[Output files description table (Redistribution)]] - List of files to be included in your app
 
 ### For Existing Users
 
