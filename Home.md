@@ -19,7 +19,7 @@ Welcome to the CefSharp Wiki!
 ### For Contributors
 
 * [[Forking and Pull Requests]] - How to fork, make improvements, and submit your changes
-* [CONTRIBUTING.md](https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.md) - The latest coding guidelines
+* [CONTRIBUTING.md](https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.md) - Coding guidelines, submitting change requests and bug reports
 * [[Getting Started]] and [[Building CefSharp]] - To build CefSharp from source (without NuGet)
 * [[Building Nupkg Files]] - To use the bleeding edge version, not yet released on NuGet
 * [[Todo / Ideas / Feature Requests]] -- check here for easy ways to get involved
