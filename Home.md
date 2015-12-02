@@ -10,6 +10,8 @@ Welcome to the CefSharp Wiki!
 
 ### For Existing Users
 
+* [[Versions]] - Information about the different CefSharp versions currently being distributed.
+* [[ChangeLog]] - More detailed log about the changes between the different versions
 * [[Windows XP No Longer Supported]]
 * [[CefSharp 43]] - Upgrading from CefSharp 41 to the latest
 * [[Upgrading from CefSharp 1]]
@@ -24,10 +26,7 @@ Welcome to the CefSharp Wiki!
 
 ### Misc technical stuff
 
-* [[Versions]] - Information about the different CefSharp versions currently being distributed.
-* [[ChangeLog]] - More detailed log about the changes between the different versions
 * [Multi-threading for CEF/Chromium](https://www.chromium.org/developers/design-documents/threading)
 * [MSDN Destructors and Finalizers in Visual C++](https://msdn.microsoft.com/en-us/library/ms177197%28v=vs.100%29.aspx)
 * [C++ Declare Extension Method](http://stackoverflow.com/questions/995038/how-do-i-declare-a-method-in-c-cli-that-will-be-seen-as-an-extension-method-in)
-
 
