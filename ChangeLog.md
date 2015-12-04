@@ -8,7 +8,7 @@ WIP on `master` not yet released:
 
 --
 ###### 45.0.0
-WIP on `cefsharp/45` not yet released:
+November 23, 2015, Chromium 45.0 / CEF 3.2454.1344
 
 See `-pre01` release below for more details
 - #1399 Add missing XML documentation comments [@Atvaark]
