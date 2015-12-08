@@ -17,8 +17,8 @@ libGLESv2.dll|No|HTML5 accelerated content support
 pdf.dll|No|PDF and printing support
 icudtl.dat|**Yes**|Unicode support
 cef.pak|No|WebKit image and inspector resources
-cef_100_percent.pak|No*|WebKit image and inspector resources
-cef_200_percent.pak|No|WebKit image and inspector resources
+cef_100_percent.pak|Yes|WebKit image and inspector resources at 100% DPI
+cef_200_percent.pak|Yes|WebKit image and inspector resources at 200% DPI
 devtools_resources.pak|No|WebKit image and inspector resources
 locales\\*.pak|No|Localized strings for WebKit UI controls
 
