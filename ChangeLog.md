@@ -5,6 +5,7 @@ WIP on `master` not yet released:
 
 - CEF version based on the `2526` branch (Chromium `47`): https://bitbucket.org/chromiumembedded/cef/branch/2526
 - #1392 : Allow User Specified RenderOptions (WPF) [@JoViehmann]
+- #1440 : Implement IFrame.LoadRequest [@amaitland]
 
 --
 ###### 45.0.0
