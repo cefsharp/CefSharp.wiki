@@ -1,6 +1,6 @@
 **The following information may be useful, though no official support will be given**
 
-**NOTE:** The upcoming `45.0.0` release may run on `Windows XP` as it's compiled using `VC++ 2013`. This has not been tested and no support will be given.
+**NOTE:** The `45.0.0` release (and newer) may run on `Windows XP` as it's compiled using `VC++ 2013`. This has not been tested and no support will be given.
 
 - Please make sure you've got the latest service pack and patches are applied
 - Make sure the correct `Visual C++ Redistributable` version is installed.
