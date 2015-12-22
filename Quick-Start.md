@@ -16,4 +16,4 @@ To get started with `CefSharp` there are a number of articles available that dem
 
 #### WPF VB.Net ####
 
-* [Quick Start Guide](http://www.codeproject.com/Tips/648678/Embedding-Chrome-in-a-WPF-VB-NET-Application-using)
+* [Quick Start Guide](http://www.codeproject.com/Tips/648678/Embedding-Chrome-in-a-WPF-VB-NET-Application-using) (This guide is outdated, if someone has a newer one please add a link).
