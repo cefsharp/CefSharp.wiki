@@ -9,7 +9,7 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 * <a href="#Expose_dotNET">3. How do you expose a .NET class to Javascript?</a>
 * <a href="#Runtime_dependencies">4. "Could not load file or assembly 'CefSharp.Core.dll' or one of its dependencies.</a>
 * <a href="#Wpf_designer">5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?</a>
-* <a href="#Including_vcredist">6. How do I include the Visual Studio C++ 2012 redistributables on the target app?</a>
+* <a href="#Including_vcredist">6. How do I include the Visual Studio C++ 2012/2013 redistributables on the target app?</a>
 * <a href="#Override_dialogs">7. How do I override Javascript `window.alert` actions and similar?</a>
 * <a href="#CefSharp_binaries">8. Where are the CefSharp3 binaries?</a>
 * <a href="#XPSupport">9. Windows XP/2003 Support?</a>
@@ -96,7 +96,7 @@ This is a common error which is caused by not all files being present in the out
 
 A list of required files can be found here: [Output files description (Redistribution)](https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution))
 
-In addition to those files *VC2012 Redistributable Package* is required in order to run CefSharp on non developer machines. See FAQ #6 below.
+In addition to those files *VC++ 2012/2013 Redistributable Package* is required in order to run CefSharp on non developer machines. See FAQ #6 below.
 
 <a name="Wpf_designer"/>
 #### 5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?
@@ -104,13 +104,20 @@ In addition to those files *VC2012 Redistributable Package* is required in order
 This is unfortunate, and a consequence of the fact that CefSharp is written in C++ code which in turn references CEF DLL:s. That scenario isn't so well-supported by the Visual Studio designer. [This forum thread](https://groups.google.com/forum/#!topic/cefsharp/rGGXh6wAkCU) explains it a bit further and also gives a possible workaround. I think (unfortunately) that the easiest workaround is to just accept the fact that it's not easy to support and just live with it, but there are also other approaches if you really feel you need it.
 
 <a name="Including_vcredist"/>
-#### 6. How do I include the [Visual Studio C++ 2012 redistributables](http://support.microsoft.com/kb/2019667) on the target app?
+#### 6. How do I include the [Visual Studio C++ 2012/2013 redistributables](http://support.microsoft.com/kb/2019667) on the target app?
 
-CefSharp requires the VS C++ redistributables to run. You can either set the "Visual Studio C++" redistributables as pre-requisites of the installer (i.e. ClickOnce) or by copying over to your project the contents of this folder:
+CefSharp requires the VS C++ redistributables to run. You can either set the `Visual Studio C++` redistributables as pre-requisites of the installer (i.e. ClickOnce) or by copying over to your project the contents of this folder:
 
-    C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.CRT
+```
+# For VC++ 2012
+C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.CRT
+# For VC++ 2013
+C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x86\Microsoft.VC120.CRT
+```
 
-With the 2nd approach you won't need to install the prerequisite "Visual C++ 2012 Runtime Files" to your client. For the time being the plan is to stay on VC2012 for official CefSharp binary releases. We might switch to VC2015 when feasible. If you build your own from source what you deploy of course has to match your build environment.
+With the 2nd approach you won't need to install the prerequisite `Visual C++ 2012/2013 Runtime Files` to your client. For the time being the plan is to stay on VC2013 for official CefSharp binary releases. We might switch to VC2015 when feasible. If you build your own from source what you deploy of course has to match your build environment. For the official `Nuget` releases see the [Releases Branches](https://github.com/cefsharp/CefSharp#release-branches) table for details.
+
+For more information see the [Redistributing Visual C++ Files](https://msdn.microsoft.com/en-us/library/ms235299.aspx) on `MSDN`. To download visit [Visual Studio C++ 2012/2013 redistributables](http://support.microsoft.com/kb/2019667)
 
 **Note** When building from source make sure you compile in `Release` mode when deploying to machines that don't have `Visual Studio` installed. `Visual C++` uses a different set of run-time libraries for Debug and Release builds. The `Debug` run-time libraries are only installed with `Visual Studio`. If you use the official `Nuget packages` they're already built in `Release` mode and you can subsequently build your app in debug mode as only the `Visual C++` projects need to be compiled in `Release` mode.
 
