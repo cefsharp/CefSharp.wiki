@@ -52,6 +52,8 @@ task.ContinueWith(t =>
 }, TaskScheduler.FromCurrentSynchronizationContext());
 ```
 
+For a more detailed example check out this [Gist](https://gist.github.com/amaitland/9d354376960b0cd9305a#file-oneplusone-cs)
+
 **Note** that only trivial values can be returned (like int, bool, string etc) - not a complex (user-defined) type which you have defined yourself. This is because there is no (easy) way to expose a random Javascript object to the .NET world, at least not today.  However, one possible technique is to turn the Javascript object you wish to return to your .NET code into a JSON string with the Javascript JSON.toStringify() method and return that string to your .NET code.  Then you can decode that string into a .NET object with something like JSON.net.  See this MSDN link for more information. (https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx)
 
 <a name="Expose_dotNET"/>
