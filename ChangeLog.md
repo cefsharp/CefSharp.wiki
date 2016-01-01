@@ -3,9 +3,15 @@
 ###### 47.0.0
 WIP on `master` not yet released:
 
+--
+###### 47.0.0-pre01
+January 02, 2015, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
+
 - CEF version based on the `2526` branch (Chromium `47`): https://bitbucket.org/chromiumembedded/cef/branch/2526
+- Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/47
 - #1392 : Allow User Specified RenderOptions (WPF) [@JoViehmann]
 - #1440 : Implement IFrame.LoadRequest [@amaitland]
+- #1444 : Implement Change Preferences at Runtime [@amaitland]
 - #1460 : Add IRenderProcessMessageHandler.OnContextCreated [@amaitland]
 - #1469 : Implement OnFocusedNodeChanged [@rlmcneary2]
 
