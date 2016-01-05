@@ -1,7 +1,9 @@
 #### CEF3-based versions
 
 ###### 47.0.0
-WIP on `master` not yet released:
+WIP on `cefsharp/47` not yet released:
+
+#1418 - Implement WPF Touch Scroll [@amaitland]
 
 --
 ###### 47.0.0-pre01
