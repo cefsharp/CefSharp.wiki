@@ -30,7 +30,7 @@ if (color_index >= colors.Length)
     color_index = 0;
 }
         
-webBrowser.ExecuteScriptAsync(script);
+frame.ExecuteJavaScriptAsync(script);
 ```
 
 <a name="CallJSWithResult"/>
@@ -40,7 +40,7 @@ If you need to evaluate code which returns a value, use the `Task<JavascriptResp
 
 ```csharp
 // Get Document Height
-var task = webBrowser.EvaluateScriptAsync("(function() { var body = document.body, html = document.documentElement; return  Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight ); })();");
+var task = frame.EvaluateScriptAsync("(function() { var body = document.body, html = document.documentElement; return  Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight ); })();", null);
 
 task.ContinueWith(t =>
 {
