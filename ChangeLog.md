@@ -1,9 +1,14 @@
 #### CEF3-based versions
 
+###### 49.0.0
+WIP on `master` not yet released:
+
+--
 ###### 47.0.0
 WIP on `cefsharp/47` not yet released:
 
-- #1418 - Implement WPF Touch Scroll [@amaitland]
+- #1418 : Implement WPF Touch Scroll [@amaitland]
+- #1538 : Send modifier keys during MousewWheel event [@Sharon98]
 
 --
 ###### 47.0.0-pre01
