@@ -8,6 +8,7 @@ WIP on `master` not yet released:
 WIP on `cefsharp/47` not yet released:
 
 - #1418 : Implement WPF Touch Scroll [@amaitland]
+- #1464 : Add CefRequest::SetReferrer and CefRequest::GetReferrer[URL|Policy] [@amaitland]
 - #1538 : Send modifier keys during MousewWheel event [@Sharon98]
 - #1540 : Add BitmapScalingMode binding and demo [@gayaK]
 
