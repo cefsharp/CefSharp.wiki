@@ -9,6 +9,7 @@ WIP on `cefsharp/47` not yet released:
 
 - #1418 : Implement WPF Touch Scroll [@amaitland]
 - #1538 : Send modifier keys during MousewWheel event [@Sharon98]
+- #1540 : Add BitmapScalingMode binding and demo [@gayaK]
 
 --
 ###### 47.0.0-pre01
