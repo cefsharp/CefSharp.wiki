@@ -5,7 +5,7 @@ WIP on `master` not yet released:
 
 --
 ###### 47.0.0
-January 22, 2015, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
+January 22, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 
 - #1418 : Implement WPF Touch Scroll [@amaitland]
 - #1464 : Add CefRequest::SetReferrer and CefRequest::GetReferrer[URL|Policy] [@amaitland]
@@ -14,7 +14,7 @@ January 22, 2015, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 
 --
 ###### 47.0.0-pre01
-January 02, 2015, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
+January 02, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 
 - CEF version based on the `2526` branch (Chromium `47`): https://bitbucket.org/chromiumembedded/cef/branch/2526
 - Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/47
