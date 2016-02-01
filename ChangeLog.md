@@ -3,6 +3,16 @@
 ###### 49.0.0
 WIP on `master` not yet released:
 
+- #1542 : Cleanup ManagedCefBrowserAdapater + Remove Duplicate Code [@amaitland]
+
+--
+###### 47.0.2
+January 28, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
+
+- CEF version based on the `2526` branch (Chromium `47`): https://bitbucket.org/chromiumembedded/cef/branch/2526
+- Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/47
+- #1561 : Bug fix: support for drag & drop from input fields.
+
 --
 ###### 47.0.0
 January 22, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
