@@ -10,7 +10,7 @@ CefSharp.Wpf.dll|No|WPF controls for CefSharp
 CefSharp.WinForms.dll|No|WinForms controls for CefSharp
 d3dcompiler_43.dll|**Yes, XP**|cef library
 d3dcompiler_47.dll|**Yes, Vista+**|cef library
-ffmpegsumo.dll|No|HTML5 audio and video support (from at least 3.2526.1362 it is statically linked and thus not present or required anymore)
+ffmpegsumo.dll|No|HTML5 audio and video support (from `45` onward it's statically linked and thus not present or required)
 libcef.dll|**Yes**|Core cef library
 libEGL.dll|No|HTML5 accelerated content support
 libGLESv2.dll|No|HTML5 accelerated content support
