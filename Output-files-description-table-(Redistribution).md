@@ -21,7 +21,7 @@ cef_100_percent.pak|**Yes**|WebKit image and inspector resources at 100% DPI
 cef_200_percent.pak|**Yes**|WebKit image and inspector resources at 200% DPI
 devtools_resources.pak|No|WebKit image and inspector resources
 locales\\*.pak|No|Localized strings for WebKit UI controls
-natives_blob.bin|Yes?| Required by core cef library from `43` onward
+natives_blob.bin|Yes| Required by core cef library from `43` onward
 snapshot_blob.bin|Yes| Required by core cef library from `43` onward
 
 This list might be out of date or incomplete, for further reference see:
