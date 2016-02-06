@@ -7,5 +7,5 @@ CefSharp is today being used in the following companies and/or projects, among o
 * _[blink(1) Windows Control](https://github.com/todbot/blink1/tree/master/windows/Blink1Control)_ from **THINGM** for desktop UI to control Blink(1).
 * Check the HelloWorld Folder at [https://github.com/Dirkster99/KB](https://github.com/Dirkster99/KB) for more WPF CefSharp samples
 * _[Mailbird](http://www.getmailbird.com/)_ used to view and compose emails.
-* _[WebExpress](http://webexpress.cba.pl/)_ the Polish advanced web browser.
+* _[WebExpress](http://webexpress.cba.pl/)_ the Polish advanced web browser. _[GitHub](https://github.com/Sential/WebExpress)_
 * **TODO**: add your project or company here :)
