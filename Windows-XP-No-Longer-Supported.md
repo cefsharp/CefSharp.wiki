@@ -13,3 +13,4 @@ Search through old issues on GitHub and the Google Group as someone may have alr
 
 Useful Links
 - https://groups.google.com/forum/#!searchin/cefsharp/xp/cefsharp/J5gX7OKf7Rc/EoB3h0UmfYYJ
+- [CEF No longer supporting XP after 2623](http://magpcss.org/ceforum/viewtopic.php?f=6&t=13872#p29578)
