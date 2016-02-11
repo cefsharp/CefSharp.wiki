@@ -3,6 +3,7 @@
 ###### 49.0.0
 WIP on `master` not yet released:
 
+- #1519 : Add IRequestHandler.GetResourceResponseFilter [@amaitland]
 - #1542 : Cleanup ManagedCefBrowserAdapater + Remove Duplicate Code [@amaitland]
 
 --
