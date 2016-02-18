@@ -7,6 +7,15 @@ WIP on `master` not yet released:
 - #1542 : Cleanup ManagedCefBrowserAdapater + Remove Duplicate Code [@amaitland]
 
 --
+###### 47.0.3
+WIP on `cefsharp/47` not yet released:
+
+- CEF version based on the `2526` branch (Chromium `47`): https://bitbucket.org/chromiumembedded/cef/branch/2526
+- Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/47
+- #1589 : Feature Request - Add Missing methods to IMenuModel [@amaitland]
+- #1594 : Closing popup window UnhandledException  [@amaitland, @turgayselvi]
+
+--
 ###### 47.0.2
 January 28, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 
