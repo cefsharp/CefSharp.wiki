@@ -157,5 +157,40 @@ Related issues:
 * https://github.com/cefsharp/CefSharp/issues/872
 * https://github.com/cefsharp/CefSharp/issues/990
 
+### Debugging Native/unmanaged Crashes in libcef.dll, BrowserSubProcess, and C++ code in general
+
+In [[#1610]] or version `49`, symbols were added to the NuGet packages.  These allow you to debug native crashes and see intelligible symbols.
+
+#### Loading symbols in the debugger
+To load symbols for the `BrowserSubProcess`, add the following command line option. When the message box opens, attach the debugger to the matching process (should be named `Chromium Renderer`). In a short while the symbols should be loaded.
+
+```c#
+settings.CefCommandLineArgs.Add("renderer-startup-dialog", "1");
+```
+
+Additionally download the `Release Symbols` that match the `CEF` version you're using from https://cefbuilds.com/, then extract `libcef.dll.pdb` into the executing folder (the same directory as `libcef.dll`).
+
+#### Getting a crash report from a customer's computer
+
+Your user can utilize [Procdump](https://technet.microsoft.com/en-us/sysinternals/dd996900.aspx) like this:
+
+    procdump -e -ma <binaryname or PID>  <dumpfile.dmp> 
+
+If your user is on Win 8.1 or later they can use the `-r` option for a bit more efficiency in creating the memory dump.
+
+If that command line doesn't do the trick, you might need to use `procdump`'s `-e1` option instead of `-e`. 
+
+You then load the memory dump into Visual Studio or WinDbg and see what the call stack for the `CEF` issue is. (You can google about how to deal with memory dumps and .Net if you haven't done it before.) Our recommendation is to use Visual Studio 2013+ with integrated WinDbg, or WinDbg.
+
+#### Exception code 0x4000001f (debugger breakpoint) 
+
+>  Exception code: 0x4000001f
+
+This is the exception code that occurs when the `int 3` instruction is executed.
+
+`CEF` is known to do this when you violate its threading restrictions about what executes on which `CEF` thread. See [CEF Threads](https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage.md#markdown-header-threads) for the list of `CEF` threads.
+
+If you are lost as to what caused this, reproduce the crash in Visual Studio with symbols loaded.
+
 ### Still having problems?
 [Create an issue using this template](https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.md#what-should-i-include-when-creating-an-issue)
