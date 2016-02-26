@@ -157,11 +157,13 @@ Related issues:
 * https://github.com/cefsharp/CefSharp/issues/872
 * https://github.com/cefsharp/CefSharp/issues/990
 
-### Debugging Native/unmanaged Crashes in libcef.dll, BrowserSubProcess, and C++ code in general
+### Unmanaged crashes (when the process dies)
 
+This section covers debugging and diagnosing native/unmanaged crashes in libcef.dll, BrowserSubProcess, and C++ code in general.  When these crashes occur, the C# exception handler does not get called and your application exits.  Windows logs an Error event, which you can find the details of using Windows Event Viewer.
+
+#### Loading native symbols, for easier diagnosis
 In [[#1610]] or version `49`, symbols were added to the NuGet packages.  These allow you to debug native crashes and see intelligible symbols.
 
-#### Loading symbols in the debugger
 To load symbols for the `BrowserSubProcess`, add the following command line option. When the message box opens, attach the debugger to the matching process (should be named `Chromium Renderer`). In a short while the symbols should be loaded.
 
 ```c#
