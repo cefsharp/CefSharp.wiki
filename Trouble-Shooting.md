@@ -162,7 +162,7 @@ Related issues:
 This section covers debugging and diagnosing native/unmanaged crashes in libcef.dll, BrowserSubProcess, and C++ code in general.  When these crashes occur, the C# exception handler does not get called and your application exits.  Windows logs an Error event, which you can find the details of using Windows Event Viewer.
 
 #### Loading native symbols, for easier diagnosis
-In [[#1610]] or version `49`, symbols were added to the NuGet packages.  These allow you to debug native crashes and see intelligible symbols.
+In [#1610](https://github.com/cefsharp/CefSharp/pull/1610) or version `49`, symbols were added to the NuGet packages.  These allow you to debug native crashes and see intelligible symbols.
 
 To load symbols for the `BrowserSubProcess`, add the following command line option. When the message box opens, attach the debugger to the matching process (should be named `Chromium Renderer`). In a short while the symbols should be loaded.
 
