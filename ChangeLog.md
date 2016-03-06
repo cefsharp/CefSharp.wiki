@@ -6,6 +6,7 @@ WIP on `master` not yet released:
 - #1519 : Add IRequestHandler.GetResourceResponseFilter [@amaitland]
 - #1542 : Cleanup ManagedCefBrowserAdapater + Remove Duplicate Code [@amaitland]
 - #1597 : Rewrite IResourceHandler - Expose all methods [@amaitland]
+- #1605 : Feature Request - Add Missing Methods to IRequest [@amaitland]
 
 --
 ###### 47.0.3
