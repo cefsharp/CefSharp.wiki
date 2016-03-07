@@ -5,7 +5,7 @@
 - Please make sure you've got the latest service pack and patches are applied
 - Make sure the correct `Visual C++ Redistributable` version is installed.
 - Disable GPU Acceleration (see https://github.com/cefsharp/CefSharp/issues/627#issuecomment-64232089)
-- Make sure your building in `Release` mode.
+- Make sure you're building in `Release` mode.
 - Look in the `Debug.log` file in your bin directory (increasing logging verbosity maybe required see https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/CefExample.cs#L22)
 - Upgrade to the latest GPU Drivers if you haven't already.
 
