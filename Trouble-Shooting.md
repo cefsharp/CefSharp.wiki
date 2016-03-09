@@ -159,7 +159,7 @@ Related issues:
 
 ### Unmanaged crashes (when the process dies)
 
-This section covers debugging and diagnosing native/unmanaged crashes in libcef.dll, BrowserSubProcess, and C++ code in general.  When these crashes occur, the C# exception handler does not get called and your application exits.  Windows logs an Error event, which you can find the details of using Windows Event Viewer.
+This section covers debugging and diagnosing native/unmanaged crashes in libcef.dll, BrowserSubProcess, and C++ code in general.  When these crashes occur, the C# exception handler does not get called and your application exits.  Windows logs an Error event, which you can find the details of using Windows Event Viewer. `CEF` also has it's own log file, which by default is called `Debug.log`, it will be in your applications executing directory e.g. `bin` directory.
 
 #### Loading native symbols, for easier diagnosis
 In [#1610](https://github.com/cefsharp/CefSharp/pull/1610) or version `49`, symbols were added to the NuGet packages.  These allow you to debug native crashes and see intelligible symbols.
