@@ -9,6 +9,7 @@ WIP on `master` not yet released:
 - #1586 : Feature Request - OnBeforePopup Add CefPopupFeatures and CefBrowserSettings [@amaitland]
 - #1597 : Rewrite IResourceHandler - Expose all methods [@amaitland]
 - #1605 : Feature Request - Add Missing Methods to IRequest [@amaitland]
+- #1625 : Crash in CookieVisitor::Visit if website sets cookie with invalid DateTime [@YaiEf]
 
 --
 ###### 47.0.3
