@@ -30,8 +30,47 @@ if (color_index >= colors.Length)
     color_index = 0;
 }
         
-frame.ExecuteJavaScriptAsync(script);
+browser.GetMainFrame().ExecuteJavaScriptAsync(script);
 ```
+
+When can I start executing `Javascript`? Here are a few examples
+
+```c#
+browser.RenderProcessMessageHandler = new RenderProcessMessageHandler();
+
+public class RenderProcessMessageHandler : IRenderProcessMessageHandler
+{
+  // Wait for the underlying `Javascript Context` to be created, this is only called for the main frame.
+  void IRenderProcessMessageHandler.OnContextCreated(IWebBrowser browserControl, IBrowser browser, IFrame frame)
+  {
+    const string script = "document.addEventListener('DOMContentLoaded', function(){ alert('DomLoaded'); });";
+
+    frame.ExecuteJavaScriptAsync(script);
+  }
+}
+
+//Wait for the page to finish loading (all resources will have been loaded, rendering is likely still happening)
+browser.LoadingStateChanged += (sender, args) =>
+{
+  //Wait for the Page to finish loading
+  if (args.IsLoading == false)
+  {
+    browser.ExecuteJavaScriptAsync("alert('All Resources Have Loaded');");
+  }
+}
+
+//Wait for the MainFrame to finish loading
+browser.FrameLoadEnd += (sender, args) =>
+{
+  //Wait for the MainFrame to finish loading
+  if(args.Frame.IsMain)
+  {
+    args.Frame.ExecuteJavaScriptAsync("alert('MainFrame finished loading');");
+  }
+};
+```
+
+Note: Scripts are executed at the frame level, ever page has at least one frame (`MainFrame`). The `IWebBrowser.ExecuteScriptAsync` extension method is left for backwards compatibility, you can use it as a shortcut to execute `js` on the main frame. 
 
 <a name="CallJSWithResult"/>
 #### 2. How do you call a Javascript method that return a result?
@@ -54,7 +93,10 @@ task.ContinueWith(t =>
 
 For a more detailed example check out this [Gist](https://gist.github.com/amaitland/9d354376960b0cd9305a#file-oneplusone-cs)
 
-**Note** that only trivial values can be returned (like int, bool, string etc) - not a complex (user-defined) type which you have defined yourself. This is because there is no (easy) way to expose a random Javascript object to the .NET world, at least not today.  However, one possible technique is to turn the Javascript object you wish to return to your .NET code into a JSON string with the Javascript JSON.toStringify() method and return that string to your .NET code.  Then you can decode that string into a .NET object with something like JSON.net.  See this MSDN link for more information. (https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx)
+**Notes**
+
+- Scripts are executed at the frame level, ever page has at least one frame (`MainFrame`)
+- Only trivial values can be returned (like int, bool, string etc) - not a complex (user-defined) type which you have defined yourself. This is because there is no (easy) way to expose a random Javascript object to the .NET world, at least not today.  However, one possible technique is to turn the Javascript object you wish to return to your .NET code into a JSON string with the Javascript JSON.toStringify() method and return that string to your .NET code.  Then you can decode that string into a .NET object with something like JSON.net.  See this MSDN link for more information. (https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx)
 
 <a name="Expose_dotNET"/>
 #### 3. How do you expose a .NET class to Javascript?
@@ -86,19 +128,21 @@ bound.myMethod(); // use this to call the method.
 
 _**Please note:**_
 - By default methods and properties are changed into _CamelCase_, i.e. the first letter is lower-cased, to make its usage be more smooth together with the rest of your Javascript code. For `39.0.1` and greater this is optional and this behavior can be specified using the `camelCaseJavascriptNames` boolean param
-- `RegisterJsObject` should be called directly after you create an instance of `ChromiumWebBrowser`. After the internal `CEF` browser instance has been created subsequent calls to `RegisterJsObject` will be ignored (there's no on the fly binding as yet `RegisterJsObject` see #602)
+- `RegisterJsObject` should be called directly after you create an instance of `ChromiumWebBrowser`. After the internal `CEF` browser instance has been initialized subsequent calls to `RegisterJsObject` will throw an exception (there's no on the fly binding as yet `RegisterJsObject` see #602)
 - Complex objects are supported for properties so you can now do `bound.subObject.myFunction()` and `bound.subObject.myProperty = 1`.
 - Complex object support for functions is limited to trivial values (like int, bool, string etc)
-- For those upgrading from `CefSharp` the global `CEF.RegisterJsObject` has been removed, for now you have to bind using the method directly on `ChromiumWebBrowser`.
+- For those upgrading from `CefSharp1` the global `CEF.RegisterJsObject` has been removed, for now you have to bind using the method directly on `ChromiumWebBrowser`.
 
 <a name="Runtime_dependencies"/>
-#### 4. Why do I get an error about "Could not load file or assembly 'CefSharp.Core.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run.
+#### 4. Why do I get an error about "Could not load file or assembly 'CefSharp.Core.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run? It runs on my developer machine, though throws an exception when I copy it to another computer?
 
-This is a common error which is caused by not all files being present in the output directory (bin\Debug or bin\Release, depending on which configuration you are running in Visual Studio). CefSharp.Core.dll is a .NET-based DLL which is dependent on other .dll files, which in turn depends further on other .dll and other files...
+This is a common error, typically one of the following
+
+1. *VC++ 2012/2013 Redistributable Package* is required in order to run CefSharp on non developer machines. See FAQ #6 below for more information. You can include the required dlls as part of your application. 
+2. Not all dependencies are present in the executing folder. `CefSharp` includes `unmanaged` dll's and resources, these are copied to the executing folder via two `.props` file which are included in your project when you install the `Nuget` packages. See list of required files below, make sure the required files are present. 
+3. You packaged your application for distribution via an installer and it doesn't run on the target machine. Installers don't include the `unmanaged` resources by default, you'll need to add them manually. For `ClickOnce`, see #1314 for some pointers and solutions other users have come up with. 
 
 A list of required files can be found here: [Output files description (Redistribution)](https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution))
-
-In addition to those files *VC++ 2012/2013 Redistributable Package* is required in order to run CefSharp on non developer machines. See FAQ #6 below.
 
 <a name="Wpf_designer"/>
 #### 5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?
@@ -108,16 +152,25 @@ This is unfortunate, and a consequence of the fact that CefSharp is written in C
 <a name="Including_vcredist"/>
 #### 6. How do I include the [Visual Studio C++ 2012/2013 redistributables](http://support.microsoft.com/kb/2019667) on the target app?
 
-CefSharp requires the VS C++ redistributables to run. You can either set the `Visual Studio C++` redistributables as pre-requisites of the installer (i.e. ClickOnce) or by copying over to your project the contents of this folder:
+`CefSharp` requires the `VC++ Runtime`. You have a few options for installing/including this with your app:
+
+- You can install `VC++` on every machine on which you wish to run your `CefSharp` based application. Once installed updates can then be managed via `Windows Update`.
+- You can either set the `Visual Studio C++` redistributables as pre-requisites of the installer (i.e. ClickOnce or WiX Toolset) 
+- By copying over to your project the contents of this folder (Only present if you have the matching version of Visual Studio installed):
 
 ```
-# For VC++ 2012
+# For VC++ 2012 (x86)
 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.CRT
-# For VC++ 2013
+# For VC++ 2012 (x64)
+C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x64\Microsoft.VC110.CRT
+
+# For VC++ 2013 (x86)
 C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x86\Microsoft.VC120.CRT
+# For VC++ 2013 (x64)
+C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x64\Microsoft.VC120.CRT
 ```
 
-With the 2nd approach you won't need to install the prerequisite `Visual C++ 2012/2013 Runtime Files` to your client. For the time being the plan is to stay on VC2013 for official CefSharp binary releases. We might switch to VC2015 when feasible. If you build your own from source what you deploy of course has to match your build environment. For the official `Nuget` releases see the [Releases Branches](https://github.com/cefsharp/CefSharp#release-branches) table for details.
+With the 3rd approach you won't need to install the prerequisite `Visual C++ 2012/2013 Runtime Files` to your client. For the time being the plan is to stay on VC2013 for official CefSharp binary releases. We might switch to VC2015 when feasible. If you build your own from source what you deploy of course has to match your build environment. For the official `Nuget` releases see the [Releases Branches](https://github.com/cefsharp/CefSharp#release-branches) table for details.
 
 For more information see the [Redistributing Visual C++ Files](https://msdn.microsoft.com/en-us/library/ms235299.aspx) on `MSDN`. To download visit [Visual Studio C++ 2012/2013 redistributables](http://support.microsoft.com/kb/2019667)
 
