@@ -6,8 +6,10 @@ Included in the repository are two Visual Studio projects which are good example
 
 It is not necessary to build CefSharp from source, as there are [NuGet packages](https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#7-where-are-the-cefsharp3-binaries) available.  However, we will build from source since the example projects are part of the same Visual Studio solution and have the necessary references already setup.  See [Building CefSharp](https://github.com/cefsharp/CefSharp/wiki/Building-CefSharp) for list of supported versions of Visual Studio.
 
-## Install VC 2012 Redistributable Package x86
-CefSharp requires VC 2012 Redistributable Package x86 be installed.
+## Install VC 2012/2013 Redistributable Package x86
+CefSharp 45.0 and later requires VC 2013 Redistributable Package x86 be installed.
+Earlier versions require VC 2012 Redistributable Package x86 be installed.
+
 
 ## Download Source Code
 Since the source code repository is constantly changing, at any given time it may contain changes that might have temporarily broken the examples, so we'll instead download a specific tagged set of source code.
