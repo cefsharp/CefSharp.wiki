@@ -8,7 +8,8 @@ It is not necessary to build CefSharp from source, as there are [NuGet packages]
 
 ## Install VC 2012/2013 Redistributable Package x86
 CefSharp 45.0 and later requires VC 2013 Redistributable Package x86 be installed.
-Earlier versions require VC 2012 Redistributable Package x86 be installed.
+
+Earlier versions require VC 2012 Redistributable Package x86.
 
 
 ## Download Source Code
