@@ -10,6 +10,8 @@ WIP on `master` not yet released:
 - #1597 : Rewrite IResourceHandler - Expose all methods [@amaitland]
 - #1605 : Feature Request - Add Missing Methods to IRequest [@amaitland]
 - #1625 : Crash in CookieVisitor::Visit if website sets cookie with invalid DateTime [@YaiEf]
+- #1630 : MethodRunnerQueue can lock UI thread [@dga711] 
+- #1632 : Fixed Wpf ObjectDisposedException when quickly disposing ChromiumWebBrowser [@vasiliy-vdovichenko]
 
 --
 ###### 47.0.3
