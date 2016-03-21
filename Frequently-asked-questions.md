@@ -144,6 +144,8 @@ This is a common error, typically one of the following
 
 A list of required files can be found here: [Output files description (Redistribution)](https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution))
 
+**NOTE**: This also applies if you get a `FileNotFoundException` when initializing the `WPF` control in `XAML`.
+
 <a name="Wpf_designer"/>
 #### 5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?
 
