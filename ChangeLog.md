@@ -3,6 +3,7 @@
 ###### 49.0.0
 WIP on `master` not yet released:
 
+- #1348 : BrowserSubprocess Out of Memory [@amaitland]
 - #1519 : Add IRequestHandler.GetResourceResponseFilter [@amaitland]
 - #1542 : Cleanup ManagedCefBrowserAdapater + Remove Duplicate Code [@amaitland]
 - #1459 : Feature Request - Implement CefFindHandler  [@amaitland]
