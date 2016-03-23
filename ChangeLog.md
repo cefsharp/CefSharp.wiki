@@ -7,6 +7,8 @@ WIP on `master` not yet released:
 ###### 49.0.0-pre01
 March 23, 2016, Chromium 49.0 / CEF 3.2623.1395 (Chromium 49.0.2623.87)
 
+- CEF version based on the `2623` branch (Chromium `49`): https://bitbucket.org/chromiumembedded/cef/branch/2623
+- Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/49
 - #1348 : BrowserSubprocess Out of Memory [@amaitland]
 - #1519 : Add IRequestHandler.GetResourceResponseFilter [@amaitland]
 - #1542 : Cleanup ManagedCefBrowserAdapater + Remove Duplicate Code [@amaitland]
