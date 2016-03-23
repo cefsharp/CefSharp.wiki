@@ -3,6 +3,10 @@
 ###### 49.0.0
 WIP on `master` not yet released:
 
+--
+###### 49.0.0-pre01
+March 23, 2016, Chromium 49.0 / CEF 3.2623.1395 (Chromium 49.0.2623.87)
+
 - #1348 : BrowserSubprocess Out of Memory [@amaitland]
 - #1519 : Add IRequestHandler.GetResourceResponseFilter [@amaitland]
 - #1542 : Cleanup ManagedCefBrowserAdapater + Remove Duplicate Code [@amaitland]
