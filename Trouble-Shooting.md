@@ -195,4 +195,4 @@ This is the exception code that occurs when the `int 3` instruction is executed.
 If you are lost as to what caused this, reproduce the crash in Visual Studio with symbols loaded.
 
 ### Still having problems?
-[Create an issue using this template](https://github.com/cefsharp/CefSharp/blob/master/CONTRIBUTING.md#what-should-i-include-when-creating-an-issue)
+[Ask on Gitter Chat](https://gitter.im/cefsharp/CefSharp) - Make sure you provide as much detail as possible.
