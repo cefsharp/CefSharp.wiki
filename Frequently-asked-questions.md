@@ -33,7 +33,8 @@ if (color_index >= colors.Length)
 browser.GetMainFrame().ExecuteJavaScriptAsync(script);
 ```
 
-When can I start executing `Javascript`? Here are a few examples
+##### When can I start executing `Javascript`?
+Unfortunately `OnFrameLoadStart` is called before the DOM is loaded, so you'll need to use one of the follow: `FrameLoadEnd/LoadingStateChanged/IRenderProcessMessageHandler.OnContextCreated`. Here are a few examples
 
 ```c#
 browser.RenderProcessMessageHandler = new RenderProcessMessageHandler();
