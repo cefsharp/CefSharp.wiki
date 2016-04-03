@@ -1,11 +1,14 @@
 #### CEF3-based versions
 
-###### 49.0.0
+###### 51.0.0
 WIP on `master` not yet released:
+
+###### 49.0.0
+WIP on `cefsharp/49` not yet released:
 
 --
 ###### 49.0.0-pre01
-March 23, 2016, Chromium 49.0 / CEF 3.2623.1395 (Chromium 49.0.2623.87)
+April 4, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 
 - CEF version based on the `2623` branch (Chromium `49`): https://bitbucket.org/chromiumembedded/cef/branch/2623
 - Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/49
