@@ -23,6 +23,8 @@ April 4, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 - #1630 : MethodRunnerQueue can lock UI thread [@dga711] 
 - #1632 : Fixed Wpf ObjectDisposedException when quickly disposing ChromiumWebBrowser [@vasiliy-vdovichenko]
 
+**Note** There is a known graphics issue with `WPF` and `OffScreen` versions, see #1634 for details.
+
 --
 ###### 47.0.3
 February 25, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
