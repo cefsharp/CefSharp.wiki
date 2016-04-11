@@ -15,7 +15,7 @@ April 11, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 - #1643 : Add some xml documentation [@dga711]
 - #1644 : Add paramArray support to Javascript Binding [@ChrisBardsley]
 
-**Note** There was a minor mistake with the `-pre01` packages so they have been delisted from `Nuget.org`
+**Note** There was a minor mistake with the `-pre01` packages so they have been delisted from `Nuget.org`. Also there is a known graphics issue with WPF and OffScreen versions, see #1634 for details.
 
 --
 ###### 49.0.0-pre01
