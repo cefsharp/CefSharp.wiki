@@ -7,6 +7,17 @@ WIP on `master` not yet released:
 WIP on `cefsharp/49` not yet released:
 
 --
+###### 49.0.0-pre02
+April 11, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
+
+- CEF version based on the `2623` branch (Chromium `49`): https://bitbucket.org/chromiumembedded/cef/branch/2623
+- Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/49
+- #1643 : Add some xml documentation [@dga711]
+- #1644 : Add paramArray support to Javascript Binding [@ChrisBardsley]
+
+**Note** There was a minor mistake with the `-pre01` packages so they have been delisted from `Nuget.org`
+
+--
 ###### 49.0.0-pre01
 April 4, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 
