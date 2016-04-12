@@ -184,6 +184,8 @@ If that command line doesn't do the trick, you might need to use `procdump`'s `-
 
 You then load the memory dump into Visual Studio or WinDbg and see what the call stack for the `CEF` issue is. (You can google about how to deal with memory dumps and .Net if you haven't done it before.) Our recommendation is to use Visual Studio 2013+ with integrated WinDbg, or WinDbg.
 
+Also check the `AppData\Local\CrashDumps` folder for `CefSharp.BrowserSubProcess.exe` dumps. Best to load the symbols for `libcef.dll` (See above). Again you can open a crash dump with the suggestion above.
+
 #### Exception code 0x4000001f (debugger breakpoint) 
 
 >  Exception code: 0x4000001f
