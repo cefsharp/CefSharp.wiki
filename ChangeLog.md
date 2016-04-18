@@ -7,6 +7,7 @@ WIP on `master` not yet released:
 WIP on `cefsharp/49` not yet released:
 
 - #1659 : Updated calls to GetBrowserWrapper()  [@edgchen1]
+- #1660 : Fix Issue #1582, Use ToLowerInvariant while converting Javascript Function names to camelCase [@akjana35]
 
 --
 ###### 49.0.0-pre02
