@@ -6,6 +6,8 @@ WIP on `master` not yet released:
 ###### 49.0.0
 WIP on `cefsharp/49` not yet released:
 
+- #1659 : Updated calls to GetBrowserWrapper()  [@edgchen1]
+
 --
 ###### 49.0.0-pre02
 April 11, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
