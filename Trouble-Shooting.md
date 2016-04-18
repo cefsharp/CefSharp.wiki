@@ -137,6 +137,7 @@ GPU acceleration is on by default.  This creates a dependency on graphics cards 
 * Disable GPU acceleration: ```settings.CefCommandLineArgs.Add("disable-gpu", "1");```
 * Confirm the command line args have filtered through by starting your app and navigating to this URL: ```chrome://version```
 * Try your app on a different machine, preferably with a different video card.
+* Open `chrome://gpu/` in `Chrome` to see what it says about your `GPU`.
 
 ### Application freezing on shutdown
 
