@@ -3,11 +3,32 @@
 ###### 51.0.0
 WIP on `master` not yet released:
 
+--
 ###### 49.0.0
-WIP on `cefsharp/49` not yet released:
+April 27, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 
+- CEF version based on the `2623` branch (Chromium `49`): https://bitbucket.org/chromiumembedded/cef/branch/2623
+- Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/49
+- #1348 : BrowserSubprocess Out of Memory [@amaitland]
+- #1519 : Add IRequestHandler.GetResourceResponseFilter [@amaitland]
+- #1542 : Cleanup ManagedCefBrowserAdapater + Remove Duplicate Code [@amaitland]
+- #1459 : Feature Request - Implement CefFindHandler  [@amaitland]
+- #1586 : Feature Request - OnBeforePopup Add CefPopupFeatures and CefBrowserSettings [@amaitland]
+- #1597 : Rewrite IResourceHandler - Expose all methods [@amaitland]
+- #1605 : Feature Request - Add Missing Methods to IRequest [@amaitland]
+- #1625 : Crash in CookieVisitor::Visit if website sets cookie with invalid DateTime [@YaiEf]
+- #1630 : MethodRunnerQueue can lock UI thread [@dga711] 
+- #1632 : Fixed Wpf ObjectDisposedException when quickly disposing ChromiumWebBrowser [@vasiliy-vdovichenko]
+- #1643 : Add some xml documentation [@dga711]
+- #1644 : Add paramArray support to Javascript Binding [@ChrisBardsley]
 - #1659 : Updated calls to GetBrowserWrapper()  [@edgchen1]
 - #1660 : Fix Issue #1582, Use ToLowerInvariant while converting Javascript Function names to camelCase [@akjana35]
+
+**Note** There is a known graphics issue with `WPF` and `OffScreen` versions, see #1634 for details, also see #1666 
+
+**Breaking Changes**
+- `IResourceHandler` now exposes all of the underlying `CEF API`, for those that need a simple implementation inherit `ResourceHandler` directly. See #1597 for full details (includes link to updated simplified example).
+- Missing params added to `ILifeSpanHandler.OnBeforePopup`
 
 --
 ###### 49.0.0-pre02
