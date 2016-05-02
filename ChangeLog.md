@@ -4,6 +4,21 @@
 WIP on `master` not yet released:
 
 --
+###### 47.0.4
+May 02, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
+
+- CEF version based on the `2526` branch (Chromium `47`): https://bitbucket.org/chromiumembedded/cef/branch/2526
+- Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/47
+- #1348 : BrowserSubprocess Out of Memory [@amaitland]
+- #1459 : Feature Request - Implement CefFindHandler  [@amaitland]
+- #1605 : Feature Request - Add Missing Methods to IRequest [@amaitland]
+- #1625 : Crash in CookieVisitor::Visit if website sets cookie with invalid DateTime [@YaiEf]
+- #1630 : MethodRunnerQueue can lock UI thread [@dga711] 
+- #1632 : Fixed Wpf ObjectDisposedException when quickly disposing ChromiumWebBrowser [@vasiliy-vdovichenko]
+- #1659 : Updated calls to GetBrowserWrapper()  [@edgchen1]
+- #1660 : Fix Issue #1582, Use ToLowerInvariant while converting Javascript Function names to camelCase [@akjana35]
+
+--
 ###### 49.0.0
 April 27, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 
