@@ -20,12 +20,13 @@ May 02, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 
 --
 ###### 49.0.0
-April 27, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
+May 03, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 
 - CEF version based on the `2623` branch (Chromium `49`): https://bitbucket.org/chromiumembedded/cef/branch/2623
 - Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/49
 - #1659 : Updated calls to GetBrowserWrapper()  [@edgchen1]
 - #1660 : Fix Issue #1582, Use ToLowerInvariant while converting Javascript Function names to camelCase [@akjana35]
+- #1673 : Problem with parameters when calling bound function from js [@amaitland]
 
 **Note** There is a known graphics issue with `WPF` and `OffScreen` versions, see #1634 for details, also see #1666 
 
