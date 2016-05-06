@@ -197,5 +197,10 @@ This is the exception code that occurs when the `int 3` instruction is executed.
 
 If you are lost as to what caused this, reproduce the crash in Visual Studio with symbols loaded.
 
+
+### Javascript Memory Debugging
+
+- [Google Developers Memory Diagnosis](https://developers.google.com/web/tools/chrome-devtools/profile/memory-problems/memory-diagnosis) (Please note that `CefSharp` doesn't have a `TaskManager`, you can use the `DevTools` to troubleshoot memory usage).
+
 ### Still having problems?
 [Ask on Gitter Chat](https://gitter.im/cefsharp/CefSharp) - Make sure you provide as much detail as possible.
