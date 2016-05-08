@@ -197,6 +197,10 @@ This is the exception code that occurs when the `int 3` instruction is executed.
 
 If you are lost as to what caused this, reproduce the crash in Visual Studio with symbols loaded.
 
+### VS Debug Unmanaged Exceptions
+
+- http://stackoverflow.com/a/14385526/4583726
+- http://vadmyst.blogspot.com.au/2008/01/unmanaged-debugging-option-very-useful.html
 
 ### Javascript Memory Debugging
 
