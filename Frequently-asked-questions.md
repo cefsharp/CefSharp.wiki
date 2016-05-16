@@ -42,6 +42,7 @@ browser.RenderProcessMessageHandler = new RenderProcessMessageHandler();
 public class RenderProcessMessageHandler : IRenderProcessMessageHandler
 {
   // Wait for the underlying `Javascript Context` to be created, this is only called for the main frame.
+  // If the page has no javascript, no context will be created.
   void IRenderProcessMessageHandler.OnContextCreated(IWebBrowser browserControl, IBrowser browser, IFrame frame)
   {
     const string script = "document.addEventListener('DOMContentLoaded', function(){ alert('DomLoaded'); });";
