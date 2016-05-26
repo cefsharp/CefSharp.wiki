@@ -1,4 +1,4 @@
-To get started with `CefSharp` there are a number of articles available that demonstrate how to get up and running quickly using the official `Nuget` packages. Downloading and building from `source` is not covered in this article.
+To get started with `CefSharp` there are a number of articles available that demonstrate how to get up and running quickly using the official `Nuget` packages. Downloading and building from `source` is not covered in this article. The [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample) project has very basic implementations of the WPF, WinForms and OffScreen versions (C# only).
 
 #### WinForms C# ####
 
