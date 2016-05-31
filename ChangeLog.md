@@ -4,6 +4,19 @@
 WIP on `master` not yet released:
 
 --
+###### 49.0.1
+June 01, 2016, Chromium 49.0 / CEF 3.2623.1401 (Chromium 49.0.2623.110)
+
+- CEF version based on the `2623` branch (Chromium `49`): https://bitbucket.org/chromiumembedded/cef/branch/2623
+- Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/49
+- #1655 :  BrowserSubprocess crashes
+
+**Note** There is a known graphics issue with `WPF` and `OffScreen` versions, see #1634 for details, also see #1666 
+
+**Breaking Changes**
+- `IResourceHandler` now implements `IDisposable`
+
+--
 ###### 47.0.4
 May 02, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 
