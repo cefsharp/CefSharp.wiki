@@ -1,42 +1,42 @@
 # 目录  
 ## 1、基础知识  
-  ### 1.1 cefsharp设置默认语言  
-  ### 1.2 cefSharp 服务器运行要求  
-  ### 1.3 cefsharp设置网页接受语言AcceptLanguage  
-  ### 1.4 cef设置userAgent  
+  1.1 cefsharp设置默认语言  
+  1.2 cefSharp 服务器运行要求  
+  1.3 cefsharp设置网页接受语言AcceptLanguage  
+  1.4 cef设置userAgent  
 ## 2、配置管理  
-  ### 2.1、CommandLine配置  
+  2.1、CommandLine配置  
 ## 3、请求流程处理  
-  ### 3.1 读取网页源代码  
-  ### 3.2 获取页面中的指定文件内容(*.jpg,*.js等)  
-  ### 3.3 过滤某些页面内容，例如图片或某些文字  
+  3.1 读取网页源代码  
+  3.2 获取页面中的指定文件内容(*.jpg,*.js等)  
+  3.3 过滤某些页面内容，例如图片或某些文字  
 ## 4、 Cookie处理  
-  ### 4.1 设置cookie  
-  ### 4.2 读取cookie   
+  4.1 设置cookie  
+  4.2 读取cookie   
 ## 5、 Js处理  
-  ### 5.1 基本的同步js操作  
-  ### 5.2 其他Frame操作  
+  5.1 基本的同步js操作  
+  5.2 其他Frame操作  
 ## 6、 资源清理  
-  ### 6.1 浏览器本身处理  
-  ### 6.2 需要关闭浏览器负载程序时操作  
+  6.1 浏览器本身处理  
+  6.2 需要关闭浏览器负载程序时操作  
 ## 7、 扩展功能  
 ## 8、 常见错误  
-  ### 8.1 下载CefSharp master zip code文件编译报错  
-  ### 8.2 无法创建新的堆栈防护页面  
+  8.1 下载CefSharp master zip code文件编译报错  
+  8.2 无法创建新的堆栈防护页面  
 ## 9、 GitHub---Wiki(部分内容使用了Google进行翻译)  
-  ### 9.1.你如何处理从.NET中的JavaScript方法？  
-  ### 9.2.如何调用Javascript方法返回的结果呢？  
-  ### 9.3.你如何暴露的.NET类为Javascript？  
-  ### 9.4.为什么我得到一个错误有关“无法加载文件或程序集CefSharp.Core.dll”或它的一个依赖。指定的模块找不到。“当试图运行基于我CefSharp的应用程序？它编译成功，但不运行？它运行我的开发机器上，虽然抛出一个异常，当我把它复制到另一台计算机？  
-  ### 9.5.为什么在Visual Studio WPF设计不是当我添加一个ChromiumWebBrowser我的应用程序工作？  
-  ### 9.6.我如何包括在目标应用程序的Visual Studio的C ++ 2012/2013再发行？  
-  ### 9.7.我如何重写的Javascript window.alert行动和相似？  
-  ### 9.8.在哪里CefSharp3二进制文件？  
-  ### 9.9.Windows XP / 2003支持  
-  ### 9.10.哪些文件，我需要包括，当我重新发布使用CefSharp的应用程序？  
-  ### 9.11.构建过程中不能复制CEF文件  
-  ### 9.12.为什么IndexedDB的返回QuotaExceededError？  
-  ### 9.13.你是如何处理在C＃中Javascript事件？  
+  9.1.你如何处理从.NET中的JavaScript方法？  
+  9.2.如何调用Javascript方法返回的结果呢？  
+  9.3.你如何暴露的.NET类为Javascript？  
+  9.4.为什么我得到一个错误有关“无法加载文件或程序集CefSharp.Core.dll”或它的一个依赖。指定的模块找不到。“当试图运行基于我CefSharp的应用程序？它编译成功，但不运行？它运行我的开发机器上，虽然抛出一个异常，当我把它复制到另一台计算机？  
+  9.5.为什么在Visual Studio WPF设计不是当我添加一个ChromiumWebBrowser我的应用程序工作？  
+  9.6.我如何包括在目标应用程序的Visual Studio的C ++ 2012/2013再发行？  
+  9.7.我如何重写的Javascript window.alert行动和相似？  
+  9.8.在哪里CefSharp3二进制文件？  
+  9.9.Windows XP / 2003支持  
+  9.10.哪些文件，我需要包括，当我重新发布使用CefSharp的应用程序？  
+  9.11.构建过程中不能复制CEF文件  
+  9.12.为什么IndexedDB的返回QuotaExceededError？  
+  9.13.你是如何处理在C＃中Javascript事件？  
 ## 10、 参考网址  
 ## 11、 其他  
 
