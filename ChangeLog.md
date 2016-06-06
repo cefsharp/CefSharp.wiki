@@ -3,6 +3,19 @@
 ###### 51.0.0
 WIP on `master` not yet released:
 
+- #1572 Feature Request - Upgrade to .Net 4.5.2 [@amaitland]
+- #1591 IResourceHandler exception catching [@amaitland]
+- #1634 WPF, OffScreen GPU Problems
+- #1671 Remove shutdownOnProcessExit [@amaitland]
+
+**Note**
+- `Chromium` has removed support for `Windows XP` and `Windows Vista`.
+https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
+- `GPU` acceleration should now work again in the `WPF` and `OffScreen` versions.
+
+**Breaking Changes**
+- `CefSharp` now requires at least `.Net 4.5.2`
+
 --
 ###### 49.0.1
 June 01, 2016, Chromium 49.0 / CEF 3.2623.1401 (Chromium 49.0.2623.110)
