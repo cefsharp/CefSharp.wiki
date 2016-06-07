@@ -3,6 +3,11 @@
 ###### 51.0.0
 WIP on `master` not yet released:
 
+--
+###### 51.0.0-pre01
+June 07, 2016, Chromium 51.0 / CEF 3.2704.1418 (Chromium 51.0.2704.79)
+- CEF version based on the `2704` branch (Chromium `51`): https://bitbucket.org/chromiumembedded/cef/branch/2704
+- Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/51
 - #1503 Feature Request - Add IBrowserHost.GetNavigationEntriesAsync  [@amaitland]
 - #1572 Feature Request - Upgrade to .Net 4.5.2 [@amaitland]
 - #1591 IResourceHandler exception catching [@amaitland]
