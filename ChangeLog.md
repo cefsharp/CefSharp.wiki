@@ -3,6 +3,7 @@
 ###### 51.0.0
 WIP on `master` not yet released:
 
+- #1503 Feature Request - Add IBrowserHost.GetNavigationEntriesAsync  [@amaitland]
 - #1572 Feature Request - Upgrade to .Net 4.5.2 [@amaitland]
 - #1591 IResourceHandler exception catching [@amaitland]
 - #1634 WPF, OffScreen GPU Problems
