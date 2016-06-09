@@ -14,10 +14,12 @@ June 07, 2016, Chromium 51.0 / CEF 3.2704.1418 (Chromium 51.0.2704.79)
 - #1634 WPF, OffScreen GPU Problems
 - #1671 Remove shutdownOnProcessExit [@amaitland]
 
-**Note**
+**Notes**
 - `Chromium` has removed support for `Windows XP` and `Windows Vista`.
 https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
-- `GPU` acceleration should now work again in the `WPF` and `OffScreen` versions.
+
+**Known Issues**
+- `GPU` acceleration should now work again in `WPF` and `OffScreen` versions, changes to you `app.manifest` may be required, see #1634 for all information related to this issue. If your seeing Flickering/Flashing/Dissapearing on page rendering, that's related to this issue.
 
 **Breaking Changes**
 - `CefSharp` now requires at least `.Net 4.5.2`
