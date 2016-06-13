@@ -3,6 +3,8 @@
 ###### 51.0.0
 WIP on `master` not yet released:
 
+- #601 Move CefSharp Dependencies to Subfolder [@amaitland]
+
 --
 ###### 51.0.0-pre01
 June 07, 2016, Chromium 51.0 / CEF 3.2704.1418 (Chromium 51.0.2704.79)
