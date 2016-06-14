@@ -178,6 +178,8 @@ With the 3rd approach you won't need to install the prerequisite `Visual C++ 201
 
 For more information see the [Redistributing Visual C++ Files](https://msdn.microsoft.com/en-us/library/ms235299.aspx) on `MSDN`. To download visit [Visual Studio C++ 2012/2013 redistributables](http://support.microsoft.com/kb/2019667)
 
+A new option is `JetBrains` have a [Microsoft.VC120.CRT.JetBrains](https://www.nuget.org/packages/Microsoft.VC120.CRT.JetBrains/12.0.21005.2) package on `Nuget.org`, appears to include the relevant files, you would still need to hook up some sort of post build task to copy them to your bin folder.
+
 **Note** When building from source make sure you compile in `Release` mode when deploying to machines that don't have `Visual Studio` installed. `Visual C++` uses a different set of run-time libraries for Debug and Release builds. The `Debug` run-time libraries are only installed with `Visual Studio`. If you use the official `Nuget packages` they're already built in `Release` mode and you can subsequently build your app in debug mode as only the `Visual C++` projects need to be compiled in `Release` mode.
 
 <a name="Override_dialogs"/>
