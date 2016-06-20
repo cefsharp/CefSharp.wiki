@@ -171,7 +171,7 @@ To load symbols for the `BrowserSubProcess`, add the following command line opti
 settings.CefCommandLineArgs.Add("renderer-startup-dialog", "1");
 ```
 
-Additionally download the `Release Symbols` that match the `CEF` version you're using from https://cefbuilds.com/, then extract `libcef.dll.pdb` into the executing folder (the same directory as `libcef.dll`).
+Additionally download the `Release Symbols` that match the `CEF` version you're using from http://opensource.spotify.com/cefbuilds/index.html (or https://cefbuilds.com/ for older version), then extract `libcef.dll.pdb` into the executing folder (the same directory as `libcef.dll`).
 
 #### Getting a crash report from a customer's computer
 
