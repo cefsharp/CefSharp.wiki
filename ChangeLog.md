@@ -4,6 +4,7 @@
 WIP on `master` not yet released:
 
 - #601 Move CefSharp Dependencies to Subfolder [@amaitland]
+- #1338 Feature Request - Add Nupkg support for Win32 Platform [@amaitland]
 
 --
 ###### 51.0.0-pre01
