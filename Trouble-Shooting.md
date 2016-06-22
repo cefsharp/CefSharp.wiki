@@ -163,15 +163,17 @@ Related issues:
 This section covers debugging and diagnosing native/unmanaged crashes in libcef.dll, BrowserSubProcess, and C++ code in general.  When these crashes occur, the C# exception handler does not get called and your application exits.  Windows logs an Error event, which you can find the details of using Windows Event Viewer. `CEF` also has it's own log file, which by default is called `Debug.log`, it will be in your applications executing directory e.g. `bin` directory.
 
 #### Loading native symbols, for easier diagnosis
-In [#1610](https://github.com/cefsharp/CefSharp/pull/1610) or version `49`, symbols were added to the NuGet packages.  These allow you to debug native crashes and see intelligible symbols.
+Download the `Release Symbols` that match the `CEF` version you're using from http://opensource.spotify.com/cefbuilds/index.html (or https://cefbuilds.com/ for older version), then extract `libcef.dll.pdb` into the executing folder (the same directory as `libcef.dll`). It's **very** important that you match the exact version of `CEF`. To identity which version of `CEF` your actually using, easiest way is to check your `packages.config` file, look for the `cef.redist.x86` package, it's version will be something like `3.2526.1362`, that's the exact version of `CEF` you'll need to download for comparison. You can also open `chrome://version` in the browser to determine the version.
 
-To load symbols for the `BrowserSubProcess`, add the following command line option. When the message box opens, attach the debugger to the matching process (should be named `Chromium Renderer`). In a short while the symbols should be loaded.
+As of version `49` you can download `CefSharp` symbols see [#1610](https://github.com/cefsharp/CefSharp/pull/1610). If you see an exception in `libcef.dll` then focus on getting the `CEF` release symbols.
+
+To analyse a crash after the fact check your user profiles `AppData\Local\CrashDumps` folder, their is likely a `mini crashdump`. See the next section for more details.
+
+You may find it useful to attach the debugger to `CefSharp.BrowserSubProcess.exe`, add the following command line option. When the message box opens, attach the debugger to the matching process (should be named `Chromium Renderer`). If you have the `libcef.dll.pdb` in the same folder as `libcef.dll` it should load the symbols successfully an when the app crashes hopefully you will have a more detailed crash stack trace.
 
 ```c#
 settings.CefCommandLineArgs.Add("renderer-startup-dialog", "1");
 ```
-
-Additionally download the `Release Symbols` that match the `CEF` version you're using from http://opensource.spotify.com/cefbuilds/index.html (or https://cefbuilds.com/ for older version), then extract `libcef.dll.pdb` into the executing folder (the same directory as `libcef.dll`).
 
 #### Getting a crash report from a customer's computer
 
