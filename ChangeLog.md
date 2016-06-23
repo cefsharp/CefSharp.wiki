@@ -5,7 +5,10 @@ WIP on `master` not yet released:
 
 - #601 Move CefSharp Dependencies to Subfolder [@amaitland]
 - #1338 Feature Request - Add Nupkg support for Win32 Platform [@amaitland]
+- #1703 Windows Server 2008 R2 TerminalServices BEX Access Violation [@JJO30]
+- #1710 Update Nuget Readme.txt - Added link to .NET 4.5.2 Developer pack [@VorTechS]
 - #1717 Feature Request - Add FolderSchemeHandlerFactory  [@amaitland]
+- #1719 Adding List type conversion [@myrnazhou]
 
 --
 ###### 51.0.0-pre01
