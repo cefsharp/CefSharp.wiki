@@ -177,7 +177,9 @@ settings.CefCommandLineArgs.Add("renderer-startup-dialog", "1");
 
 #### Getting a crash report from a customer's computer
 
-Your user can utilize [Procdump](https://technet.microsoft.com/en-us/sysinternals/dd996900.aspx) like this:
+Check the `AppData\Local\CrashDumps` folder for `CefSharp.BrowserSubProcess.exe` dumps. Best to load the symbols for `libcef.dll` (See above).
+
+To manually generate a crash dump your user can utilize [Procdump](https://technet.microsoft.com/en-us/sysinternals/dd996900.aspx) like this:
 
     procdump -e -ma <binaryname or PID>  <dumpfile.dmp> 
 
@@ -187,7 +189,9 @@ If that command line doesn't do the trick, you might need to use `procdump`'s `-
 
 You then load the memory dump into Visual Studio or WinDbg and see what the call stack for the `CEF` issue is. (You can google about how to deal with memory dumps and .Net if you haven't done it before.) Our recommendation is to use Visual Studio 2013+ with integrated WinDbg, or WinDbg.
 
-Also check the `AppData\Local\CrashDumps` folder for `CefSharp.BrowserSubProcess.exe` dumps. Best to load the symbols for `libcef.dll` (See above). Again you can open a crash dump with the suggestion above.
+[Mozilla - How to get a stacktrace with WinDbg](https://developer.mozilla.org/en-US/docs/Mozilla/How_to_get_a_stacktrace_with_WinDbg)
+
+Will look something like `"c:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe" -y . -c ".ecxr;k30;q" -z my_dump_file.dmp`
 
 #### Exception code 0x4000001f (debugger breakpoint) 
 
