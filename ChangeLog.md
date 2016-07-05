@@ -1,14 +1,20 @@
 #### CEF3-based versions
 
-###### 51.0.0
+###### 53.0.0
 WIP on `master` not yet released:
 
+--
+###### 51.0.0-pre02
+July 05, 2016, Chromium 51.0 / CEF 3.2704.1432(Chromium 51.0.2704.103)
+- CEF version based on the `2704` branch (Chromium `51`): https://bitbucket.org/chromiumembedded/cef/branch/2704
+- Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/51
 - #601 Move CefSharp Dependencies to Subfolder [@amaitland]
 - #1338 Feature Request - Add Nupkg support for Win32 Platform [@amaitland]
 - #1703 Windows Server 2008 R2 TerminalServices BEX Access Violation [@JJO30]
 - #1710 Update Nuget Readme.txt - Added link to .NET 4.5.2 Developer pack [@VorTechS]
 - #1717 Feature Request - Add FolderSchemeHandlerFactory  [@amaitland]
 - #1719 Adding List type conversion [@myrnazhou]
+- #1731 Fix bool, number culture, and string escaping in ExecuteScriptAsync with parameters [@chylex]
 
 --
 ###### 51.0.0-pre01
