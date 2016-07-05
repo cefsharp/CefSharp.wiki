@@ -16,6 +16,16 @@ July 05, 2016, Chromium 51.0 / CEF 3.2704.1432(Chromium 51.0.2704.103)
 - #1719 Adding List type conversion [@myrnazhou]
 - #1731 Fix bool, number culture, and string escaping in ExecuteScriptAsync with parameters [@chylex]
 
+**Notes**
+- `Chromium` has removed support for `Windows XP` and `Windows Vista`.
+https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
+
+**Known Issues**
+- `GPU` acceleration in the `WPF` and `OffScreen` versions works again in some circumstances (changes to your `app.manifest` are required) if your still having problems then you'll have to disable `GPU` acceleration, see #1634 for all information related to this issue. If your seeing Flickering/Flashing/Dissapearing/Redraw on page rendering, that's related to this issue.
+
+**Breaking Changes**
+- `CefSharp` now requires at least `.Net 4.5.2`
+
 --
 ###### 51.0.0-pre01
 June 07, 2016, Chromium 51.0 / CEF 3.2704.1418 (Chromium 51.0.2704.79)
