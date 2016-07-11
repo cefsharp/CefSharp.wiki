@@ -13,6 +13,7 @@
   <a href="#a3_2">3.2 获取页面中的指定文件内容(*.jpg,*.js等)</a>  
   <a href="#a3_3">3.3 过滤某些页面内容，例如图片或某些文字</a>  
   <a href="#a3_4">3.4 文件进一步获取，获取完整内容</a>  
+  <a href="#a3_5">3.5 文件进一步获取，获取完整内容（优化，Content-Length不一致）</a>  
 ## <a href="#a4">4、 Cookie处理</a>  
   <a href="#a4_1">4.1 设置cookie</a>  
   <a href="#a4_2">4.2 读取cookie</a>   
@@ -232,6 +233,123 @@ Filter类有了，那我们如何知道数据流的具体长度呢？这就需�
         }  
 ```  
 此方法位IRequestHandler的一部分实现，通过实现函数：IRequestHandler.GetResourceResponseFilter得到资源文件的长度，然后长度传入Filter,在Filter中控制从而得到整个数据的真正长度。
+### <a id="a3_5" name="a3_5"/>3.5 文件进一步获取，获取完整内容（优化，Content-Length不一致）
+由于，部分站点，返回数据是分片了的，即：不能通过，Content-Length的长度来判断，程序的流是否完成。  
+所以需要其他方式处理，即：单个http请求完成的时候，会调用Complete方法，所以可以在这里处理。  
+下面是测试代码：
+Filter管理类  
+```csharp  
+public class FilterManager
+    {
+        private static Dictionary<string, IResponseFilter> dataList = new Dictionary<string, IResponseFilter>();
+
+        public static IResponseFilter CreateFilter(string guid)
+        {
+            lock (dataList)
+            {
+                var filter = new TestImageFilter();
+                dataList.Add(guid, filter);
+
+                return filter;
+            }
+        }
+
+        public static IResponseFilter GetFileter(string guid)
+        {
+            lock (dataList)
+            {
+                return dataList[guid];
+            }
+        }
+    }
+``` 
+TestFilter类，对流进行合并
+```csharp  
+public class TestImageFilter : IResponseFilter
+    {
+        public List<byte> dataAll = new List<byte>();
+
+        public FilterStatus Filter(System.IO.Stream dataIn, out long dataInRead, System.IO.Stream dataOut, out long dataOutWritten)
+        {
+            try
+            {
+                if (dataIn == null || dataIn.Length == 0)
+                {
+                    dataInRead = 0;
+                    dataOutWritten = 0;
+
+                    return FilterStatus.Done;
+                }
+
+                dataInRead = dataIn.Length;
+                dataOutWritten = Math.Min(dataInRead, dataOut.Length);
+
+                dataIn.CopyTo(dataOut);
+                dataIn.Seek(0, SeekOrigin.Begin);
+                byte[] bs = new byte[dataIn.Length];
+                dataIn.Read(bs, 0, bs.Length);
+                dataAll.AddRange(bs);
+
+                dataInRead = dataIn.Length;
+                dataOutWritten = dataIn.Length;
+
+                return FilterStatus.NeedMoreData;
+            }
+            catch (Exception ex)
+            {
+                dataInRead = dataIn.Length;
+                dataOutWritten = dataIn.Length;
+
+                return FilterStatus.Done;
+            }
+        }
+
+        public bool InitFilter()
+        {
+            return true;
+        }
+    }
+``` 
+最后是部分的。IRequestHandler实现代码  
+```csharp  
+public class RequestHandler : IRequestHandler
+    {
+        // 略去代码 ...
+
+        public event Action<byte[]> NotifyMsg;
+
+        IResponseFilter IRequestHandler.GetResourceResponseFilter(IWebBrowser browserControl, IBrowser browser, IFrame frame, IRequest request, IResponse response)
+        {
+            var url = new Uri(request.Url);
+            if (url.AbsoluteUri.Contains("https://res.wx.qq.com/zh_CN/htmledition/v2/css/base/base2e4e03.css"))
+            {
+                var filter = FilterManager.CreateFilter(request.Identifier.ToString());
+
+                return filter;
+            }
+
+            return null;
+        }
+
+        void filter_NotifyData(byte[] data)
+        {
+            if (NotifyMsg != null)
+            {
+                NotifyMsg(data);
+            }
+        }
+
+        void IRequestHandler.OnResourceLoadComplete(IWebBrowser browserControl, IBrowser browser, IFrame frame, IRequest request, IResponse response, UrlRequestStatus status, long receivedContentLength)
+        {
+            if (request.Url.Contains("https://res.wx.qq.com/zh_CN/htmledition/v2/css/base/base2e4e03.css"))
+            {
+                var filter = FilterManager.GetFileter(request.Identifier.ToString()) as TestImageFilter;
+
+                filter_NotifyData(filter.dataAll.ToArray());
+            }
+        }
+    }
+``` 
 ## <a id="a4" name="a4"/>4、Cookie处理
 ### <a id="a4_1" name="a4_1"/>4.1 设置cookie
 ```csharp
