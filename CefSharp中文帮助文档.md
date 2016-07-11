@@ -12,6 +12,7 @@
   <a href="#a3_1">3.1 读取网页源代码</a>  
   <a href="#a3_2">3.2 获取页面中的指定文件内容(*.jpg,*.js等)</a>  
   <a href="#a3_3">3.3 过滤某些页面内容，例如图片或某些文字</a>  
+  <a href="#a3_4">3.4 文件进一步获取，获取完整内容</a>  
 ## <a href="#a4">4、 Cookie处理</a>  
   <a href="#a4_1">4.1 设置cookie</a>  
   <a href="#a4_2">4.2 读取cookie</a>   
@@ -113,6 +114,122 @@ D.然后就可用在IResponseFilter 的
 FilterStatus Filter(Stream dataIn, out long dataInRead, Stream dataOut, out long dataOutWritten) 方法中，读取指定内容的流了。  
 ### <a id="a3_3" name="a3_3"/>3.3 过滤某些页面内容，例如图片或某些文字
 具体实现，参考 3.2 ，在最后的Filter方法中，对返回的dataOut不进行赋值或者，取到值，然后replace处理，返回其他数据，即可。  
+### <a id="a3_4" name="a3_4"/>3.4 文件进一步获取，获取完整内容
+说明：由于很多文件无法获取到完整内容，再者具体文件内容在Filter里面进行了控制，而Fileter的内容依赖于IRequestHandler所以，外部只能操作Handler得到数据。
+所以需要在，Filter和Hanlder类中，使用事件来传递具体的内容。代码如下。
+Filter类如下：  
+...csharp
+public class TestImageFilter : IResponseFilter
+{
+    public event Action<byte[]> NotifyData;
+    private int contentLength = 0;
+    private List<byte> dataAll = new List<byte>();
+
+    public void SetContentLength(int contentLength)
+    {
+        this.contentLength = contentLength;
+    }
+
+    public FilterStatus Filter(System.IO.Stream dataIn, out long dataInRead, System.IO.Stream dataOut, out long dataOutWritten)
+    {
+        try
+        {
+            if (dataIn == null)
+            {
+                dataInRead = 0;
+                dataOutWritten = 0;
+
+                return FilterStatus.Done;
+            }
+
+            dataInRead = dataIn.Length;
+            dataOutWritten = Math.Min(dataInRead, dataOut.Length);
+
+            dataIn.CopyTo(dataOut);
+            dataIn.Seek(0, SeekOrigin.Begin);
+            byte[] bs = new byte[dataIn.Length];
+            dataIn.Read(bs, 0, bs.Length);
+            dataAll.AddRange(bs);
+
+            if (dataAll.Count == this.contentLength)
+            {
+                // 通过这里进行通知
+                NotifyData(dataAll.ToArray());
+
+                return FilterStatus.Done;
+            }
+            else if (dataAll.Count < this.contentLength)
+            {
+                dataInRead = dataIn.Length;
+                dataOutWritten = dataIn.Length;
+
+                return FilterStatus.NeedMoreData;
+            }
+            else
+            {
+                return FilterStatus.Error;
+            }
+        }
+        catch (Exception ex)
+        {
+            dataInRead = dataIn.Length;
+            dataOutWritten = dataIn.Length;
+
+            return FilterStatus.Done;
+        }
+    }
+
+    public bool InitFilter()
+    {
+        return true;
+    }
+}
+...
+Filter类有了，那我们如何知道数据流的具体长度呢？这就需要在Handler的实现的其他方法里面寻找了。
+...csharp
+bool IRequestHandler.OnResourceResponse(IWebBrowser browserControl, IBrowser browser, IFrame frame, IRequest request, IResponse response)
+        {
+            //NOTE: You cannot modify the response, only the request
+            // You can now access the headers
+            //var headers = response.ResponseHeaders;
+            try
+            {
+                var content_length = int.Parse(response.ResponseHeaders["Content-Length"]);
+                if (this.filter != null)
+                {
+                    this.filter.SetContentLength(content_length);
+                }
+            }
+            catch { }
+            return false;
+        }
+
+        private TestImageFilter filter = null;
+        public event Action<byte[]> NotifyData;
+
+        IResponseFilter IRequestHandler.GetResourceResponseFilter(IWebBrowser browserControl, IBrowser browser, IFrame frame, IRequest request, IResponse response)
+        {
+            var url = new Uri(request.Url);
+            if (url.AbsoluteUri.Contains("http://test.test.com/somehead?"))
+            {
+                this.filter = new TestImageFilter();
+                filter.NotifyData += filter_NotifyData;
+
+                return filter;
+            }
+
+            return null;
+        }
+
+        void filter_NotifyData(byte[] data)
+        {
+            if (NotifyData != null)
+            {
+                NotifyData(obj);
+            }
+        }
+...
+此方法位IRequestHandler的一部分实现，通过实现函数：IRequestHandler.GetResourceResponseFilter得到资源文件的长度，然后长度传入Filter,在Filter中控制从而得到整个数据的真正长度。
 ## <a id="a4" name="a4"/>4、Cookie处理
 ### <a id="a4_1" name="a4_1"/>4.1 设置cookie
 ```csharp
