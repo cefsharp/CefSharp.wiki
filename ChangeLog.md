@@ -3,6 +3,7 @@
 ###### 53.0.0
 WIP on `master` not yet released:
 
+- #1720 Feature Request - Update BrowserSubProcess to be Per-monitor DPI aware [@amaitland]
 - #1738 Add overloads for EvaluateScriptAsync to support methodName and args [@PrinceOfEgypt]
 
 --
