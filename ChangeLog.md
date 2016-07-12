@@ -3,6 +3,8 @@
 ###### 53.0.0
 WIP on `master` not yet released:
 
+- #1738 Add overloads for EvaluateScriptAsync to support methodName and args [@PrinceOfEgypt]
+
 --
 ###### 51.0.0-pre02
 July 05, 2016, Chromium 51.0 / CEF 3.2704.1432(Chromium 51.0.2704.103)
