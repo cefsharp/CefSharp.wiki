@@ -147,6 +147,8 @@ This is a common error, typically one of the following
 A list of required files can be found here: [Output files description (Redistribution)](https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution))
 
 **NOTE**: This also applies if you get a `FileNotFoundException` when initializing the `WPF` control in `XAML`.
+ 
+**NOTE 2**: If building from code and you notice that you can no longer build in debug mode, but release builds work just fine you may need to repair your version of Visual Studio.  This happens in rare cases where you will get the same exact message as a missing unmanaged .dll file as shown above.
 
 <a name="Wpf_designer"/>
 #### 5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?
