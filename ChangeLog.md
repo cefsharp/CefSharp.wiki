@@ -13,7 +13,7 @@ July 15, 2016, Chromium 51.0 / CEF 3.2704.1432(Chromium 51.0.2704.103)
 - #1738 Add overloads for EvaluateScriptAsync to support methodName and args [@PrinceOfEgypt]
 
 **Notes**
-- `Chromium` has removed support for `Windows XP` and `Windows Vista`.
+- `Chromium` has removed support for `Windows XP`, `Windows Vista`, `Windows Server 2003` and `Windows Server 2008`.
 https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
 
 **Known Issues**
