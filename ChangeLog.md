@@ -10,6 +10,7 @@ WIP on `master` not yet released:
 July 15, 2016, Chromium 51.0 / CEF 3.2704.1432(Chromium 51.0.2704.103)
 - CEF version based on the `2704` branch (Chromium `51`): https://bitbucket.org/chromiumembedded/cef/branch/2704
 - Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/51
+- #1714 Feature Request - Add AnyCPU Support [@amaitland]
 - #1738 Add overloads for EvaluateScriptAsync to support methodName and args [@PrinceOfEgypt]
 
 **Notes**
