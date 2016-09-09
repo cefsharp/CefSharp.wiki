@@ -3,7 +3,20 @@
 ###### 53.0.0
 WIP on `master` not yet released:
 
+- #1002 WPF: ChromiumWebBrowser as child to ScrollViewer prevent focus of HTML elements [@amaitland]
+- #1634 WPF, OffScreen GPU Problems [@amaitland]
+- #1683 SetFocus AccessViolation [@amaitland]
 - #1720 Feature Request - Update BrowserSubProcess to be Per-monitor DPI aware [@amaitland]
+- #1729 anonymous function callback inside an object parameter [@tuxan]
+- #1734 Offscreen popup (dropdown list) merge with the background browser. [@valentin-deschaintre]
+- #1748 Feature Request - Add IBrowserProcessHandler.OnScheduleMessagePumpWork [@amaitland]
+- #1749 Feature - Add IBinder [@amaitland]
+- #1753 Configure directory where msbuild will copy CefSharp files [@intrueder]
+- #1764 Fix LifeSpanHandler not Called During Dispose [@dpbackes]
+- #1774 PostBuild error on CefSharp.BrowserSubprocess [@amaitland]
+- #1780 CefSettings Duplicate Args exception  [@amaitland]
+- #1788 Fixing nullreferenceexception on ControlExtensions.IsActive [@smcilveen]
+- #1790 NullReferenceException from SchemeHandlerFactoryWrapper.Create [@justin-caldicott]
 
 --
 ###### 51.0.0
