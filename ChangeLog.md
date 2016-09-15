@@ -14,6 +14,7 @@ WIP on `master` not yet released:
 - #1753 Configure directory where msbuild will copy CefSharp files [@intrueder]
 - #1764 Fix LifeSpanHandler not Called During Dispose [@dpbackes]
 - #1774 PostBuild error on CefSharp.BrowserSubprocess [@amaitland]
+- #1775 Dropdown list no longer opens known-issue offscreen upstream wpf [@amaitland]
 - #1780 CefSettings Duplicate Args exception  [@amaitland]
 - #1788 Fixing nullreferenceexception on ControlExtensions.IsActive [@smcilveen]
 - #1790 NullReferenceException from SchemeHandlerFactoryWrapper.Create [@justin-caldicott]
