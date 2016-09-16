@@ -9,7 +9,7 @@ Check out the [CefSharp Website](http://cefsharp.github.io/) for a quick overvie
 * [[Trouble Shooting]] - Common issues such as freezing, graphics/rendering issues, etc
 * [[CefSharp References]] - Companies and projects which using CefSharp in production
 * [[Output files description table (Redistribution)]] - List of files to be included in your app
-* [[CefSharp中文帮助文档]] - Help for chinese coder to quick known the cefsharp, etc
+* [[CefSharp中文帮助文档]] - Help for the chinese coder to quickly learn CefSharp, etc.
 
 ### For Existing Users
 
