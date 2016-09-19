@@ -19,7 +19,7 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 * <a href="#JSEvent">13. How do you handle a Javascript event in C#?</a>
 
 <a name="CallJS"/>
-#### 1. How do you call a Javascript methods from .NET?
+#### 1. How do you call a Javascript method from .NET?
 
 Simple code may look something like this:
 
@@ -214,8 +214,8 @@ See: [Output files description (Redistribution)](https://github.com/cefsharp/Cef
 <a name="BuildCantCopyCef"/>
 #### 11. Build process can't copy CEF files
 
-Sometimes build process can't copy CEF files and retrying many times and finally fail. This happens when CefSharp.BrowserSubprocess.exe is still running even though the application was closed.  
-Solution is to manually kill the CefSharp.BrowserSubprocess.exe using i.e. Task Manager.
+Sometimes the build process can't copy CEF files and will retry many times before it finally fails. This happens when CefSharp.BrowserSubprocess.exe is still running even though the application was closed.  
+The solution is to manually kill the CefSharp.BrowserSubprocess.exe using i.e. Task Manager.
 
 <a name="IndexedDBQuotaError"/>
 #### 12. Why does IndexedDB return a QuotaExceededError?
