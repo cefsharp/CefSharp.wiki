@@ -133,7 +133,7 @@ browser.BrowserSettings = new BrowserSettings()
 
 GPU acceleration is on by default.  This creates a dependency on graphics cards and their drivers, which are notoriously unreliable.  If you experience slow or quirky rendering, try:
 
-* Disable GPU VSync: ```settings.CefCommandLineArgs.Add("disable-gpu-vsync", "1");```
+* Disable GPU VSync: ```var settings = new CefSharp.CefSettings(); settings.CefCommandLineArgs.Add("disable-gpu-vsync", "1"); Cef.Initialize(settings);```
 * Disable GPU acceleration: ```settings.CefCommandLineArgs.Add("disable-gpu", "1");```
 * Confirm the command line args have filtered through by starting your app and navigating to this URL: ```chrome://version```
 * Try your app on a different machine, preferably with a different video card.
