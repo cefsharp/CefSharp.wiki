@@ -7,7 +7,7 @@ Some of the key advantages of CEF3 towards CEF1 (executive overview):
 
 CEF1 and CEF3 are very different on an architectural level. CEF1 is "single-process", but CEF3 is "multi-process" where each browser instance (for example, "tab" in a tabbed browser) lives in its own process, if we simplify the picture a bit. For more details, see [this page](https://bitbucket.org/chromiumembedded/cef/wiki/Architecture.md) on the CEF web site: 
 
-For the end user (of CefSharp, e.g. a person writing code using it - not the person actually running the application in this case), this does not matter so much. But what matters more is the fact that CEF1 is essentially discontinued from the upstream. No new versions will be released, and it will not support any more recent version of Chromium. This is why there will be no newer CefSharp1 version than 1.25.x, where x is incremented every time we fix some bugs etc.
+For the end user (of CefSharp, e.g. a person writing code using it - not the person actually running the application in this case), this does not matter so much. But what matters more is the fact that CEF1 is **discontinued** from the upstream. No new versions will be released, and it will not support any more recent version of Chromium. This is why there will be no newer CefSharp1 version than 1.25.x, where x is incremented every time we fix some bugs etc.
 
 CefSharp3, on the other hand, is based on CEF3 which means that we have full access to the most recent versions coming from the CEF project. At the moment, we are on Chromium 51, but eventually we will move over to Chromium 53, 55 etc. as new versions are released.
 
