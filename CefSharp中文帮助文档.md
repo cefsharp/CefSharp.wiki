@@ -62,7 +62,7 @@ Loacal 属性就是对CefSharp运行语言环境进行设置
 什么是 cefsharp设置网页接受语言AcceptLanguage  
 1.设置浏览器的请求控制器  
  `````````webView.RequestHandler = new RequestHandler();`````````   
-2.新建RequestHandler类继承IRequestHandler接口，实现方法OnBeforeResourceLoad  
+2.新建RequestHandler类继承IRequestHandler接口，实现方法OnBeforeResourceLoad,新版本如果又变更但是整体思路不变，内部处理是一致的请见谅。  
 ```csharp
 public bool OnBeforeResourceLoad(IWebBrowser browser, IRequestResponse requestResponse)
 {
