@@ -29,7 +29,7 @@ https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
 - Due to licensing issues default builds do not support proprietary codecs like `H264` and `MP3`, sites like `Netflix` won't play video/audio.
 
 **Known Issues**
-- WPF/Offscreen PDF rendering isn't working with GPU Acceleration enabled see #1799 for tracking of the problem and possible workarounds. Will require an `upstream` fix in `CEF`.
+- WPF/Offscreen PDF rendering isn't working see #1799 for tracking of the problem and possible workarounds. Will require an `upstream` fix in `CEF`.
 - `WinForms` when running on `Windows 10 Anniversary` pressing certain key combinations freezes the browser see #1822 The issue has been reported `upstream`.
 - When running on older CPUs that don't support `vmovaps` your application will crash. This only affects `x64` builds see #1819 for details. Either use an `x86` build or rollback to a previous version for now.
 - See https://github.com/cefsharp/CefSharp/issues?q=is%3Aissue+is%3Aopen+label%3Aknown-issue for other known issues
