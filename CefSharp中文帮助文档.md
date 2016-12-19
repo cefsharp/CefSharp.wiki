@@ -402,7 +402,7 @@ private void visitor_SendCookie(CefSharp.Cookie obj)
 ```
   
 ## <a id="a5" name="a5"/>5、Js处理
-### <a id="a5_1" name="a5_1"/>5.1 基本的同步js操作
+### <a id="a5_1" name="a5_1"/>5.1 基本的同(异)步js操作
 
 ```csharp
 browser.GetBrowser().MainFrame.ExecuteJavaScriptAsync("document.getElementById('testid').click();");  
