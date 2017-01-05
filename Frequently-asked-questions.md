@@ -1,3 +1,5 @@
+## Large parts of this document will be replaced with the new [General Usage Guide](https://github.com/cefsharp/CefSharp/wiki/General-Usage) - A must read!
+
 ### Quick FAQ TOC
 
 This FAQ has ~ 10 items. It tries to showcase some cool CefSharp features and some of the most common gotcha's. 
