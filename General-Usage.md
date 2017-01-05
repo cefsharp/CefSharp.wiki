@@ -1,0 +1,617 @@
+This guide introduces the general concepts involved when developing an application using `CefSharp`. It's important to remember that **`CefSharp` is a simple .Net wrapper around the Chromium Embedded Framework (CEF)**. CEF is an open source project based on the Google Chromium project. Unlike the Chromium project itself, which focuses mainly on Google Chrome application development, CEF focuses on facilitating embedded browser use cases in third-party applications.
+`CEF` is based on the multi-process Chromium Content API and as a result only a subset of the features that exist in `Chromium` are currently avaliable. For example support for extensions is not yet avaliable (It maybe in the future, check the `CEF Issue Tracker` as there is an open issue regarding support).
+
+The `CEF` project has it's own site https://bitbucket.org/chromiumembedded/cef/overview and support forum http://magpcss.org/ceforum/index.php if your dealing with a low level problem or your question is pretty generic you can search or post on the forum. Be sure to mention which `CEF` version your using, `CefSharp` versions look like `51.0.0`, whilst `CEF` versions are like `3.2840.1493`. Open `about:chrome` or check your `packages.config` to easily determine the version. Post on `ceforum` before opening an issue on the `CEF Issue Tracker`.
+
+It's **important** to remember that `CefSharp` is limited by the `API` that `CEF` exposes, and even then not all of the `CEF API` is currently implemented. The `C headers` are avalaible at https://bitbucket.org/chromiumembedded/cef/src/607d420baf2fb4f9ea2f12c4270c9df448a93b43/include/?at=master you should look through those if your chasing a feature. The http://magpcss.org/ceforum/apidocs3/index-all.html is outdated, though still relevant in a lot of cases. If there is a piece of the `CEF API` that is not currently exposed, then you can implement it yourself and submit a `PR` for inclusion in the main project.
+
+This document is roughly based on https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage.md
+
+`CefSharp` provides three different flavors, `WinForms`, `WPF` and `OffScreen`. The `WPF` and `OffScreen` versions use the `OffScreen Rendering(OSR)` rendering mode. In `OSR` mode each frame is rendered to a buffer and then either drawn on the screen as in the case of `WPF` or avaliable as a `Bitmap` in the `OffScreen`. All versions use the `CefSharp` and `CefSharp.Core` libraries, as a result much of the `API` is used exactly the same within all three flavors. This limits code duplication and reduces the maintenance burdon of adding a new feature, the only downside as the `WPF` version is not quite as `WPF` friendly as it could be (you can subclass the `ChromiumWebBrowser` class and implement any missing parts in your application that are required). Also you can host the `WinForms` version within `WPF` using the `WindowsFormsHost`, this maybe required to get around some limitations of the `WPF` version (`CEF` has yet to implement full touch screen support in the `OSR` mode, there is an open issue on the `CEF Issue Tracker`, if this is something you require, get involved there).
+
+### TOC
+
+Someone please contribute a TOC
+
+### Release Notes
+
+Release notes are avaliable for each version at https://github.com/cefsharp/CefSharp/releases please take the time to read over them if your having problems or curious about what's changed. Check the **Known Issues** section if your having problems and there are usually notes that contain useful info about a release.
+
+### Software Requirements
+`CefSharp` uses Visual C++(`VC++`) to interface with the underlying native C++ API, as a result it will only run on Windows. (There is no Windows APP Store version). `CefSharp` releases on every second `Chromium` version, e.g. 47, 49, 51
+Each `CefSharp` release has it's own branch, see https://github.com/cefsharp/CefSharp#release-branches for details and requirements for each branch are listed there. `Google` recently removed support for older operating systems like Windows XP, Vista and their server conunter parts. If you require your app to run on these operating systems then check the releases for more details https://github.com/cefsharp/CefSharp/releases
+
+#### AnyCPU Support
+
+Newer versions now support targetting `AnyCPU`, see https://github.com/cefsharp/CefSharp/issues/1714 for details on how to implement this. The same technique can be used to move `libcef.dll`, etc to a different folder or common location on disk.
+
+### Limitations
+There are some known limitations
+- No `WPF` designer support
+- `WPF` control does not yet have touch screen support (needs to be implemented in `CEF`)
+- Only runs in the default `AppDomain`, there are some workarounds like those at https://github.com/flole/CefSharp.AppDomain and
+https://github.com/stever/AppHostCefSharp
+- Only runs on `Windows` and no `App Store` version.
+
+### Examples
+
+The `CefSharp` source code contains example of many different features, there is also the `MinimalExample` project which uses the latest `Nuget` packages to provide very simple `Browser` implementations. The `MinimalExample` is the best place to get started, download this project and get it running for a base reference to make sure everything works on your system.
+
+https://github.com/cefsharp/CefSharp.MinimalExample
+
+### Logging
+
+By default `CEF` maintains it's own log file in your applications executing folder e.g. `bin`. To disable logging change `settings.LogSeverity`, and to change the file name/path use `settings.LogFile`.
+
+When debugging a problem first place to check is this log file as it contains low level `Chromium` messages.
+
+### Processes
+
+`CEF` runs using multiple processes. The main process which handles window creation, painting and network access is called the `browser` process. This is generally the same process as the host application and the majority of the application logic will run in the browser process. Blink rendering and JavaScript execution occur in a separate `render` process. Some application logic, such as JavaScript bindings, will also run in the render process. `CefSharp` uses a different process model to the default, it uses `process-per-tab` where as the default process model will spawn a new render process for each unique origin (scheme + domain). This is required for the javascript execution/binding features that `CefSharp` provides, if you don't require these features you can switch to the default process model. Other processes will be spawned as needed, such as “plugin” processes to handle plugins like Flash and “gpu” processes to handle accelerated compositing.
+
+By default `CefSharp` comes with a default implementation of the `render` process called `CefSharp.BrowserSubProcess.exe`. This process will be spawned multiple to represent separate processes as described above. It is possible as of version `51.0.0` to provide your own custom `BrowserSubProcess`, as the executable is now a very simple wrapper around the undeyling `VC++` implementation.
+
+### Threads
+
+CEF uses multiple threads for different levels of processing. The `browser` process for example contains the following commonly-referenced threads:
+
+    UI thread is the main thread in the browser process. By default `CefSharp` uses `setting.MultiThreadedMessageLoop = true` so the `CEF UI` thread is different to your main application thread
+    IO thread is used in the browser process to process IPC and network messages.
+    FILE thread is used in the browser process to interact with the file system.
+    RENDERER thread is the main thread in the renderer process.
+
+### Initialize and Shutdown
+
+Can only called Initialze once per process(application). Running multiple instances of your app is possible, you'll need to provide unique `CachePath` for each instance, see `CefSettings` section below.
+
+It's important to note that it's nessicary to Initialize the underlying `CEF` library. This can be achieved in one of two ways, explicitly and implicitly. When you create a new instance of `ChromiumWebBrowser` it will check if CEF has been initialized and if not, initialize it for you with the defaults. For those wishing to specify some custom settings then you can explicitly initialize `CEF` yourself like below:
+
+```c#
+public static void Init()
+{
+    var settings = new CefSettings();
+
+    // Increase the log severity so CEF outputs detailed information, useful for debugging
+    settings.LogSeverity = LogSeverity.Verbose;
+
+    Cef.Initialize(settings);
+}
+```
+
+It's important to note CEF that Initialize/Shutdown ***MUST*** be called on your main applicaiton thread (Typically the UI thead). If you call them on different threads, your application will hang.
+
+An example of calling `Initialize/Shutdown` manually using `WinForms`, the same can be applied to `WPF` and console applications that use the `CefSharp.OffScreen` package (The `OffScreen` example at https://github.com/cefsharp/CefSharp.MinimalExample is an excellent place to start, there is also one in the main project repository that's a little more advanced).
+
+```c#
+public class Program
+{
+        [STAThread]
+        public static void Main()
+        {
+            //For Windows 7 and above, best to include relevant app.manifest entries as well
+            Cef.EnableHighDPISupport();
+	    
+	    	//We're going to manually call Cef.Shutdown below, this maybe required in some complex scenarious
+	    	CefSharpSettings.ShutdownOnExit = false;
+
+            //Perform dependency check to make sure all relevant resources are in our output directory.
+            Cef.Initialize(new CefSettings(), performDependencyCheck: true, browserProcessHandler: null);
+
+            var browser = new BrowserForm();
+            Application.Run(browser);
+	    
+	    	//Shutdown before your application exists or it will hang.
+	   		Cef.Shutdown();
+        }
+}
+```
+
+In summary
+- `Cef.Initialize` and `Cef.Shutdown` can only called Initialze once per process(application). There is no way around this, so only call `Shutdown` when your finished using `CefSharp`.
+- `Cef.Initialize` and `Cef.Shutdown` must be called on the same thread. 
+- `Cef.Initialize` will be called for you implicity if you create a new `ChromiumWebBrowser` instance and haven't already called `Cef.Initialize`.
+- For the WinForms and WPF instances of `ChromiumWebBrowser` the relevant Application Exit event is hooked and `Cef.Shutdown()` called by default. Set `CefSharpSettings.ShutdownOnExit = false;` to disable this behaviour. This value needs to be set before the first instance of `ChromiumWebBrowser` is created as the event handlers are hooked in the static constructor for the `ChromiumWebBrowser` class.
+- In `CefSharp.OffScreen` you must explicitly call `Cef.Shutdown()` before your application exists or it will hang.
+
+### CefSettings and BrowserSettings
+
+The `CefSettings` structure allows configuration of application-wide CEF settings. Some commonly configured members include:
+
+    BrowserSubprocessPath The path to a separate executable that will be launched for sub-processes. Typically there is no need to change this.
+    MultiThreadedMessageLoop the default is True in `CefSharp`, though it is possible to integrate `CEF` into your apps existing message loop see https://github.com/cefsharp/CefSharp/issues/1748
+    CommandLineArgsDisabled Set to true to disable configuration of browser process features using standard CEF and Chromium command-line arguments. See the “Command Line Arguments” section for more information.
+    CachePath The location where cache data will be stored on disk. If empty an in-memory cache will be used for some features and a temporary disk cache will be used for others. HTML5 databases such as localStorage will only persist across sessions if a cache path is specified.
+    Locale The locale string that will be passed to Blink. If empty the default locale of "en-US" will be used. Also configurable using the "lang" command-line switch. Change this to set the Context menu language as well.
+    LogFile The directory and file name to use for the debug log. If empty, the default name of "debug.log" will be used and the file will be written to the application directory. Also configurable using the "log-file" command-line switch.
+    LogSeverity The log severity. Only messages of this severity level or higher will be logged. Also configurable using the "log-severity" command-line switch with a value of "verbose", "info", "warning", "error", "error-report" or "disable".
+    ResourcesDirPath The fully qualified path for the resources directory. If this value is empty the cef.pak and/or devtools_resources.pak files must be located in the module directory on Windows/Linux or the app bundle Resources directory on Mac OS X. Also configurable using the "resources-dir-path" command-line switch.
+    LocalesDirPath The fully qualified path for the locales directory. If this value is empty the locales directory must be located in the module directory. This value is ignored on Mac OS X where pack files are always loaded from the app bundle Resources directory. Also configurable using the "locales-dir-path" command-line switch.
+    RemoteDebuggingPort Set to a value between 1024 and 65535 to enable remote debugging on the specified port. For example, if 8080 is specified the remote debugging URL will be http://localhost:8080. CEF can be remotely debugged from any CEF or Chrome browser window. Also configurable using the "remote-debugging-port" command-line switch.
+    
+There are many settings and command line arguments that can influence the way CEF behaves. Here are some examples
+
+```c#
+public static void Init()
+{
+    // Specify Global Settings and Command Line Arguments
+    var settings = new CefSettings();
+
+    // By default CEF uses an in memory cache, to save cached data e.g. passwords you need to specify a cache path
+    // NOTE: The executing user must have sufficent privileges to write to this folder.
+    settings.CachePath = "cache";
+
+    // There are many command line arguments that can either be turned on or off
+
+    // Enable WebRTC                            
+    settings.CefCommandLineArgs.Add("enable-media-stream", "1");
+    
+    //Disable GPU Acceleration
+    settings.CefCommandLineArgs.Add("disable-gpu", "1");
+
+    // Don't use a proxy server, always make direct connections. Overrides any other proxy server flags that are passed.
+    // Slightly improves Cef initialize time as it won't attempt to resolve a proxy
+    settings.CefCommandLineArgs.Add("no-proxy-server", "1"); 
+
+    Cef.Initialize(settings);
+}
+```
+
+There are some settings which can be applied to a specific `ChromiumWebBrowser` instance. If your using `WPF` you should be ablel to set `BrowserSettings` in `XAML` (been a long time since I tried it, so there is no example, please contribute one if you get it working).
+
+```c#
+var browser = new ChromiumWebBrowser(url)
+{
+    BrowserSettings =
+    {
+		DefaultEncoding = "UTF-8",
+		WebGl = CefState.Disabled
+    }
+};
+```
+	
+### IBrowser, IFrame and IBrowserHost
+
+The `IBrowser` and `IFrame` objects are used for sending commands to the browser and for retrieving state information in callback methods. Each `IBrowser` object will have a single main IFrame object representing the top-level frame and zero or more IFrame objects representing sub-frames.
+For example, a browser that loads two iframes will have three IFrame objects (the top-level frame and the two iframes). IFrame is the name of the interface, it differs to the HTML tag, iframe
+
+To load a URL in the browser main frame:
+
+browser.MainFrame.LoadUrl(someurl);
+
+`CefSharp` provides many extension methods to make executing common tasks easier. See `WebBrowserExtensions` for the source of these methods, you'll get a better understanding of how common tasks are performed.
+
+`IBrowserHost` represents the more low level browser methods.
+
+### Handlers
+
+`CefSharp` provides some events for convenience like ConsoleMessage, StatusMessage, FrameLoadStart, FrameLoadEnd, LoadError, LoadingStateChanged (See `IWebBrowser` source/doc for all common events and detailed information on their usage).
+These are simple wrappers around the underlying handlers that CEF provides. These events are only called for the main browser, for popup handling you can access the notificaitons using `IDisplayHandler` and `ILoadHandler`
+
+To determine when a page has finished loading I recommend using `LoadingStateChanged` over `FrameLoadEnd`. It's important to remember that **finished loading** is different to **finished rendering**. There is currently no method of determining when a web page has finished rendering (and unlikely ever will be as with features like flash, dynamic content, animations, even simple tasks like moving your mouse or scrolling will cause new frames to be rendered).
+
+IDialogHandler, IDisplayHandler, IDownloadHandler, IContextMenuHandler, ILifeSpanHandler, ILoadHandler and IRequestHandler are some of the more common handlers (There are more, see the source/API doc for info). These simple
+wrap the underlying CEF handlers in a convenient .Net fashion, e.g. CefDownloadHandler is IDownloadHandler in `CefSharp`. Implementing these handlers will provide you access to the underlying events and callbacks that
+are the foundation of CEF. A number of handlers members can be executed in an async fashion using a callback. All the handlers follow a similar pattern, those that return a bool think of this as would you like to handle this yourself? No, then `return false;` for the default action and `return true;` to say yes I'd like to handle this myself.
+
+They are basic interfaces which you implement and then assign to your `ChromiumWebBrowser` instance. e.g. 
+```c#
+browser.DownloadHandler = new DownloadHandler();
+```
+See the Example projects in the source for more detailed examples, there are currently no default implementations avalaible so you have to implement every method. (If you wish to contribute default implementations then submit a `PR`).
+
+Some general notes about the handlers
+- IDownloadHandler needs to be implemented to allow downloading of files, progress notifications, pause, cancel, etc
+- IRequestHandler is for dealing with navigation, redirects, resource load notifications etc
+- IDialogHandler is for file dialog notifications
+- IDisplayHandler is for 
+- ILoadHandler is for load status some of these are mapped to events, use this for popups
+- ILifeSpanHandler is for dealing with popups and close events
+- IKeyboardHandler is for keyboard events
+- IJsDialogHandler is for javascript message boxes/popups
+- IDragHandler is for drag start
+- IContextMenuHandler is for customising the context menu
+- IFocusHandler is for focus related notifications
+- IResourceHandlerFactory is for intercepting resource requests see RequestHandler section
+- IGeolocationHandler is for gelocation requests
+- IRenderProcessMessageHandler is for custom `CefSharp` messages sent from the render process
+- IFindHandler is for find notifications
+
+It is possible to modify the response using a `ResponseFilter`, see section below
+
+#### Request Handling
+
+CEF supports two approaches for handling network requests inside of an application. The scheme handler approach allows registration of a handler for requests targeting a particular origin (scheme + domain). The request interception approach allows handling of arbitrary requests at the application’s discretion.
+
+Use the HTTP scheme instead of a custom scheme to avoid a range of potential issues.
+
+If you choose to use a custom scheme (anything other than “HTTP”, “HTTPS”, etc) you must register it with CEF so that it will behave as expected. If you would like your custom scheme to behave similar to HTTP (support POST requests and enforce HTTP access control (CORS) restrictions) then it should be registered as a “standard” scheme. If you are planning to perform cross-origin requests to other schemes or send POST requests via XMLHttpRequest to your scheme handler then you should use the HTTP scheme instead of a custom scheme to avoid potential issues.
+
+For examples search the project source for RegisterScheme.
+
+Handlers can be used with both built-in schemes (HTTP, HTTPS, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like “myapp” or “internal”). Implement the ISchemeHandlerFactory and IResourceHandler classes to handle the request and provide response data. See ResourceHandler for the default implementation of IResourceHandler, has lots of useful helper methods.
+
+#### Scheme Handler
+
+The `FolderSchemeHandlerFactory` provides an example of reading files from disk using a scheme handler. You can use either a custom scheme or a standard scheme (`HTTP`, `HTTPS`)
+
+Declare a factory class like this:
+
+```c#
+public class CefSharpSchemeHandlerFactory : ISchemeHandlerFactory
+{
+	public const string SchemeName = "custom";
+	public IResourceHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)
+	{
+		if (schemeName == SchemeName && request.Url.EndsWith("CefSharp.Core.xml", System.StringComparison.OrdinalIgnoreCase))
+		{
+			//Display the debug.log file in the browser
+			return ResourceHandler.FromFileName("CefSharp.Core.xml", ".xml");
+		}
+		return null;
+	}
+}
+```
+
+Finally, you have to register this scheme handler using some code like this:
+
+```c#
+public static void Init()
+{
+	// Pseudo code; you probably need more in your CefSettings also.
+	var settings = new CefSettings();
+
+	settings.RegisterScheme(new CefCustomScheme
+	{
+		SchemeName = "custom",
+		SchemeHandlerFactory = new CefSharpSchemeHandlerFactory()
+	});
+
+	Cef.Initialize(settings);
+}
+```
+It's important that the scheme registration takes place before the `Cef.Initialize()` gets
+called.
+
+#### Request Interception
+
+The IRequestHandlerFactory.GetResourceHandler() method supports the interception of arbitrary requests. It uses the same IResourceHandler class as the scheme handler approach.
+
+This allows you to provide your own `Stream` for any given response, for example, you can request a ficticious `URL` and provide a response just as if the site was real.
+
+#### ResourceHandler
+
+Both `ISchemeHandlerFactory` handlers and `IResourceHandlerFactory` use the `IResourceHandler` interface to represent the reponse (stream + headers + status codes, etc). There is a default implementation of `IResourceHandler` which is simply `ResourceHandler`, this class contains many static method for conveinence like `FromStream`, `FromFile` and `FromString`, to simplify your life. Overriding `ResourceHandler` will give you more control of how the underlying `Stream` and response is populated, this is useful for `async` operations. See the examples for how to implement `ProcessRequestAsync`, if you require complete control then implement `IResourceHandler`, in most cases this is not nessicary.
+
+The source contains examples of both `ISchemeHandlerFactory` implementations and `IResourceHandlerFactory`
+
+#### Response Filtering
+
+The IRequestHandler.GetResourceResponseFilter() method supports filtering of request response data. You can retrieve the raw response data, you can append data to a response, like injecting some custom css at the end of a file. You can rewrite a response if required.
+
+See the example for some basic implementations of IResourceFilter. This is a relatively new feature and quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
+
+#### Loading Html/css/javascript/etc from disk/database/embedded resource/stream
+
+The `LoadHtml` extension method is provided as a concenience, it actually registeres a `ResourceHandler` with the `DefaultResourceHandlerFactory` and calls load. You can load
+
+It's also possible to load a `Data Encoded Uri`, which contains the body of the request in the `Url`. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs for examples.
+
+```c#
+const string html = "<html><head><title>Test</title></head><body><h1>Html Encoded in URL!</h1></body></html>";
+var base64EncodedHtml = Convert.ToBase64String(Encoding.UTF8.GetBytes(html));
+browser.Load("data:text/html;base64," + base64EncodedHtml);
+```
+
+### File URI (file:///)
+
+I strongly advise against using `file:///` when loading from local disk, different security restrictions apply and there are many limitations. I'd suggest using a `Scheme` handler or implementing your own `IResourceHandlerFactory`. (Loading a `Data Encoded Uri` is also pretty handy, specially for the `OffScreen` project).
+
+If you choose to ignore this advise you'll have to resolve any issues you have using `file:///` yourself. (`ceforum` is the best resource)
+
+### Proxy Resolution
+
+Proxy settings are configured in CEF using the same command-line flags as Google Chrome. Proxy settings can be changed at runtime using the **Preferences feature**
+
+https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage.md#markdown-header-proxy-resolution
+
+If the proxy requires authentication the IRequestHandler.GetAuthCredentials() callback will be executed with an isProxy value of true to retrieve the username and password.
+
+Examples of setting proxy using `Preferences` in `CefSharp` are already avaliable at http://stackoverflow.com/questions/36095566/cefsharp-3-set-proxy-at-runtime
+
+Setting preferences must be done on the `CEF UI` thread, see above for threading info. It is possible to specify the proxy settings on a per `Request Context` basis, see below.
+
+### Request Context (Browser Isolation)
+
+You can isolate browser instances, including providing custom cache paths, different proxy settings, different cookie managers, any many other things using a RequestContext. In newer versions loading of PPAPI plugins is governed at the `RequestContext` level. In `CEF` terms the underlying class is `CefRequestContext`. ,  If you wi
+
+Here are some key points
+- By default a Global Request Context will be used (settings shared by all browsers)
+- You can change some (not all settings) at runtime using `Preferences`.
+- Don't use the command line argument if you wish to change the value using `SetPreference`
+
+```c#
+browser.RequestContext = new RequestContext();
+```
+
+See the project source for more detailed examples.
+
+```c#
+string errorMessage;
+//You can set most preferences using a `.` notation rather than having to create a complex set of dictionaries.
+//The default is true, you can change to false to disable
+context.SetPreference("webkit.webprefs.plugins_enabled", true, out errorMessage);
+```
+
+### Printing
+
+The `CEF API` only exposes limited support for printing, there is currently no support for printing in `Kisok Mode` (Printing to the default without a dialog). The suggested workaround is to print to `PDF` then use a `3rd party` application to print the `PDF`. 
+
+If you need better printing support then you should discuss that on `ceforum`. There are already open discussions and an open issue on the `CEF Issue Tracker`.
+
+http://magpcss.org/ceforum/viewtopic.php?f=7&t=14196
+https://bitbucket.org/chromiumembedded/cef/issues/1283/adding-print-options-to-cef3
+magpcss.org/ceforum/viewtopic.php?f=6&t=12567&p=27604
+
+### High DPI Displays/Support
+
+To enable `High DPI` support you'll need to add the relevant entries to your `app.manifest` to let `Windows` know your `app` is `High DPI Aware` the relevant `MSDN` article is https://msdn.microsoft.com/en-us/library/windows/desktop/dn469266(v=vs.85).aspx
+It's a very long `MSDN` articule, it's neccisary reading if your app needs to be run on `High DPI Displays`.
+
+#### WinForms
+- Add the relevant `app.manifest` entries and call `Cef.EnableHighDPISupport();`, it's best to add that as the first call in your application entry point. The commit where support was added to the `CefSharp.MinimalExample.WinForms` project is https://github.com/cefsharp/CefSharp.MinimalExample/commit/1197f37035549ad98c7682399c12e40be677426a check it out for a working example.
+
+#### WPF
+Add the relevant `app.manifest` entries. There is a know issue in the `WPF` implementation where the screen stops redrawing on resize, see https://github.com/cefsharp/CefSharp/issues/1571 This issue requires someone using `WPF` and a `High DPI Display` to take charge and get to the bottom of the problem. There is a hacky workaround listed.
+
+#### OffScreen
+
+Add the relevant `app.manifest` entries
+
+### MultiThreadedMessageLoop
+
+`CefSharp` by default uses `setting.MultiThreadedMessageLoop = true`. This enables your application to get up and running very quickly, there are some important things to note and this may not be suitable for everyone. It is configurable.
+
+- Uses a different thread for the message pump
+- The `CEF UI` thread is different to your applications `UI` thread, this can cause some disconnects in message processing, one example include opening a menu and clicking within the borwser control with the menu staying open. 
+- The `WinForms` control will not recieve any of the standard mouse/keyboard events you'd typically see.
+
+It is possible to integrate `CEF` into your apps existing message loop see https://github.com/cefsharp/CefSharp/issues/1748
+Typically this would only be required for `WinForms` developers, as most of the `WPF` integration is forwarding `WPF` events to `CEF`, so they're basically proxied. There are working examples of intergating into your applications message loop in the source.
+
+You can hook the message loop whilst using `MultiThreadedMessageLoop`, this is quite complex, the project source contains an example see https://github.com/cefsharp/CefSharp/blob/v53.0.0/CefSharp.WinForms.Example/BrowserTabUserControl.cs#L224
+
+
+### Popups
+
+A common request is to control popup creation. Implement `ILifeSpanHandler.OnBeforePopup` to control how popups are created. To cancel popup creation all together simply `return true;`.
+
+```c#
+bool ILifeSpanHandler.OnBeforePopup(IWebBrowser browserControl, IBrowser browser, IFrame frame, string targetUrl, string targetFrameName, WindowOpenDisposition targetDisposition, bool userGesture, IPopupFeatures popupFeatures, IWindowInfo windowInfo, IBrowserSettings browserSettings, ref bool noJavascriptAccess, out IWebBrowser newBrowser)
+{
+    //Set newBrowser to null unless your attempting to host the popup in a new instance of ChromiumWebBrowser
+    newBrowser = null;
+
+    return true; //Return true to cancel the popup creation
+}
+```
+
+You can cancel popup creation and open the `URL` in a new `ChromiumWebBrowser` instance of your choosing using this method. It is important to note the parent child relationship will not exist using this method. So in general it's not recommended. 
+
+**EXPERIMENTAL** OPTION 1:
+Allows you to host the popup using the `newBrowser` param in `OnBeforePopup`. There are some known issues (search on the `GitHub` project). If you use this method and experience a problem then you will have to take repsponsability and get the problem resolved with the `CEF` project. It's also important to note that the events like `LoadingStateChanged` etc are not called for popups, if you use this method, implement the relevant handler.
+
+**EXPERIMENTAL** OPTION 2:
+Use IWindowInfo.SetAsChild to specify the parent handle (To use this in `WPF` you would need to use the WinForms host)
+Using this method you would need to handle the move and resize events. This would roughly look like 
+
+- Grab the IBrowserHost from the newly created IBrowser instance that represents the popup then subscribe to window move notifications and call NotifyMoveOrResizeStarted
+- Call SetWindowPos on the browser hwnd when the size changes (set to 0,0 when hidden to stop rendering)
+
+There are examples in the project source though they are **EXPERIMENTAL** and there are no gurantees they're working. Option 2 has an incomplete example though reports suggest it works well, though the person never contributed a working example.
+
+
+### JavaScript Integration
+
+#### 1. How do you call a Javascript method from .NET?
+
+Simple code may look something like this:
+
+```c#
+var script = string.Format("document.body.style.background = '{0}'", colors[color_index++]);
+if (color_index >= colors.Length)
+{
+    color_index = 0;
+}
+        
+browser.GetMainFrame().ExecuteJavaScriptAsync(script);
+```
+
+##### When can I start executing `Javascript`?
+Unfortunately `OnFrameLoadStart` is called before the DOM is loaded, so you'll need to use one of the follow: `FrameLoadEnd/LoadingStateChanged/IRenderProcessMessageHandler.OnContextCreated`. Here are a few examples
+
+```c#
+browser.RenderProcessMessageHandler = new RenderProcessMessageHandler();
+
+public class RenderProcessMessageHandler : IRenderProcessMessageHandler
+{
+  // Wait for the underlying `Javascript Context` to be created, this is only called for the main frame.
+  // If the page has no javascript, no context will be created.
+  void IRenderProcessMessageHandler.OnContextCreated(IWebBrowser browserControl, IBrowser browser, IFrame frame)
+  {
+    const string script = "document.addEventListener('DOMContentLoaded', function(){ alert('DomLoaded'); });";
+
+    frame.ExecuteJavaScriptAsync(script);
+  }
+}
+
+//Wait for the page to finish loading (all resources will have been loaded, rendering is likely still happening)
+browser.LoadingStateChanged += (sender, args) =>
+{
+  //Wait for the Page to finish loading
+  if (args.IsLoading == false)
+  {
+    browser.ExecuteJavaScriptAsync("alert('All Resources Have Loaded');");
+  }
+}
+
+//Wait for the MainFrame to finish loading
+browser.FrameLoadEnd += (sender, args) =>
+{
+  //Wait for the MainFrame to finish loading
+  if(args.Frame.IsMain)
+  {
+    args.Frame.ExecuteJavaScriptAsync("alert('MainFrame finished loading');");
+  }
+};
+```
+
+Note: Scripts are executed at the frame level, ever page has at least one frame (`MainFrame`). The `IWebBrowser.ExecuteScriptAsync` extension method is left for backwards compatibility, you can use it as a shortcut to execute `js` on the main frame. 
+
+#### 2. How do you call a Javascript method that return a result?
+
+If you need to evaluate code which returns a value, use the `Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)` method. Javascript code is executed asynchronously and as such uses the .Net `Task` class to return a response, which contains error message, result and a success (bool) flag.
+
+```csharp
+// Get Document Height
+var task = frame.EvaluateScriptAsync("(function() { var body = document.body, html = document.documentElement; return  Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight ); })();", null);
+
+task.ContinueWith(t =>
+{
+    if (!t.IsFaulted)
+    {
+        var response = t.Result;
+        EvaluateJavaScriptResult = response.Success ? (response.Result ?? "null") : response.Message;
+    }
+}, TaskScheduler.FromCurrentSynchronizationContext());
+```
+
+For a more detailed example check out this [Gist](https://gist.github.com/amaitland/9d354376960b0cd9305a#file-oneplusone-cs)
+
+**Notes**
+
+- Scripts are executed at the frame level, ever page has at least one frame (`MainFrame`)
+- Only trivial values can be returned (like int, bool, string etc) - not a complex (user-defined) type which you have defined yourself. This is because there is no (easy) way to expose a random Javascript object to the .NET world, at least not today.  However, one possible technique is to turn the Javascript object you wish to return to your .NET code into a JSON string with the Javascript JSON.toStringify() method and return that string to your .NET code.  Then you can decode that string into a .NET object with something like JSON.net.  See this MSDN link for more information. (https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx)
+
+#### 3. How do you expose a .NET class to Javascript?
+
+There are two options for registering an object, the newer RegisterAsyncJsObject method and the older RegisterJsObject method. It's possible at some point the older RegisterJsObject will be removed.
+
+##### RegisterAsyncJsObject
+
+This method is newer and reccomended for everyone starting out, it is faster and more reliable. It uses the native `IPC` provided by `Chromium` to pass messages back and forth between the `Browser Process` and `Render Process`.
+
+**Only Methods are supported** if you need to set a property, then create `Get/Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method, see the `RegisterJsObject` example below, this feature can be used in both methods.
+
+A simple class would look like this
+
+```c#
+public class BoundObject
+{
+    public class AsyncBoundObject
+    {
+    	//We expect an exception here, so tell VS to ignore
+        [DebuggerHidden]
+        public void Error()
+        {
+            throw new Exception("This is an exception coming from C#");
+        }
+	
+        //We expect an exception here, so tell VS to ignore
+        [DebuggerHidden]
+        public int Div(int divident, int divisor)
+        {
+            return divident / divisor;
+        }
+    }
+}
+```
+
+```c#
+// After your ChromiumWebBrowser has been created you can register the object, if you wait too long an exception will be thrown 
+// saying the browser is already initialized and it's too late.
+browser = new ChromiumWebBrowser();
+browser.RegisterAsyncJsObject("boundAsync", new AsyncBoundObject()); //Standard object rego
+browser.RegisterAsyncJsObject("bound", new AsyncBoundObject(), BindingOptions.DefaultBinder); //Use the default binder to serialize values into complex objects
+browser.RegisterAsyncJsObject("bound", new AsyncBoundObject(), new BindingOptions { CamelCaseJavascriptNames = false, Binder = new MyCustomBinder() }); //No camelcase of names and specify a default binder
+```
+
+The async feature uses Promises, you can throw an exception and pass that to your function.
+For more details on Promises check https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
+
+```javascript
+	function asyncDivOk()
+	{
+		var call = "Async call (Divide 16 / 2): " + Date();
+		boundAsync.div(16, 2).then(function (res)
+		{
+			var end = "Result: " + res + "(" + Date() + ")";
+			writeAsyncResult(call, end);
+		});
+	}
+    
+    function asyncError()
+    {
+		var call = "Async call (Throw Exception): " + Date();
+		boundAsync.error().catch(function (e)
+		{
+			var end = "Error: " + e + "(" + Date() + ")";
+			writeAsyncResult(call, end);
+		});
+    }
+}
+```
+
+##### RegisterJsObject
+
+This method is old and uses `WCF` to communicate between the `Browser Process` and `Render Process`. Calls are made in a `sync` fashion, so long running method calls will block the render process and must be avoided. You can use a `IJavascriptCallback` to execute in an `async` fashion.
+
+```c#
+public class BoundObject
+{
+    public string MyProperty { get; set; }
+    public void MyMethod()
+    {
+        // Do something really cool here.
+    }
+    
+    public void TestCallback(IJavascriptCallback javascriptCallback)
+    {
+		const int taskDelay = 1500;
+
+		Task.Run(async () =>
+		{
+			await Task.Delay(taskDelay);
+
+			using (javascriptCallback)
+			{
+				//NOTE: Classes are not supported, simple structs are
+				var response = new CallbackResponseStruct("This callback from C# was delayed " + taskDelay + "ms");
+				await javascriptCallback.ExecuteAsync(response);
+			}
+		});
+    }
+}
+
+// ...
+
+// After your ChromiumWebBrowser has been created
+browser = new ChromiumWebBrowser();
+browser.RegisterJsObject("bound", new BoundObject()); //Standard object registration
+browser.RegisterJsObject("bound", new BoundObject(), BindingOptions.DefaultBinder); //Use the default binder to serialize values into complex objects
+browser.RegisterJsObject("bound", new BoundObject(), new BindingOptions { CamelCaseJavascriptNames = false, Binder = new MyCustomBinder() }); //No camelcase of names and specify a default binder
+```
+
+In the actual JS code, you would use the object like this:
+
+```javascript
+bound.myProperty; // use this syntax to access the property
+bound.myMethod(); // use this to call the method.
+bound.testCallback(callback); //Pass a function in to use as a callback
+```
+
+_**Please note:**_
+- **DO NOT REGISTER YOUR FORM/WINDOW/CONTROL**, create a class and proxy calls if required.
+- By default methods and properties are changed into _CamelCase_, i.e. the first letter is lower-cased, to make its usage be more smooth together with the rest of your Javascript code. For `39.0.1` and greater this is optional and this behavior can be specified.
+- `RegisterJsObject` and `RegisterAsyncJsObject` should be called directly after you create an instance of `ChromiumWebBrowser`. After the internal `CEF` browser instance has been initialized subsequent calls to `RegisterJsObject/RegisterAsyncJsObject` will throw an exception (there's no on the fly binding as yet `RegisterJsObject` see #602)
+- Complex objects are supported for properties (where applicable) so you can now do `bound.subObject.myFunction()` and `bound.subObject.myProperty = 1`.
+- Complex object support for functions is now possible thorugh the `IBinder` interface, you can implement your own or use the `DefaultBinder` e.g. `browser.RegisterJsObject("bound", new BoundObject(), BindingOptions.DefaultBinder);`
