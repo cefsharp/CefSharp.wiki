@@ -105,37 +105,7 @@ For a more detailed example check out this [Gist](https://gist.github.com/amaitl
 <a name="Expose_dotNET"/>
 #### 3. How do you expose a .NET class to Javascript?
 
-Like this:
-
-```csharp
-public class BoundObject
-{
-    public string MyProperty { get; set; }
-    public void MyMethod()
-    {
-        // Do something really cool here.
-    }
-}
-
-// ...
-
-// After your ChromiumWebBrowser has been created
-browser.RegisterJsObject("bound", new BoundObject());
-```
-
-In the actual JS code, you would use the object like this:
-
-```javascript
-bound.myProperty; // use this syntax to access the property
-bound.myMethod(); // use this to call the method.
-```
-
-_**Please note:**_
-- By default methods and properties are changed into _CamelCase_, i.e. the first letter is lower-cased, to make its usage be more smooth together with the rest of your Javascript code. For `39.0.1` and greater this is optional and this behavior can be specified using the `camelCaseJavascriptNames` boolean param
-- `RegisterJsObject` should be called directly after you create an instance of `ChromiumWebBrowser`. After the internal `CEF` browser instance has been initialized subsequent calls to `RegisterJsObject` will throw an exception (there's no on the fly binding as yet `RegisterJsObject` see #602)
-- Complex objects are supported for properties so you can now do `bound.subObject.myFunction()` and `bound.subObject.myProperty = 1`.
-- Complex object support for functions is limited to trivial values (like int, bool, string etc)
-- For those upgrading from `CefSharp1` the global `CEF.RegisterJsObject` has been removed, for now you have to bind using the method directly on `ChromiumWebBrowser`.
+See [General Usage Guide - How do I expose a .Net class](https://github.com/cefsharp/CefSharp/wiki/General-Usage#3-how-do-you-expose-a-net-class-to-javascript)
 
 <a name="Runtime_dependencies"/>
 #### 4. Why do I get an error about "Could not load file or assembly 'CefSharp.Core.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run? It runs on my developer machine, though throws an exception when I copy it to another computer?
@@ -156,6 +126,9 @@ A list of required files can be found here: [Output files description (Redistrib
 #### 5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?
 
 This is unfortunate, and a consequence of the fact that CefSharp is written in C++ code which in turn references CEF DLL:s. That scenario isn't so well-supported by the Visual Studio designer. [This forum thread](https://groups.google.com/forum/#!topic/cefsharp/rGGXh6wAkCU) explains it a bit further and also gives a possible workaround. I think (unfortunately) that the easiest workaround is to just accept the fact that it's not easy to support and just live with it, but there are also other approaches if you really feel you need it.
+
+**Update**
+It may be possible to use `DelayLoadDLLs` for `libcef.dll` and make it possible to add designer support, see https://github.com/cefsharp/CefSharp/issues/1702
 
 <a name="Including_vcredist"/>
 #### 6. How do I include the [Visual Studio C++ 2012/2013 redistributables](http://support.microsoft.com/kb/2019667) on the target app?
