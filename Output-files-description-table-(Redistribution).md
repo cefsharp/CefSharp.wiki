@@ -38,3 +38,9 @@ For versions `43` and above you will need [Visual C++ Redistributable Packages f
 For versions `41` and below you will need [Visual C++ Redistributable for Visual Studio 2012 Update 4](http://www.microsoft.com/en-us/download/details.aspx?id=30679).
 
 `VC++` is distributed in both `x86` and `x64` variants, make sure you install the version matching your target architecture. (i.e. when targeting x86, x86 redistributable packages are needed).
+
+## .Net Framework
+
+For versions `51` and above you'll need `.Net 4.5.2` or greater
+
+For older version you'll need at least `.Net 4.0`
