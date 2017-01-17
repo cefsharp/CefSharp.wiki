@@ -5,7 +5,7 @@ The `CEF` project has it's own site https://bitbucket.org/chromiumembedded/cef/o
 
 It's **important** to remember that `CefSharp` is limited by the `API` that `CEF` exposes, and even then not all of the `CEF API` is currently implemented. The `C headers` are avalaible at https://bitbucket.org/chromiumembedded/cef/src/607d420baf2fb4f9ea2f12c4270c9df448a93b43/include/?at=master you should look through those if your chasing a feature. The http://magpcss.org/ceforum/apidocs3/index-all.html is outdated, though still relevant in a lot of cases. If there is a piece of the `CEF API` that is not currently exposed, then you can implement it yourself and submit a `PR` for inclusion in the main project.
 
-This document is roughly based on https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage.md
+This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage.md
 
 `CefSharp` provides three different flavors, `WinForms`, `WPF` and `OffScreen`. The `WPF` and `OffScreen` versions use the `OffScreen Rendering(OSR)` rendering mode. In `OSR` mode each frame is rendered to a buffer and then either drawn on the screen as in the case of `WPF` or avaliable as a `Bitmap` in the `OffScreen`. All versions use the `CefSharp` and `CefSharp.Core` libraries, as a result much of the `API` is used exactly the same within all three flavors. This limits code duplication and reduces the maintenance burdon of adding a new feature, the only downside as the `WPF` version is not quite as `WPF` friendly as it could be (you can subclass the `ChromiumWebBrowser` class and implement any missing parts in your application that are required). Also you can host the `WinForms` version within `WPF` using the `WindowsFormsHost`, this maybe required to get around some limitations of the `WPF` version (`CEF` has yet to implement full touch screen support in the `OSR` mode, there is an open issue on the `CEF Issue Tracker`, if this is something you require, get involved there).
 
@@ -20,6 +20,15 @@ Release notes are avaliable for each version at https://github.com/cefsharp/CefS
 ### Software Requirements
 `CefSharp` uses Visual C++(`VC++`) to interface with the underlying native C++ API, as a result it will only run on Windows. (There is no Windows APP Store version). `CefSharp` releases on every second `Chromium` version, e.g. 47, 49, 51
 Each `CefSharp` release has it's own branch, see https://github.com/cefsharp/CefSharp#release-branches for details and requirements for each branch are listed there. `Google` recently removed support for older operating systems like Windows XP, Vista and their server conunter parts. If you require your app to run on these operating systems then check the releases for more details https://github.com/cefsharp/CefSharp/releases
+
+**CefSharp requires**:
+- Microsoft `.Net 4.5.2` or greater
+- [Microsoft Visual C++ Redistributable Packages for Visual Studio 2013](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) (either `x86` or `x64` depending on your application)
+
+Notes:
+- You can package the `VC++ Redist Dll's` with your application see https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#Including_vcredist for details
+- The Microsoft .NET Framework 4.5.2 Developer Pack for Visual Studio 2012 and Visual Studio 2013 is available here: 
+https://www.microsoft.com/en-gb/download/details.aspx?id=42637
 
 #### AnyCPU Support
 
@@ -184,8 +193,15 @@ browser.MainFrame.LoadUrl(someurl);
 
 ### Handlers
 
-`CefSharp` provides some events for convenience like ConsoleMessage, StatusMessage, FrameLoadStart, FrameLoadEnd, LoadError, LoadingStateChanged (See `IWebBrowser` source/doc for all common events and detailed information on their usage).
-These are simple wrappers around the underlying handlers that CEF provides. These events are only called for the main browser, for popup handling you can access the notificaitons using `IDisplayHandler` and `ILoadHandler`
+`CefSharp` provides some events for convenience like the following (See [IWebBrowser](https://github.com/cefsharp/CefSharp/blob/master/CefSharp/IWebBrowser.cs) source/doc for all common events and detailed information on their usage)
+- ConsoleMessage
+- StatusMessage
+- FrameLoadStart
+- FrameLoadEnd
+- LoadError
+- LoadingStateChanged
+
+These are simple events that expose a small percentage of the underlying handlers that `CEF` provides. These events are only called for the main browser, for popup handling you can access the notificaitons using `IDisplayHandler` and `ILoadHandler`
 
 To determine when a page has finished loading I recommend using `LoadingStateChanged` over `FrameLoadEnd`. It's important to remember that **finished loading** is different to **finished rendering**. There is currently no method of determining when a web page has finished rendering (and unlikely ever will be as with features like flash, dynamic content, animations, even simple tasks like moving your mouse or scrolling will cause new frames to be rendered).
 
@@ -203,7 +219,7 @@ Some general notes about the handlers
 - IDownloadHandler needs to be implemented to allow downloading of files, progress notifications, pause, cancel, etc
 - IRequestHandler is for dealing with navigation, redirects, resource load notifications etc
 - IDialogHandler is for file dialog notifications
-- IDisplayHandler is for 
+- IDisplayHandler is for address change, status message, console message, fullscreen mode change notifications (and more)
 - ILoadHandler is for load status some of these are mapped to events, use this for popups
 - ILifeSpanHandler is for dealing with popups and close events
 - IKeyboardHandler is for keyboard events
@@ -356,6 +372,8 @@ magpcss.org/ceforum/viewtopic.php?f=6&t=12567&p=27604
 
 To enable `High DPI` support you'll need to add the relevant entries to your `app.manifest` to let `Windows` know your `app` is `High DPI Aware` the relevant `MSDN` article is https://msdn.microsoft.com/en-us/library/windows/desktop/dn469266(v=vs.85).aspx
 It's a very long `MSDN` articule, it's neccisary reading if your app needs to be run on `High DPI Displays`.
+
+**Note** If you experience black boxes with rendering/resizing then your app likely needs changes to support `High DPI`
 
 #### WinForms
 - Add the relevant `app.manifest` entries and call `Cef.EnableHighDPISupport();`, it's best to add that as the first call in your application entry point. The commit where support was added to the `CefSharp.MinimalExample.WinForms` project is https://github.com/cefsharp/CefSharp.MinimalExample/commit/1197f37035549ad98c7682399c12e40be677426a check it out for a working example.
@@ -615,3 +633,20 @@ _**Please note:**_
 - `RegisterJsObject` and `RegisterAsyncJsObject` should be called directly after you create an instance of `ChromiumWebBrowser`. After the internal `CEF` browser instance has been initialized subsequent calls to `RegisterJsObject/RegisterAsyncJsObject` will throw an exception (there's no on the fly binding as yet `RegisterJsObject` see #602)
 - Complex objects are supported for properties (where applicable) so you can now do `bound.subObject.myFunction()` and `bound.subObject.myProperty = 1`.
 - Complex object support for functions is now possible thorugh the `IBinder` interface, you can implement your own or use the `DefaultBinder` e.g. `browser.RegisterJsObject("bound", new BoundObject(), BindingOptions.DefaultBinder);`
+
+#### Adobe Flash Player (Pepper Flash)
+
+A system-wide installation of Pepper Flash that will be automatically discovered and loaded by `CefSharp` can be downloaded from [Adobe](https://get.adobe.com/flashplayer/otherversions/). Choose the `FP for Opera and Chromium -- PPAPI` version from the drop down list. To test flash is working simply load http://www.adobe.com/software/flash/about/
+
+Technically it's possible to load the `Pepper Flash` dll directly using command line arguments, I'm only providing the example below as a reference, I make no gurantees that it works or will continue to work. If you experience problems, switch to using the system-wide installer as per above.
+
+```c#
+//Load the pepper flash player that comes with Google Chrome - may be possible to load these values from the registry and query the dll for it's version info (Step 2 not strictly required it seems)
+var cefSettings = new CefSettings();
+cefSettings.CefCommandLineArgs.Add("ppapi-flash-path", @"C:\Program Files (x86)\Google\Chrome\Application\47.0.2526.106\PepperFlash\pepflashplayer.dll"); //Load a specific pepper flash version (Step 1 of 2)
+cefSettings.CefCommandLineArgs.Add("ppapi-flash-version", "20.0.0.228"); //Load a specific pepper flash version (Step 2 of 2)
+```
+
+It's also technically possible to obtain the `pepflashplayer.dll` from the system-wide installer and include that with your app, using the command line arguments above. Before you go down this path, contact Adobe to make sure your not breaching their licensing requirements for distribution. 
+
+**Note** When opening flash for the first time a console window will appear for a split second that says `NOT SANDBOXED`. There is an [Issue](https://bugs.chromium.org/p/chromium/issues/detail?id=508002) on the `Chromium` issue tracker, unfortunately `Google` have marked it as `WontFix`. A few clever people have hacked together some workarounds, they're complex and I've never tried them, follow the link in  https://github.com/cefsharp/CefSharp/issues/1259 for details.
