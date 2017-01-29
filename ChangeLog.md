@@ -27,7 +27,7 @@ https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
 - `CEF` has switched from using breakpad to crashpad for error reporting see https://bitbucket.org/chromiumembedded/cef/issues/1995/migrate-from-breakpad-to-crashpad for details
 
 **Known Issues**
-- `WinForms` when running on `Windows 10 Anniversary` pressing certain key combinations freezes the browser see #1822 The issue has been reported `upstream`.
+- `WinForms` when running on `Windows 10 Anniversary` pressing certain key combinations freezes the browser see #1822 The issue has been reported `upstream`, there are workarounds listed in #1822
 - See https://github.com/cefsharp/CefSharp/issues?q=is%3Aissue+is%3Aopen+label%3Aknown-issue for other known issues
 
 **Breaking Changes**
@@ -60,7 +60,7 @@ https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
 
 **Known Issues**
 - WPF/Offscreen PDF rendering isn't working see #1799 for tracking of the problem and possible workarounds. Will require an `upstream` fix in `CEF`.
-- `WinForms` when running on `Windows 10 Anniversary` pressing certain key combinations freezes the browser see #1822 The issue has been reported `upstream`.
+- `WinForms` when running on `Windows 10 Anniversary` pressing certain key combinations freezes the browser see #1822 The issue has been reported `upstream`, there are workarounds listed in #1822
 - When running on older CPUs that don't support `vmovaps` your application will crash. This only affects `x64` builds see #1819 for details. Either use an `x86` build or rollback to a previous version for now.
 - See https://github.com/cefsharp/CefSharp/issues?q=is%3Aissue+is%3Aopen+label%3Aknown-issue for other known issues
 
