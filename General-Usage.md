@@ -41,6 +41,7 @@ There are some known limitations
 - Only runs in the default `AppDomain`, there are some workarounds like those at https://github.com/flole/CefSharp.AppDomain and
 https://github.com/stever/AppHostCefSharp
 - Only runs on `Windows` and no `App Store` version.
+- There is no `.Net Core` version - `.Net Core` lacks `C++/CLI` support see https://github.com/dotnet/coreclr/issues/659#issuecomment-91341753
 
 ### Examples
 
@@ -338,15 +339,37 @@ Setting preferences must be done on the `CEF UI` thread, see above for threading
 
 ### Request Context (Browser Isolation)
 
-You can isolate browser instances, including providing custom cache paths, different proxy settings, different cookie managers, any many other things using a RequestContext. In newer versions loading of PPAPI plugins is governed at the `RequestContext` level. In `CEF` terms the underlying class is `CefRequestContext`. ,  If you wi
+You can isolate browser instances, including providing custom cache paths, different proxy settings, different cookie managers, any many other things using a RequestContext. In newer versions loading of PPAPI plugins is governed at the `RequestContext` level. In `CEF` terms the underlying class is `CefRequestContext`.
 
 Here are some key points
 - By default a Global Request Context will be used (settings shared by all browsers)
 - You can change some (not all settings) at runtime using `Preferences`.
 - Don't use the command line argument if you wish to change the value using `SetPreference`
+- `WinForms` : set the `RequestContext` immediately after you create your browser instance.
+- `OffScreen` : Pass `RequestContext` into the constructor
+- `WPF` : Set in your `Control/Window` constructor after `InitializeComponent()` is called.
+- Plugin load notifications are handled through the `IRequestContextHandler` interface.
 
 ```c#
+//WinForms Examples - WPF and OffScreen are similar, see notes above.
+
+//Default implementation of RequestContext
+//Default settings will be used, this means an in-memory cache (no data persisted)
+browser = new ChromiumWebBrowser();
 browser.RequestContext = new RequestContext();
+
+//CustomRequestContextHanler needs to implement `IRequestContextHandler`
+//Default settings will be used, this means an in-memory cache (no data persisted)
+browser = new ChromiumWebBrowser();
+browser.RequestContext = new RequestContext(new CustomRequestContextHandler());
+
+//Custom settings and CustomRequestContextHandler
+//Use the specified cache path (if empty, in memory cache will be used). To share the global
+//browser cache and related configuration set this value to match the CefSettings.CachePath
+//value.
+var requestContextSettings = new RequestContextSettings { CachePath = cachePath };
+browser = new ChromiumWebBrowser();
+browser.RequestContext = new RequestContext(requestContextSettings, new CustomRequestContextHandler());
 ```
 
 See the project source for more detailed examples.
