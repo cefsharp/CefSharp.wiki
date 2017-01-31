@@ -349,6 +349,7 @@ Here are some key points
 - `OffScreen` : Pass `RequestContext` into the constructor
 - `WPF` : Set in your `Control/Window` constructor after `InitializeComponent()` is called.
 - Plugin load notifications are handled through the `IRequestContextHandler` interface.
+- Set RequestContextSettings.CachePath to persist cookies, data, localStorage, etc
 
 ```c#
 //WinForms Examples - WPF and OffScreen are similar, see notes above.
