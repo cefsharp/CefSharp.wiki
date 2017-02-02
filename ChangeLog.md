@@ -1,7 +1,29 @@
 #### CEF3-based versions
 
-###### 55.0.0
+###### 57.0.0
 WIP on `master` not yet released:
+
+--
+###### 55.0.0
+February 02, 2017, Chromium 55.0 / CEF 3.2883.1552(Chromium 55.0.2883.87)
+
+- #1893 Feature Request - Release 55.0.0  [@amaitland]
+
+**Notes**
+- `Chromium` has removed support for `Windows XP`, `Windows Vista`, `Windows Server 2003` and `Windows Server 2008`.
+https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
+- Due to licensing issues default builds do not support proprietary codecs like `H264` and `MP3`, sites like `Netflix/Twitter/Instagram` won't play video/audio. See #1479 for more info.
+- Issue when running `x64` build on older CPUs that don't support `vmovaps` has been resolved see #1819 for details.
+- `CEF` has switched from using breakpad to crashpad for error reporting see https://bitbucket.org/chromiumembedded/cef/issues/1995/migrate-from-breakpad-to-crashpad for details
+
+**Known Issues**
+- `WinForms` when running on `Windows 10 Anniversary` pressing certain key combinations freezes the browser see #1822 The issue has been reported `upstream`, there are workarounds listed in #1822
+- `WPF/OffScreen` PDF Scrolling isn't working properly with the mouse wheel see #1916 for details, needs to be fixed in CEF. Use the `WinForms` version hosted in `WPF` as a workaround for now.
+- See https://github.com/cefsharp/CefSharp/issues?q=is%3Aissue+is%3Aopen+label%3Aknown-issue for other known issues
+
+**Breaking Changes**
+- `CefSharp` requires at least `.Net 4.5.2` (Last version to support `.Net 4.0` is `49`)
+- Added `isMainFrame` to `IRequestContextHandler.OnBeforePluginLoad` (CEF API changed)
 
 --
 ###### 55.0.0-pre01
