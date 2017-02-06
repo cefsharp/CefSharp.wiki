@@ -1,28 +1,29 @@
 These are the files that are included when you have compiled a project using CefSharp:
 
-Filename | Always required | Description
--------------|-------------|-----------------
-CefSharp.BrowserSubprocess.exe|**Yes**|Browser subprocess executable
-CefSharp.BrowserSubprocess.Core.dll|**Yes**|Browser subprocess stuff
-CefSharp.Core.dll|**Yes**|Core library for CefSharp
-CefSharp.dll|**Yes**|Core library for CefSharp
-CefSharp.Wpf.dll|No|WPF controls for CefSharp
-CefSharp.WinForms.dll|No|WinForms controls for CefSharp
-d3dcompiler_43.dll|**Yes, XP**|cef library
-d3dcompiler_47.dll|**Yes, Vista+**|cef library
-ffmpegsumo.dll|No|HTML5 audio and video support (from `45` onward it's statically linked and thus not present or required)
-libcef.dll|**Yes**|Core cef library
-libEGL.dll|No|HTML5 accelerated content support
-libGLESv2.dll|No|HTML5 accelerated content support
-pdf.dll|No|PDF and printing support
-icudtl.dat|**Yes**|Unicode support
-cef.pak|No|WebKit image and inspector resources
-cef_100_percent.pak|**Yes**|WebKit image and inspector resources at 100% DPI
-cef_200_percent.pak|**Yes**|WebKit image and inspector resources at 200% DPI
-devtools_resources.pak|No|WebKit image and inspector resources
-locales\\*.pak|Yes**|Localized strings for WebKit UI controls
-natives_blob.bin|Yes| Required by core cef library from `43` onward
-snapshot_blob.bin|Yes| Required by core cef library from `43` onward
+Filename | Always required | Description | Release
+-------------|-------------|-----------------|-----------------
+CefSharp.BrowserSubprocess.exe|**Yes**|Browser subprocess executable|all
+CefSharp.BrowserSubprocess.Core.dll|**Yes**|Browser subprocess stuff|all
+CefSharp.Core.dll|**Yes**|Core library for CefSharp|all
+CefSharp.dll|**Yes**|Core library for CefSharp|all
+CefSharp.Wpf.dll|No|WPF controls for CefSharp|all
+CefSharp.WinForms.dll|No|WinForms controls for CefSharp|all
+d3dcompiler_43.dll|**Yes, XP**|cef library|all
+d3dcompiler_47.dll|**Yes, Vista+**|cef library|all
+ffmpegsumo.dll|No|HTML5 audio and video support|`43` and earlier
+libcef.dll|**Yes**|Core cef library|all
+libEGL.dll|No|HTML5 accelerated content support|all
+libGLESv2.dll|No|HTML5 accelerated content support|all
+pdf.dll|No|PDF and printing support|all
+icudtl.dat|**Yes**|Unicode support|all
+cef.pak|No|WebKit image and inspector resources|all
+cef_100_percent.pak|**Yes**|WebKit image and inspector resources at 100% DPI|all
+cef_200_percent.pak|**Yes**|WebKit image and inspector resources at 200% DPI|all
+chrome_elf.dll|**Yes**|crash detection and reporting|`55` and later
+devtools_resources.pak|No|WebKit image and inspector resources|all
+locales\\*.pak|Yes**|Localized strings for WebKit UI controls|all
+natives_blob.bin|Yes| Required by core cef library|`43` and later
+snapshot_blob.bin|Yes| Required by core cef library|`43` and later
 
 This list might be out of date or incomplete, for further reference see:
 - [cef redistribution readme](https://bitbucket.org/chromiumembedded/cef/src/aefb5ccce879f308f0bcc3ac719c86defe2f9715/tools/distrib/win/README.redistrib.txt?at=master)
