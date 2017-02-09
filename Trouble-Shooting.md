@@ -193,6 +193,8 @@ You then load the memory dump into Visual Studio or WinDbg and see what the call
 
 Will look something like `"c:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe" -y . -c ".ecxr;k30;q" -z my_dump_file.dmp`
 
+Starting with `55.0.0` the new `crashpad` handler is used, see https://bitbucket.org/chromiumembedded/cef/issues/1995/migrate-from-breakpad-to-crashpad for details. You can log crash dumps to a folder or server if you so choose.
+
 #### Exception code 0x4000001f (debugger breakpoint) 
 
 >  Exception code: 0x4000001f
