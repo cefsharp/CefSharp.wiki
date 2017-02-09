@@ -13,10 +13,10 @@ Even though the page is going to be split however, much of what applies to `WinF
 ### General Troubleshooting
 
 **1)** Platform Target
-You **must** select either **x86** or **x64** when using the `NuGet` packages. If you select **AnyCPU** the NuGet magic won't work currently.
+Version `51.0.0` added support for the `AnyCPU` target, see https://github.com/cefsharp/CefSharp/issues/1714 for details. You can still of course select either **x86** or **x64** when using the `NuGet` packages (This is the simplest option).
 
 **2)** Dependencies still not showing up after adding the `Nuget` packages?
-Try closing Visual Studio (not just the solution) and then reopen, some of the `Nuget` black magic used to import the `VC++` dll's doesn't always play nice with Visual Studio.
+Try closing Visual Studio (not just the solution) and then reopen, some of the `Nuget` black magic used to import the `VC++` dll's doesn't always play nice with Visual Studio. Switching to the newer method of package restore as outlined in http://blog.davidebbo.com/2014/01/the-right-way-to-restore-nuget-packages.html will typically fix the problem permanently.
 
 ### Troubleshooting WinForms installations
 
@@ -26,13 +26,13 @@ There are a number of reasons for this, some are already outlined elsewhere, but
 
 **1)** _Did you initialize the CefSharp Libraries correctly?_
 
-Before you can do anything at all with `CefSharp` you MUST ensure that you've initialized things correctly.
+Before instances of `ChromiumWebBrowser` are created the underlying framework needs to be initialized. If you don't need to configure any settings then this will be done automatically for you by the framework. See https://github.com/cefsharp/CefSharp/wiki/General-Usage#initialize-and-shutdown for more details.
 
-In the main repository there is a "Simple WinForms Example" that should serve as a template to how this is done correctly.  In essence however it boils down to creating a settings object, ensuring that the browser sub process property is set correctly, then calling the main initialization function using these settings.
+Should you need to specify some settings, like a `CachePath` (so the browser persists cookies, etc) then you'll need to manually initialize. In essence however it boils down to creating a settings object, ensuring that the browser sub process property is set correctly, then calling the main initialization function using these settings.
 
 The following code will do this for you:
 
-    Cef.Initialize(new CefSettings());
+    Cef.Initialize(new CefSettings() { CachePath = "Cache" } );
 
 Remember to also include "using CefSharp;" at the beginning of your code file, so that the correct references can be resolved.
 
@@ -49,7 +49,7 @@ You can easily add this to your "Program.cs" file in a `WinForms` application as
         [STAThread]
         static void Main()
         {
-          Cef.Initialize(new CefSettings());
+          Cef.Initialize(new CefSettings() { CachePath = "Cache" } );
     
           Application.EnableVisualStyles();
           Application.SetCompatibleTextRenderingDefault(false);
@@ -58,7 +58,7 @@ You can easily add this to your "Program.cs" file in a `WinForms` application as
       }
     }
 
-Remembering to substitute 'Form1' for the name of your main form class.
+Remembering to substitute 'Form1' for the name of your main form class. In the `MinimalExample` repository there is a "CefSharp.MinimalExample.WinForms" that should serve as a template to how this is done correctly.
 
 **2)** _Where are you calling the initial invocation of the browser?_
 
