@@ -9,9 +9,44 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
 
 `CefSharp` provides three different flavors, `WinForms`, `WPF` and `OffScreen`. The `WPF` and `OffScreen` versions use the `OffScreen Rendering(OSR)` rendering mode. In `OSR` mode each frame is rendered to a buffer and then either drawn on the screen as in the case of `WPF` or available as a `Bitmap` in the `OffScreen`. All versions use the `CefSharp` and `CefSharp.Core` libraries, as a result much of the `API` is used exactly the same within all three flavors. This limits code duplication and reduces the maintenance burden of adding a new feature, the only downside as the `WPF` version is not quite as `WPF` friendly as it could be (you can subclass the `ChromiumWebBrowser` class and implement any missing parts in your application that are required). Also you can host the `WinForms` version within `WPF` using the `WindowsFormsHost`, this maybe required to get around some limitations of the `WPF` version (`CEF` has yet to implement full touch screen support in the `OSR` mode, there is an open issue on the `CEF Issue Tracker`, if this is something you require, get involved there).
 
-### TOC
+### Table of Contents
 
-Someone please contribute a TOC
+- [Release Notes](#release-notes)
+- [Software Requirements](#software-requirements)
+  * [AnyCPU Support](#anycpu-support)
+- [Limitations](#limitations)
+- [Examples](#examples)
+- [Logging](#logging)
+- [Processes](#processes)
+- [Threads](#threads)
+- [Initialize and Shutdown](#initialize-and-shutdown)
+- [CefSettings and BrowserSettings](#cefsettings-and-browsersettings)
+- [IBrowser, IFrame and IBrowserHost](#ibrowser--iframe-and-ibrowserhost)
+- [Handlers](#handlers)
+  * [Request Handling](#request-handling)
+  * [Scheme Handler](#scheme-handler)
+  * [Request Interception](#request-interception)
+  * [ResourceHandler](#resourcehandler)
+  * [Response Filtering](#response-filtering)
+  * [Loading Html/css/javascript/etc from disk/database/embedded resource/stream](#loading-html-css-javascript-etc-from-disk-database-embedded-resource-stream)
+- [File URI (file:///)](#file-uri-file)
+- [Proxy Resolution](#proxy-resolution)
+- [Request Context (Browser Isolation)](#request-context--browser-isolation-)
+- [Printing](#printing)
+- [High DPI Displays/Support](#high-dpi-displays-support)
+  * [WinForms](#winforms)
+  * [WPF](#wpf)
+  * [OffScreen](#offscreen)
+- [MultiThreadedMessageLoop](#multithreadedmessageloop)
+- [Popups](#popups)
+- [JavaScript Integration](#javascript-integration)
+  * [1. How do you call a Javascript method from .NET?](#1-how-do-you-call-a-javascript-method-from-net)
+    + [When can I start executing `Javascript`?](#when-can-i-start-executing-javascript)
+  * [2. How do you call a Javascript method that return a result?](#2-how-do-you-call-a-javascript-method-that-return-a-result)
+  * [3. How do you expose a .NET class to Javascript?](#3-how-do-you-expose-a-net-class-to-javascript)
+    + [RegisterAsyncJsObject](#registerasyncjsobject)
+    + [RegisterJsObject](#registerjsobject)
+  * [Adobe Flash Player (Pepper Flash)](#adobe-flash-player-pepper-flash)
 
 ### Release Notes
 
@@ -100,18 +135,18 @@ public class Program
         {
             //For Windows 7 and above, best to include relevant app.manifest entries as well
             Cef.EnableHighDPISupport();
-	    
-	    	//We're going to manually call Cef.Shutdown below, this maybe required in some complex scenarious
-	    	CefSharpSettings.ShutdownOnExit = false;
+        
+            //We're going to manually call Cef.Shutdown below, this maybe required in some complex scenarious
+            CefSharpSettings.ShutdownOnExit = false;
 
             //Perform dependency check to make sure all relevant resources are in our output directory.
             Cef.Initialize(new CefSettings(), performDependencyCheck: true, browserProcessHandler: null);
 
             var browser = new BrowserForm();
             Application.Run(browser);
-	    
-	    	//Shutdown before your application exists or it will hang.
-	   		Cef.Shutdown();
+        
+            //Shutdown before your application exists or it will hang.
+            Cef.Shutdown();
         }
 }
 ```
@@ -173,12 +208,12 @@ var browser = new ChromiumWebBrowser(url)
 {
     BrowserSettings =
     {
-		DefaultEncoding = "UTF-8",
-		WebGl = CefState.Disabled
+        DefaultEncoding = "UTF-8",
+        WebGl = CefState.Disabled
     }
 };
 ```
-	
+    
 ### IBrowser, IFrame and IBrowserHost
 
 The `IBrowser` and `IFrame` objects are used for sending commands to the browser and for retrieving state information in callback methods. Each `IBrowser` object will have a single main IFrame object representing the top-level frame and zero or more IFrame objects representing sub-frames.
@@ -256,16 +291,16 @@ Declare a factory class like this:
 ```c#
 public class CefSharpSchemeHandlerFactory : ISchemeHandlerFactory
 {
-	public const string SchemeName = "custom";
-	public IResourceHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)
-	{
-		if (schemeName == SchemeName && request.Url.EndsWith("CefSharp.Core.xml", System.StringComparison.OrdinalIgnoreCase))
-		{
-			//Display the debug.log file in the browser
-			return ResourceHandler.FromFileName("CefSharp.Core.xml", ".xml");
-		}
-		return null;
-	}
+    public const string SchemeName = "custom";
+    public IResourceHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)
+    {
+        if (schemeName == SchemeName && request.Url.EndsWith("CefSharp.Core.xml", System.StringComparison.OrdinalIgnoreCase))
+        {
+            //Display the debug.log file in the browser
+            return ResourceHandler.FromFileName("CefSharp.Core.xml", ".xml");
+        }
+        return null;
+    }
 }
 ```
 
@@ -274,16 +309,16 @@ Finally, you have to register this scheme handler using some code like this:
 ```c#
 public static void Init()
 {
-	// Pseudo code; you probably need more in your CefSettings also.
-	var settings = new CefSettings();
+    // Pseudo code; you probably need more in your CefSettings also.
+    var settings = new CefSettings();
 
-	settings.RegisterScheme(new CefCustomScheme
-	{
-		SchemeName = "custom",
-		SchemeHandlerFactory = new CefSharpSchemeHandlerFactory()
-	});
+    settings.RegisterScheme(new CefCustomScheme
+    {
+        SchemeName = "custom",
+        SchemeHandlerFactory = new CefSharpSchemeHandlerFactory()
+    });
 
-	Cef.Initialize(settings);
+    Cef.Initialize(settings);
 }
 ```
 It's important that the scheme registration takes place before the `Cef.Initialize()` gets
@@ -551,13 +586,13 @@ public class BoundObject
 {
     public class AsyncBoundObject
     {
-    	//We expect an exception here, so tell VS to ignore
+        //We expect an exception here, so tell VS to ignore
         [DebuggerHidden]
         public void Error()
         {
             throw new Exception("This is an exception coming from C#");
         }
-	
+    
         //We expect an exception here, so tell VS to ignore
         [DebuggerHidden]
         public int Div(int divident, int divisor)
@@ -581,24 +616,24 @@ The async feature uses Promises, you can throw an exception and pass that to you
 For more details on Promises check https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
 ```javascript
-	function asyncDivOk()
-	{
-		var call = "Async call (Divide 16 / 2): " + Date();
-		boundAsync.div(16, 2).then(function (res)
-		{
-			var end = "Result: " + res + "(" + Date() + ")";
-			writeAsyncResult(call, end);
-		});
-	}
+    function asyncDivOk()
+    {
+        var call = "Async call (Divide 16 / 2): " + Date();
+        boundAsync.div(16, 2).then(function (res)
+        {
+            var end = "Result: " + res + "(" + Date() + ")";
+            writeAsyncResult(call, end);
+        });
+    }
     
     function asyncError()
     {
-		var call = "Async call (Throw Exception): " + Date();
-		boundAsync.error().catch(function (e)
-		{
-			var end = "Error: " + e + "(" + Date() + ")";
-			writeAsyncResult(call, end);
-		});
+        var call = "Async call (Throw Exception): " + Date();
+        boundAsync.error().catch(function (e)
+        {
+            var end = "Error: " + e + "(" + Date() + ")";
+            writeAsyncResult(call, end);
+        });
     }
 }
 ```
@@ -618,19 +653,19 @@ public class BoundObject
     
     public void TestCallback(IJavascriptCallback javascriptCallback)
     {
-		const int taskDelay = 1500;
+        const int taskDelay = 1500;
 
-		Task.Run(async () =>
-		{
-			await Task.Delay(taskDelay);
+        Task.Run(async () =>
+        {
+            await Task.Delay(taskDelay);
 
-			using (javascriptCallback)
-			{
-				//NOTE: Classes are not supported, simple structs are
-				var response = new CallbackResponseStruct("This callback from C# was delayed " + taskDelay + "ms");
-				await javascriptCallback.ExecuteAsync(response);
-			}
-		});
+            using (javascriptCallback)
+            {
+                //NOTE: Classes are not supported, simple structs are
+                var response = new CallbackResponseStruct("This callback from C# was delayed " + taskDelay + "ms");
+                await javascriptCallback.ExecuteAsync(response);
+            }
+        });
     }
 }
 
