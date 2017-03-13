@@ -81,7 +81,7 @@ CefSharp.Cef.Initialize(setting, true, false);
 
 ## <a id="a2" name="a2"/>2、配置管理
 ### <a id="a2_1" name="a2_1"/>2.1、CommandLine配置
-所有配置：http://www.ericdlarson.com/misc/chrome_command_line_flags.html  
+所有配置：http://peter.sh/experiments/chromium-command-line-switches/  
 样例参考： 
 ```csharp 
 var settings = new CefSettings();  
