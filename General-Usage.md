@@ -1,13 +1,13 @@
 This guide introduces the general concepts involved when developing an application using `CefSharp`. It's important to remember that **`CefSharp` is a simple .Net wrapper around the Chromium Embedded Framework (CEF)**. CEF is an open source project based on the Google Chromium project. Unlike the Chromium project itself, which focuses mainly on Google Chrome application development, CEF focuses on facilitating embedded browser use cases in third-party applications.
-`CEF` is based on the multi-process Chromium Content API and as a result only a subset of the features that exist in `Chromium` are currently available. For example support for extensions is not yet avaliable (It maybe in the future, check the `CEF Issue Tracker` as there is an open issue regarding support).
+`CEF` is based on the multi-process Chromium Content API and as a result only a subset of the features that exist in `Chromium` are currently available. For example, support for extensions is not yet avaliable (It may be in the future, check the `CEF Issue Tracker` as there is an open issue regarding support).
 
-The `CEF` project has it's own site https://bitbucket.org/chromiumembedded/cef/overview and support forum http://magpcss.org/ceforum/index.php if your dealing with a low level problem or your question is pretty generic you can search or post on the forum. Be sure to mention which `CEF` version your using, `CefSharp` versions look like `51.0.0`, whilst `CEF` versions are like `3.2840.1493`. Open `about:chrome` or check your `packages.config` to easily determine the version. Post on `ceforum` before opening an issue on the `CEF Issue Tracker`.
+The `CEF` project has its own site https://bitbucket.org/chromiumembedded/cef/overview and support forum http://magpcss.org/ceforum/index.php if you're dealing with a low level problem or your question is pretty generic you can search or post on the forum. Be sure to mention which `CEF` version you're using, `CefSharp` versions look like `51.0.0`, whilst `CEF` versions are like `3.2840.1493`. Open `about:chrome` or check your `packages.config` to easily determine the version. Post on `ceforum` before opening an issue on the `CEF Issue Tracker`.
 
-It's **important** to remember that `CefSharp` is limited by the `API` that `CEF` exposes, and even then not all of the `CEF API` is currently implemented. The `C headers` are available at https://bitbucket.org/chromiumembedded/cef/src/607d420baf2fb4f9ea2f12c4270c9df448a93b43/include/?at=master you should look through those if your chasing a feature. The http://magpcss.org/ceforum/apidocs3/index-all.html is outdated, though still relevant in a lot of cases. If there is a piece of the `CEF API` that is not currently exposed, then you can implement it yourself and submit a `PR` for inclusion in the main project.
+It's **important** to remember that `CefSharp` is limited by the `API` that `CEF` exposes, and even then not all of the `CEF API` is currently implemented. The `C headers` are available at https://bitbucket.org/chromiumembedded/cef/src/607d420baf2fb4f9ea2f12c4270c9df448a93b43/include/?at=master you should look through those if you're chasing a feature. The http://magpcss.org/ceforum/apidocs3/index-all.html is outdated, though still relevant in a lot of cases. If there is a piece of the `CEF API` that is not currently exposed, then you can implement it yourself and submit a `PR` for inclusion in the main project.
 
 This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage.md
 
-`CefSharp` provides three different flavors, `WinForms`, `WPF` and `OffScreen`. The `WPF` and `OffScreen` versions use the `OffScreen Rendering(OSR)` rendering mode. In `OSR` mode each frame is rendered to a buffer and then either drawn on the screen as in the case of `WPF` or available as a `Bitmap` in the `OffScreen`. All versions use the `CefSharp` and `CefSharp.Core` libraries, as a result much of the `API` is used exactly the same within all three flavors. This limits code duplication and reduces the maintenance burden of adding a new feature, the only downside as the `WPF` version is not quite as `WPF` friendly as it could be (you can subclass the `ChromiumWebBrowser` class and implement any missing parts in your application that are required). Also you can host the `WinForms` version within `WPF` using the `WindowsFormsHost`, this maybe required to get around some limitations of the `WPF` version (`CEF` has yet to implement full touch screen support in the `OSR` mode, there is an open issue on the `CEF Issue Tracker`, if this is something you require, get involved there).
+`CefSharp` provides three different flavors, `WinForms`, `WPF` and `OffScreen`. The `WPF` and `OffScreen` versions use the `OffScreen Rendering(OSR)` rendering mode. In `OSR` mode each frame is rendered to a buffer and then either drawn on the screen as in the case of `WPF` or available as a `Bitmap` in the `OffScreen`. All versions use the `CefSharp` and `CefSharp.Core` libraries, as a result much of the `API` is used exactly the same within all three flavors. This limits code duplication and reduces the maintenance burden of adding a new feature, the only downside is the `WPF` version is not quite as `WPF` friendly as it could be (you can subclass the `ChromiumWebBrowser` class and implement any missing parts in your application that are required). Also you can host the `WinForms` version within `WPF` using the `WindowsFormsHost`, this may be required to get around some limitations of the `WPF` version (`CEF` has yet to implement full touch screen support in the `OSR` mode, there is an open issue on the `CEF Issue Tracker`, if this is something you require, get involved there).
 
 ### Table of Contents
 
@@ -54,11 +54,11 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
 
 ### Release Notes
 
-Release notes are available for each version at https://github.com/cefsharp/CefSharp/releases please take the time to read over them if your having problems or curious about what's changed. Check the **Known Issues** section if your having problems and there are usually notes that contain useful info about a release.
+Release notes are available for each version at https://github.com/cefsharp/CefSharp/releases please take the time to read over them if you're having problems or curious about what's changed. Check the **Known Issues** section if you're having problems and there are usually notes that contain useful info about a release.
 
 ### Software Requirements
 `CefSharp` uses Visual C++(`VC++`) to interface with the underlying native C++ API, as a result it will only run on Windows. (There is no Windows APP Store version). `CefSharp` releases on every second `Chromium` version, e.g. 47, 49, 51
-Each `CefSharp` release has it's own branch, see https://github.com/cefsharp/CefSharp#release-branches for details and requirements for each branch are listed there. `Google` recently removed support for older operating systems like Windows XP, Vista and their server conunter parts. If you require your app to run on these operating systems then check the releases for more details https://github.com/cefsharp/CefSharp/releases
+Each `CefSharp` release has it's own branch, see https://github.com/cefsharp/CefSharp#release-branches for details and requirements for each branch are listed there. `Google` recently removed support for older operating systems like Windows XP, Vista and their server counterparts. If you require your app to run on these operating systems then check the releases for more details https://github.com/cefsharp/CefSharp/releases
 
 **CefSharp requires**:
 - Microsoft `.Net 4.5.2` or greater
@@ -83,27 +83,27 @@ Newer versions now support targeting `AnyCPU`, see https://github.com/cefsharp/C
 - `Minimal` designer support was added for the `WinForms` version recently, see #1946 for details. Designer support requires you target `x86` (In theory `AnyCPU` should also work, not yet tested). `Visual Studio` is `x86` so you cannot use the `x64` version. No `WPF` designer support yet.
 - Only runs in the default `AppDomain`, there are some workarounds like those at https://github.com/flole/CefSharp.AppDomain and
 https://github.com/stever/AppHostCefSharp
-- Due to limited resources only a single version is supported at a time, see https://github.com/cefsharp/CefSharp#release-branches to see which version is current. If your using an older version and encounter a problem you'll have to upgrade to the current supported version.
+- Due to limited resources only a single version is supported at a time, see https://github.com/cefsharp/CefSharp#release-branches to see which version is current. If you're using an older version and encounter a problem you'll have to upgrade to the current supported version.
 - Only runs on `Windows` and no `App Store` version.
 - There is no `.Net Core` version - `.Net Core` lacks `C++/CLI` support see https://github.com/dotnet/coreclr/issues/659#issuecomment-91341753
 
 ### Examples
 
-The `CefSharp` source code contains example of many different features, there is also the `MinimalExample` project which uses the latest `Nuget` packages to provide very simple `Browser` implementations. The `MinimalExample` is the best place to get started, download this project and get it running for a base reference to make sure everything works on your system.
+The `CefSharp` source code contains examples of many different features. There is also the `MinimalExample` project which uses the latest `Nuget` packages to provide very simple `Browser` implementations. The `MinimalExample` is the best place to get started, download this project and get it running for a base reference to make sure everything works on your system.
 
 https://github.com/cefsharp/CefSharp.MinimalExample
 
 ### Logging
 
-By default `CEF` maintains it's own log file in your applications executing folder e.g. `bin`. To disable logging change `settings.LogSeverity`, and to change the file name/path use `settings.LogFile`.
+By default `CEF` maintains its own log file in your application's executing folder e.g. `bin`. To disable logging change `settings.LogSeverity`, and to change the file name/path use `settings.LogFile`.
 
-When debugging a problem first place to check is this log file as it contains low level `Chromium` messages.
+When debugging a problem, the first place to check is this log file as it contains low level `Chromium` messages.
 
 ### Processes
 
 `CEF` runs using multiple processes. The main process which handles window creation, painting and network access is called the `browser` process. This is generally the same process as the host application and the majority of the application logic will run in the browser process. Blink rendering and JavaScript execution occur in a separate `render` process. Some application logic, such as JavaScript bindings, will also run in the render process. `CefSharp` uses a different process model to the default, it uses `process-per-tab` where as the default process model will spawn a new render process for each unique origin (scheme + domain). This is required for the javascript execution/binding features that `CefSharp` provides, if you don't require these features you can switch to the default process model. Other processes will be spawned as needed, such as “plugin” processes to handle plugins like Flash and “gpu” processes to handle accelerated compositing.
 
-By default `CefSharp` comes with a default implementation of the `render` process called `CefSharp.BrowserSubProcess.exe`. This process will be spawned multiple to represent separate processes as described above. It is possible as of version `51.0.0` to provide your own custom `BrowserSubProcess`, as the executable is now a very simple wrapper around the underlying `VC++` implementation.
+By default `CefSharp` comes with a default implementation of the `render` process called `CefSharp.BrowserSubProcess.exe`. This process will be spawned multiple times to represent separate processes as described above. It is possible as of version `51.0.0` to provide your own custom `BrowserSubProcess`, as the executable is now a very simple wrapper around the underlying `VC++` implementation.
 
 ### Threads
 
@@ -161,7 +161,7 @@ public class Program
 ```
 
 In summary
-- `Cef.Initialize` and `Cef.Shutdown` can only called Initialize once per process(application). There is no way around this, so only call `Shutdown` when your finished using `CefSharp`.
+- `Cef.Initialize` and `Cef.Shutdown` can only called Initialize once per process(application). There is no way around this, so only call `Shutdown` when you're finished using `CefSharp`.
 - `Cef.Initialize` and `Cef.Shutdown` must be called on the same thread. 
 - `Cef.Initialize` will be called for you implicitly if you create a new `ChromiumWebBrowser` instance and haven't already called `Cef.Initialize`.
 - For the WinForms and WPF instances of `ChromiumWebBrowser` the relevant Application Exit event is hooked and `Cef.Shutdown()` called by default. Set `CefSharpSettings.ShutdownOnExit = false;` to disable this behavior. This value needs to be set before the first instance of `ChromiumWebBrowser` is created as the event handlers are hooked in the static constructor for the `ChromiumWebBrowser` class.
