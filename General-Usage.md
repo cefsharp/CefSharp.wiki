@@ -250,9 +250,9 @@ These are simple events that expose a small percentage of the underlying handler
 
 To determine when a page has finished loading I recommend using `LoadingStateChanged` over `FrameLoadEnd`. It's important to remember that **finished loading** is different to **finished rendering**. There is currently no method of determining when a web page has finished rendering (and unlikely ever will be as with features like flash, dynamic content, animations, even simple tasks like moving your mouse or scrolling will cause new frames to be rendered).
 
-IDialogHandler, IDisplayHandler, IDownloadHandler, IContextMenuHandler, ILifeSpanHandler, ILoadHandler and IRequestHandler are some of the more common handlers (There are more, see the source/API doc for info). These simple
+IDialogHandler, IDisplayHandler, IDownloadHandler, IContextMenuHandler, ILifeSpanHandler, ILoadHandler and IRequestHandler are some of the more common handlers (There are more, see the source/API doc for info). These simply
 wrap the underlying CEF handlers in a convenient .Net fashion, e.g. CefDownloadHandler is IDownloadHandler in `CefSharp`. Implementing these handlers will provide you access to the underlying events and callbacks that
-are the foundation of CEF. A number of handlers members can be executed in an async fashion using a callback. All the handlers follow a similar pattern, those that return a bool think of this as would you like to handle this yourself? No, then `return false;` for the default action and `return true;` to say yes I'd like to handle this myself.
+are the foundation of CEF. A number of handlers' members can be executed in an async fashion using a callback. All the handlers follow a similar pattern, those that return a bool think of this as would you like to handle this yourself? No, then `return false;` for the default action and `return true;` to say yes I'd like to handle this myself.
 
 They are basic interfaces which you implement and then assign to your `ChromiumWebBrowser` instance. e.g. 
 ```c#
@@ -341,7 +341,7 @@ This allows you to provide your own `Stream` for any given response, for example
 
 #### ResourceHandler
 
-Both `ISchemeHandlerFactory` handlers and `IResourceHandlerFactory` use the `IResourceHandler` interface to represent the response (stream + headers + status codes, etc). There is a default implementation of `IResourceHandler` which is simply `ResourceHandler`, this class contains many static method for convenient like `FromStream`, `FromFile` and `FromString`, to simplify your life. Overriding `ResourceHandler` will give you more control of how the underlying `Stream` and response is populated, this is useful for `async` operations. See the examples for how to implement `ProcessRequestAsync`, if you require complete control then implement `IResourceHandler`, in most cases this is not necessary.
+Both `ISchemeHandlerFactory` handlers and `IResourceHandlerFactory` use the `IResourceHandler` interface to represent the response (stream + headers + status codes, etc). There is a default implementation of `IResourceHandler` which is simply `ResourceHandler`. This class contains many static methods for convenience like `FromStream`, `FromFile` and `FromString`, to simplify your life. Overriding `ResourceHandler` will give you more control of how the underlying `Stream` and response is populated, this is useful for `async` operations. See the examples for how to implement `ProcessRequestAsync`, if you require complete control then implement `IResourceHandler`, in most cases this is not necessary.
 
 The source contains examples of both `ISchemeHandlerFactory` implementations and `IResourceHandlerFactory`
 
@@ -367,7 +367,7 @@ browser.Load("data:text/html;base64," + base64EncodedHtml);
 
 I strongly advise against using `file:///` when loading from local disk, different security restrictions apply and there are many limitations. I'd suggest using a `Scheme` handler or implementing your own `IResourceHandlerFactory`. (Loading a `Data Encoded Uri` is also pretty handy, specially for the `OffScreen` project).
 
-If you choose to ignore this advise you'll have to resolve any issues you have using `file:///` yourself. (`ceforum` is the best resource)
+If you choose to ignore this advice you'll have to resolve any issues you have using `file:///` yourself. (`ceforum` is the best resource)
 
 ### Proxy Resolution
 
@@ -383,7 +383,7 @@ Setting preferences must be done on the `CEF UI` thread, see above for threading
 
 ### Request Context (Browser Isolation)
 
-You can isolate browser instances, including providing custom cache paths, different proxy settings, different cookie managers, any many other things using a RequestContext. In newer versions loading of PPAPI plugins is governed at the `RequestContext` level. In `CEF` terms the underlying class is `CefRequestContext`.
+You can isolate browser instances, including providing custom cache paths, different proxy settings, different cookie managers, and many other things using a RequestContext. In newer versions loading of PPAPI plugins is governed at the `RequestContext` level. In `CEF` terms the underlying class is `CefRequestContext`.
 
 Here are some key points
 - By default a Global Request Context will be used (settings shared by all browsers)
@@ -439,7 +439,7 @@ magpcss.org/ceforum/viewtopic.php?f=6&t=12567&p=27604
 ### High DPI Displays/Support
 
 To enable `High DPI` support you'll need to add the relevant entries to your `app.manifest` to let `Windows` know your `app` is `High DPI Aware` the relevant `MSDN` article is https://msdn.microsoft.com/en-us/library/windows/desktop/dn469266(v=vs.85).aspx
-It's a very long `MSDN` article, it's necessary reading if your app needs to be run on `High DPI Displays`.
+It's a very long `MSDN` article, but it's necessary reading if your app needs to be run on `High DPI Displays`.
 
 **Note** If you experience black boxes with rendering/resizing then your app likely needs changes to support `High DPI`
 
@@ -469,12 +469,12 @@ You can hook the message loop whilst using `MultiThreadedMessageLoop`, this is q
 
 ### Popups
 
-A common request is to control popup creation. Implement `ILifeSpanHandler.OnBeforePopup` to control how popups are created. To cancel popup creation all together simply `return true;`.
+A common request is to control popup creation. Implement `ILifeSpanHandler.OnBeforePopup` to control how popups are created. To cancel popup creation altogether simply `return true;`.
 
 ```c#
 bool ILifeSpanHandler.OnBeforePopup(IWebBrowser browserControl, IBrowser browser, IFrame frame, string targetUrl, string targetFrameName, WindowOpenDisposition targetDisposition, bool userGesture, IPopupFeatures popupFeatures, IWindowInfo windowInfo, IBrowserSettings browserSettings, ref bool noJavascriptAccess, out IWebBrowser newBrowser)
 {
-    //Set newBrowser to null unless your attempting to host the popup in a new instance of ChromiumWebBrowser
+    //Set newBrowser to null unless you're attempting to host the popup in a new instance of ChromiumWebBrowser
     newBrowser = null;
 
     return true; //Return true to cancel the popup creation
