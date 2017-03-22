@@ -513,7 +513,7 @@ browser.GetMainFrame().ExecuteJavaScriptAsync(script);
 ```
 
 ##### When can I start executing `Javascript`?
-Unfortunately `OnFrameLoadStart` is called before the DOM is loaded, so you'll need to use one of the follow: `FrameLoadEnd/LoadingStateChanged/IRenderProcessMessageHandler.OnContextCreated`. Here are a few examples
+Unfortunately `OnFrameLoadStart` is called before the DOM is loaded, so you'll need to use one of the following: `FrameLoadEnd/LoadingStateChanged/IRenderProcessMessageHandler.OnContextCreated`. Here are a few examples
 
 ```c#
 browser.RenderProcessMessageHandler = new RenderProcessMessageHandler();
@@ -551,9 +551,9 @@ browser.FrameLoadEnd += (sender, args) =>
 };
 ```
 
-Note: Scripts are executed at the frame level, ever page has at least one frame (`MainFrame`). The `IWebBrowser.ExecuteScriptAsync` extension method is left for backwards compatibility, you can use it as a shortcut to execute `js` on the main frame. 
+Note: Scripts are executed at the frame level, and every page has at least one frame (`MainFrame`). The `IWebBrowser.ExecuteScriptAsync` extension method is left for backwards compatibility, you can use it as a shortcut to execute `js` on the main frame. 
 
-#### 2. How do you call a Javascript method that return a result?
+#### 2. How do you call a Javascript method that returns a result?
 
 If you need to evaluate code which returns a value, use the `Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)` method. Javascript code is executed asynchronously and as such uses the .Net `Task` class to return a response, which contains error message, result and a success (bool) flag.
 
@@ -575,7 +575,7 @@ For a more detailed example check out this [Gist](https://gist.github.com/amaitl
 
 **Notes**
 
-- Scripts are executed at the frame level, ever page has at least one frame (`MainFrame`)
+- Scripts are executed at the frame level, and every page has at least one frame (`MainFrame`)
 - Only trivial values can be returned (like int, bool, string etc) - not a complex (user-defined) type which you have defined yourself. This is because there is no (easy) way to expose a random Javascript object to the .NET world, at least not today.  However, one possible technique is to turn the Javascript object you wish to return to your .NET code into a JSON string with the Javascript JSON.toStringify() method and return that string to your .NET code.  Then you can decode that string into a .NET object with something like JSON.net.  See this MSDN link for more information. (https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx)
 
 #### 3. How do you expose a .NET class to Javascript?
@@ -715,7 +715,7 @@ cefSettings.CefCommandLineArgs.Add("ppapi-flash-path", @"C:\Program Files (x86)\
 cefSettings.CefCommandLineArgs.Add("ppapi-flash-version", "20.0.0.228"); //Load a specific pepper flash version (Step 2 of 2)
 ```
 
-It's also technically possible to obtain the `pepflashplayer.dll` from the system-wide installer and include that with your app, using the command line arguments above. Before you go down this path, contact Adobe to make sure your not breaching their licensing requirements for distribution. 
+It's also technically possible to obtain the `pepflashplayer.dll` from the system-wide installer and include that with your app, using the command line arguments above. Before you go down this path, contact Adobe to make sure you're not breaching their licensing requirements for distribution. 
 
 **Note** When opening flash for the first time a console window will appear for a split second that says `NOT SANDBOXED`. There is an [Issue](https://bugs.chromium.org/p/chromium/issues/detail?id=508002) on the `Chromium` issue tracker, unfortunately `Google` have marked it as `WontFix`. A few clever people have hacked together some workarounds, they're complex and I've never tried them, follow the link in  https://github.com/cefsharp/CefSharp/issues/1259 for details.
 
