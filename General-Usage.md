@@ -744,7 +744,7 @@ You can open `DevTools` from within `CefSharp`. Not all features work, anything 
 browser.ShowDevTools();
 ```
 
-You can connect `Chrome` to a running instance
+You can connect `Chrome` to a running instance, this will likely give you more options (not all that exist within Chrome unfortunately)
 
 ```c#
 var settings = new CefSettings();
