@@ -6,3 +6,4 @@
 
 
 https://msdn.microsoft.com/en-us/library/68td296t.aspx
+http://weblogs.thinktecture.com/cnagel/2006/04/ccli-finalize-and-dispose.html
