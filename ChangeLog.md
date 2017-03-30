@@ -4,6 +4,29 @@
 WIP on `master` not yet released:
 
 --
+###### 57.0.0-pre01
+March 30, 2017, Chromium 57.0 / CEF 3.2987.1597(Chromium 57.0.2987.110)
+
+- #562 Feature Request - Add versions to CefSharp.Core and CefSharp.BrowserSubprocess.Core projects [@merceyz]
+- #692 Build Script Update App.Manifest [@merceyz]
+- #1723 WPF crashing with open combobox [@taylorjonl]
+- #1818 CefSharp.BrowserSubProcess.exe x86 fails strong name verification [@merceyz]
+- #1928 V55: VisitUrlCookiesAsync NullReferenceException [@amaitland]
+- #1934 Feature Request - Expose CefRegisterWidevineCdm [@spazzarama]
+- #1940 WindowOpenDisposition enum doesn't line up with CEF cef_window_open_disposition_t [@mbragg12]
+- #1943 Fixed LoadHtml loading the Url even if RegisterHandler returns false [@merceyz] 
+- #1946 Add Minimal WinForms Designer Support [@merceyz]
+- #1948 V55 unable to access internet through proxy upstream
+- #1952 Fixed WPF browser going blank when connecting over RDP [@merceyz]
+- #1962 WPF - Made GetViewRect always round up [@merceyz]
+- #1967 Remove IBrowserSettings.CaretBrowsing - was removed from CEF API [@mtschoen]
+- #1981 RegisterAsyncJsObject managed methods can now return arrays of structs [@joaompneves]
+- #1989 Added minimal WPF designer support [@merceyz]
+- #1990 v55 CefSettings.Locale does not localize context menu labels
+- #1991 Change Notification - Remove Plugin and replace with WebPluginInfo [@amaitland]
+- #1994 DefaultResourceHandlerFactory - Changed from Uri.ToString to Uri.AbsoluteUri [@merceyz]
+
+--
 ###### 55.0.0
 February 02, 2017, Chromium 55.0 / CEF 3.2883.1552(Chromium 55.0.2883.87)
 
