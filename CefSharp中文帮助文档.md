@@ -27,6 +27,7 @@
 ## <a href="#a8">8、 常见错误</a>  
   <a href="#a8_1">8.1 下载CefSharp master zip code文件编译报错</a>  
   <a href="#a8_2">8.2 无法创建新的堆栈防护页面<a/>  
+  <a href="#a8_3">8.3 结束浏览器后，CefSharp.BrowserSubprocess.exe进行无法结束<a/>  
 ## <a href="#a9">9、 GitHub---Wiki(部分内容使用了Google进行翻译)</a>  
   <a href="#a9_1">9.1.你如何处理从.NET中的JavaScript方法？</a>  
   <a href="#a9_2">9.2.如何调用Javascript方法返回的结果呢？</a>  
@@ -469,6 +470,11 @@ catch { }
 由于编译路径存在中文导致。  
 ### <a id="a8_2" name="a8_2"/>8.2 无法创建新的堆栈防护页面
 可能是由于 进程“ CefSharp.BrowserSubprocess.exe ”没有正常结束掉，一直占用内存增加，直到...  
+
+### <a id="a8_3" name="a8_3"/>8.3 结束浏览器后，CefSharp.BrowserSubprocess.exe进行无法结束
+需要确保，创建浏览器的线程和调用Cef.ShutDown();的线程确保在同一个线程中进行操作。
+如果是主线程创建。关闭程序后BrowserSubprocess进程可以直接退出。
+如果是非主线程，需要在创建浏览器，即：把浏览器绑定到控件的线程，调用shutdown方法。  
 
 ## <a id="a9" name="a9"/>9、GitHub---Wiki(部分内容使用了Google进行翻译)
 快速TOC常见问题解答  
