@@ -293,7 +293,7 @@ Handlers can be used with both built-in schemes (HTTP, HTTPS, etc) and custom sc
 
 #### Scheme Handler
 
-The `FolderSchemeHandlerFactory` provides an example of reading files from disk using a scheme handler. You can use either a custom scheme or a standard scheme (`HTTP`, `HTTPS`)
+The `FolderSchemeHandlerFactory` provides an example of reading files from disk using a scheme handler. You can use either a custom scheme (In other words, you can provide a URL in the form “customscheme://folder/yourfile”) or a standard scheme (`HTTP`, `HTTPS`)
 
 Declare a factory class like this:
 
