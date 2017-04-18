@@ -1,7 +1,12 @@
 #### CEF3-based versions
 
-###### 57.0.0
+###### 59.0.0
 WIP on `master` not yet released:
+
+--
+###### 57.0.0
+April 18, 2017, Chromium 57.0 / CEF 3.2987.1601(Chromium 57.0.2987.133)
+- #1960 NullReferenceException in ILifeSpanHandler.DoClose [@merceyz] 
 
 --
 ###### 57.0.0-pre01
