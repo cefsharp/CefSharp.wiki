@@ -32,31 +32,35 @@ Should you need to specify some settings, like a `CachePath` (so the browser per
 
 The following code will do this for you:
 
-    Cef.Initialize(new CefSettings() { CachePath = "Cache" } );
+```csharp
+Cef.Initialize(new CefSettings() { CachePath = "Cache" } );
+```
 
 Remember to also include "using CefSharp;" at the beginning of your code file, so that the correct references can be resolved.
 
 You can easily add this to your "Program.cs" file in a `WinForms` application as follows:
 
-    using System;
-    using System.Windows.Forms;
-    using CefSharp;
-    
-    namespace CefBlog3
+```csharp
+using System;
+using System.Windows.Forms;
+using CefSharp;
+
+namespace CefBlog3
+{
+  static class Program
+  {
+    [STAThread]
+    static void Main()
     {
-      static class Program
-      {
-        [STAThread]
-        static void Main()
-        {
-          Cef.Initialize(new CefSettings() { CachePath = "Cache" } );
-    
-          Application.EnableVisualStyles();
-          Application.SetCompatibleTextRenderingDefault(false);
-          Application.Run(new Form1());
-        }
-      }
+      Cef.Initialize(new CefSettings() { CachePath = "Cache" } );
+
+      Application.EnableVisualStyles();
+      Application.SetCompatibleTextRenderingDefault(false);
+      Application.Run(new Form1());
     }
+  }
+}
+```
 
 Remembering to substitute 'Form1' for the name of your main form class. In the `MinimalExample` repository there is a "CefSharp.MinimalExample.WinForms" that should serve as a template to how this is done correctly.
 
@@ -66,11 +70,13 @@ If you need to have the browser not display at startup, then you simply need to 
 
 As above, the simple `WinForms` demo shows how to do this correctly, using the following bit of code:
 
-    browser = new ChromiumWebBrowser("www.google.com")
-    {
-      Dock = DockStyle.Fill,
-    };
-    toolStripContainer.ContentPanel.Controls.Add(browser);
+```csharp
+browser = new ChromiumWebBrowser("www.google.com")
+{
+    Dock = DockStyle.Fill,
+};
+toolStripContainer.ContentPanel.Controls.Add(browser);
+```
 
 Replace the 'www.google.com' string with something like 'string.Empty' if you don't want to load anything initially.
 
@@ -210,7 +216,7 @@ If you are lost as to what caused this, reproduce the crash in Visual Studio wit
 - http://stackoverflow.com/a/14385526/4583726
 - http://vadmyst.blogspot.com.au/2008/01/unmanaged-debugging-option-very-useful.html
 
-### Javascript Memory Debugging
+### JavaScript Memory Debugging
 
 - [Google Developers Memory Diagnosis](https://developers.google.com/web/tools/chrome-devtools/profile/memory-problems/memory-diagnosis) (Please note that `CefSharp` doesn't have a `TaskManager`, you can use the `DevTools` to troubleshoot memory usage).
 
