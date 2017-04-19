@@ -393,9 +393,9 @@ Here are some key points:
 - By default a Global Request Context will be used (settings shared by all browsers)
 - You can change some (not all) settings at run time using `Preferences`
 - Don't use the command line argument if you wish to change the value using `SetPreference`
-- `WinForms` : set the `RequestContext` immediately after you create your browser instance
-- `OffScreen` : Pass `RequestContext` into the constructor
-- `WPF` : Set in your `Control`/`Window` constructor after `InitializeComponent()` is called
+- `WinForms`: set the `RequestContext` immediately after you create your browser instance
+- `OffScreen`: Pass `RequestContext` into the constructor
+- `WPF`: Set in your `Control`/`Window` constructor after `InitializeComponent()` is called
 - Plugin load notifications are handled through the `IRequestContextHandler` interface
 - Set `RequestContextSettings.CachePath` to persist cookies, data, localStorage, etc
 
@@ -432,26 +432,31 @@ context.SetPreference("webkit.webprefs.plugins_enabled", true, out errorMessage)
 
 ### Printing
 
-The `CEF API` only exposes limited support for printing, there is currently no support for printing in `Kisok Mode` (Printing to the default without a dialog). The suggested workaround is to print to `PDF` then use a `3rd party` application to print the `PDF`. 
+The CEF API only exposes limited support for printing. There is currently no support for printing in _Kiosk Mode_ (printing to the default without a dialog). The suggested workaround is to print to `PDF` then use a `3rd party` application to print the `PDF`. 
 
-If you need better printing support then you should discuss that on `ceforum`. There are already open discussions and an open issue on the `CEF Issue Tracker`.
+If you need better printing support then you should discuss that on `ceforum`. There are already open discussions and an open issue on the CEF Issue Tracker.
 
-http://magpcss.org/ceforum/viewtopic.php?f=7&t=14196
-https://bitbucket.org/chromiumembedded/cef/issues/1283/adding-print-options-to-cef3
-magpcss.org/ceforum/viewtopic.php?f=6&t=12567&p=27604
+- http://magpcss.org/ceforum/viewtopic.php?f=7&t=14196
+- https://bitbucket.org/chromiumembedded/cef/issues/1283/adding-print-options-to-cef3
+- http://magpcss.org/ceforum/viewtopic.php?f=6&t=12567&p=27604
 
 ### High DPI Displays/Support
 
-To enable `High DPI` support you'll need to add the relevant entries to your `app.manifest` to let `Windows` know your `app` is `High DPI Aware` the relevant `MSDN` article is https://msdn.microsoft.com/en-us/library/windows/desktop/dn469266(v=vs.85).aspx
-It's a very long `MSDN` article, but it's necessary reading if your app needs to be run on `High DPI Displays`.
+To enable _High DPI_ support you'll need to add the relevant entries to your `app.manifest` to let Windows know your app is _High DPI Aware_. The relevant MSDN article is https://msdn.microsoft.com/en-us/library/windows/desktop/dn469266(v=vs.85).aspx
+
+It's a very long MSDN article, but it's necessary reading if your app needs to be run on high DPI displays.
 
 **Note** If you experience black boxes with rendering/resizing then your app likely needs changes to support `High DPI`
 
 #### WinForms
-- Add the relevant `app.manifest` entries and call `Cef.EnableHighDPISupport();`, it's best to add that as the first call in your application entry point. The commit where support was added to the `CefSharp.MinimalExample.WinForms` project is https://github.com/cefsharp/CefSharp.MinimalExample/commit/1197f37035549ad98c7682399c12e40be677426a check it out for a working example.
+
+Add the relevant `app.manifest` entries and call `Cef.EnableHighDPISupport()`. It's best make that the first call in your application entry point.
+
+The commit where support was added to the `CefSharp.MinimalExample.WinForms` project is https://github.com/cefsharp/CefSharp.MinimalExample/commit/1197f37035549ad98c7682399c12e40be677426a. Check it out for a working example.
 
 #### WPF
-Add the relevant `app.manifest` entries. There is a know issue in the `WPF` implementation where the screen stops redrawing on resize, see https://github.com/cefsharp/CefSharp/issues/1571 This issue requires someone using `WPF` and a `High DPI Display` to take charge and get to the bottom of the problem. There is a hacky workaround listed.
+
+Add the relevant `app.manifest` entries. There is a known issue in the WPF implementation where the screen stops redrawing on resize (see https://github.com/cefsharp/CefSharp/issues/1571). This issue requires someone using WPF and a high DPI display to take charge and get to the bottom of the problem. There is a hacky workaround listed.
 
 #### OffScreen
 
@@ -461,15 +466,14 @@ Add the relevant `app.manifest` entries
 
 `CefSharp` by default uses `setting.MultiThreadedMessageLoop = true`. This enables your application to get up and running very quickly, there are some important things to note and this may not be suitable for everyone. It is configurable.
 
-- Uses a different thread for the message pump
-- The `CEF UI` thread is different to your applications `UI` thread, this can cause some disconnects in message processing, one example include opening a menu and clicking within the browser control with the menu staying open. 
-- The `WinForms` control will not receive any of the standard mouse/keyboard events you'd typically see.
+- Uses a different thread for the message pump.
+- The CEF UI thread is different to your application's UI thread, which can cause some disconnects in message processing. One example is opening a menu and clicking within the browser control with the menu staying open. 
+- The WinForms control will not receive any of the standard mouse/keyboard events you'd typically see.
 
-It is possible to integrate `CEF` into your apps existing message loop see https://github.com/cefsharp/CefSharp/issues/1748
-Typically this would only be required for `WinForms` developers, as most of the `WPF` integration is forwarding `WPF` events to `CEF`, so they're basically proxied. There are working examples of integrating into your applications message loop in the source.
+It is possible to integrate CEF into your app's existing message loop (see https://github.com/cefsharp/CefSharp/issues/1748).
+Typically this would only be required for WinForms developers, as most of the WPF integration is forwarding WPF events to CEF, so they're basically proxied. There are working examples of integrating into your applications message loop in the source.
 
-You can hook the message loop whilst using `MultiThreadedMessageLoop`, this is quite complex, the project source contains an example see https://github.com/cefsharp/CefSharp/blob/v53.0.0/CefSharp.WinForms.Example/BrowserTabUserControl.cs#L224
-
+You can hook the message loop whilst using `MultiThreadedMessageLoop`, though this is quite complex. The project source contains an example at https://github.com/cefsharp/CefSharp/blob/v53.0.0/CefSharp.WinForms.Example/BrowserTabUserControl.cs#L224
 
 ### Popups
 
@@ -485,24 +489,23 @@ bool ILifeSpanHandler.OnBeforePopup(IWebBrowser browserControl, IBrowser browser
 }
 ```
 
-You can cancel popup creation and open the `URL` in a new `ChromiumWebBrowser` instance of your choosing using this method. It is important to note the parent child relationship will not exist using this method. So in general it's not recommended. 
+You can cancel popup creation and open the URL in a new `ChromiumWebBrowser` instance of your choosing using this method. It is important to note the parent-child relationship will not exist using this method. So in general it's not recommended. 
 
 **EXPERIMENTAL** OPTION 1:
-Allows you to host the popup using the `newBrowser` param in `OnBeforePopup`. There are some known issues (search on the `GitHub` project). If you use this method and experience a problem then you will have to take repsponsability and get the problem resolved with the `CEF` project. It's also important to note that the events like `LoadingStateChanged` etc are not called for popups, if you use this method, implement the relevant handler.
+Allows you to host the popup using the `newBrowser` param in `OnBeforePopup`. There are some known issues (search on the `GitHub` project). If you use this method and experience a problem then you will have to take responsibility and get the problem resolved with the CEF project. It's also important to note that the events like `LoadingStateChanged` etc are not called for popups. If you use this method, implement the relevant handler.
 
 **EXPERIMENTAL** OPTION 2:
-Use IWindowInfo.SetAsChild to specify the parent handle (To use this in `WPF` you would need to use the WinForms host)
-Using this method you would need to handle the move and resize events. This would roughly look like 
+Use `IWindowInfo.SetAsChild` to specify the parent handle. To use this in WPF you would need to use the WinForms host.
+Using this method you would need to handle the move and resize events. This would roughly look like:
 
-- Grab the IBrowserHost from the newly created IBrowser instance that represents the popup then subscribe to window move notifications and call NotifyMoveOrResizeStarted
-- Call SetWindowPos on the browser HWND when the size changes (set to 0,0 when hidden to stop rendering)
+- Grab the `IBrowserHost` from the newly created `IBrowser` instance that represents the popup then subscribe to window move notifications and call `NotifyMoveOrResizeStarted`
+- Call `SetWindowPos` on the browser HWND when the size changes (set to 0,0 when hidden to stop rendering)
 
 There are examples in the project source though they are **EXPERIMENTAL** and there are no guarantees they're working. Option 2 has an incomplete example though reports suggest it works well, though the person never contributed a working example.
 
-
 ### JavaScript Integration
 
-#### 1. How do you call a Javascript method from .NET?
+#### 1. How do you call a JavaScript method from .NET?
 
 Simple code may look something like this:
 
@@ -516,16 +519,17 @@ if (color_index >= colors.Length)
 browser.GetMainFrame().ExecuteJavaScriptAsync(script);
 ```
 
-##### When can I start executing `Javascript`?
-Unfortunately `OnFrameLoadStart` is called before the DOM is loaded, so you'll need to use one of the following: `FrameLoadEnd/LoadingStateChanged/IRenderProcessMessageHandler.OnContextCreated`. Here are a few examples
+##### When can I start executing JavaScript?
+
+Unfortunately `OnFrameLoadStart` is called before the DOM is loaded, so you'll need to use one of the following: `FrameLoadEnd`/`LoadingStateChanged`/`IRenderProcessMessageHandler.OnContextCreated`. Here are a few examples
 
 ```c#
 browser.RenderProcessMessageHandler = new RenderProcessMessageHandler();
 
 public class RenderProcessMessageHandler : IRenderProcessMessageHandler
 {
-  // Wait for the underlying `Javascript Context` to be created, this is only called for the main frame.
-  // If the page has no javascript, no context will be created.
+  // Wait for the underlying JavaScript Context to be created. This is only called for the main frame.
+  // If the page has no JavaScript, no context will be created.
   void IRenderProcessMessageHandler.OnContextCreated(IWebBrowser browserControl, IBrowser browser, IFrame frame)
   {
     const string script = "document.addEventListener('DOMContentLoaded', function(){ alert('DomLoaded'); });";
@@ -557,9 +561,9 @@ browser.FrameLoadEnd += (sender, args) =>
 
 Note: Scripts are executed at the frame level, and every page has at least one frame (`MainFrame`). The `IWebBrowser.ExecuteScriptAsync` extension method is left for backwards compatibility, you can use it as a shortcut to execute `js` on the main frame. 
 
-#### 2. How do you call a Javascript method that returns a result?
+#### 2. How do you call a JavaScript method that returns a result?
 
-If you need to evaluate code which returns a value, use the `Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)` method. Javascript code is executed asynchronously and as such uses the .Net `Task` class to return a response, which contains error message, result and a success (bool) flag.
+If you need to evaluate code which returns a value, use the `Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)` method. JavaScript code is executed asynchronously and as such uses the .Net `Task` class to return a response, which contains error message, result and a success (`bool`) flag.
 
 ```csharp
 // Get Document Height
@@ -580,19 +584,19 @@ For a more detailed example check out this [Gist](https://gist.github.com/amaitl
 **Notes**
 
 - Scripts are executed at the frame level, and every page has at least one frame (`MainFrame`)
-- Only trivial values can be returned (like int, bool, string etc) - not a complex (user-defined) type which you have defined yourself. This is because there is no (easy) way to expose a random Javascript object to the .NET world, at least not today.  However, one possible technique is to turn the Javascript object you wish to return to your .NET code into a JSON string with the Javascript JSON.toStringify() method and return that string to your .NET code.  Then you can decode that string into a .NET object with something like JSON.net.  See this MSDN link for more information. (https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx)
+- Only trivial values can be returned (like int, bool, string etc) - not a complex (user-defined) type which you have defined yourself. This is because there is no (easy) way to expose a random JavaScript object to the .NET world, at least not today.  However, one possible technique is to turn the JavaScript object you wish to return to your .NET code into a JSON string with the JavaScript `JSON.toStringify()` method and return that string to your .NET code.  Then you can decode that string into a .NET object with something like JSON.NET.  See this MSDN link for more information. (https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx)
 
-#### 3. How do you expose a .NET class to Javascript?
+#### 3. How do you expose a .NET class to JavaScript?
 
-There are two options for registering an object, the newer RegisterAsyncJsObject method and the older RegisterJsObject method. It's possible at some point the older RegisterJsObject will be removed.
+There are two options for registering an object, the newer `RegisterAsyncJsObject` method and the older `RegisterJsObject` method. It's possible at some point the older `RegisterJsObject` will be removed.
 
 ##### RegisterAsyncJsObject
 
-This method is newer and recommended for everyone starting out, it is faster and more reliable. It uses the native `IPC` provided by `Chromium` to pass messages back and forth between the `Browser Process` and `Render Process`.
+This method is newer and recommended for everyone starting out as it is faster and more reliable. It uses the native IPC provided by Chromium to pass messages back and forth between the Browser Process and  Render Process.
 
-**Only Methods are supported** if you need to set a property, then create `Get/Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method, see the `RegisterJsObject` example below, this feature can be used in both methods.
+**Only Methods are supported.** If you need to set a property, then create `Get`/`Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method. See the `RegisterJsObject` example below. This feature can be used in both methods.
 
-A simple class would look like this
+A simple class would look like this:
 
 ```c#
 public class BoundObject
@@ -625,35 +629,34 @@ browser.RegisterAsyncJsObject("bound", new AsyncBoundObject(), BindingOptions.De
 browser.RegisterAsyncJsObject("bound", new AsyncBoundObject(), new BindingOptions { CamelCaseJavascriptNames = false, Binder = new MyCustomBinder() }); //No camelcase of names and specify a default binder
 ```
 
-The async feature uses Promises, you can throw an exception and pass that to your function.
-For more details on Promises check https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
+The async feature uses `Promise`s, you can throw an exception and pass that to your function.
+For more details on `Promise` check https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
 ```javascript
-	function asyncDivOk()
-	{
-		var call = "Async call (Divide 16 / 2): " + Date();
-		boundAsync.div(16, 2).then(function (res)
-		{
-			var end = "Result: " + res + "(" + Date() + ")";
-			writeAsyncResult(call, end);
-		});
-	}
-    
-    function asyncError()
+function asyncDivOk()
+{
+    var call = "Async call (Divide 16 / 2): " + Date();
+    boundAsync.div(16, 2).then(function (res)
     {
-		var call = "Async call (Throw Exception): " + Date();
-		boundAsync.error().catch(function (e)
-		{
-			var end = "Error: " + e + "(" + Date() + ")";
-			writeAsyncResult(call, end);
-		});
-    }
+        var end = "Result: " + res + "(" + Date() + ")";
+        writeAsyncResult(call, end);
+    });
+}
+
+function asyncError()
+{
+    var call = "Async call (Throw Exception): " + Date();
+    boundAsync.error().catch(function (e)
+    {
+        var end = "Error: " + e + "(" + Date() + ")";
+        writeAsyncResult(call, end);
+    });
 }
 ```
 
 ##### RegisterJsObject
 
-This method is old and uses `WCF` to communicate between the `Browser Process` and `Render Process`. Calls are made in a `sync` fashion, so long running method calls will block the render process and must be avoided. You can use a `IJavascriptCallback` to execute in an `async` fashion.
+This method is old and uses WCF to communicate between the Browser Process and Render Process. Calls are made in a synchronous fashion, so long running method calls will block the render process and must be avoided. You can use a `IJavascriptCallback` to execute in an `async` fashion.
 
 ```c#
 public class BoundObject
@@ -666,19 +669,19 @@ public class BoundObject
     
     public void TestCallback(IJavascriptCallback javascriptCallback)
     {
-		const int taskDelay = 1500;
+        const int taskDelay = 1500;
 
-		Task.Run(async () =>
-		{
-			await Task.Delay(taskDelay);
+        Task.Run(async () =>
+        {
+            await Task.Delay(taskDelay);
 
-			using (javascriptCallback)
-			{
-				//NOTE: Classes are not supported, simple structs are
-				var response = new CallbackResponseStruct("This callback from C# was delayed " + taskDelay + "ms");
-				await javascriptCallback.ExecuteAsync(response);
-			}
-		});
+            using (javascriptCallback)
+            {
+                //NOTE: Classes are not supported, simple structs are
+                var response = new CallbackResponseStruct("This callback from C# was delayed " + taskDelay + "ms");
+                await javascriptCallback.ExecuteAsync(response);
+            }
+        });
     }
 }
 
@@ -700,20 +703,20 @@ bound.testCallback(callback); //Pass a function in to use as a callback
 ```
 
 _**Please note:**_
-- **DO NOT REGISTER YOUR FORM/WINDOW/CONTROL**, create a class and proxy calls if required.
-- By default methods and properties are changed into _CamelCase_, i.e. the first letter is lower-cased, to make its usage be more smooth together with the rest of your Javascript code. For `39.0.1` and greater this is optional and this behavior can be specified.
-- `RegisterJsObject` and `RegisterAsyncJsObject` should be called directly after you create an instance of `ChromiumWebBrowser`. After the internal `CEF` browser instance has been initialized subsequent calls to `RegisterJsObject/RegisterAsyncJsObject` will throw an exception (there's no on the fly binding as yet `RegisterJsObject` see #602)
+- **DO NOT REGISTER YOUR FORM/WINDOW/CONTROL**. Create a class and proxy calls if required.
+- By default, methods and properties are changed into _camelCase_ (i.e. the first letter is lower-cased) to make its usage be natural in JavaScript code. For `39.0.1` and greater this is optional and this behavior can be specified.
+- `RegisterJsObject` and `RegisterAsyncJsObject` should be called directly after you create an instance of `ChromiumWebBrowser`. After the internal CEF browser instance has been initialized subsequent calls to `RegisterJsObject/RegisterAsyncJsObject` will throw an exception (there's no on the fly binding as yet `RegisterJsObject` see #602)
 - Complex objects are supported for properties (where applicable) so you can now do `bound.subObject.myFunction()` and `bound.subObject.myProperty = 1`.
 - Complex object support for functions is now possible thorugh the `IBinder` interface, you can implement your own or use the `DefaultBinder` e.g. `browser.RegisterJsObject("bound", new BoundObject(), BindingOptions.DefaultBinder);`
 
 #### Adobe Flash Player (Pepper Flash)
 
-A system-wide installation of Pepper Flash that will be automatically discovered and loaded by `CefSharp` can be downloaded from [Adobe](https://get.adobe.com/flashplayer/otherversions/). Choose the `FP for Opera and Chromium -- PPAPI` version from the drop down list. To test flash is working simply load http://www.adobe.com/software/flash/about/
+A system-wide installation of Pepper Flash that will be automatically discovered and loaded by `CefSharp` can be downloaded from [Adobe](https://get.adobe.com/flashplayer/otherversions/). Choose the _FP for Opera and Chromium -- PPAPI_ version from the drop down list. To test flash is working, simply load http://www.adobe.com/software/flash/about/.
 
-Technically it's possible to load the `Pepper Flash` dll directly using command line arguments, I'm only providing the example below as a reference, I make no gurantees that it works or will continue to work. If you experience problems, switch to using the system-wide installer as per above.
+Technically it's possible to load the `Pepper Flash` DLL directly using command line arguments. I'm only providing the example below as a reference. I make no guarantees that it works or will continue to work. If you experience problems, switch to using the system-wide installer as per above.
 
 ```c#
-//Load the pepper flash player that comes with Google Chrome - may be possible to load these values from the registry and query the dll for it's version info (Step 2 not strictly required it seems)
+//Load the pepper flash player that comes with Google Chrome - may be possible to load these values from the registry and query the DLL for it's version info (Step 2 not strictly required it seems)
 var cefSettings = new CefSettings();
 cefSettings.CefCommandLineArgs.Add("ppapi-flash-path", @"C:\Program Files (x86)\Google\Chrome\Application\47.0.2526.106\PepperFlash\pepflashplayer.dll"); //Load a specific pepper flash version (Step 1 of 2)
 cefSettings.CefCommandLineArgs.Add("ppapi-flash-version", "20.0.0.228"); //Load a specific pepper flash version (Step 2 of 2)
@@ -721,34 +724,37 @@ cefSettings.CefCommandLineArgs.Add("ppapi-flash-version", "20.0.0.228"); //Load 
 
 It's also technically possible to obtain the `pepflashplayer.dll` from the system-wide installer and include that with your app, using the command line arguments above. Before you go down this path, contact Adobe to make sure you're not breaching their licensing requirements for distribution. 
 
-**Note** When opening flash for the first time a console window will appear for a split second that says `NOT SANDBOXED`. There is an [Issue](https://bugs.chromium.org/p/chromium/issues/detail?id=508002) on the `Chromium` issue tracker, unfortunately `Google` have marked it as `WontFix`. A few clever people have hacked together some workarounds, they're complex and I've never tried them, follow the link in  https://github.com/cefsharp/CefSharp/issues/1259 for details.
+**Note** When opening flash for the first time a console window will appear for a split second that says `NOT SANDBOXED`. There is an [Issue](https://bugs.chromium.org/p/chromium/issues/detail?id=508002) on the `Chromium` issue tracker, though unfortunately `Google` have marked it as `WontFix`. A few clever people have hacked together some workarounds. They're complex and I've never tried them. Follow the link in https://github.com/cefsharp/CefSharp/issues/1259 for details.
 
 ### Offscreen Rendering (OSR)
 
-The WPF and OffScreen versions use the `OffScreen Rendering(OSR)` rendering mode. In OSR mode each frame is rendered to a buffer and then either drawn on the screen as in the case of `WPF` or available as a Bitmap in the `OffScreen`.
+The WPF and OffScreen versions use the _OffScreen Rendering (OSR)_ rendering mode. In OSR mode each frame is rendered to a buffer and then either drawn on the screen as in the case of WPF, or made available as a `Bitmap` in the `OffScreen`.
 
 #### WPF
-For the `WPF` control, user input (mouse clicks/moves and key presses) is forwarded to the underlying browser though methods on the `IBrowserHost` interface. It is possible to obtain access to each `Bitmap` as it's rendered.
 
-A special note should be made about hosting the `ChromiumWebBrowser` within a `ViewBox`, this is far from ideal, as every frame is rendered then post processing happens to resize/scale the image. This is a huge performance hit and often a loss in quality (Usually quite blurry). You can adjust the resize quality using `RenderOptions.SetBitmapScalingMode`. It's best to avoid using a `ViewBox`, you can scale the content contained within the browser by adjusting the `ZoomLevel`, this is by far the most performant option.
+For the WPF control, user input (mouse clicks/moves and key presses) is forwarded to the underlying browser though methods on the `IBrowserHost` interface. It is possible to obtain access to each `Bitmap` as it's rendered.
+
+A special note should be made about hosting the `ChromiumWebBrowser` within a `ViewBox`. This is far from ideal, as every frame is rendered then post-processing happens to resize/scale the image. This is a huge performance hit and often reduces quality (it's usually quite blurry). You can adjust the resize quality using `RenderOptions.SetBitmapScalingMode`. It's best to avoid using a `ViewBox`. You can scale the content contained within the browser by adjusting the `ZoomLevel`, which is by far the most performant option.
 
 #### OffScreen
-For the `CefSharp.OffScreen` package, each frame is rendered to a `Bitmap` and exposed for use. If you wish to interact with the browser via keyboard or mouse, you can use methods on the `IBrowser` host interface. Simulating key presses and mouse clicks/moves can be quite complex, you can use the `WPF` control as a starting example as it uses the same methods (add debugging to see what sequence of events is required). Key presses and mouse clicks/moves are often made up of multiple parts, `up/down` with a number of other possible combinations.
+
+For the `CefSharp.OffScreen` package, each frame is rendered to a `Bitmap` and exposed for use. If you wish to interact with the browser via keyboard or mouse, you can use methods on the `IBrowser` host interface. Simulating key presses and mouse clicks/moves can be quite complex. You can use the WPF control as a starting example as it uses the same methods (add debugging to see what sequence of events is required). Key presses and mouse clicks/moves are often made up of multiple parts, `up`/`down` with a number of other possible combinations.
 
 ### UserAgent
-`UserAgent` can only be set globally and is not changeable at run-time, see http://magpcss.org/ceforum/viewtopic.php?f=6&t=14685&p=33024 for the official response from the `CEF` maintainer. You can modify the `user-agent` header in `IRequestHandler.OnBeforeResourceLoad`, this would need to be done for every request. What it doesn't do is change the `UserAgent` the browser reports to `javascript` 
+
+The `UserAgent` can only be set globally and is not changeable at run-time. See http://magpcss.org/ceforum/viewtopic.php?f=6&t=14685&p=33024 for the official response from the CEF maintainer. You can modify the `User-Agent` HTTP header in `IRequestHandler.OnBeforeResourceLoad`, which would need to be done for every request. What it doesn't do is change the `UserAgent` the browser reports to JavaScript.
 
 https://github.com/cefsharp/CefSharp/issues/534#issuecomment-60694502
 
 ### DevTools
 
-You can open `DevTools` from within `CefSharp`. Not all features work, anything that's missing needs to be implemented in `CEF`.
+You can open DevTools from within CefSharp. Not all features work. Anything that's missing needs to be implemented in CEF.
 
 ```c#
 browser.ShowDevTools();
 ```
 
-You can connect `Chrome` to a running instance, this will likely give you more options (not all that exist within Chrome unfortunately)
+You can connect Chrome to a running instance. This will likely give you more options (not all that exist within Chrome unfortunately).
 
 ```c#
 var settings = new CefSettings();
@@ -756,14 +762,15 @@ settings.RemoteDebuggingPort = 8088;
 Cef.Initialize(settings);
 ```
 
-Open `http://localhost:8088` in `Chrome`
+Open `http://localhost:8088` in Chrome.
 
 ### Screenshots
 
-The underlying `CEF` web browser is not particularly well suited to taking screen shots, here are some notes and caveats:
+The underlying CEF web browser is not particularly well suited to taking screenshots. Here are some notes and caveats:
 
 #### OffScreen/WPF
-Both `Offscreen` and `WPF` use `Offscreen Rendering(OSR)` where every frame is rendered to a bitmap. It is still a web browser under the hood and not particularly well suited for this scenario. Here are some notes:
+
+Both `Offscreen` and `WPF` use _Offscreen Rendering (OSR)_ where every frame is rendered to a bitmap. It is still a web browser under the hood and not particularly well suited for this scenario. Here are some notes:
 
 - Lower frame rate, to make it easier to capture frames may be worth considering
 - You'll need to wait a period of time after the page has finished loading to allow the browser to render
