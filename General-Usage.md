@@ -109,16 +109,16 @@ By default `CefSharp` comes with a default implementation of the `render` proces
 
 CEF uses multiple threads for different levels of processing. The `browser` process for example contains the following commonly-referenced threads:
 
-    UI thread is the main thread in the browser process. By default `CefSharp` uses `setting.MultiThreadedMessageLoop = true` so the `CEF UI` thread is different to your main application thread
-    IO thread is used in the browser process to process IPC and network messages.
-    FILE thread is used in the browser process to interact with the file system.
-    RENDERER thread is the main thread in the renderer process.
+* _UI thread_ is the main thread in the browser process. By default `CefSharp` uses `setting.MultiThreadedMessageLoop = true` so the `CEF UI` thread is different to your main application thread
+* _IO thread_ is used in the browser process to process IPC and network messages
+* _FILE thread_ is used in the browser process to interact with the file system
+* _RENDERER thread_ is the main thread in the renderer process
 
 ### Initialize and Shutdown
 
-Can only called Initialize once per process(application). Running multiple instances of your app is possible, you'll need to provide unique `CachePath` for each instance, see `CefSettings` section below.
+Can only called `Initialize` once per process (application). Running multiple instances of your app is possible, you'll need to provide unique `CachePath` for each instance, see `CefSettings` section below.
 
-It's important to note that it's necessary to Initialize the underlying `CEF` library. This can be achieved in one of two ways, explicitly and implicitly. When you create a new instance of `ChromiumWebBrowser` it will check if CEF has been initialized and if not, initialize it for you with the defaults. For those wishing to specify some custom settings then you can explicitly initialize `CEF` yourself like below:
+It's important to note that it's necessary to initialize the underlying `CEF` library. This can be achieved in one of two ways, explicitly and implicitly. When you create a new instance of `ChromiumWebBrowser` it will check if CEF has been initialized and if not, initialize it for you with the defaults. For those wishing to specify some custom settings then you can explicitly initialize `CEF` yourself like below:
 
 ```c#
 public static void Init()
@@ -132,9 +132,9 @@ public static void Init()
 }
 ```
 
-It's important to note CEF that Initialize/Shutdown ***MUST*** be called on your main application thread (Typically the UI thread). If you call them on different threads, your application will hang.
+It's important to note CEF that `Initialize`/`Shutdown` ***MUST*** be called on your main application thread (typically the UI thread). If you call them on different threads, your application will hang.
 
-An example of calling `Initialize/Shutdown` manually using `WinForms`, the same can be applied to `WPF` and console applications that use the `CefSharp.OffScreen` package (The `OffScreen` example at https://github.com/cefsharp/CefSharp.MinimalExample is an excellent place to start, there is also one in the main project repository that's a little more advanced).
+An example of calling `Initialize`/`Shutdown` manually using `WinForms`, the same can be applied to `WPF` and console applications that use the `CefSharp.OffScreen` package (The `OffScreen` example at https://github.com/cefsharp/CefSharp.MinimalExample is an excellent place to start, there is also one in the main project repository that's a little more advanced).
 
 ```c#
 public class Program
@@ -145,8 +145,8 @@ public class Program
             //For Windows 7 and above, best to include relevant app.manifest entries as well
             Cef.EnableHighDPISupport();
 	    
-	        //We're going to manually call Cef.Shutdown below, this maybe required in some complex scenarious
-	        CefSharpSettings.ShutdownOnExit = false;
+            //We're going to manually call Cef.Shutdown below, this maybe required in some complex scenarios
+            CefSharpSettings.ShutdownOnExit = false;
 
             //Perform dependency check to make sure all relevant resources are in our output directory.
             Cef.Initialize(new CefSettings(), performDependencyCheck: true, browserProcessHandler: null);
@@ -154,8 +154,8 @@ public class Program
             var browser = new BrowserForm();
             Application.Run(browser);
 	    
-	        //Shutdown before your application exists or it will hang.
-	        Cef.Shutdown();
+            //Shutdown before your application exists or it will hang.
+            Cef.Shutdown();
         }
 }
 ```
@@ -171,16 +171,16 @@ In summary
 
 The `CefSettings` structure allows configuration of application-wide CEF settings. Some commonly configured members include:
 
-    BrowserSubprocessPath The path to a separate executable that will be launched for sub-processes. Typically there is no need to change this.
-    MultiThreadedMessageLoop the default is True in `CefSharp`, though it is possible to integrate `CEF` into your apps existing message loop see https://github.com/cefsharp/CefSharp/issues/1748
-    CommandLineArgsDisabled Set to true to disable configuration of browser process features using standard CEF and Chromium command-line arguments. See the “Command Line Arguments” section for more information.
-    CachePath The location where cache data will be stored on disk. If empty an in-memory cache will be used for some features and a temporary disk cache will be used for others. HTML5 databases such as localStorage will only persist across sessions if a cache path is specified.
-    Locale The locale string that will be passed to Blink. If empty the default locale of "en-US" will be used. Also configurable using the "lang" command-line switch. Change this to set the Context menu language as well.
-    LogFile The directory and file name to use for the debug log. If empty, the default name of "debug.log" will be used and the file will be written to the application directory. Also configurable using the "log-file" command-line switch.
-    LogSeverity The log severity. Only messages of this severity level or higher will be logged. Also configurable using the "log-severity" command-line switch with a value of "verbose", "info", "warning", "error", "error-report" or "disable".
-    ResourcesDirPath The fully qualified path for the resources directory. If this value is empty the cef.pak and/or devtools_resources.pak files must be located in the module directory. Also configurable using the "resources-dir-path" command-line switch.
-    LocalesDirPath The fully qualified path for the locales directory. If this value is empty the locales directory must be located in the module directory. This value is ignored on Mac OS X where pack files are always loaded from the app bundle Resources directory. Also configurable using the "locales-dir-path" command-line switch.
-    RemoteDebuggingPort Set to a value between 1024 and 65535 to enable remote debugging on the specified port. For example, if 8080 is specified the remote debugging URL will be http://localhost:8080. CEF can be remotely debugged from any CEF or Chrome browser window. Also configurable using the "remote-debugging-port" command-line switch.
+* `BrowserSubprocessPath` The path to a separate executable that will be launched for sub-processes. Typically there is no need to change this.
+* `MultiThreadedMessageLoop` the default is True in `CefSharp`, though it is possible to integrate `CEF` into your apps existing message loop see https://github.com/cefsharp/CefSharp/issues/1748
+* `CommandLineArgsDisabled` Set to true to disable configuration of browser process features using standard CEF and Chromium command-line arguments. See the “Command Line Arguments” section for more information.
+* `CachePath` The location where cache data will be stored on disk. If empty an in-memory cache will be used for some features and a temporary disk cache will be used for others. HTML5 databases such as localStorage will only persist across sessions if a cache path is specified.
+* `Locale` The locale string that will be passed to Blink. If empty the default locale of "en-US" will be used. Also configurable using the "lang" command-line switch. Change this to set the Context menu language as well.
+* `LogFile` The directory and file name to use for the debug log. If empty, the default name of "debug.log" will be used and the file will be written to the application directory. Also configurable using the "log-file" command-line switch.
+* `LogSeverity` The log severity. Only messages of this severity level or higher will be logged. Also configurable using the "log-severity" command-line switch with a value of "verbose", "info", "warning", "error", "error-report" or "disable".
+* `ResourcesDirPath` The fully qualified path for the resources directory. If this value is empty the cef.pak and/or devtools_resources.pak files must be located in the module directory. Also configurable using the "resources-dir-path" command-line switch.
+* `LocalesDirPath` The fully qualified path for the locales directory. If this value is empty the locales directory must be located in the module directory. This value is ignored on Mac OS X where pack files are always loaded from the app bundle Resources directory. Also configurable using the "locales-dir-path" command-line switch.
+* `RemoteDebuggingPort` Set to a value between 1024 and 65535 to enable remote debugging on the specified port. For example, if 8080 is specified the remote debugging URL will be http://localhost:8080. CEF can be remotely debugged from any CEF or Chrome browser window. Also configurable using the "remote-debugging-port" command-line switch.
     
 There are many settings and command line arguments that can influence the way CEF behaves. Here are some examples
 
