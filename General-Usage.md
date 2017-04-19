@@ -182,7 +182,7 @@ The `CefSettings` structure allows configuration of application-wide CEF setting
 * `LocalesDirPath` The fully qualified path for the locales directory. If this value is empty the locales directory must be located in the module directory. This value is ignored on Mac OS X where pack files are always loaded from the app bundle Resources directory. Also configurable using the "locales-dir-path" command-line switch.
 * `RemoteDebuggingPort` Set to a value between 1024 and 65535 to enable remote debugging on the specified port. For example, if 8080 is specified the remote debugging URL will be http://localhost:8080. CEF can be remotely debugged from any CEF or Chrome browser window. Also configurable using the "remote-debugging-port" command-line switch.
     
-There are many settings and command line arguments that can influence the way CEF behaves. Here are some examples
+There are many settings and command line arguments that can influence the way CEF behaves. Here are some examples:
 
 ```c#
 public static void Init()
@@ -191,7 +191,7 @@ public static void Init()
     var settings = new CefSettings();
 
     // By default CEF uses an in memory cache, to save cached data e.g. passwords you need to specify a cache path
-    // NOTE: The executing user must have sufficent privileges to write to this folder.
+    // NOTE: The executing user must have sufficient privileges to write to this folder.
     settings.CachePath = "cache";
 
     // There are many command line arguments that can either be turned on or off
@@ -210,55 +210,59 @@ public static void Init()
 }
 ```
 
-There are some settings which can be applied to a specific `ChromiumWebBrowser` instance. If your using `WPF` you should be able to set `BrowserSettings` in `XAML` (been a long time since I tried it, so there is no example, please contribute one if you get it working).
+There are some settings which can be applied to a specific `ChromiumWebBrowser` instance. If you're using `WPF` you should be able to set `BrowserSettings` in `XAML` (been a long time since I tried it, so there is no example, please contribute one if you get it working).
 
 ```c#
 var browser = new ChromiumWebBrowser(url)
 {
     BrowserSettings =
     {
-	    DefaultEncoding = "UTF-8",
-	    WebGl = CefState.Disabled
+        DefaultEncoding = "UTF-8",
+        WebGl = CefState.Disabled
     }
 };
 ```
 	
 ### IBrowser, IFrame and IBrowserHost
 
-The `IBrowser` and `IFrame` objects are used for sending commands to the browser and for retrieving state information in callback methods. Each `IBrowser` object will have a single main IFrame object representing the top-level frame and zero or more IFrame objects representing sub-frames.
-For example, a browser that loads two iframes will have three IFrame objects (the top-level frame and the two iframes). IFrame is the name of the interface, it differs to the HTML tag, iframe
+The `IBrowser` and `IFrame` objects are used for sending commands to the browser and for retrieving state information in callback methods. Each `IBrowser` object will have a single main `IFrame` object representing the top-level frame and zero or more `IFrame` objects representing sub-frames.
+
+For example, a browser that loads two HTML `<iframe>`s will have three `IFrame` objects (the top-level frame and the two `<iframe>`s).
 
 To load a URL in the browser main frame:
 
+```csharp
 browser.MainFrame.LoadUrl(someurl);
+```
 
-`CefSharp` provides many extension methods to make executing common tasks easier. See `WebBrowserExtensions` for the source of these methods, you'll get a better understanding of how common tasks are performed.
+`CefSharp` provides many extension methods to make executing common tasks easier. See `WebBrowserExtensions` for the source of these methods and to get a better understanding of how common tasks are performed.
 
 `IBrowserHost` represents the more low level browser methods.
 
 ### Handlers
 
-`CefSharp` provides some events for convenience like the following (See [IWebBrowser](https://github.com/cefsharp/CefSharp/blob/master/CefSharp/IWebBrowser.cs) source/doc for all common events and detailed information on their usage)
-- ConsoleMessage
-- StatusMessage
-- FrameLoadStart
-- FrameLoadEnd
-- LoadError
-- LoadingStateChanged
+`CefSharp` provides some events for convenience like the following (See [IWebBrowser](https://github.com/cefsharp/CefSharp/blob/master/CefSharp/IWebBrowser.cs) source/doc for all common events and detailed information on their usage):
 
-These are simple events that expose a small percentage of the underlying handlers that `CEF` provides. These events are only called for the main browser, for popup handling you can access the notifications using `IDisplayHandler` and `ILoadHandler`
+- `ConsoleMessage`
+- `StatusMessage`
+- `FrameLoadStart`
+- `FrameLoadEnd`
+- `LoadError`
+- `LoadingStateChanged`
+
+These are simple events that expose a small percentage of the underlying handlers that `CEF` provides. These events are only called for the main browser, for popup handling you can access the notifications using `IDisplayHandler` and `ILoadHandler`.
 
 To determine when a page has finished loading I recommend using `LoadingStateChanged` over `FrameLoadEnd`. It's important to remember that **finished loading** is different to **finished rendering**. There is currently no method of determining when a web page has finished rendering (and unlikely ever will be as with features like flash, dynamic content, animations, even simple tasks like moving your mouse or scrolling will cause new frames to be rendered).
 
-IDialogHandler, IDisplayHandler, IDownloadHandler, IContextMenuHandler, ILifeSpanHandler, ILoadHandler and IRequestHandler are some of the more common handlers (There are more, see the source/API doc for info). These simply
-wrap the underlying CEF handlers in a convenient .Net fashion, e.g. CefDownloadHandler is IDownloadHandler in `CefSharp`. Implementing these handlers will provide you access to the underlying events and callbacks that
-are the foundation of CEF. A number of handlers' members can be executed in an async fashion using a callback. All the handlers follow a similar pattern, those that return a bool think of this as would you like to handle this yourself? No, then `return false;` for the default action and `return true;` to say yes I'd like to handle this myself.
+`IDialogHandler`, `IDisplayHandler`, `IDownloadHandler`, `IContextMenuHandler`, `ILifeSpanHandler`, `ILoadHandler` and `IRequestHandler` are some of the more common handlers (see the source/API doc for the rest). These simply
+wrap the underlying CEF handlers in a convenient .NET fashion. For example CEF's `CefDownloadHandler` is `IDownloadHandler` in `CefSharp`. Implementing these handlers will provide you access to the underlying events and callbacks that
+are the foundation of CEF. A number of handlers' members can be executed in an async fashion using a callback. All the handlers follow a consistent pattern: those that return a `bool` are asking you whether you'd like to handle this yourself. If no, then return `false` for the default action. Return `true` if you will handle it yourself.
 
 They are basic interfaces which you implement and then assign to your `ChromiumWebBrowser` instance. e.g. 
 ```c#
 browser.DownloadHandler = new DownloadHandler();
 ```
-Ideally you should set handlers immediately after your `ChromiumWebBrowser` instances have been instantiated. See the Example projects in the source for more detailed examples, there are currently no default implementations available so you have to implement every method. (If you wish to contribute default implementations then submit a `PR`).
+Ideally you should set handlers immediately after your `ChromiumWebBrowser` instances have been instantiated. See the Example projects in the source for more detailed examples, there are currently no default implementations available so you have to implement every method. (If you wish to contribute default implementations then submit a pull request).
 
 Some general notes about the handlers
 - [IDownloadHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IDownloadHandler.htm) needs to be implemented to allow downloading of files, progress notifications, pause, cancel, etc
@@ -277,23 +281,23 @@ Some general notes about the handlers
 - [IRenderProcessMessageHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IRenderProcessMessageHandler.htm) is for custom `CefSharp` messages sent from the render process
 - [IFindHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IFindHandler.htm) is for find notifications
 
-It is possible to modify the response using a `ResponseFilter`, see section below
+It is possible to modify the response using a `ResponseFilter`. See section below.
 
 #### Request Handling
 
-CEF supports two approaches for handling network requests inside of an application. The scheme handler approach allows registration of a handler for requests targeting a particular origin (scheme + domain). The request interception approach allows handling of arbitrary requests at the application’s discretion.
+CEF supports two approaches for handling network requests inside of an application. The scheme handler approach allows registration of a handler for requests targeting a particular origin (scheme + domain). The request interception approach allows handling of arbitrary requests at the application's discretion.
 
 Use the HTTP scheme instead of a custom scheme to avoid a range of potential issues.
 
-If you choose to use a custom scheme (anything other than “HTTP”, “HTTPS”, etc) you must register it with CEF so that it will behave as expected. If you would like your custom scheme to behave similar to HTTP (support POST requests and enforce HTTP access control (CORS) restrictions) then it should be registered as a “standard” scheme. If you are planning to perform cross-origin requests to other schemes or send POST requests via XMLHttpRequest to your scheme handler then you should use the HTTP scheme instead of a custom scheme to avoid potential issues.
+If you choose to use a custom scheme (anything other than `https://`, `https://`, etc) you must register it with CEF so that it will behave as expected. If you would like your custom scheme to behave similar to HTTP (support POST requests and enforce HTTP access control (CORS) restrictions) then it should be registered as a "standard" scheme. If you are planning to perform cross-origin requests to other schemes or send POST requests via `XMLHttpRequest` to your scheme handler then you should use the HTTP scheme instead of a custom scheme to avoid potential issues.
 
-For examples search the project source for RegisterScheme.
+For examples, search the project source for `RegisterScheme`.
 
-Handlers can be used with both built-in schemes (HTTP, HTTPS, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like “myapp” or “internal”). Implement the ISchemeHandlerFactory and IResourceHandler classes to handle the request and provide response data. See ResourceHandler for the default implementation of IResourceHandler, has lots of useful helper methods.
+Handlers can be used with both built-in schemes (`https://`, `https://`, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the `ISchemeHandlerFactory` and `IResourceHandler` classes to handle the request and provide response data. See `ResourceHandler` for the default implementation of `IResourceHandler`, which has lots of useful helper methods.
 
 #### Scheme Handler
 
-The `FolderSchemeHandlerFactory` provides an example of reading files from disk using a scheme handler. You can use either a custom scheme (In other words, you can provide a URL in the form “customscheme://folder/yourfile”) or a standard scheme (`HTTP`, `HTTPS`)
+The `FolderSchemeHandlerFactory` provides an example of reading files from disk using a scheme handler. You can use either a custom scheme (In other words, you can provide a URL in the form `customscheme://folder/yourfile`) or a standard scheme (`https://`, `https://`)
 
 Declare a factory class like this:
 
@@ -330,32 +334,31 @@ public static void Init()
 	Cef.Initialize(settings);
 }
 ```
-It's important that the scheme registration takes place before the `Cef.Initialize()` gets
-called.
+It's important that the scheme registration takes place before `Cef.Initialize()` is called.
 
 #### Request Interception
 
-The IRequestHandlerFactory.GetResourceHandler() method supports the interception of arbitrary requests. It uses the same IResourceHandler class as the scheme handler approach.
+`IRequestHandlerFactory.GetResourceHandler()` supports the interception of arbitrary requests. It uses the same `IResourceHandler` class as the scheme handler approach.
 
-This allows you to provide your own `Stream` for any given response, for example, you can request a ficticious `URL` and provide a response just as if the site was real.
+This allows you to provide your own `Stream` for any given response. For example, you can request a fictitious URL and provide a response just as if the site was real.
 
 #### ResourceHandler
 
-Both `ISchemeHandlerFactory` handlers and `IResourceHandlerFactory` use the `IResourceHandler` interface to represent the response (stream + headers + status codes, etc). There is a default implementation of `IResourceHandler` which is simply `ResourceHandler`. This class contains many static methods for convenience like `FromStream`, `FromFile` and `FromString`, to simplify your life. Overriding `ResourceHandler` will give you more control of how the underlying `Stream` and response is populated, this is useful for `async` operations. See the examples for how to implement `ProcessRequestAsync`, if you require complete control then implement `IResourceHandler`, in most cases this is not necessary.
+Both `ISchemeHandlerFactory` handlers and `IResourceHandlerFactory` use the `IResourceHandler` interface to represent the response (stream + headers + status codes, etc). There is a default implementation of `IResourceHandler` which is simply `ResourceHandler`. This class contains many static methods for convenience like `FromStream`, `FromFile` and `FromString`, to simplify your life. Overriding `ResourceHandler` will give you more control of how the underlying `Stream` and response is populated, this is useful for `async` operations. See the examples for how to implement `ProcessRequestAsync`. If you require complete control then implement `IResourceHandler`, however in most cases this is not necessary.
 
-The source contains examples of both `ISchemeHandlerFactory` implementations and `IResourceHandlerFactory`
+The source contains examples of both `ISchemeHandlerFactory` and `IResourceHandlerFactory` implementations.
 
 #### Response Filtering
 
-The IRequestHandler.GetResourceResponseFilter() method supports filtering of request response data. You can retrieve the raw response data, you can append data to a response, like injecting some custom css at the end of a file. You can rewrite a response if required. Can be used to recieve the response of any request, AJAX(XHRHttpRequest)/POST/GET.
+`IRequestHandler.GetResourceResponseFilter()` supports filtering of data received in response to requests. You can retrieve the raw response data, you can append data to a response, like injecting some custom CSS at the end of a file. You can rewrite a response if required. Can be used to receive the response of any request, AJAX(`XHRHttpRequest`)/POST/GET.
 
-See the example for some basic implementations of IResourceFilter. This is a relatively new feature and quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
+See the example for some basic implementations of `IResourceFilter`. This is a relatively new feature and quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
 
-#### Loading Html/css/javascript/etc from disk/database/embedded resource/stream
+#### Loading HTML/CSS/JavaScript/etc from disk/database/embedded resource/stream
 
-The `LoadHtml` extension method is provided as a convenience, it actually registers a `ResourceHandler` with the `DefaultResourceHandlerFactory` and calls load. You can load
+The `LoadHtml` extension method is provided as a convenience. It registers a `ResourceHandler` with the `DefaultResourceHandlerFactory` and calls load.
 
-It's also possible to load a `Data Encoded Uri`, which contains the body of the request in the `Url`. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs for examples.
+It's also possible to load a `data:` encoded URI, which contains the body of the request in the URI iteself. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs for examples.
 
 ```c#
 const string html = "<html><head><title>Test</title></head><body><h1>Html Encoded in URL!</h1></body></html>";
@@ -365,35 +368,36 @@ browser.Load("data:text/html;base64," + base64EncodedHtml);
 
 ### File URI (file:///)
 
-I strongly advise against using `file:///` when loading from local disk, different security restrictions apply and there are many limitations. I'd suggest using a `Scheme` handler or implementing your own `IResourceHandlerFactory`. (Loading a `Data Encoded Uri` is also pretty handy, specially for the `OffScreen` project).
+I strongly advise against using `file:///` when loading from local disk. Different security restrictions apply and there are many limitations. I'd suggest using a `Scheme` handler or implementing your own `IResourceHandlerFactory`. (Loading a `data:` encoded URI is also pretty handy, specially for the `OffScreen` project).
 
-If you choose to ignore this advice you'll have to resolve any issues you have using `file:///` yourself. (`ceforum` is the best resource)
+If you choose to ignore this advice you'll have to resolve any issues you have using `file:///` yourself. `ceforum` is the best resource.
 
 ### Proxy Resolution
 
-Proxy settings are configured in CEF using the same command-line flags as Google Chrome. Proxy settings can be changed at runtime using the **Preferences feature**
+Proxy settings are configured in CEF using the same command-line flags as Google Chrome. Proxy settings can be changed at run time using the **Preferences feature**.
 
 https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage.md#markdown-header-proxy-resolution
 
-If the proxy requires authentication the IRequestHandler.GetAuthCredentials() callback will be executed with an isProxy value of true to retrieve the username and password.
+If the proxy requires authentication the `IRequestHandler.GetAuthCredentials()` callback will be executed with an `isProxy` value of `true` to retrieve the username and password.
 
-Examples of setting proxy using `Preferences` in `CefSharp` are already available at http://stackoverflow.com/questions/36095566/cefsharp-3-set-proxy-at-runtime
+Examples of setting proxy using `Preferences` in `CefSharp` are available at http://stackoverflow.com/questions/36095566/cefsharp-3-set-proxy-at-runtime
 
-Setting preferences must be done on the `CEF UI` thread, see above for threading info. It is possible to specify the proxy settings on a per `Request Context` basis, see below.
+Setting preferences must be done on the `CEF UI` thread (see above for threading info). It is possible to specify the proxy settings on a per `Request Context` basis (see below).
 
 ### Request Context (Browser Isolation)
 
-You can isolate browser instances, including providing custom cache paths, different proxy settings, different cookie managers, and many other things using a RequestContext. In newer versions loading of PPAPI plugins is governed at the `RequestContext` level. In `CEF` terms the underlying class is `CefRequestContext`.
+You can isolate browser instances, including providing custom cache paths, different proxy settings, different cookie managers, and many other things using a `RequestContext`. In newer versions loading of PPAPI plugins is governed at the `RequestContext` level. In `CEF` terms the underlying class is `CefRequestContext`.
 
-Here are some key points
+Here are some key points:
+
 - By default a Global Request Context will be used (settings shared by all browsers)
-- You can change some (not all settings) at runtime using `Preferences`.
+- You can change some (not all) settings at run time using `Preferences`
 - Don't use the command line argument if you wish to change the value using `SetPreference`
-- `WinForms` : set the `RequestContext` immediately after you create your browser instance.
+- `WinForms` : set the `RequestContext` immediately after you create your browser instance
 - `OffScreen` : Pass `RequestContext` into the constructor
-- `WPF` : Set in your `Control/Window` constructor after `InitializeComponent()` is called.
-- Plugin load notifications are handled through the `IRequestContextHandler` interface.
-- Set RequestContextSettings.CachePath to persist cookies, data, localStorage, etc
+- `WPF` : Set in your `Control`/`Window` constructor after `InitializeComponent()` is called
+- Plugin load notifications are handled through the `IRequestContextHandler` interface
+- Set `RequestContextSettings.CachePath` to persist cookies, data, localStorage, etc
 
 ```c#
 //WinForms Examples - WPF and OffScreen are similar, see notes above.
