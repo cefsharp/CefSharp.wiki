@@ -1,21 +1,13 @@
-Using the `Chromium Embedded Framework(CEF)` is not an easy task by any stretch of the imagination.  It's a complex process fitting something as powerful and feature rich as the entire Chrome browser into as small as possible Windows DLL for others to make use of in their own programs.
-
-Because of this complexity things frequently can go wrong, and to many developers who are just used to plugging components together it can seem like the world in front of them has just fallen into a huge crater.
-
-It doesn't have to be like this though, The `CefSharp` community realize that folks are going to have issues, and they do what they can to help, since they do this voluntarily however they may not always be there when you need them to be.
-
-As a result this page is being added to the Wiki in order to help you help yourself when facing problems using `CefSharp`.
-
-Initially the page is going to be split into sections, starting with coverage of Windows Forms (WinForms) and at a later date any WPF specific notes too.
-
-Even though the page is going to be split however, much of what applies to `WinForms` does also apply to WPF.  This means that WPF users should also refer to the `WinForms` specific notes too as these will still be beneficial to helping them solve their issues.
+For a better understanding of `CefSharp` please start by reading the [General Usage Guide](https://github.com/cefsharp/CefSharp/wiki/General-Usage), it covers a range of topics.
 
 ### General Troubleshooting
 
 **1)** Platform Target
+
 Version `51.0.0` added support for the `AnyCPU` target, see https://github.com/cefsharp/CefSharp/issues/1714 for details. You can still of course select either **x86** or **x64** when using the `NuGet` packages (This is the simplest option).
 
 **2)** Dependencies still not showing up after adding the `Nuget` packages?
+
 Try closing Visual Studio (not just the solution) and then reopen, some of the `Nuget` black magic used to import the `VC++` dll's doesn't always play nice with Visual Studio. Switching to the newer method of package restore as outlined in http://blog.davidebbo.com/2014/01/the-right-way-to-restore-nuget-packages.html will typically fix the problem permanently.
 
 ### Troubleshooting WinForms installations
@@ -100,15 +92,7 @@ Rendering into a common component gives you much more control over the render su
 
 **4)** _Have you included 'CefSharp.BrowserSubprocess.exe' in your output folder?_
 
-This one usually seems quite mysterious.
-
-Everything appears to work correctly, all the required code is present, and yet still nothing appears.  No exceptions are thrown and everything looks normal.
-
-If the EXE is missing from your output folder, but all the DLL's and other dependencies are present then the `WinForms` subsystem will not throw any kind of error indicating anything is wrong, this is one of those problems that can have you going around in ever decreasing circles until the penny suddenly drops.
-
-While your checking for the existence of the EXE stub, it's also worth making sure that you have all the other dependencies there too, some of them are optional and are only used when you ask the browser to do certain things.
-
-Usually however if a DLL dependency is missing, this does result in a missing file exception being thrown.
+See https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-%28Redistribution%29 for a list of resources that need to be distributed with your application.
 
 _Still no joy?_
 
