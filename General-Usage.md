@@ -86,6 +86,7 @@ https://github.com/stever/AppHostCefSharp
 - Due to limited resources only a single version is supported at a time, see https://github.com/cefsharp/CefSharp#release-branches to see which version is current. If you're using an older version and encounter a problem you'll have to upgrade to the current supported version.
 - Only runs on `Windows` and no `App Store` version.
 - There is no `.Net Core` version - `.Net Core` lacks `C++/CLI` support see https://github.com/dotnet/coreclr/issues/659#issuecomment-91341753
+- `Sandboxing` has not been implemented as it's technically infeasible to add support directly into `CefSharp`, see #697 for details.
 
 ### Examples
 
