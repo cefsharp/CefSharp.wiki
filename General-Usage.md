@@ -128,6 +128,9 @@ public static void Init()
 
     // Increase the log severity so CEF outputs detailed information, useful for debugging
     settings.LogSeverity = LogSeverity.Verbose;
+    // By default CEF uses an in memory cache, to save cached data e.g. passwords you need to specify a cache path
+    // NOTE: The executing user must have sufficient privileges to write to this folder.
+    settings.CachePath = "cache";
 
     Cef.Initialize(settings);
 }
@@ -288,31 +291,71 @@ It is possible to modify the response using a `ResponseFilter`. See section belo
 
 CEF supports two approaches for handling network requests inside of an application. The scheme handler approach allows registration of a handler for requests targeting a particular origin (scheme + domain). The request interception approach allows handling of arbitrary requests at the application's discretion.
 
-Use the HTTP scheme instead of a custom scheme to avoid a range of potential issues.
+Use the HTTP(S) scheme instead of a custom scheme to avoid a range of potential issues.
 
-If you choose to use a custom scheme (anything other than `https://`, `https://`, etc) you must register it with CEF so that it will behave as expected. If you would like your custom scheme to behave similar to HTTP (support POST requests and enforce HTTP access control (CORS) restrictions) then it should be registered as a "standard" scheme. If you are planning to perform cross-origin requests to other schemes or send POST requests via `XMLHttpRequest` to your scheme handler then you should use the HTTP scheme instead of a custom scheme to avoid potential issues.
+If you choose to use a custom scheme (anything other than `https://`, `https://`, etc) you must register it with CEF so that it will behave as expected. If you would like your custom scheme to behave similar to HTTP (support POST requests and enforce HTTP access control (CORS) restrictions) then it should be registered as a "standard" scheme. If you are planning to perform cross-origin requests to other schemes or send POST requests via `XMLHttpRequest` to your scheme handler then you should use the HTTP scheme instead of a custom scheme to avoid potential issues. `IsSecure` and `IsCorsEnabled` params were added recently
 
 For examples, search the project source for `RegisterScheme`.
 
-Handlers can be used with both built-in schemes (`https://`, `https://`, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the `ISchemeHandlerFactory` and `IResourceHandler` classes to handle the request and provide response data. See `ResourceHandler` for the default implementation of `IResourceHandler`, which has lots of useful helper methods.
+Handlers can be used with both built-in schemes (`https://`, `https://`, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the `ISchemeHandlerFactory` and `IResourceHandler` classes to handle the request and provide response data. See `ResourceHandler` for the default implementation of `IResourceHandler`, which has lots of useful static helper methods.
 
 #### Scheme Handler
 
-The `FolderSchemeHandlerFactory` provides an example of reading files from disk using a scheme handler. You can use either a custom scheme (In other words, you can provide a URL in the form `customscheme://folder/yourfile`) or a standard scheme (`https://`, `https://`)
+The `FolderSchemeHandlerFactory` provides an example of reading files from disk using a scheme handler. You can use either a custom scheme (In other words, you can provide a URL in the form `customscheme://folder/yourfile`) or a standard scheme (`https://`, `https://`).
 
-Declare a factory class like this:
+An example of using `FolderSchemeHandlerFactory` looks like:
+
+```c#
+settings.RegisterScheme(new CefCustomScheme
+{
+	SchemeName = "localfolder",
+	SchemeHandlerFactory = new FolderSchemeHandlerFactory(rootFolder: @"..\..\..\..\CefSharp.Example\Resources",
+							hostName: "cefsharp", //Optional param no hostname checking if null
+							defaultPage: "home.html") //Optional param will default to index.html
+});
+```
+
+An example of implementing your own factory might look like:
 
 ```c#
 public class CefSharpSchemeHandlerFactory : ISchemeHandlerFactory
 {
 	public const string SchemeName = "custom";
+
+	private static readonly IDictionary<string, string> ResourceDictionary;
+
+	static CefSharpSchemeHandlerFactory()
+	{
+		ResourceDictionary = new Dictionary<string, string>
+		{
+			{ "/home.html", Resources.home_html },
+			{ "/bootstrap/bootstrap.min.css", Resources.bootstrap_min_css },
+			{ "/bootstrap/bootstrap.min.js", Resources.bootstrap_min_js },
+			{ "/BindingTest.html", Resources.BindingTest },
+			{ "/ExceptionTest.html", Resources.ExceptionTest },
+			{ "/PopupTest.html", Resources.PopupTest },
+			{ "/SchemeTest.html", Resources.SchemeTest }
+		};
+	}
+
 	public IResourceHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)
 	{
-		if (schemeName == SchemeName && request.Url.EndsWith("CefSharp.Core.xml", System.StringComparison.OrdinalIgnoreCase))
+		//Notes:
+		// - The 'host' portion is entirely ignored by this scheme handler.
+		// - If you register a ISchemeHandlerFactory for http/https schemes you should also specify a domain name
+		// - Avoid doing lots of processing in this method as it will affect performance.
+		// - Uses the Default ResourceHandler implementation
+
+		var uri = new Uri(request.Url);
+		var fileName = uri.AbsolutePath;
+
+		string resource;
+		if (ResourceDictionary.TryGetValue(fileName, out resource) && !string.IsNullOrEmpty(resource))
 		{
-			//Display the debug.log file in the browser
-			return ResourceHandler.FromFileName("CefSharp.Core.xml", ".xml");
+			var fileExtension = Path.GetExtension(fileName);
+			return ResourceHandler.FromString(resource, fileExtension);
 		}
+
 		return null;
 	}
 }
@@ -357,9 +400,16 @@ See the example for some basic implementations of `IResourceFilter`. This is a r
 
 #### Loading HTML/CSS/JavaScript/etc from disk/database/embedded resource/stream
 
-The `LoadHtml` extension method is provided as a convenience. It registers a `ResourceHandler` with the `DefaultResourceHandlerFactory` and calls load.
+There are a few extension methods provided as a convenience.
 
-It's also possible to load a `data:` encoded URI, which contains the body of the request in the URI iteself. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs for examples.
+- `LoadHtml(this IWebBrowser browser, string html, bool base64Encode = false)`: Load a data encoded Uri
+- `LoadHtml(this IWebBrowser browser, string html, string url)`: Register a ResourceHandler with the `DefaultResourceHandlerFactory` and calls Load
+- `RegisterResourceHandler(this IWebBrowser browser, string url, Stream stream, string mimeType = ResourceHandler.DefaultMimeType)`: Register a resource handler with the `DefaultResourceHandlerFactory`
+- `UnRegisterResourceHandler(this IWebBrowser browser, string url)`: Unregister a resource handler with the `DefaultResourceHandlerFactory`
+
+For more information on `data:` encoded URI, which contains the body of the request in the URI iteself see https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs
+
+Generating your own `Data URI` would look something like:
 
 ```c#
 const string html = "<html><head><title>Test</title></head><body><h1>Html Encoded in URL!</h1></body></html>";
