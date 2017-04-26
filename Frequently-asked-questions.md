@@ -21,6 +21,7 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 * <a href="#JSEvent">13. How do you handle a Javascript event in C#?</a>
 
 <a name="CallJS"/>
+
 #### 1. How do you call a Javascript method from .NET?
 
 Simple code may look something like this:
@@ -36,6 +37,7 @@ browser.GetMainFrame().ExecuteJavaScriptAsync(script);
 ```
 
 ##### When can I start executing `Javascript`?
+
 Unfortunately `OnFrameLoadStart` is called before the DOM is loaded, so you'll need to use one of the follow: `FrameLoadEnd/LoadingStateChanged/IRenderProcessMessageHandler.OnContextCreated`. Here are a few examples
 
 ```c#
@@ -77,6 +79,7 @@ browser.FrameLoadEnd += (sender, args) =>
 Note: Scripts are executed at the frame level, ever page has at least one frame (`MainFrame`). The `IWebBrowser.ExecuteScriptAsync` extension method is left for backwards compatibility, you can use it as a shortcut to execute `js` on the main frame. 
 
 <a name="CallJSWithResult"/>
+
 #### 2. How do you call a Javascript method that return a result?
 
 If you need to evaluate code which returns a value, use the `Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)` method. Javascript code is executed asynchronously and as such uses the .Net `Task` class to return a response, which contains error message, result and a success (bool) flag.
@@ -103,11 +106,13 @@ For a more detailed example check out this [Gist](https://gist.github.com/amaitl
 - Only trivial values can be returned (like int, bool, string etc) - not a complex (user-defined) type which you have defined yourself. This is because there is no (easy) way to expose a random Javascript object to the .NET world, at least not today.  However, one possible technique is to turn the Javascript object you wish to return to your .NET code into a JSON string with the Javascript JSON.toStringify() method and return that string to your .NET code.  Then you can decode that string into a .NET object with something like JSON.net.  See this MSDN link for more information. (https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx)
 
 <a name="Expose_dotNET"/>
+
 #### 3. How do you expose a .NET class to Javascript?
 
 See [General Usage Guide - How do I expose a .Net class](https://github.com/cefsharp/CefSharp/wiki/General-Usage#3-how-do-you-expose-a-net-class-to-javascript)
 
 <a name="Runtime_dependencies"/>
+
 #### 4. Why do I get an error about "Could not load file or assembly 'CefSharp.Core.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run? It runs on my developer machine, though throws an exception when I copy it to another computer?
 
 This is a common error, typically one of the following
@@ -123,14 +128,15 @@ A list of required files can be found here: [Output files description (Redistrib
 **NOTE 2**: If compiling from source (not recommended, use the `Nuget` packages) and you notice that you can no longer build in debug mode, but release builds work just fine you may need to repair your version of Visual Studio.  This happens in rare cases where you will get the same exact message as a missing unmanaged .dll file as shown above.
 
 <a name="Wpf_designer"/>
+
 #### 5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?
 
-This is unfortunate, and a consequence of the fact that CefSharp is written in C++ code which in turn references CEF DLL:s. That scenario isn't so well-supported by the Visual Studio designer. [This forum thread](https://groups.google.com/forum/#!topic/cefsharp/rGGXh6wAkCU) explains it a bit further and also gives a possible workaround. I think (unfortunately) that the easiest workaround is to just accept the fact that it's not easy to support and just live with it, but there are also other approaches if you really feel you need it.
+**NOTE** Version `57.0.0` adds minimal designer support, see https://github.com/cefsharp/CefSharp/pull/1989 for details.
 
-**Update**
-It may be possible to use `DelayLoadDLLs` for `libcef.dll` and make it possible to add designer support, see https://github.com/cefsharp/CefSharp/issues/1702
+Older version do not support the `WPF` designer this is unfortunate, and a consequence of the fact that CefSharp is written in C++ code which in turn references CEF DLL:s. That scenario isn't so well-supported by the Visual Studio designer. [This forum thread](https://groups.google.com/forum/#!topic/cefsharp/rGGXh6wAkCU) explains it a bit further and also gives a possible workaround. I think (unfortunately) that the easiest workaround is to just accept the fact that it's not easy to support and just live with it, but there are also other approaches if you really feel you need it.
 
 <a name="Including_vcredist"/>
+
 #### 6. How do I include the [Visual Studio C++ 2012/2013 redistributables](http://support.microsoft.com/kb/2019667) on the target app?
 
 `CefSharp` requires the `VC++ Runtime`. You have a few options for installing/including this with your app:
@@ -160,11 +166,13 @@ A new option is `JetBrains` have a [Microsoft.VC120.CRT.JetBrains](https://www.n
 **Note** When building from source make sure you compile in `Release` mode when deploying to machines that don't have `Visual Studio` installed. `Visual C++` uses a different set of run-time libraries for Debug and Release builds. The `Debug` run-time libraries are only installed with `Visual Studio`. If you use the official `Nuget packages` they're already built in `Release` mode and you can subsequently build your app in debug mode as only the `Visual C++` projects need to be compiled in `Release` mode.
 
 <a name="Override_dialogs"/>
+
 #### 7. How do I override Javascript `window.alert` actions and similar?
 
 The `ChromiumWebBrowser` controls provide a property called `JsDialogHandler`. This property can be set to a class of yours, which can be used to override the behavior of these dialogs.
 
 <a name="CefSharp_binaries"/>
+
 #### 8. Where are the CefSharp3 binaries?
 
 CefSharp3 is released as `Nuget` packages. Please see https://github.com/cefsharp/CefSharp/blob/master/README.md#nuget-packages for the latest stable and pre-release versions.
@@ -175,6 +183,7 @@ _**Please Note:** Platform Target<br>
 You *must* select either `x86` or `x64` when using these packages. If you select `AnyCPU` the NuGet magic won't work currently._ See [steps to configure your solution here](https://github.com/cefsharp/CefSharp/issues/576#issuecomment-61926661).
 
 <a name="XPSupport"/>
+
 #### 9. Windows XP/2003 Support
 
 We no longer support `Windows XP/2003`. The official `Nuget` packages are not tested on `Windows XP/2003`. You may have some luck using newer versions that target `VC++ 2013` (There is a known issue with the `VC++ 2012 packages`). (Remembering that the `CefSharp.Example.*` projects are compiled using `.Net 4.5`, so you'll have to re-target them and update code accordingly should you wish to use the provided examples).
@@ -182,17 +191,20 @@ We no longer support `Windows XP/2003`. The official `Nuget` packages are not te
 Please don't create **new** issues related to `Windows XP`. The following https://github.com/cefsharp/CefSharp/wiki/Windows-XP-No-Longer-Supported `Wiki` page may be useful and can be edited by anyone with a `GitHub` account, so feel free to contribute any information you think may prove useful.
 
 <a name="Files_required"/>
+
 #### 10. What files do I need to include when I redistribute an application that uses CefSharp?
 
 See: [Output files description (Redistribution)](https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution))
 
 <a name="BuildCantCopyCef"/>
+
 #### 11. Build process can't copy CEF files
 
 Sometimes the build process can't copy CEF files and will retry many times before it finally fails. This happens when CefSharp.BrowserSubprocess.exe is still running even though the application was closed.  
 The solution is to manually kill the CefSharp.BrowserSubprocess.exe using i.e. Task Manager.
 
 <a name="IndexedDBQuotaError"/>
+
 #### 12. Why does IndexedDB return a QuotaExceededError?
 
 When working with IndexedDB you must set the CefSettings CachePath to a directory where the current user has write access. In most cases you can use code like this to create a cache directory and pass the setting to Cef during Initialize():
@@ -208,6 +220,7 @@ Cef.Initialize (settings);
 ```
 
 <a name="JSEvent"/>
+
 #### 13. How do you handle a Javascript event in C#?
 
 ```csharp
