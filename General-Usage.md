@@ -398,6 +398,14 @@ The source contains examples of both `ISchemeHandlerFactory` and `IResourceHandl
 
 See the example for some basic implementations of `IResourceFilter`. This is a relatively new feature and quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
 
+The basic workflow for obtaining raw data is 
+- Provide filter in `IRequestHandler.GetResourceResponseFilter()`
+- Store `IResponseFilter` using `IRequest.Identifier` as key (store in dictionary etc.)
+- Copy data to some sort of buffer/stream/etc
+- Access data in `IRequestHandler.OnResourceLoadComplete` based on `IRequest.Identifier` as key
+
+[Commit](https://github.com/cefsharp/CefSharp/commit/2cb7753b0b774abe94194751106b57bf433e2e9b) demonstrates a very simple example where the response data for the example projects custom scheme is made avalaible. 
+
 #### Loading HTML/CSS/JavaScript/etc from disk/database/embedded resource/stream
 
 There are a few extension methods provided as a convenience.
