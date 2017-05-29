@@ -19,7 +19,7 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 * <a href="#BuildCantCopyCef">11. Build process can't copy CEF files</a>
 * <a href="#IndexedDBQuotaError">12. Why does IndexedDB return a QuotaExceededError?</a>
 * <a href="#JSEvent">13. How do you handle a Javascript event in C#?</a>
-* <a href="#DragDrop">14. How can I implement drag & drop?</a>
+* <a href="#DragDropWinForms">14. How can I implement WinForms drag & drop?</a>
 
 <a name="CallJS"/>
 
@@ -261,7 +261,7 @@ _**Please note:**_
 - Ensure you cast complex JS objects to strings or convert them to JSON when passing them.
 - Since CefSharp will be searching for the method `OnSelected` by its name, ensure your obfuscator does NOT rename the method to something else, or it will not be executed.
 
-<a name="DragDrop"/>
+<a name="DragDropWinForms"/>
 
-#### 14. How can I implement drag & drop?
-see https://github.com/cefsharp/CefSharp/issues/1593#issuecomment-304451518
+#### 14. How can I implement WinForms drag & drop?
+One possible solution is outlined in https://github.com/cefsharp/CefSharp/issues/1593#issuecomment-304451518
