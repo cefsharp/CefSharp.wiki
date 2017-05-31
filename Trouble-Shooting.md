@@ -153,13 +153,18 @@ Related issues:
 This section covers debugging and diagnosing native/unmanaged crashes in libcef.dll, BrowserSubProcess, and C++ code in general.  When these crashes occur, the C# exception handler does not get called and your application exits.  Windows logs an Error event, which you can find the details of using Windows Event Viewer. `CEF` also has it's own log file, which by default is called `Debug.log`, it will be in your applications executing directory e.g. `bin` directory.
 
 #### Loading native symbols, for easier diagnosis
+
 Download the `Release Symbols` that match the `CEF` version you're using from http://opensource.spotify.com/cefbuilds/index.html (or https://cefbuilds.com/ for older version), then extract `libcef.dll.pdb` into the executing folder (the same directory as `libcef.dll`). It's **very** important that you match the exact version of `CEF`. To identity which version of `CEF` your actually using, easiest way is to check your `packages.config` file, look for the `cef.redist.x86` package, it's version will be something like `3.2526.1362`, that's the exact version of `CEF` you'll need to download for comparison. You can also open `chrome://version` in the browser to determine the version.
 
-As of version `49` you can download `CefSharp` symbols see [#1610](https://github.com/cefsharp/CefSharp/pull/1610). If you see an exception in `libcef.dll` then focus on getting the `CEF` release symbols.
+As of version `55.0.0` symbols are included in the `Nuget` packages, the `pdbs` have been generated using `GitLink` see [#1680](https://github.com/cefsharp/CefSharp/issues/1680) for details. If you see an exception in `libcef.dll` then focus on getting the `CEF` release symbols.
 
-To analyse a crash after the fact check your user profiles `AppData\Local\CrashDumps` folder, their is likely a `mini crashdump`. See the next section for more details.
+Starting with `55.0.0` the new `crashpad` handler is used, see https://bitbucket.org/chromiumembedded/cef/issues/1995/migrate-from-breakpad-to-crashpad for details. It is disabled by default. It provides many options including creating crash dumps to a folder or server
 
-You may find it useful to attach the debugger to `CefSharp.BrowserSubProcess.exe`, add the following command line option. When the message box opens, attach the debugger to the matching process (should be named `Chromium Renderer`). If you have the `libcef.dll.pdb` in the same folder as `libcef.dll` it should load the symbols successfully an when the app crashes hopefully you will have a more detailed crash stack trace.
+Older versions typically generate a `mini crashdump` in your user profiles `AppData\Local\CrashDumps` folder. See the next section for more details.
+
+If you obtain a `crashdump` from a users computer you can analyze it in `Visual Studio` at a later point, manually loading the symbols to obtain a symbolized stack trace. If you've never analysed a `crashdump` before check out https://msdn.microsoft.com/en-us/library/windows/desktop/ee416349(v=vs.85).aspx#analyzing_a_minidump there are also many other resources available on the internet.
+
+If `CefSharp.BrowserSubProcess.exe` is crashing and you can reproduce the crash on your development machine you may find it useful to attach the debugger to `CefSharp.BrowserSubProcess.exe`, add the following command line option. When the message box opens, attach the debugger to the matching process (should be named `Chromium Renderer`). If you have the `libcef.dll.pdb` in the same folder as `libcef.dll` it should load the symbols successfully an when the app crashes hopefully you will have a more detailed crash stack trace.
 
 ```c#
 settings.CefCommandLineArgs.Add("renderer-startup-dialog", "1");
@@ -167,23 +172,25 @@ settings.CefCommandLineArgs.Add("renderer-startup-dialog", "1");
 
 #### Getting a crash report from a customer's computer
 
-Check the `AppData\Local\CrashDumps` folder for `CefSharp.BrowserSubProcess.exe` dumps. Best to load the symbols for `libcef.dll` (See above).
+Starting with `55.0.0` the new `crashpad` handler is used, see https://bitbucket.org/chromiumembedded/cef/issues/1995/migrate-from-breakpad-to-crashpad for details. It is disabled by default. It provides many options including creating crash dumps to a folder or server.
+
+Older versions Check the `AppData\Local\CrashDumps` folder for `CefSharp.BrowserSubProcess.exe` dumps. To properly analyze a crash and obtain a symbolized stack trace you will need to load debugging symbols (See above). 
 
 To manually generate a crash dump your user can utilize [Procdump](https://technet.microsoft.com/en-us/sysinternals/dd996900.aspx) like this:
 
-    procdump -e -ma <binaryname or PID>  <dumpfile.dmp> 
+```
+procdump -e -ma <binaryname or PID>  <dumpfile.dmp> 
+```
 
 If your user is on Win 8.1 or later they can use the `-r` option for a bit more efficiency in creating the memory dump.
 
 If that command line doesn't do the trick, you might need to use `procdump`'s `-e1` option instead of `-e`. 
 
-You then load the memory dump into Visual Studio or WinDbg and see what the call stack for the `CEF` issue is. (You can google about how to deal with memory dumps and .Net if you haven't done it before.) Our recommendation is to use Visual Studio 2013+ with integrated WinDbg, or WinDbg.
+You then load the memory dump into Visual Studio or WinDbg and see what the call stack for the `CEF`. (You can google about how to deal with memory dumps and .Net if you haven't done it before.) Our recommendation is to use Visual Studio 2013+ with integrated WinDbg, or WinDbg.
 
 [Mozilla - How to get a stacktrace with WinDbg](https://developer.mozilla.org/en-US/docs/Mozilla/How_to_get_a_stacktrace_with_WinDbg)
 
 Will look something like `"c:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe" -y . -c ".ecxr;k30;q" -z my_dump_file.dmp`
-
-Starting with `55.0.0` the new `crashpad` handler is used, see https://bitbucket.org/chromiumembedded/cef/issues/1995/migrate-from-breakpad-to-crashpad for details. You can log crash dumps to a folder or server if you so choose.
 
 #### Exception code 0x4000001f (debugger breakpoint) 
 
