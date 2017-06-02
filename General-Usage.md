@@ -301,19 +301,22 @@ Handlers can be used with both built-in schemes (`https://`, `https://`, etc) an
 
 #### Scheme Handler
 
-The `FolderSchemeHandlerFactory` provides an example of reading files from disk using a scheme handler. You can use either a custom scheme (In other words, you can provide a URL in the form `customscheme://folder/yourfile`) or a standard scheme (`https://`, `https://`).
+Handlers can be used with both built-in schemes (HTTP, HTTPS, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like “myapp” or “internal”). Implement the `ISchemeHandlerFactory` and `IResourceHandler` classes to handle the request and provide response data. 
 
-An example of using `FolderSchemeHandlerFactory` looks like:
+A scheme handler is registered via the `CefSettings.RegisterScheme` function. For example, you can register a handler for “localfolder://cefsharp/” requests (there is another example below and there are working examples in the project source):
 
 ```c#
 settings.RegisterScheme(new CefCustomScheme
 {
 	SchemeName = "localfolder",
+	DomainName = "cefsharp",
 	SchemeHandlerFactory = new FolderSchemeHandlerFactory(rootFolder: @"..\..\..\..\CefSharp.Example\Resources",
-							hostName: "cefsharp", //Optional param no hostname checking if null
+							hostName: "cefsharp", //Optional param no hostname/domain checking if null
 							defaultPage: "home.html") //Optional param will default to index.html
 });
 ```
+
+The `FolderSchemeHandlerFactory` is a simple default implementation for reading files from disk using a scheme handler. You can use either a custom scheme (In other words, you can provide a URL in the form `customscheme://folder/yourfile`) or a standard scheme (`https://`, `https://`).
 
 An example of implementing your own factory might look like:
 
@@ -361,6 +364,14 @@ public class CefSharpSchemeHandlerFactory : ISchemeHandlerFactory
 }
 ```
 
+The `ResourceHandler` is provided as a default implementation of `IResourceHandler` and contains many static helper methods for creating classes. A few examples are below, 
+
+```c#
+ResourceHandler.FromStream(stream, mimeType);
+ResourceHandler.FromString(htmlString, includePreamble:true, mimeType:ResourceHandler.GetMimeType(fileExtension));
+ResourceHandler.FromFilePath("CefSharp.Core.xml", mimeType);
+```
+
 Finally, you have to register this scheme handler using some code like this:
 
 ```c#
@@ -382,9 +393,11 @@ It's important that the scheme registration takes place before `Cef.Initialize()
 
 #### Request Interception
 
-`IRequestHandlerFactory.GetResourceHandler()` supports the interception of arbitrary requests. It uses the same `IResourceHandler` class as the scheme handler approach.
+`IRequestHandlerFactory.GetResourceHandler()` supports the interception of arbitrary requests. It uses the same `IResourceHandler` class as the scheme handler approach. The `DefaultResourceHandlerFactory` class is used internally and can be used as a reference for implementing your own if required.
 
-This allows you to provide your own `Stream` for any given response. For example, you can request a fictitious URL and provide a response just as if the site was real.
+The `IWebBrowser.RegisterResourceHandler` and `IWebBrowser.UnRegisterResourceHandler` extension methods provide a simple means of providing an `IResourceHandler` for a given `Url` without having to implement your own factory.
+
+You could for example request a fictitious URL and provide a response just as if the site was real. 
 
 #### ResourceHandler
 
@@ -580,7 +593,9 @@ browser.GetMainFrame().ExecuteJavaScriptAsync(script);
 
 ##### When can I start executing JavaScript?
 
-Unfortunately `OnFrameLoadStart` is called before the DOM is loaded, so you'll need to use one of the following: `FrameLoadEnd`/`LoadingStateChanged`/`IRenderProcessMessageHandler.OnContextCreated`. Here are a few examples
+`JavaScript` can only be exeucted within a [V8Context](https://github.com/v8/v8/wiki/Embedder's-Guide#contexts). The `IRenderProcessMessageHandler.OnContextCreated` and `IRenderProcessMessageHandler.OnContextReleased` provide a boundry for when javascript can be executed. Currently these are only called for the main frame, it's created first, so should be sufficent for `99%` of cases. 
+
+It's tempting to start trying to access the `DOM` in `OnFrameLoadStart`, whilst the `V8Context` will have been created and you will be able to execute a script the `DOM` will not have finished loading. If you need to access the `DOM` at it's earliest possible point then subscribe to `DOMContentLoaded`, some examples of executing `JavaScript` are below.
 
 ```c#
 browser.RenderProcessMessageHandler = new RenderProcessMessageHandler();
@@ -618,7 +633,14 @@ browser.FrameLoadEnd += (sender, args) =>
 };
 ```
 
-Note: Scripts are executed at the frame level, and every page has at least one frame (`MainFrame`). The `IWebBrowser.ExecuteScriptAsync` extension method is left for backwards compatibility, you can use it as a shortcut to execute `js` on the main frame. 
+Some notes about executing `JavaScript`:
+
+- Scripts are executed at the frame level, and every page has at least one frame (`MainFrame`).
+- The `IWebBrowser.ExecuteScriptAsync` extension method is left for backwards compatibility, you can use it as a shortcut to execute `js` on the main frame. 
+- If a frame does not contain Javascript then no `V8Context` will be created.
+- For a frame that doesn't have a context executing a script once the frame has loaded it's possible to create a V8Context using `IFrame.ExecuteJavaScriptAsync`.
+- The `DOM` won't have finished loading when `OnFrameLoadStart` is fired
+- `IRenderProcessMessageHandler.OnContextCreated/OnContextReleased` are only called for the main frame.
 
 #### 2. How do you call a JavaScript method that returns a result?
 
