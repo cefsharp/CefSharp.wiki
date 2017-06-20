@@ -20,6 +20,7 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 * <a href="#IndexedDBQuotaError">12. Why does IndexedDB return a QuotaExceededError?</a>
 * <a href="#JSEvent">13. How do you handle a Javascript event in C#?</a>
 * <a href="#DragDropWinForms">14. How can I implement WinForms drag & drop?</a>
+* <a href="#WPFBlurry">15. WPF blurry rendering</a>
 
 <a name="CallJS"/>
 
@@ -265,3 +266,18 @@ _**Please note:**_
 
 #### 14. How can I implement WinForms drag & drop?
 One possible solution is outlined in https://github.com/cefsharp/CefSharp/issues/1593#issuecomment-304451518
+
+<a name="WPFBlurry"/>
+
+#### 15. WPF blurry rendering
+
+Try enabling ClearType in WPF (source: [#1045](https://github.com/cefsharp/CefSharp/issues/1045)):
+```
+browser.BrowserSettings = new BrowserSettings()
+{
+    OffScreenTransparentBackground = false
+};
+```
+From the V55 the default `BitmapScalingMode` is `HighQuality`, so the layout of the `ChromiumWebBrowser` has to be aligned to the pixel, see [#1931](https://github.com/cefsharp/CefSharp/issues/1931). The solution is:
+1. Either set `RenderOptions.BitmapScalingMode="NearestNeighbor"`.
+2. Try ` UseLayoutRounding="True"` to the proper parent container. Keep in mind it disables anti-aliasing for children, so set it to `False` for the children of the container where you want to keep the anti-aliasing, see [#166](https://github.com/cefsharp/CefSharp/issues/166#issuecomment-260513694)
