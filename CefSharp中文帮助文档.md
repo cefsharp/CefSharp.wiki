@@ -29,19 +29,21 @@
   <a href="#a8_2">8.2 无法创建新的堆栈防护页面<a/>  
   <a href="#a8_3">8.3 结束浏览器后，CefSharp.BrowserSubprocess.exe进行无法结束<a/>  
 ## <a href="#a9">9、 GitHub---Wiki(部分内容使用了Google进行翻译)</a>  
-  <a href="#a9_1">9.1.你如何处理从.NET中的JavaScript方法？</a>  
-  <a href="#a9_2">9.2.如何调用Javascript方法返回的结果呢？</a>  
-  <a href="#a9_3">9.3.你如何暴露的.NET类为Javascript？</a>  
-  <a href="#a9_4">9.4.为什么我得到一个错误有关“无法加载文件或程序集CefSharp.Core.dll”或它的一个依赖。指定的模块找不到。“当试图运行基于我CefSharp的应用程序？它编译成功，但不运行？它运行我的开发机器上，虽然抛出一个异常，当我把它复制到另一台计算机？</a>  
-  <a href="#a9_5">9.5.为什么在Visual Studio WPF设计不是当我添加一个ChromiumWebBrowser我的应用程序工作？<a/>  
-  <a href="#a9_6">9.6.我如何包括在目标应用程序的Visual Studio的C ++ 2012/2013再发行？</a>  
-  <a href="#a9_7">9.7.我如何重写的Javascript window.alert行动和相似？</a>  
-  <a href="#a9_8">9.8.在哪里CefSharp3二进制文件？</a>  
-  <a href="#a9_9">9.9.Windows XP / 2003支持</a>  
-  <a href="#a9_10">9.10.哪些文件，我需要包括，当我重新发布使用CefSharp的应用程序？<a/>  
-  <a href="#a9_11">9.11.构建过程中不能复制CEF文件</a>  
-  <a href="#a9_12">9.12.为什么IndexedDB的返回QuotaExceededError？</a>  
-  <a href="#a9_13">9.13.你是如何处理在C＃中Javascript事件？</a>  
+  <a href="#a9_1">9.1 如何使用.NET 调用 JavaScript方法？</a>  
+  <a href="#a9_2">9.2 如何获取 Javascript 方法返回的结果？</a>  
+  <a href="#a9_3">9.3 如何暴露.NET类，提供给Javascript？</a>  
+  <a href="#a9_4">9.4 为什么我得到一个错误有关“无法加载文件或程序集 `CefSharp.Core.dll` ”或它的一个依赖。指定的模块找不到。“当试图运行基于我CefSharp的应用程序？它编译成功，但不运行？它运行我的开发机器上，虽然抛出一个异常，当我把它复制到另一台计算机？</a>  
+  <a href="#a9_5">9.5 为什么当我将 ChromiumWebBrowser 添加到我的应用程序时，Visual Studio WPF设计器不起作用？<a/>  
+  <a href="#a9_6">9.6 如何在目标应用程序中包含Visual Studio C ++ 2012/2013可再发行组件？</a>  
+  <a href="#a9_7">9.7 如何重写 Javascript 的 `window.alert` 事件和相似的？</a>  
+  <a href="#a9_8">9.8 CefSharp3二进制程序在哪里？</a>  
+  <a href="#a9_9">9.9 Windows XP/2003支持？</a>  
+  <a href="#a9_10">9.10 当我重新发布使用CefSharp的应用程序时，需要包括什么文件？<a/>  
+  <a href="#a9_11">9.11 构建过程不能复制CEF文件</a>  
+  <a href="#a9_12">9.12 为什么 IndexedDB 返回 QuotaExceededError？</a>  
+  <a href="#a9_13">9.13 在C＃中如何处理Javascript事件？</a>  
+  <a href="#a9_14">9.14 如何实现 WinForms 拖放？</a>  
+
 ## <a href="#a10">10、 参考网址</a>  
 ## <a href="#a11">11、 其他</a>  
  
@@ -477,24 +479,33 @@ catch { }
 如果是非主线程，需要在创建浏览器，即：把浏览器绑定到控件的线程，调用shutdown方法。  
 
 ## <a id="a9" name="a9"/>9、GitHub---Wiki(部分内容使用了Google进行翻译)
-快速TOC常见问题解答  
-本FAQ〜10个项目。它试图展示一些很酷的CefSharp功能和一些最常见的问题的的。  
-更多的提示看打成FAQ-能的问题越来越多！  
-1.你如何称呼从.NET JavaScript方法？  
-2.如何调用Javascript方法返回的结果呢？  
-3.你如何暴露的.NET类为Javascript？  
-4.“无法加载文件或程序集CefSharp.Core.dll”或它的一个依赖。  
-5.为什么在Visual Studio WPF设计不是当我添加一个ChromiumWebBrowser我的应用程序工作？  
-6.我如何包括在目标应用程序的Visual Studio的C ++ 2012/2013再发行？  
-7.我如何重写的Javascript window.alert行动和相似？  
-8.在哪里CefSharp3二进制文件？  
-9.Windows XP / 2003支持？  
-10.哪些文件，我需要包括，当我重新发布使用CefSharp的应用程序？  
-11.构建过程中不能复制CEF文件  
-12.为什么IndexedDB的返回QuotaExceededError？  
-13.你是如何处理在C＃中Javascript事件？  
-### <a id="a9_1" name="a9_1"/>1.你如何处理从.NET中的JavaScript方法？  
-简单的代码可能是这个样子： 
+
+本文档的大部分将被替换为新的 [一般使用指南](https://github.com/cefsharp/CefSharp/wiki/General-Usage) - 必须阅读！
+
+### 快速FAQ TOC  [英文版本](https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions)
+
+本FAQ〜10项。尝试列出一些很酷的CefSharp特性和一些最常见的问题的的。  
+
+有关更多提示，请查看不断增加的问题列表[`faq-able!`](https://github.com/cefsharp/CefSharp/issues?q=label%3Afaq-able!)
+
+1. 如何使用.NET 调用 JavaScript方法？  
+2. 如何获取 Javascript 方法返回的结果呢？  
+3. 如何暴露.NET类，提供给Javascript？  
+4. “无法加载文件或程序集 `CefSharp.Core.dll` ”或它的一个依赖。  
+5. 为什么当我将 ChromiumWebBrowser 添加到我的应用程序时，Visual Studio WPF设计器不起作用？  
+6. 如何在目标应用程序中包含Visual Studio C ++ 2012/2013可再发行组件？  
+7. 如何重写 Javascript 的 `window.alert` 事件和相似的？  
+8. CefSharp3二进制程序在哪里？  
+9. Windows XP/2003支持？  
+10. 当我重新发布使用CefSharp的应用程序时，需要包括什么文件？  
+11. 构建过程不能复制CEF文件  
+12. 为什么 IndexedDB 返回 QuotaExceededError？  
+13. 在C＃中如何处理Javascript事件？  
+14. 如何实现 WinForms 拖放？
+
+### <a id="a9_1" name="a9_1"/>1. 如何使用.NET 调用 JavaScript方法？  
+
+简单代码可能看起来像这样： 
 ```csharp 
 var script = string.Format("document.body.style.background = '{0}'", colors[color_index++]);if (color_index >= colors.Length)  
 {  
@@ -503,47 +514,55 @@ var script = string.Format("document.body.style.background = '{0}'", colors[colo
   
 browser.GetMainFrame().ExecuteJavaScriptAsync(script);  
 ```
-  
+
+##### 什么时候可以开始执行 `Javascript` ？
+
 不幸的是加载DOM之前OnFrameLoadStart被调用，所以你需要使用如下之一：FrameLoadEnd / LoadingStateChanged / IRenderProcessMessageHandler.OnContextCreated。下面是几个例子  
-  
+
+不幸的是，在加载DOM之前调用 `OnFrameLoadStart` ，所以你需要使用下面的一个方法： `FrameLoadEnd/LoadingStateChanged/IRenderProcessMessageHandler.OnContextCreated` 。这里有几个例子
+
 ```csharp
-browser.RenderProcessMessageHandler = new RenderProcessMessageHandler();  
-public class RenderProcessMessageHandler : IRenderProcessMessageHandler  
-{  
-  // Wait for the underlying `Javascript Context` to be created, this is only called for the main frame.  
-  // If the page has no javascript, no context will be created.  
-  void IRenderProcessMessageHandler.OnContextCreated(IWebBrowser browserControl, IBrowser browser, IFrame frame)  
-  {  
-    const string script = "document.addEventListener('DOMContentLoaded', function(){ alert('DomLoaded'); });";  
-  
-    frame.ExecuteJavaScriptAsync(script);  
-  }  
-}  
-//Wait for the page to finish loading (all resources will have been loaded, rendering is likely still happening)  
-browser.LoadingStateChanged += (sender, args) =>  
-{  
-  //Wait for the Page to finish loading  
-  if (args.IsLoading == false)  
-  {  
-    browser.ExecuteJavaScriptAsync("alert('All Resources Have Loaded');");  
-  }  
-}  
-//Wait for the MainFrame to finish loading  
+browser.RenderProcessMessageHandler = new RenderProcessMessageHandler();
+
+public class RenderProcessMessageHandler : IRenderProcessMessageHandler
+{
+  // Wait for the underlying `Javascript Context` to be created, this is only called for the main frame.
+  // If the page has no javascript, no context will be created.
+  void IRenderProcessMessageHandler.OnContextCreated(IWebBrowser browserControl, IBrowser browser, IFrame frame)
+  {
+    const string script = "document.addEventListener('DOMContentLoaded', function(){ alert('DomLoaded'); });";
+
+    frame.ExecuteJavaScriptAsync(script);
+  }
+}
+
+//Wait for the page to finish loading (all resources will have been loaded, rendering is likely still happening)
+browser.LoadingStateChanged += (sender, args) =>
+{
+  //Wait for the Page to finish loading
+  if (args.IsLoading == false)
+  {
+    browser.ExecuteJavaScriptAsync("alert('All Resources Have Loaded');");
+  }
+}
+
+//Wait for the MainFrame to finish loading
 browser.FrameLoadEnd += (sender, args) =>
 {
   //Wait for the MainFrame to finish loading
-  if(args.Frame.IsMain)  
-  {  
-    args.Frame.ExecuteJavaScriptAsync("alert('MainFrame finished loading');");  
-  }  
-};  
+  if(args.Frame.IsMain)
+  {
+    args.Frame.ExecuteJavaScriptAsync("alert('MainFrame finished loading');");
+  }
+};
 ```
   
-注意：脚本是在Frame级别执行，永远页具有至少一个帧（MainFrame）。该IWebBrowser.ExecuteScriptAsync扩展方法是为了向下兼容，你可以使用它作为一个快捷方式到主框架上执行JS。  
+注意：脚本是在 Frame 级别执行，永远页面至少有一个Frame（ `MainFrame` ）。 `IWebBrowser.ExecuteScriptAsync` 扩展方法是为了向后兼容，可以将其用作在主框架上执行 `js` 的快捷方式。  
 
-### <a id="a9_2" name="a9_2"/>2.如何调用Javascript方法返回的结果呢？
+### <a id="a9_2" name="a9_2"/>2. 如何获取 Javascript 方法返回的结果？
   
-如果您需要评估代码，返回一个值，使用Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)方法。   JavaScript代码是异步执行的，因此使用.NET Task类返回一个响应，其中包含错误消息，结果和一个成功（布尔）标志。 
+如果需要评估返回值的代码，使用 `Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)` 方法。   JavaScript代码是异步执行的，因此使用.NET `Task` 类返回一个响应，其中包含错误消息，结果和一个成功（bool）标志。 
+
 ```csharp 
 // Get Document Height  
 var task = frame.EvaluateScriptAsync("(function() { var body = document.body, html = document.documentElement; return  Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight ); })();", null);
@@ -557,57 +576,47 @@ task.ContinueWith(t =>
     }  
 }, TaskScheduler.FromCurrentSynchronizationContext());  
 ```
-有关更详细的例子看看这个要点  
-脚本是在帧级别执行，永远页至少有一个Frame（MainFrame）  
-只有微不足道的值可以返回（如int，布尔，字符串等） - 而不是一个复杂的（用户定义的）类型，你自己已经定义。这是因为没有（易）的方式来揭露一个随机的Javascript对象到.NET世界，至少不是今天。然而，一个可行的方法是把你想返回到你的.NET代码到一个JSON字符串使用JavaScript JSON.toStringify（）方法，而该字符串返回到你的.NET代码的JavaScript对象。然后，你可以解码该字符串与类似JSON.net .NET对象。看到这个MSDN链接了解更多信息。 （https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx）  
 
-### <a id="a9_3" name="a9_3"/>3.你如何暴露的.NET类为Javascript？  
-像这样：  
-```csharp
-public class BoundObject  
-{  
-    public string MyProperty { get; set; }  
-    public void MyMethod()  
-    {  
-        // Do something really cool here.  
-    }  
-}  
-// ...  
-// After your ChromiumWebBrowser has been created  
-browser.RegisterJsObject("bound", new BoundObject());  
-In the actual JS code, you would use the object like this:  
-bound.myProperty; // use this syntax to access the property  
-bound.myMethod(); // use this to call the method.  
+有关更详细的例子 [Gist](https://gist.github.com/amaitland/9d354376960b0cd9305a#file-oneplusone-cs)
+
+**Notes**
+
+- 脚本是在 Frame 级别执行，永远页面至少有一个Frame（ `MainFrame` ）  
+- 只能返回一般的值（如int，bool，string等） - 不是您自己定义的复杂（用户定义）类型。这是因为没有（容易的）方式将随机的JavaScript对象暴露给.NET World，至少不是今天。但是，一种可能的技术是，将要返回到.NET代码的Javascript对象转换为JSON对象，使用 `JSON.toStringify()` 方法转化为JSON字符串，并将该字符串返回到您的.NET代码。然后，您可以将该字符串解码为一个类似JSON.net的.NET对象。有关更多信息，请参阅此MSDN链接。 (https://msdn.microsoft.com/library/cc836459(v=vs.94).aspx) 
+
+### <a id="a9_3" name="a9_3"/>3. 如何暴露.NET类，提供给Javascript？  
+
+参考 [般使用指南 - 如何公开.Net类](https://github.com/cefsharp/CefSharp/wiki/General-Usage#3-how-do-you-expose-a-net-class-to-javascript)
+  
+### <a id="a9_4" name="a9_4"/>4. 为什么我得到一个错误有关“无法加载文件或程序集 `CefSharp.Core.dll` ”或它的一个依赖。指定的模块找不到。“当试图运行基于我CefSharp的应用程序？它编译成功，但不运行？它运行我的开发机器上，虽然抛出一个异常，当我把它复制到另一台计算机？
+
+这是一个常见的错误，通常是以下之一
+
+1. VC++ 2012/2013 可重新分发包*是为了在非开发者机器上运行CefSharp所必需的。有关详细信息，请参阅下面的FAQ＃6。 您可以将所需的dll作为应用程序的一部分。
+2. 执行文件夹中不存在所有依赖关系。 `CefSharp` 包括 `非托管` 的dll和资源，这些文件通过安装 `Nuget` 包时包含在项目中的两个 `.props`
+ 文件复制到执行文件夹。 请参阅下面所需的文件列表，确保所需的文件存在。 
+3. 你通过安装程序打包应用程序进行发布，并且不会在目标计算机上运行。 默认情况下，安装程序不包括 `非托管` 资源，您需要手动添加它们。 对于 `ClickOnce` ，请参阅＃1314其他用户提出的一些指针和解决方案。 
+
+可以在这里找到所需文件的列表：[Output files description (Redistribution)](https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution))
+
+**注**: 如果在 `XAML` 中初始化 `WPF` 控件时遇到 `FileNotFoundException` ，这也适用。
+
+**注2**：如果从源代码编译（不推荐使用 `Nuget` 包），并注意到您不能再以debug模式构建，但是release构建工作正常，您可能需要修复Visual Studio版本。 这种情况发生在少数情况下，您将获得如上所示，丢失的非托管.dll文件相同的提示信息。
+
+### <a id="a9_5" name="a9_5"/>5. 为什么当我将 ChromiumWebBrowser 添加到我的应用程序时，Visual Studio WPF设计器不起作用？
+
+**注** 版本 `57.0.0` 增加了最小的设计器支持，有关详细信息，请参见 https://github.com/cefsharp/CefSharp/pull/1989。
+
+旧版本不支持 `WPF` 设计器，这是不幸的，CefSharp是用C++代码编写的，后者又引用了CEF DLLs 导致的结果。这种情况下，Visual Studio 设计器不能够很好的支持。[在论坛的主题](https://groups.google.com/forum/#!topic/cefsharp/rGGXh6wAkCU)将进一步解释，并提供可能的解决方法。 我认为（不幸的是）最简单的解决方法是接受一个事实，即支持并不容易，但是还有其他方法，如果你真的觉得你需要旧版本。
+
+### <a id="a9_6" name="a9_6"/>6. 如何在目标应用程序中包含[Visual Studio C ++ 2012/2013 再发布](https://support.microsoft.com/zh-cn/help/2977003/the-latest-supported-visual-c-downloads)？
+
+`CefSharp` 需要 `VC ++运行时` 。你必须安装/包括这与你的应用程序的几个选项：  
+- 你可以在你希望运行 `CefSharp` 基于应用程序的每台计算机上安装 `VC++` 。一旦安装更新就可以通过 `Windows Update` 进行管理。  
+- 您可以设置在 `Visual Studio C++` 再分发作为安装程序的先决条件（即的ClickOnce或WiX的工具集）  
+- 通过复制到您的项目在此文件夹（只有当你安装了Visual Studio中的匹配版本存在）的内容：  
+
 ```
-  
-请注意：  
-  
-默认情况下的方法和属性就变成驼峰，即第一个字母是小写，使其使用更与你的JavaScript代码的其余部分一起顺利。对于39.0.1和更高，这是可选的，可以使用camelCaseJavascriptNames布尔参数指定此行为  
-RegisterJsObject应该直接叫你创建ChromiumWebBrowser的实例后。内部CEF浏览器实例已初始化后续调用后RegisterJsObject将抛出一个异常（有没有飞约束力尚未RegisterJsObject见＃602）  
-复杂的对象都支持属性，所以你现在可以做bound.subObject.myFunction（）和bound.subObject.myProperty = 1。  
-对于功能复杂对象的支持仅限于琐碎的值（如int，布尔，字符串等）  
-从CefSharp1那些升级全球CEF.RegisterJsObject已被删除，现在你必须直接使用方法上ChromiumWebBrowser绑定。  
-  
-### <a id="a9_4" name="a9_4"/>4.为什么我得到一个错误有关“无法加载文件或程序集CefSharp.Core.dll”或它的一个依赖。指定的模块找不到。“当试图运行基于我CefSharp的应用程序？它编译成功，但不运行？它运行我的开发机器上，虽然抛出一个异常，当我把它复制到另一台计算机？
-
-这是一个常见的​​错误，通常是下列之一  
-1、VC ++ 2012/2013再发行组件包需要以非开发机器上运行CefSharp。请参阅以下FAQ＃6获取更多信息。您可以包括所需的DLL作为应用程序的一部分。  
-2、不是所有的依赖关系存在于执行的文件夹。 CefSharp包括非托管的dll和资源，这些是通过当您安装的NuGet包，它们包含在你的项目中的两个.props文件复制到文件夹执行。见所需文件的列表的下方，确保所需的文件都存在。  
-3、你可以通过安装程序打包为分发的应用程序，它不会在目标机器上运行。安装不包括在默认情况下的非托管资源，你需要手动添加。对于ClickOnce的，请参阅＃1314对一些指针和解决方案的其他用户纷纷拿出。  
-所需文件的列表可以在这里找到：输出文件说明（再分配）  
-
-注：如果您在初始化XAML的WPF控件时得到一个FileNotFoundException异常这也适用。  
-
-### <a id="a9_5" name="a9_5"/>5.为什么在Visual Studio WPF设计不是当我添加一个ChromiumWebBrowser我的应用程序工作？
-
-这是不幸的，那CefSharp是用C ++编写的代码，这反过来又引用CEF DLL的事实的结果：s。这种情况是不是这样由Visual Studio设计很好的支持。本次论坛主题解释这一点，并还给出了可能的解决方法。我认为（不幸）的最简单的解决方法是只需接受事实，这是不容易的支持，只是住在一起，但也有，如果你真的觉得你需要其他方法。  
-
-### <a id="a9_6" name="a9_6"/>6.我如何包括在目标应用程序的Visual Studio的C ++ 2012/2013再发行？
-
-CefSharp需要VC ++运行时。你必须安装/包括这与你的应用程序的几个选项：  
-你可以在你希望运行CefSharp基于应用程序的每台计算机上安装VC ++。一旦安装更新就可以通过Windows Update进行管理。  
-您可以设置在Visual Studio C ++再分发作为安装程序的先决条件（即的ClickOnce或WiX的工具集）  
-通过复制到您的项目在此文件夹（只有当你安装了Visual Studio中的匹配版本存在）的内容：  
 ＃对于VC ++ 2012（86）
 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.CRT
 ＃对于VC ++ 2012（64）
@@ -616,92 +625,103 @@ C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x64\Microsoft.VC11
 C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x86\Microsoft.VC120.CRT
 ＃对于VC ++ 2013（64）
 C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x64\Microsoft.VC120.CRT
-随着第三方法，你将不再需要为前提的Visual C ++运行时2012/2013文件安装到客户端。就目前的计划是留在VC2013官方CefSharp二进制版本。可行时，我们可能会切换到VC2015。如果你从源代码构建自己的你部署的过程中必须与您构建环境。对于官方的NuGet版本的详细信息请参见发布分支表。
-
-欲了解更多信息，请参阅重新分发的Visual C ++文件MSDN上。要下载，请访问Visual Studio的C ++ 2012/2013再发行
-
-注意从源代码构建确保你在Release模式部署到没有安装Visual Studio机时编译。 VISUAL C ++使用一套不同的调试和发布版本的运行时库。调试运行时库仅安装有Visual Studio中。如果你使用他们已经建在释放模式官方的NuGet软件包，您可以随后建立在调试模式下您的应用程序，因为只有在Visual C ++项目需要在Release模式下进行编译。  
-
-### <a id="a9_7" name="a9_7"/>7.我如何重写的Javascript window.alert行动和相似？
-
-该ChromiumWebBrowser控件提供了一个名为JsDialogHandler属性。该属性可被设置为一类你的，它可以用于覆盖这些对话框的行为。
-
-### <a id="a9_8" name="a9_8"/>8.在哪里CefSharp3二进制文件？
-
-CefSharp3被释放的NuGet包。
-请参阅https://github.com/cefsharp/CefSharp/blob/master/README.md#nuget-packages最新的稳定和预发布版本。
-
-对于使用的NuGet包一个很简单的例子项目，请参阅CefSharp.MinimalExample库。克隆它/如果你想要的CefSharp3如何使用一个非常小的和简单的例子下载源。
-
-请注意：目标平台  
-使用这些包时，您必须选择x86或x64。如果选择值为anycpu的神奇的NuGet不会目前的工作。见步骤来这里配置的解决方案。  
-
-### <a id="a9_9" name="a9_9"/>9.Windows XP / 2003支持
-
-我们不再支持Windows XP / 2003。官方的NuGet包不能在Windows XP / 2003进行测试。你可以使用针对VC ++ 2013新版本有一些运气（有一个已知的问题与VC ++ 2012包）。 （请记住，CefSharp.Example *项目都是使用.NET 4.5，所以你必须重新瞄准他们和更新相应的代码，你应该想使用提供的例子编译）。
-
-请不要创建与Windows XP的新问题。  
-下面https://github.com/cefsharp/CefSharp/wiki/Windows-XP-No-Longer-Supported  
-维基页面可能是有用的，可以通过一个帐户GitHub的任何人进行编辑，可以随意你认为任何信息有助于可能是有用的。
-
-### <a id="a9_10" name="a9_10"/>10.哪些文件，我需要包括，当我重新发布使用CefSharp的应用程序？
-
-请参阅：输出文件说明（再分配）
-
-### <a id="a9_11" name="a9_11"/>11.构建过程中不能复制CEF文件
-
-有时生成过程不能复制CEF文件和重试了很多次，终于失败。这发生在CefSharp.BrowserSubprocess.exe即使应用程序被关闭仍在运行。
-解决方案是使用即任务管理器手动终止CefSharp.BrowserSubprocess.exe。
-
-### <a id="a9_12" name="a9_12"/>12.为什么IndexedDB的返回QuotaExceededError？
-
-当使用IndexedDB的工作，你必须设置CefSettings CachePath到当前用户具​​有写入权限的目录。在大多数情况下，你可以使用这样的代码来创建一个缓存目录和初始化过程中通过设置Initialize():
-
-```csharp
-// On Win7 this will create a directory in AppData.  
-var cache = System.IO.Path.Combine(Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData),   System.IO.Path.Combine("MyApplication","cache"));  
-if (!System.IO.Directory.Exists (cache))  
-    System.IO.Directory.CreateDirectory (cache);  
-// Set the CachePath during initialization.  
-var settings = new CefSettings(){CachePath = cache};  
-Cef.Initialize (settings);  
 ```
 
-### <a id="a9_13" name="a9_13"/>13.你是如何处理在C＃中Javascript事件？
+随着第三方法，你将不再需要为前提的 `Visual C++ 2012/2013 运行时文件` 安装到客户端。就目前的计划是留在VC2013官方CefSharp二进制版本。可行时，我们可能会切换到VC2015。如果你从源代码构建自己的你部署的过程中必须与您构建环境。对于官方的 `Nuget` 版本的详细信息请参见[发布分支表](https://github.com/cefsharp/CefSharp#release-branches)。
+
+欲了解更多信息，请参阅[重新分发 Visual C++ 文件](https://msdn.microsoft.com/zh-cn/library/ms235299.aspx)。要下载，请访问[Visual Studio C++ 2012/2013 再发行](https://support.microsoft.com/zh-cn/help/2977003/the-latest-supported-visual-c-downloads)
+
+一个新的选项是 `JetBrains` 在 `Nuget.org` 上有一个[Microsoft.VC120.CRT.JetBrains](https://www.nuget.org/packages/Microsoft.VC120.CRT.JetBrains/12.0.21005.2) ，似乎包含相关文件，您仍然需要连接一些后期构建任务将其复制到您的bin文件夹。
+
+**注意** 当从源代码构建时，确保在部署到没有安装 `Visual Studio` 的机器时以 `Release` 模式进行编译。 `Visual C++` 使用一套不同的调试和发布版本的运行时库。 `Debug` 运行时库仅安装有 `Visual Studio` 中。如果你使用他们已经建在释放模式官方的 `NuGet软件包` ，您可以随后建立在调试模式下您的应用程序，因为只有在 `Visual C++` 项目需要在 `Release` 模式下进行编译。  
+
+### <a id="a9_7" name="a9_7"/>7. 如何重写 Javascript 的 `window.alert` 事件和相似的事件？
+
+`ChromiumWebBrowser` 控件提供了一个名为 `JsDialogHandler` 的属性。 该属性可以设置为一个类，可以用来覆盖这些对话框的行为。
+
+### <a id="a9_8" name="a9_8"/>8. CefSharp3二进制程序在哪里？
+
+CefSharp3被发布为 `Nuget` 包。 请参阅https://github.com/cefsharp/CefSharp/blob/master/README.md#nuget-packages 以获取最新的稳定版本和预发行版本。
+
+对于使用NuGet软件包的一个非常简单的示例项目，请参阅[CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample) 存储库。 克隆它/下载源码，如果你想要一个真正的小而简单的例子，如何使用CefSharp3。
+
+_**请注意：**_ 平台目标
+
+使用这些包时，**必须** 选择 `x86` 或 `x64` 。 如果您选择 `AnyCPU` ，NuGet magic将无法正常工作。_请参阅[steps to configure your solution here](https://github.com/cefsharp/CefSharp/issues/576#issuecomment-61926661)。
+
+### <a id="a9_9" name="a9_9"/>9. Windows XP/2003支持？
+
+我们不再支持 `Windows XP/2003` 。官方的 `Nuget` 软件包没有在 `Windows XP/2003` 上进行测试。 您可能会喜欢使用目标为 `VC++ 2013` 的较新版本（ `VC++ 2012 packages` 有一个已知问题）。（记住 `CefSharp.Example.*` 项目是使用 `.Net 4.5` 编译的，所以如果你想使用提供的例子，你必须重新定位它们并相应地更新代码）。
+
+请不要创建与 `Windows XP` 相关的 **新的** 问题。 以下 https://github.com/cefsharp/CefSharp/wiki/Windows-XP-No-Longer-Supported `Wiki` 页面可能很有用，可以由任何具有 `GitHub` 帐户的人进行编辑，因此请随时提供，您认为可能证明有用的任何信息。
+
+### <a id="a9_10" name="a9_10"/>10. 当我重新发布使用CefSharp的应用程序时，需要包括什么文件？
+
+请参阅: [Output files description (Redistribution)](https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution))
+
+### <a id="a9_11" name="a9_11"/>11. 构建过程不能复制CEF文件
+
+有时，编译过程不能复制CEF文件，并且会在最终失败之前重试多次。 即使应用程序关闭，`CefSharp.BrowserSubprocess.exe` 仍然运行时也会发生这种情况。
+解决方案,使用任务管理器，手动杀死 `CefSharp.BrowserSubprocess.exe` 。
+
+### <a id="a9_12" name="a9_12"/>12. 为什么 IndexedDB 返回 QuotaExceededError？
+
+使用IndexedDB时，必须将CefSettings CachePath设置为当前用户具有写入权限的目录。 在大多数情况下，您可以使用这样的代码创建缓存目录，并在Initialize() 期间将设置传递给Cef：
 
 ```csharp
-public class BoundObject  
-{  
-    public void OnFrameLoadEnd (object sender, FrameLoadEndEventArgs e)  
-    {  
-      if(e.Frame.IsMain)  
-      {  
-        browser.ExecuteScriptAsync(@"            
-document.body.onmouseup = function()            
-{              
-	bound.onSelected(window.getSelection().toString());            
-}");  
-      }  
-    }  
-  
-    public void OnSelected(string selected)  
-    {  
-        MessageBox.Show("The user selected some text [" + selected + "]");  
-    }  
-}  
-// ...  
-// After your ChromiumWebBrowser has been instantiated (for WPF directly after `InitializeComponent();` in the control   constructor).var obj = new BoundObject();  
-browser.RegisterJsObject("bound", obj);  
-browser.FrameLoadEnd += obj.OnFrameLoadEnd ;  
+// On Win7 this will create a directory in AppData.
+var cache = System.IO.Path.Combine(Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData), System.IO.Path.Combine("MyApplication","cache"));
+if (!System.IO.Directory.Exists (cache))
+    System.IO.Directory.CreateDirectory (cache);
+
+// Set the CachePath during initialization.
+var settings = new CefSettings(){CachePath = cache};
+Cef.Initialize (settings);
 ```
 
-请注意：  
-RegisterJsObject应该直接创建ChromiumWebBrowser的一个实例后调用  
-“结合”是将作为在网页上运行的任何的JS脚本访问的顶层对象创建的对象的名称。你可以使用任何你喜欢的，但确保它不会与现有JS对象发生冲突，那名在C＃和JS相匹配。  
-该样品注入JS代码插入即时使用FrameLoadEnd事件的网页。如果你有网页的控制，你可以简单地添加JS代码到网页。  
-我们称一个字符串参数的OnSelected C＃方法。您可以使用任意数量的参数，或者没有，但他们必须是原始类型。  
-确保你施放复杂的JS对象字符串或他们路过时把它们转换成JSON。  
-由于CefSharp将寻求通过其名称OnSelected的方法，确保您的混淆器不会在别的方法重命名为，否则将不被执行。  
+### <a id="a9_13" name="a9_13"/>13. 在C＃中如何处理Javascript事件？
+
+```csharp
+public class BoundObject
+{
+    public void OnFrameLoadEnd (object sender, FrameLoadEndEventArgs e)
+    {
+      if(e.Frame.IsMain)
+      {
+        browser.ExecuteScriptAsync(@"
+          document.body.onmouseup = function()
+          {
+            bound.onSelected(window.getSelection().toString());
+          }
+        ");
+      }
+    }
+
+    public void OnSelected(string selected)
+    {
+        MessageBox.Show("The user selected some text [" + selected + "]");
+    }
+}
+
+// ...
+
+// After your ChromiumWebBrowser has been instantiated (for WPF directly after `InitializeComponent();` in the control constructor).
+var obj = new BoundObject();
+browser.RegisterJsObject("bound", obj);
+browser.FrameLoadEnd += obj.OnFrameLoadEnd ;
+```
+
+_**请注意：**_
+- 在创建 `ChromiumWebBrowser` 实例之后，应该直接调用 `RegisterJsObject` 
+- `"bound"` 将作为可在网页上运行的任何JS脚本访问的顶级对象创建的对象的名称。 您可以使用任何您喜欢的，但确保它不与现有的JS对象冲突，并且名称与C＃和JS匹配。
+- 此示例使用 `FrameLoadEnd` 事件即时将JS代码注入到网页中。 如果您控制了网页，可以将JS代码添加到网页中。
+- 我们使用单个字符串参数调用 `OnSelected` C＃方法。 您可以使用任何数量的参数，也可以不使用任何参数，但都必须是原始类型。
+- 确保将复杂的JS对象转换为字符串，或将其转换为JSON。
+- 由于CefSharp将通过其名称搜索 `OnSelected` 方法，请确保您的混淆器不会将该方法重命名为别的东西，否则将不会被执行。
+
+### <a id="a9_14" name="a9_14"/>14. 如何实现 WinForms 拖放？
+
+一个可能的解决方案概述 https://github.com/cefsharp/CefSharp/issues/1593#issuecomment-304451518
 
 ## <a id="a10" name="a10"/>10、参考网址
 http://www.cnblogs.com/TianFang/p/4658151.html  
