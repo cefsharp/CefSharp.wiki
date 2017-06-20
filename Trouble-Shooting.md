@@ -109,15 +109,7 @@ You need to modify your `app.manifest` to include a dependency on `Microsoft.Win
 ### Troubleshooting WPF installations
 
 #### Blurry text
-
-Try enabling ClearType in WPF (source: [#1045](https://github.com/cefsharp/CefSharp/issues/1045)):
-
-```
-browser.BrowserSettings = new BrowserSettings()
-{
-    OffScreenTransparentBackground = false
-};
-```
+Moved to FAQ [WPF blurry rendering](https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#WPFBlurry).
 
 ### Troubleshooting Graphics, Video or Performance Problems
 
