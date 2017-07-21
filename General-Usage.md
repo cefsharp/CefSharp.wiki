@@ -593,7 +593,7 @@ browser.GetMainFrame().ExecuteJavaScriptAsync(script);
 
 ##### When can I start executing JavaScript?
 
-`JavaScript` can only be exeucted within a [V8Context](https://github.com/v8/v8/wiki/Embedder's-Guide#contexts). The `IRenderProcessMessageHandler.OnContextCreated` and `IRenderProcessMessageHandler.OnContextReleased` provide a boundry for when javascript can be executed. Currently these are only called for the main frame, it's created first, so should be sufficent for `99%` of cases. 
+`JavaScript` can only be executed within a [V8Context](https://github.com/v8/v8/wiki/Embedder's-Guide#contexts). The `IRenderProcessMessageHandler.OnContextCreated` and `IRenderProcessMessageHandler.OnContextReleased` provide a boundry for when javascript can be executed. Currently these are only called for the main frame, it's created first, so should be sufficent for `99%` of cases. 
 
 It's tempting to start trying to access the `DOM` in `OnFrameLoadStart`, whilst the `V8Context` will have been created and you will be able to execute a script the `DOM` will not have finished loading. If you need to access the `DOM` at it's earliest possible point then subscribe to `DOMContentLoaded`, some examples of executing `JavaScript` are below.
 
