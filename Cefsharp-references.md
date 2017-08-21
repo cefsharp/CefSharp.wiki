@@ -8,4 +8,5 @@ CefSharp is today being used in the following companies and/or projects, among o
 * Check the HelloWorld Folder at [https://github.com/Dirkster99/KB](https://github.com/Dirkster99/KB) for more WPF CefSharp samples
 * _[Mailbird](http://www.getmailbird.com/)_ used to view and compose emails.
 * _[WebExpress](http://webexpress.cba.pl/)_ the Polish advanced web browser. _[GitHub](https://github.com/Sential/WebExpress-beta)_
+* _[Microsoft PowerBI Desktop](https://powerbi.microsoft.com/en-us/desktop/)_ uses CEFSharp to show and build BI dashboards.
 * **TODO**: add your project or company here :)
