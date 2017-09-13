@@ -16,7 +16,7 @@ libEGL.dll|No|HTML5 accelerated content support|all
 libGLESv2.dll|No|HTML5 accelerated content support|all
 pdf.dll|No|PDF and printing support|all
 icudtl.dat|**Yes**|Unicode support|all
-cef.pak|No|WebKit image and inspector resources|all
+cef.pak|**Yes**|WebKit image and inspector resources|all
 cef_100_percent.pak|**Yes**|WebKit image and inspector resources at 100% DPI|all
 cef_200_percent.pak|**Yes**|WebKit image and inspector resources at 200% DPI|all
 chrome_elf.dll|**Yes**|crash detection and reporting|`55` and later
