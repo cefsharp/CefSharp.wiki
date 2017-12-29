@@ -1,8 +1,22 @@
 #### CEF3-based versions
 
-###### 59.0.0
+###### 63.0.0
 WIP on `master` not yet released:
 
+--
+###### 63.0.0-pre01
+December 29, 2017, Chromium 63.0 /  CEF 3.3239.1716.g735b746 (Chromium 63.0.3239.109)
+
+- #1571 High DPI stops redrawing on Resize 
+- #2157 Added default implementation of IRequestHandler  [@martinekvili]
+- #2182 WebGL software rendering is broken in CefSharp 57 [@amaitland]
+- #2189 Improve IRequestContextHandler.GetCookieManager type checking 
+
+--
+###### 62.0.0-pre01
+
+See https://github.com/cefsharp/CefSharp/releases/tag/v62.0.0-pre01
+ 
 --
 ###### 57.0.0
 April 18, 2017, Chromium 57.0 / CEF 3.2987.1601(Chromium 57.0.2987.133)
