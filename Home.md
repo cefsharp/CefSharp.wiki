@@ -30,6 +30,6 @@ Check out the [CefSharp Website](http://cefsharp.github.io/) for a quick overvie
 
 ### For Advanced Contributors
 
-* [Multi-threading for CEF/Chromium](https://www.chromium.org/developers/design-documents/threading)
+* [Multi-threading for CEF/Chromium](https://chromium.googlesource.com/chromium/src/+/master/docs/threading_and_tasks.md)
 * [C++/CLI References](https://github.com/cefsharp/CefSharp/wiki/CPP-.Net-References)
 * [Microsoft Virtual Machines](https://dev.windows.com/en-us/microsoft-edge/tools/vms/windows/)
