@@ -870,7 +870,7 @@ Here are some examples of taking screen shots under windows
 
 ### Win32 Out of Memory
 
-When using `32bit` version make sure your application has the large address aware 
+When using the `32bit` version make sure your application is large address aware (handle addresses larger than 2gb)
 
 As per suggestion in http://magpcss.org/ceforum/viewtopic.php?f=6&t=15120#p34802 it appears that setting The Large Address Aware linker setting on your application executable when running as a 32bit application may now be necessary where high memory load is experienced.
 
