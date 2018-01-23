@@ -3,6 +3,26 @@
 ###### 63.0.0
 WIP on `master` not yet released:
 
+
+--
+###### 63.0.0-pre02
+January 23, 2017, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
+
+- #1849 The HTML tooltip does not follow cursor wpf [@DanielBretzigheimer]
+- #1903 Does not work if I pass an object which has indexer to RegisterJsObject [@amaitland]
+- #2025 Support serialization of CLR Classes [@joaompneves]
+- #2042 Toggle Form.ShowInTaskbar causes browser reload enhancement up-for-grabs winforms [@amaitland]
+- #2056 Prevent accelerator keys to work when typing text [@joaompneves]
+- #2074 PipeException occurs occasionally [@amaitland]
+- #2151 Wrong displaying the HTML combobox and selecting items when angle transformation applied to browser. up-for-grabs wpf [@amaitland]
+- #2156 Feature Request - Update Nuget targets to link unmanaged resources enhancement up-for-grabs [@amaitland]
+- #2217 FileResourceHandler throws System.AccessViolationException if file doesn't exist bug [@amaitland]
+- #2218 Dont discard null Values from arrays [@joaompneves]
+- #2219 Fix enums, integer and doubles binding behavior [@joaompneves]
+- #2247 Implement Javascript Binding v2 [@amaitland]
+- #2248 WPF Improve layout rounding [@amaitland]
+
+
 --
 ###### 63.0.0-pre01
 December 29, 2017, Chromium 63.0 /  CEF 3.3239.1716.g735b746 (Chromium 63.0.3239.109)
