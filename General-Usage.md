@@ -876,3 +876,64 @@ https://msdn.microsoft.com/en-us/library/wz223b1z.aspx
 The default x86 SubProcess shipped with CefSharp is large address aware, you should make your application aware as well.
 
 After applying the Large Address Aware linker setting to your executable, if your still experiencing the exact same problem then discuss your issue at http://magpcss.org/ceforum/viewtopic.php?f=6&t=15120
+
+### Load URL with PostData
+
+Use `IFrame.LoadRequest`, here is a basic example
+
+```c#
+public void LoadCustomRequestExample()
+{
+	var frame = WebBrowser.GetMainFrame();
+
+	//Create a new request knowing we'd like to use PostData
+	var request = frame.CreateRequest(initializePostData:true);
+	request.Method = "POST";
+	request.Url = "custom://cefsharp/PostDataTest.html";
+	request.PostData.AddData("test=123&data=456");
+
+	frame.LoadRequest(request);
+}
+```
+
+### Spellchecking
+By default `CefSettings.Locale` will dictate which dictionary is used, the default being `en-US`. It is possible to configure many aspects of spell checking `enable/disable` on the fly, change `dictionary` on the fly, even enable multiple dictionaries. Use `RequestContext.SetPreference` (See the `RequestContext` section of this document for details on how to set a preference).
+
+Spellcheck can only be changed dynamically using `spellcheck.dictionaries` preference (important to use the plural version)
+https://bitbucket.org/chromiumembedded/cef/issues/2222/spell-checking-language-cannot-be-changed#comment-38338016
+
+Here are some userful links
+
+http://magpcss.org/ceforum/viewtopic.php?f=6&t=14911&p=33882&hilit=spellcheck#p33882
+https://cs.chromium.org/chromium/src/components/spellcheck/browser/pref_names.cc?type=cs&q=%22spellcheck.dictionary%22&l=11
+https://cs.chromium.org/chromium/src/components/spellcheck/browser/pref_names.cc?type=cs&q=%22spellcheck.dictionary%22&l=15
+
+### WebAssembly
+
+Is enabled by default in newer builds see https://www.chromestatus.com/feature/5453022515691520
+
+For older versions you need to manually enable `WebAssembly` see https://bitbucket.org/chromiumembedded/cef/issues/2101/add-webassembly-support
+
+`settings.javascript_flags` translates to `settings.JavascriptFlags = "--expose-wasm";`
+
+### Exception Handling
+
+Capturing unmanaged exceptions is difficult and `CEF` could potentially be in a corrupted state requiring your application to terminate and restart. As this is a general programming topic and outside the scope of `CefSharp` specifically here are some resources to get you started researching this for yourself.
+
+http://stackoverflow.com/questions/233255/how-does-setunhandledexceptionfilter-work-in-net-winforms-applications
+https://msdn.microsoft.com/en-us/library/windows/desktop/ms680634(v=vs.85).aspx
+https://referencesource.microsoft.com/#System.Windows.Forms/winforms/Managed/System/WinForms/Application.cs,8243b844777a16c3
+https://referencesource.microsoft.com/#System.Windows.Forms/winforms/Managed/System/WinForms/Application.cs,3192
+
+Capturing unhandled exceptions in a mixed native/CLR environment
+http://www.ikriv.com/blog/?p=1440
+
+### Dependency Checking
+
+Has a very simple class that checks to see if the all the relevant unmanaged resources are present. 
+- Cef.Initialize
+- Call it directly yourself
+
+It's not `100%` foolproof, if your having problems and all resources exist then disable dependency checking. There are certain scenarios when it's not going to work.
+
+https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-%28Redistribution%29
