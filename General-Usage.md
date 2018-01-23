@@ -864,3 +864,15 @@ Here are some examples of taking screen shots under windows
 
 - [Capture current view using BitBlt method](https://gist.github.com/jankurianski/f3419d4580517516c24b)
 - [Capture full page using scrolling](https://github.com/joe-williams-cccu/OSIRTv2/blob/3e60d3ce908a1d25a7b4633dc9afdd53256cbb4f/OSIRT/Browser/MainBrowser.cs#L300)
+
+### Win32 Out of Memory
+
+When using `32bit` version make sure your application has the large address aware 
+
+As per suggestion in http://magpcss.org/ceforum/viewtopic.php?f=6&t=15120#p34802 it appears that setting The Large Address Aware linker setting on your application executable when running as a 32bit application may now be necessary where high memory load is experienced.
+
+https://msdn.microsoft.com/en-us/library/wz223b1z.aspx
+
+The default x86 SubProcess shipped with CefSharp is large address aware, you should make your application aware as well.
+
+After applying the Large Address Aware linker setting to your executable, if your still experiencing the exact same problem then discuss your issue at http://magpcss.org/ceforum/viewtopic.php?f=6&t=15120
