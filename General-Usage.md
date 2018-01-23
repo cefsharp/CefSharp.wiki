@@ -87,6 +87,9 @@ https://github.com/stever/AppHostCefSharp
 - Only runs on `Windows` and no `App Store` version.
 - There is no `.Net Core` version - `.Net Core` lacks `C++/CLI` support see https://github.com/dotnet/coreclr/issues/659#issuecomment-91341753
 - `Sandboxing` has not been implemented as it's technically infeasible to add support directly into `CefSharp`, see #697 for details.
+- `WinForms` on screen keyboard potentially can benefit from `disable-usb-keyboard-detect` command line argument
+https://github.com/cefsharp/CefSharp/issues/1691#issuecomment-323603277
+- Prevent browser from scaling on `High DPI` use `settings.CefCommandLineArgs.Add("force-device-scale-factor", "1");` command line flag.
 
 ### Examples
 
