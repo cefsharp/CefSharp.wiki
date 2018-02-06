@@ -90,6 +90,7 @@ https://github.com/stever/AppHostCefSharp
 - `WinForms` on screen keyboard potentially can benefit from `disable-usb-keyboard-detect` command line argument
 https://github.com/cefsharp/CefSharp/issues/1691#issuecomment-323603277
 - Prevent browser from scaling on `High DPI` use `settings.CefCommandLineArgs.Add("force-device-scale-factor", "1");` command line flag.
+- `WPF` users with `High DPI` monitors are recommended to install `.Net 4.6` on their target machines, as there is a bug in the `.Net Framework` that can potentially cause a `MILERR_WIN32ERROR Exception` see #2035 for details
 
 ### Examples
 
