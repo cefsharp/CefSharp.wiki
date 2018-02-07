@@ -182,7 +182,9 @@ CefSharp3 is released as `Nuget` packages. Please see https://github.com/cefshar
 For a very simple example projects using the NuGet packages, see the [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample) repository. Clone it/download the source if you want a really small and simple example of how CefSharp3 can be used.
 
 _**Please Note:** Platform Target<br> 
-You *must* select either `x86` or `x64` when using these packages. If you select `AnyCPU` the NuGet magic won't work currently._ See [steps to configure your solution here](https://github.com/cefsharp/CefSharp/issues/576#issuecomment-61926661).
+`CefSharp` supports `AnyCPU` for version `51.0.0` and above, see https://github.com/cefsharp/CefSharp/issues/1714 for details.
+
+The simplest option to get up and running quickly is to either select `x86` or `x64`. See [Steps to configure your solution here](https://github.com/cefsharp/CefSharp/issues/576#issuecomment-61926661).
 
 <a name="XPSupport"/>
 
