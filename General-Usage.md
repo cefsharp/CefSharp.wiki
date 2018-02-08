@@ -678,6 +678,8 @@ There are two options for registering an object, the newer `RegisterAsyncJsObjec
 
 ##### RegisterAsyncJsObject
 
+Starting with `63.0.0` there are major changes `Javascript Binding`, see https://github.com/cefsharp/CefSharp/issues/2246 for full details. This section will be updated shortly.
+
 This method is newer and recommended for everyone starting out as it is faster and more reliable. It uses the native IPC provided by Chromium to pass messages back and forth between the Browser Process and  Render Process.
 
 **Only Methods are supported.** If you need to set a property, then create `Get`/`Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method. See the `RegisterJsObject` example below. This feature can be used in both methods.
@@ -741,6 +743,8 @@ function asyncError()
 ```
 
 ##### RegisterJsObject
+
+Starting with `63.0.0` there are major changes `Javascript Binding`, see https://github.com/cefsharp/CefSharp/issues/2246 for full details. This section will be updated shortly.
 
 This method is old and uses WCF to communicate between the Browser Process and Render Process. Calls are made in a synchronous fashion, so long running method calls will block the render process and must be avoided. You can use a `IJavascriptCallback` to execute in an `async` fashion.
 
