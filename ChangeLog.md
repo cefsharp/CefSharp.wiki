@@ -1,12 +1,23 @@
 #### CEF3-based versions
 
-###### 63.0.0
+###### 63.4.0
 WIP on `master` not yet released:
 
+--
+###### 63.0.0
+Feburary 8, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
+
+- #2206 WinForms, cant add UserControl in design mode [@merceyz]
+
+--
+###### 63.0.0-pre03
+January 30, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
+
+- #2247 Includes Bug Fixes for JavaScript Binding v2
 
 --
 ###### 63.0.0-pre02
-January 23, 2017, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
+January 23, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
 
 - #1849 The HTML tooltip does not follow cursor wpf [@DanielBretzigheimer]
 - #1903 Does not work if I pass an object which has indexer to RegisterJsObject [@amaitland]
