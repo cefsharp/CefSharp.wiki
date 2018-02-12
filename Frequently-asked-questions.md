@@ -287,7 +287,9 @@ One possible solution is outlined in https://github.com/cefsharp/CefSharp/issues
 
 #### 15. WPF blurry rendering
 
-**NOTE:** The following information is no longer relevant for version `63.0.0` and above. The default is no to use `UseLayoutRounding=true` and transparency which is now controller through `BrowserSettings.BackgroundColor` is no longer transparent by default.
+**NOTE:** The following information is no longer relevant for version `63.0.0` and above. The default is to use `UseLayoutRounding=true` and transparency which is now controller through `BrowserSettings.BackgroundColor` is no longer transparent by default. In certain scenarios it may still be necessary to adjust `RenderOptions.BitmapScalingMode` the default is `HighQuality`, in certain scenarios it maybe required to change this to `RenderOptions.BitmapScalingMode="NearestNeighbor"`
+
+----
 
 Try enabling ClearType in WPF (source: [#1045](https://github.com/cefsharp/CefSharp/issues/1045)):
 ```
