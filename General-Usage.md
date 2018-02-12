@@ -92,6 +92,7 @@ https://github.com/stever/AppHostCefSharp
 https://github.com/cefsharp/CefSharp/issues/1691#issuecomment-323603277
 - Prevent browser from scaling on `High DPI` use `settings.CefCommandLineArgs.Add("force-device-scale-factor", "1");` command line flag.
 - `WPF` users with `High DPI` monitors are recommended to install `.Net 4.6` on their target machines, as there is a bug in the `.Net Framework` that can potentially cause a `MILERR_WIN32ERROR Exception` see #2035 for details
+- `CEF` does not currently support `PNaCl` which is required to load `Google Earth` see http://magpcss.org/ceforum/viewtopic.php?f=6&t=15761
 
 ### Examples
 
