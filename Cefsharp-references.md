@@ -9,4 +9,5 @@ CefSharp is today being used in the following companies and/or projects, among o
 * _[Mailbird](http://www.getmailbird.com/)_ used to view and compose emails.
 * _[WebExpress](http://webexpress.cba.pl/)_ the Polish advanced web browser. _[GitHub](https://github.com/Sential/WebExpress-beta)_
 * _[Microsoft PowerBI Desktop](https://powerbi.microsoft.com/en-us/desktop/)_ uses CEFSharp to show and build BI dashboards.
+* _[Visual Studies](https://www.stator-afm.com/about-stator-visualisation-studies/)_ add-on for Stator AFM (Advanced Finance Management) software. Users can create data visualisations in the desktop environment. CefSharp provides the HTML canvas.
 * **TODO**: add your project or company here :)
