@@ -681,7 +681,7 @@ JavaScript Binding (`JSB`) allows for communication between `JavaScript` and `.N
 
 **NOTE** This document has been updated and is relevant for version `63` and greater, for older versions see https://github.com/cefsharp/CefSharp/wiki/General-Usage/156732a0d567915551b9e162d93067fa23cf89e3#3-how-do-you-expose-a-net-class-to-javascript
 
-###### Async JavaScript Binding (JSB)
+##### Async JavaScript Binding (JSB)
 - Uses `Native Chromium IPC` to pass messages back and forth between the Browser Process and  Render Process., and as such is very fast.
 - Only `methods` are supported as the `Native Chromium IPC` is message based (`Property` get/sets cannot be done in an async fashion)
 - `Methods` can return simple objects, `structs` and `classes` are supported, only a copy of the `Properties` is transferred to `JavaScript`. Think of it like making a `webservice/ajax` call, you get a response object.
@@ -693,7 +693,7 @@ If your not familar with all `Chromium` has to offer when it comes to `async pro
 - https://developers.google.com/web/fundamentals/primers/async-functions
 - https://developers.google.com/web/fundamentals/primers/promises
 
-####### Binding an object in `JavaScript` 
+###### Binding an object in `JavaScript` 
 
 Binding is initiated by JavaScript, the `CefSharp.BindObjectAsync` method returns a `Promise` that is resolved when bound objects are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
 
@@ -818,7 +818,7 @@ browser.JavascriptObjectRepository.ObjectBoundInJavascript += (sender, e) =>
 
 For reference the set of `QUnit` test cases used are https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/Resources/BindingTest.html
 
-###### Sync JavaScript Binding (JSB)
+##### Sync JavaScript Binding (JSB)
 - Uses a `WCF` service for communication
 - Supports both methods and properties
 - Calls are executed in a `sync` fashion and are blocking, long running calls will block the `Render Process` and make your app appear slow or become unresponsive.
@@ -826,7 +826,7 @@ For reference the set of `QUnit` test cases used are https://github.com/cefsharp
 - Occasionally the `WCF` service doesn't shutdown cleanly and slows down application shutdown
 - It's reccomended that anyone creating a new application use the `Async` version as it's under active development.
 
-####### Binding an object in `JavaScript` 
+###### Binding an object in `JavaScript` 
 
 Binding is initiated by JavaScript, the `CefSharp.BindObjectAsync` method returns a `Promise` that is resolved when bound objects are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
 
