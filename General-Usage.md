@@ -675,15 +675,35 @@ For a more detailed example check out this [Gist](https://gist.github.com/amaitl
 
 #### 3. How do you expose a .NET class to JavaScript?
 
-There are two options for registering an object, the newer `RegisterAsyncJsObject` method and the older `RegisterJsObject` method. It's possible at some point the older `RegisterJsObject` will be removed.
+JavaScript Binding (`JSB`) allows for communication between `JavaScript` and `.Net`. There are two distinct implementations avaliable currently, the `Async` version and the older `Sync` version. 
 
-##### RegisterAsyncJsObject
+**NOTE** This document has been updated and is relevant for version `63` and greater, for older versions see https://github.com/cefsharp/CefSharp/wiki/General-Usage/156732a0d567915551b9e162d93067fa23cf89e3#3-how-do-you-expose-a-net-class-to-javascript
 
-Starting with `63.0.0` there are major changes `Javascript Binding`, see https://github.com/cefsharp/CefSharp/issues/2246 for full details. This section will be updated shortly.
+###### Async JavaScript Binding (JSB)
+- Uses `Native Chromium IPC` to pass messages back and forth between the Browser Process and  Render Process., and as such is very fast.
+- Only `methods` are supported as the `Native Chromium IPC` is message based (`Property` get/sets cannot be done in an async fashion)
+- `Methods` can return simple objects, `structs` and `classes` are supported, only a copy of the `Properties` is transferred to `JavaScript`. Think of it like making a `webservice/ajax` call, you get a response object.
+- Supports `JavaScript callbacks`, thorugh the `IJavascriptCallback` interface, example below
+- Non blocking, calls return a standard [JavaScript Promise](https://developers.google.com/web/fundamentals/primers/promises) (`await` is supported)
 
-This method is newer and recommended for everyone starting out as it is faster and more reliable. It uses the native IPC provided by Chromium to pass messages back and forth between the Browser Process and  Render Process.
+If your not familar with all `Chromium` has to offer when it comes to `async programming` here are some very useful articles
 
-**Only Methods are supported.** If you need to set a property, then create `Get`/`Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method. See the `RegisterJsObject` example below. This feature can be used in both methods.
+- https://developers.google.com/web/fundamentals/primers/async-functions
+- https://developers.google.com/web/fundamentals/primers/promises
+
+####### Binding an object in `JavaScript` 
+
+Binding is initiated by JavaScript, the `CefSharp.BindObjectAsync` method returns a `Promise` that is resolved when bound objects are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
+
+The simple workflow would look like:
+
+- **Step 1** Create a class that you wish to expose to javascript (don't use your `Form/Window` or `Control`)
+- **Step 2** Call `CefSharp.BindObjectAsync` with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("myObject");` (Objects will only be avaliable after the `Promise` has resolved.
+- **Step 3** Regiter your object with the `JavaScriptObjectRepository`
+
+**Remember Only Methods are supported.** If you need to set a property, then create `Get`/`Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method. See the `Sync JavaScript Binding` section below for an example. This feature can be used in both methods. The async feature uses `Promise`s, you can throw an exception and pass that to your function. For more details on `Promise` check https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
+
+**Step 1**
 
 A simple class would look like this:
 
@@ -709,45 +729,112 @@ public class BoundObject
 }
 ```
 
-```c#
-// After your ChromiumWebBrowser has been created you can register the object, if you wait too long an exception will be thrown 
-// saying the browser is already initialized and it's too late.
-browser = new ChromiumWebBrowser();
-browser.RegisterAsyncJsObject("boundAsync", new AsyncBoundObject()); //Standard object rego
-browser.RegisterAsyncJsObject("bound", new AsyncBoundObject(), BindingOptions.DefaultBinder); //Use the default binder to serialize values into complex objects
-browser.RegisterAsyncJsObject("bound", new AsyncBoundObject(), new BindingOptions { CamelCaseJavascriptNames = false, Binder = new MyCustomBinder() }); //No camelcase of names and specify a default binder
-```
+**Step 2** Call `CefSharp.BindObjectAsync`, Some examples below of `Binding` an object look like:
 
-The async feature uses `Promise`s, you can throw an exception and pass that to your function.
-For more details on `Promise` check https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
+**NOTE** This is a two part process, see below the examples for details
 
 ```javascript
-function asyncDivOk()
+<script type="text/javascript">
+(async function()
 {
-    var call = "Async call (Divide 16 / 2): " + Date();
-    boundAsync.div(16, 2).then(function (res)
-    {
-        var end = "Result: " + res + "(" + Date() + ")";
-        writeAsyncResult(call, end);
-    });
-}
+	await CefSharp.BindObjectAsync("boundAsync");
+	
+	boundAsync.div(16, 2).then(function (actualResult)
+	{
+		const expectedResult = 8
+		assert.equal(expectedResult, actualResult, "Divide 16 / 2 resulted in " + expectedResult);
+	});
+	
+	boundAsync.error().catch(function (e)
+    	{
+        	var msg = "Error: " + e + "(" + Date() + ")";
+    	});
+})();
 
-function asyncError()
+(async () =>
 {
-    var call = "Async call (Throw Exception): " + Date();
-    boundAsync.error().catch(function (e)
-    {
-        var end = "Error: " + e + "(" + Date() + ")";
-        writeAsyncResult(call, end);
-    });
-}
+	await CefSharp.BindObjectAsync("boundAsync");
+	
+	boundAsync.hello('CefSharp').then(function (res)
+	{
+		assert.equal(res, "Hello CefSharp")
+	});
+})();
+
+CefSharp.BindObjectAsync("boundAsync2").then(function(result)
+{
+	boundAsync2.hello('CefSharp').then(function (res)
+	{
+		assert.equal(res, "Hello CefSharp")
+                // NOTE the ability to delete a bound object
+		assert.equal(true, CefSharp.DeleteBoundObject("boundAsync2"), "Object was unbound");
+		assert.ok(window.boundAsync2 === undefined, "boundAsync2 is now undefined");
+	});
+});
+</script>
 ```
 
-##### RegisterJsObject
+**Step 3**
 
-Starting with `63.0.0` there are major changes `Javascript Binding`, see https://github.com/cefsharp/CefSharp/issues/2246 for full details. This section will be updated shortly.
+The second part of the process is registering the object with the `JavascriptObjectRepository` (accessible though the `browser.JavascriptObjectRepository` property). You have two options for registering an object in `.Net`, the first is registered in advance, this is usually done immediately after you create a `ChromiumWebBrowser` instance. The second options is more flexible and allows objects to be `Resolved` when required.
 
-This method is old and uses WCF to communicate between the Browser Process and Render Process. Calls are made in a synchronous fashion, so long running method calls will block the render process and must be avoided. You can use a `IJavascriptCallback` to execute in an `async` fashion.
+When a `CefSharp.BindObjectAsync` call is made, the `JavascriptObjectRepository` is queries to see if an object with the given name is specified is already registered, if no matching object is found then the `ResolveObject` event is raised. For calls to `CefSharp.BindObjectAsync` without any params, then if objects have already been registered then they will all be bound, if no objects have been registered then `ResolveObject` will be called with the `ObjectName` set to `All`.
+
+
+```c#
+//When a 
+browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
+{
+	var repo = e.ObjectRepository;
+	if (e.ObjectName == "boundAsync2")
+	{
+		BindingOptions bindingOptions = null; //Binding options is an optional param, defaults to null
+		bindingOptions = BindingOptions.DefaultBinder //Use the default binder to serialize values into complex objects, CamelCaseJavascriptNames = true is the default
+		bindingOptions = new BindingOptions { CamelCaseJavascriptNames = false, Binder = new MyCustomBinder() }); //No camelcase of names and specify a default binder
+		repo.Register("boundAsync2", new AsyncBoundObject(), isAsync: true, options: bindingOptions);
+	}
+};
+```
+
+To register objects in advance simply use the following
+
+```c#
+//For async object registration (equivalent to the old RegisterAsyncJsObject)
+browser.JavascriptObjectRepository.Register("boundAsync", new BoundObject(), true, options);
+```
+
+To be notified in `.Net` when objects have been bound in `JavaScript` then you can subscribe to the [ObjectBoundInJavascript](https://github.com/cefsharp/CefSharp/blob/cefsharp/63/CefSharp/IJavascriptObjectRepository.cs#L56) event 
+
+```c#
+browser.JavascriptObjectRepository.ObjectBoundInJavascript += (sender, e) =>
+{
+	var name = e.ObjectName;
+
+	Debug.WriteLine($"Object {e.ObjectName} was bound successfully.");
+};    
+```
+
+For reference the set of `QUnit` test cases used are https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/Resources/BindingTest.html
+
+###### Sync JavaScript Binding (JSB)
+- Uses a `WCF` service for communication
+- Supports both methods and properties
+- Calls are executed in a `sync` fashion and are blocking, long running calls will block the `Render Process` and make your app appear slow or become unresponsive.
+- Supports semi complex object structures
+- Occasionally the `WCF` service doesn't shutdown cleanly and slows down application shutdown
+- It's reccomended that anyone creating a new application use the `Async` version as it's under active development.
+
+####### Binding an object in `JavaScript` 
+
+Binding is initiated by JavaScript, the `CefSharp.BindObjectAsync` method returns a `Promise` that is resolved when bound objects are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
+
+The simple workflow would look like:
+
+- **Step 1** Create a class that you wish to expose to javascript (don't use your `Form/Window` or `Control`)
+- **Step 2** Call `CefSharp.BindObjectAsync` with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("myObject");` (Objects will only be avaliable after the `Promise` has resolved.
+- **Step 3** Regiter your object with the `JavaScriptObjectRepository`
+
+**Step 1**
 
 ```c#
 public class BoundObject
@@ -775,17 +862,76 @@ public class BoundObject
         });
     }
 }
-
-// ...
-
-// After your ChromiumWebBrowser has been created
-browser = new ChromiumWebBrowser();
-browser.RegisterJsObject("bound", new BoundObject()); //Standard object registration
-browser.RegisterJsObject("bound", new BoundObject(), BindingOptions.DefaultBinder); //Use the default binder to serialize values into complex objects
-browser.RegisterJsObject("bound", new BoundObject(), new BindingOptions { CamelCaseJavascriptNames = false, Binder = new MyCustomBinder() }); //No camelcase of names and specify a default binder
 ```
 
-In the actual JS code, you would use the object like this:
+**Step 2** Call `CefSharp.BindObjectAsync`, Some examples below of `Binding` an object look like:
+
+**NOTE** This is a two part process, see below the examples for details
+
+```javascript
+<script type="text/javascript">
+(async function()
+{
+	await CefSharp.BindObjectAsync("boundAsync");
+	
+	boundAsync.div(16, 2).then(function (actualResult)
+	{
+		const expectedResult = 8
+		assert.equal(expectedResult, actualResult, "Divide 16 / 2 resulted in " + expectedResult);
+	});
+	
+	boundAsync.error().catch(function (e)
+    	{
+        	var msg = "Error: " + e + "(" + Date() + ")";
+    	});
+})();
+
+(async () =>
+{
+	await CefSharp.BindObjectAsync("boundAsync");
+	
+	boundAsync.hello('CefSharp').then(function (res)
+	{
+		assert.equal(res, "Hello CefSharp")
+	});
+})();
+
+CefSharp.BindObjectAsync("boundAsync2").then(function(result)
+{
+	boundAsync2.hello('CefSharp').then(function (res)
+	{
+		assert.equal(res, "Hello CefSharp")
+                // NOTE the ability to delete a bound object
+		assert.equal(true, CefSharp.DeleteBoundObject("boundAsync2"), "Object was unbound");
+		assert.ok(window.boundAsync2 === undefined, "boundAsync2 is now undefined");
+	});
+});
+</script>
+```
+
+**Step 3**
+
+The second part of the process is registering the object with the `JavascriptObjectRepository` (accessible though the `browser.JavascriptObjectRepository` property). You have two options for registering an object in `.Net`, the first is registered in advance, this is usually done immediately after you create a `ChromiumWebBrowser` instance. The second options is more flexible and allows objects to be `Resolved` when required.
+
+When a `CefSharp.BindObjectAsync` call is made, the `JavascriptObjectRepository` is queries to see if an object with the given name is specified is already registered, if no matching object is found then the `ResolveObject` event is raised. For calls to `CefSharp.BindObjectAsync` without any params, then if objects have already been registered then they will all be bound, if no objects have been registered then `ResolveObject` will be called with the `ObjectName` set to `All`.
+
+
+```c#
+//When a 
+browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
+{
+	var repo = e.ObjectRepository;
+	if (e.ObjectName == "boundAsync2")
+	{
+		BindingOptions bindingOptions = null; //Binding options is an optional param, defaults to null
+		bindingOptions = BindingOptions.DefaultBinder //Use the default binder to serialize values into complex objects, CamelCaseJavascriptNames = true is the default
+		bindingOptions = new BindingOptions { CamelCaseJavascriptNames = false, Binder = new MyCustomBinder() }); //No camelcase of names and specify a default binder
+		repo.Register("bound", new BoundObject(), isAsync: false, options: bindingOptions);
+	}
+};
+```
+
+In the actual JS code, you would use the object like this (default is to CamelCaseJavascriptNames, this is controllable via binding options, see above for an example).
 
 ```javascript
 bound.myProperty; // use this syntax to access the property
@@ -796,9 +942,41 @@ bound.testCallback(callback); //Pass a function in to use as a callback
 _**Please note:**_
 - **DO NOT REGISTER YOUR FORM/WINDOW/CONTROL**. Create a class and proxy calls if required.
 - By default, methods and properties are changed into _camelCase_ (i.e. the first letter is lower-cased) to make its usage be natural in JavaScript code. For `39.0.1` and greater this is optional and this behavior can be specified.
-- `RegisterJsObject` and `RegisterAsyncJsObject` should be called directly after you create an instance of `ChromiumWebBrowser`. After the internal CEF browser instance has been initialized subsequent calls to `RegisterJsObject/RegisterAsyncJsObject` will throw an exception (there's no on the fly binding as yet `RegisterJsObject` see #602)
 - Complex objects are supported for properties (where applicable) so you can now do `bound.subObject.myFunction()` and `bound.subObject.myProperty = 1`.
-- Complex object support for functions is now possible thorugh the `IBinder` interface, you can implement your own or use the `DefaultBinder` e.g. `browser.RegisterJsObject("bound", new BoundObject(), BindingOptions.DefaultBinder);`
+- Complex object support for functions is now possible thorugh the `IBinder` interface, you can implement your own or use the `DefaultBinder` e.g. `repo.Register("bound", new BoundObject(), BindingOptions.DefaultBinder);`
+
+##### RegisterAsyncJsObject
+
+Due to `Chromium` changes the older `RegisterAsyncJsObject` method of registering an object no longer works as it previously did, bound objects are no longer available after `cross-site` navigation.
+
+`RegisterAsyncJsObject` is only avaliable using the legacy behavior which will still work for `Single Page Applications` and where only a single domain is used. You will need to set `CefSharpSettings.LegacyJavascriptBindingEnabled = true` before you register your first object. Objects are bound to a `V8Context` upon creation and as such are immediately avaliable 
+
+```c#
+//For legacy biding set the following before your create a `ChromiumWebBrowser` instance
+CefSharpSettings.LegacyJavascriptBindingEnabled = true;
+
+browser.RegisterAsyncJsObject("boundAsync", new BoundAsyncObject());
+```
+
+For full details see https://github.com/cefsharp/CefSharp/wiki/General-Usage/156732a0d567915551b9e162d93067fa23cf89e3#registerasyncjsobject
+
+
+##### RegisterJsObject
+Due to `Chromium` changes the older `RegisterJsObject` method of registering an object no longer works as it previously did, bound objects are no longer available after `cross-site` navigation.
+
+`RegisterJsObject` is only avaliable using the legacy behavior which will still work for `Single Page Applications` and where only a single domain is used. You will need to set `CefSharpSettings.LegacyJavascriptBindingEnabled = true` before you register your first object. Objects are bound to a `V8Context` upon creation and as such are immediately avaliable 
+
+```c#
+//For legacy biding set the following before your create a `ChromiumWebBrowser` instance
+CefSharpSettings.LegacyJavascriptBindingEnabled = true;
+
+browser.RegisterJsObject("bound", new BoundObject());
+```
+
+This method is old and uses WCF to communicate between the Browser Process and Render Process. Calls are made in a synchronous fashion, so long running method calls will block the render process and must be avoided. You can use a `IJavascriptCallback` to execute in an `async` fashion.
+
+
+For full details see https://github.com/cefsharp/CefSharp/wiki/General-Usage/156732a0d567915551b9e162d93067fa23cf89e3#RegisterJsObject
 
 #### Adobe Flash Player (Pepper Flash)
 
