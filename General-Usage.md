@@ -44,6 +44,8 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
     + [When can I start executing `Javascript`?](#when-can-i-start-executing-javascript)
   * [2. How do you call a Javascript method that return a result?](#2-how-do-you-call-a-javascript-method-that-return-a-result)
   * [3. How do you expose a .NET class to Javascript?](#3-how-do-you-expose-a-net-class-to-javascript)
+    + [Async JavaScript Binding (JSB)](#async-javascript-binding-jsb)
+    + [Sync JavaScript Binding (JSB)](#sync-javascript-binding-jsb)
     + [RegisterAsyncJsObject](#registerasyncjsobject)
     + [RegisterJsObject](#registerjsobject)
  - [Adobe Flash Player (Pepper Flash)](#adobe-flash-player-pepper-flash)
