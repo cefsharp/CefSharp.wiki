@@ -53,13 +53,11 @@
 ### <a id="a1_1" name="a1_1"/>1.1 cefsharp设置默认语言
 cefsharp是不错的浏览器内核封装版本之一，默认语言是en-US，这个一直困扰着项目，项目好多处需修改，后来经多次尝试，才发现，原来设置默认语言这么简单。
 Loacal 属性就是对CefSharp运行语言环境进行设置  
-```C#
-var setting = new CefSharp.CefSettings();
-//设置语言
-setting.Locale = "zh-CN";
-//应用设置
-CefSharp.Cef.Initialize(setting, true, false);
-```  
+`````````var setting = new CefSharp.CefSettings();`````````  
+
+// 设置语言  
+`````````setting.Locale = "zh-CN";`````````  
+`````````CefSharp.Cef.Initialize(setting, true, false); ````````` 
 以上这段代码一定要在new ChromiumWebBrowser之前调用  
 ### <a id="a1_2" name="a1_2"/>1.2 cefSharp 服务器运行要求
 .net framework 环境和 vc++ 2013 runtime (x86/x64)  
