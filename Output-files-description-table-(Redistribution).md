@@ -12,8 +12,8 @@ d3dcompiler_43.dll|**Yes, XP**|cef library|all
 d3dcompiler_47.dll|**Yes, Vista+**|cef library|all
 ffmpegsumo.dll|No|HTML5 audio and video support|`43` and earlier
 libcef.dll|**Yes**|Core cef library|all
-libEGL.dll|No|HTML5 accelerated content support|all
-libGLESv2.dll|No|HTML5 accelerated content support|all
+swiftshader\\libEGL.dll|No|HTML5 accelerated content support|all
+swiftshader\\libGLESv2.dll|No|HTML5 accelerated content support|all
 pdf.dll|No|PDF and printing support|all
 icudtl.dat|**Yes**|Unicode support|all
 cef.pak|**Yes**|WebKit image and inspector resources|all
