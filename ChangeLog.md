@@ -7,18 +7,19 @@ WIP on `master` not yet released:
 ###### 65.0.0-pre01
 April 30, 2018, CEF 3.3325.1758.g9aea513 / Chromium 65.0.3325.181
 
-#1332 wpf drag always copy [@amaitland]
-#1778 Zooming Reset Problem [@amaitland]
-#1983 Feature Request - Upgrade to VS2015(VC++ 2015) [@amaitland]
-#2244 Support uncaught exception handling [@joaompneves]
-#2258 WPF Improve Scrollbar Usability [@amaitland]
-#2264 Background doesn't Transparent after Close OffScreen Browser DevTools. [@lalafellsleep]
-#2267 Feature Request - Add IRequestHandler.CanGetCookies/CanSetCookies enhancement [@amaitland]
-#2293 Remove Geolocation API [@amaitland]
-#2307 Some events not set to null in Dispose [@bddckr]
-#2308 AccessViolationException while taking a screenshot [@amaitland]
-#2339 EvaluateScriptAsync (IWebBrowser, String,Object[]) incorrectly handles json string argument [@hunkydoryrepair]
-#2364 FolderSchemeHandlerFactory handle URL encoded paths correctly [@JamesCoyle]
+- #1332 wpf drag always copy [@amaitland]
+- #1778 Zooming Reset Problem [@amaitland]
+- #1983 Feature Request - Upgrade to VS2015(VC++ 2015) [@amaitland]
+- #2237 Feature Request - Refactoring of OSR rendering to allow for pluggable implementation 
+- #2244 Support uncaught exception handling [@joaompneves]
+- #2258 WPF Improve Scrollbar Usability [@amaitland]
+- #2264 Background doesn't Transparent after Close OffScreen Browser DevTools. [@lalafellsleep]
+- #2267 Feature Request - Add IRequestHandler.CanGetCookies/CanSetCookies enhancement [@amaitland]
+- #2293 Remove Geolocation API [@amaitland]
+- #2307 Some events not set to null in Dispose [@bddckr]
+- #2308 AccessViolationException while taking a screenshot [@amaitland]
+- #2339 EvaluateScriptAsync (IWebBrowser, String,Object[]) incorrectly handles json string argument [@hunkydoryrepair]
+- #2364 FolderSchemeHandlerFactory handle URL encoded paths correctly [@JamesCoyle]
 
 --
 ###### 63.0.2
