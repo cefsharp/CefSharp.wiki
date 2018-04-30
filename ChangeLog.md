@@ -1,7 +1,28 @@
 #### CEF3-based versions
 
-###### 63.4.0
+###### 65.0.0
 WIP on `master` not yet released:
+
+--
+###### 63.0.2
+March 23, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
+
+- #2303 Serialize Dictionary type to V8 object [@WarWithinMe]
+- #2321 Check if the visual is connected [@marinkobabic]
+
+--
+###### 63.0.2
+March 8, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
+
+- #2276 Visual Studio Designer issue when target is AnyCPU [@amaitland]
+- #2283 "The added or subtracted value results in an un-representable DateTime" occurring in 63.0.1 [@GrabzIt]
+- #2305 Async JSB Never resolves promise when returning class [@amaitland]
+
+--
+###### 63.0.1
+Feburary 13, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
+
+- #2273 JavascriptObjectRepository.ResolveObject is not raised unless any object has been registered [@amaitland]
 
 --
 ###### 63.0.0
