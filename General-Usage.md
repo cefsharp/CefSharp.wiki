@@ -143,6 +143,7 @@ public static void Init()
     Cef.Initialize(settings);
 }
 ```
+For **Cef.Shutdown** the WinForms and WPF instances of `ChromiumWebBrowser` the relevant Application Exit event is hooked and Cef.Shutdown() called by default. Set `CefSharpSettings.ShutdownOnExit` = false; to disable this behavior. This value needs to be set before the first instance of `ChromiumWebBrowser` is created as the event handlers are hooked in the static constructor for the `ChromiumWebBrowser` class.
 
 It's important to note CEF that `Initialize`/`Shutdown` ***MUST*** be called on your main application thread (typically the UI thread). If you call them on different threads, your application will hang.
 
