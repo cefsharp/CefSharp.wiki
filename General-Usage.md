@@ -306,7 +306,7 @@ If you choose to use a custom scheme (anything other than `http://`, `https://`,
 
 For examples, search the project source for `RegisterScheme`.
 
-Handlers can be used with both built-in schemes (`https://`, `https://`, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the `ISchemeHandlerFactory` and `IResourceHandler` classes to handle the request and provide response data. See `ResourceHandler` for the default implementation of `IResourceHandler`, which has lots of useful static helper methods.
+Handlers can be used with both built-in schemes (`http://`, `https://`, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the `ISchemeHandlerFactory` and `IResourceHandler` classes to handle the request and provide response data. See `ResourceHandler` for the default implementation of `IResourceHandler`, which has lots of useful static helper methods.
 
 #### Scheme Handler
 
