@@ -24,6 +24,7 @@ devtools_resources.pak|No|WebKit image and inspector resources|all
 locales\\*.pak|Yes**|Localized strings for WebKit UI controls|all
 natives_blob.bin|Yes| Required by core cef library|`43` and later
 snapshot_blob.bin|Yes| Required by core cef library|`43` and later
+v8_context_snapshot.bin|Yes| Required by core cef library|`63` and later
 
 This list might be out of date or incomplete, for further reference see:
 - [cef redistribution readme](https://bitbucket.org/chromiumembedded/cef/src/aefb5ccce879f308f0bcc3ac719c86defe2f9715/tools/distrib/win/README.redistrib.txt?at=master)
