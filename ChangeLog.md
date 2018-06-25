@@ -1,7 +1,18 @@
 #### CEF3-based versions
 
-###### 65.0.0
+###### 67.0.0
 WIP on `master` not yet released:
+
+--
+###### 65.0.0-pre02
+June 25, 2018, CEF 3.3325.1758.g9aea513 / Chromium 65.0.3325.181
+
+- #2359 CefSharp.BrowserSubprocess.exe left running after parent process exit [@joaompneves]
+- #2387 OnPopupSize - fix incorrect ordering of Rect params [@nicholas-str]
+- #2390 JS binding causes memory leak in 65+ [@amaitland]
+- #2392 Failure to serialize List<T> to V8 object [@marchello2000]
+- #2414 WPF ChromiumWebBrowser is not garbage collected after Dispose(); [@henrihs]
+- #2422 WPF OnMouseWheel scrolls parent ScrollViewer [@amaitland]
 
 --
 ###### 65.0.0-pre01
