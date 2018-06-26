@@ -702,7 +702,7 @@ The simple workflow would look like:
 
 - **Step 1** Create a class that you wish to expose to javascript (don't use your `Form/Window` or `Control`)
 - **Step 2** Call `CefSharp.BindObjectAsync` with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("myObject");` (Objects will only be avaliable after the `Promise` has resolved.
-- **Step 3** Regiter your object with the `JavaScriptObjectRepository`
+- **Step 3** Register your object with the `JavaScriptObjectRepository`
 
 **Remember Only Methods are supported.** If you need to set a property, then create `Get`/`Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method. See the `Sync JavaScript Binding` section below for an example. This feature can be used in both methods. The async feature uses `Promise`s, you can throw an exception and pass that to your function. For more details on `Promise` check https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
