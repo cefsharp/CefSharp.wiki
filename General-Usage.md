@@ -537,11 +537,19 @@ The commit where support was added to the `CefSharp.MinimalExample.WinForms` pro
 
 #### WPF
 
-Add the relevant `app.manifest` entries. There is a known issue in the WPF implementation where the screen stops redrawing on resize (see https://github.com/cefsharp/CefSharp/issues/1571). This issue requires someone using WPF and a high DPI display to take charge and get to the bottom of the problem. There is a hacky workaround listed.
+Add the relevant `app.manifest` entries. It should roughly look like the following (You need to add some xmlns entries to the top level root element, see https://github.com/cefsharp/CefSharp/blob/cefsharp/63/CefSharp.Wpf.Example/app.manifest for a working example)
+
+```c#
+<asmv3:application>
+  <asmv3:windowsSettings xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">
+    <dpiAware>true/PM</dpiAware>
+  </asmv3:windowsSettings>
+</asmv3:application>
+```
 
 #### OffScreen
 
-Add the relevant `app.manifest` entries
+Add the relevant `app.manifest` entries (see above for an example)
 
 ### MultiThreadedMessageLoop
 
