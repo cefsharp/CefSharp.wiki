@@ -706,6 +706,13 @@ If your not familar with all `Chromium` has to offer when it comes to `async pro
 
 Binding is initiated by JavaScript, the `CefSharp.BindObjectAsync` method returns a `Promise` that is resolved when bound objects are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
 
+**NOTE From version `65` and above**
+ - You can use either `cefSharp.bindObjectAsync` and `CefSharp.BindObjectAsync`, both do the same. 
+ - `CefSharp.BindObjectAsync` now accepts a config option as the first param `NotifyIfAlreadyBound` and `IgnoreCache`.
+ - `NotifyIfAlreadyBound` - triggers the `IJavascriptObjectRepository.ObjectBoundInJavascript` event even if the object is already bound (by default the event will not be called if an object is already bound).
+ - `IgnoreCache` - by default objects are cached in the render process, setting to `true` causes a new request to be made.
+ - e.g. `CefSharp.BindObjectAsync({ NotifyIfAlreadyBound: true, IgnoreCache: true }, "boundAsync2")`
+
 The simple workflow would look like:
 
 - **Step 1** Create a class that you wish to expose to javascript (don't use your `Form/Window` or `Control`)
@@ -772,7 +779,10 @@ public class BoundObject
 	});
 })();
 
-CefSharp.BindObjectAsync("boundAsync2").then(function(result)
+//Can use both cefSharp.bindObjectAsync and CefSharp.BindObjectAsync, both do the same
+
+//Version 65 adds some configuration options, the config option must be passed as the first param before the object names 
+CefSharp.BindObjectAsync({ NotifyIfAlreadyBound: true, IgnoreCache: true }, "boundAsync2").then(function(result)
 {
 	boundAsync2.hello('CefSharp').then(function (res)
 	{
