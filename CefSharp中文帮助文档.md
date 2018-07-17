@@ -357,7 +357,7 @@ public class RequestHandler : IRequestHandler
 ### <a id="a4_1" name="a4_1"/>4.1 设置cookie
 ```csharp
 var cookieManager = CefSharp.Cef.GetGlobalCookieManager();  
-await cookieManager.SetCookieAsync("http://" + domain, new CefSharp.Cookie(  
+await cookieManager.SetCookieAsync("http://" + domain, new CefSharp.Cookie()  
 {  
     Domain = domain,  
     Name = name,  
