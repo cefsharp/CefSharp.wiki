@@ -31,7 +31,7 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
   * [Loading Html/css/javascript/etc from disk/database/embedded resource/stream](#loading-html-css-javascript-etc-from-disk-database-embedded-resource-stream)
 - [File URI (file:///)](#file-uri-file)
 - [Proxy Resolution](#proxy-resolution)
-- [Request Context (Browser Isolation)](#request-context--browser-isolation-)
+- [Request Context (Browser Isolation)](#request-context-browser-isolation)
 - [Printing](#printing)
 - [High DPI Displays/Support](#high-dpi-displays-support)
   * [WinForms](#winforms)
