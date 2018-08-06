@@ -104,9 +104,9 @@ https://github.com/cefsharp/CefSharp.MinimalExample
 
 ### Logging
 
-By default `CEF` maintains its own log file in your application's executing folder e.g. `bin`. To disable logging change `settings.LogSeverity`, and to change the file name/path use `settings.LogFile`.
+By default `CEF` maintains its own log file ('Debug.log') in your application's executing folder e.g. `bin`. To disable logging change `settings.LogSeverity`, and to change the file name/path use `settings.LogFile`.
 
-When debugging a problem, the first place to check is this log file as it contains low level `Chromium` messages.
+When debugging a problem, the first place to check is this log file as it contains low level `Chromium` messages. If you see errors or warnings then search on http://magpcss.org/ceforum/index.php and https://bitbucket.org/chromiumembedded/cef/issues?status=new&status=open 
 
 ### Processes
 
