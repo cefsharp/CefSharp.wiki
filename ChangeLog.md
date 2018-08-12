@@ -1,7 +1,34 @@
 #### CEF3-based versions
 
-###### 67.0.0
+###### 69.0.0
 WIP on `master` not yet released:
+
+--
+###### 67.0.0-pre01
+
+August 9, 2018, CEF 3.3396.1786.gd3e36d0 / Chromium 67.0.3396.79
+
+**`Visual C++ 2015` is now required
+
+- #2277 CefFileDialogMode should probably not have [Flags] [@fuzzykiller]
+- #2408 WPF/OffScreen Mouse wheel becomes unresponsive [@amaitland]
+- #2428 Fix possible null reference of RenderHandler [@DamirAinullin]
+- #2431 WPF/OffScreen require setting windowless_rendering_enabled in 67+ [@amaitland]
+- #2448 Feature Request - Add IRequestContextHandler.OnRequestContextInitialized [@amaitland]
+- #2463 OffScreen - Remove BrowserSettings property [@amaitland]
+- #2466 Feature Request - JSB throw exception if Window/Form/Control is bound [@amaitland]
+- #2468 Feature Request - IFocusHandler should expose IBrowser [@amaitland]
+- #2470 Feature Request - IDownloadHandler Add IWebBrowser param [@amaitland]
+- #2474 GetScreenInfo - Allow setting of Rect/AvaliableRect  [@alfein]
+- #2477 Move CefSettings into Wpf, WinForms and Offscreen namespaces [@amaitland]
+
+--
+###### 65.0.0
+July 13, 2018, CEF 3.3325.1758.g9aea513 / Chromium 65.0.3325.181
+
+- #2445 Null Pointer exception in JavascriptAsyncMethodHandler::Execute when refresh from DevTools[@Michael-Tajmajer-Emrsn]
+- #2449 Bug fix: handle type=crashpad-handler [@perlun]
+- #2451 Update IFrame.LoadRequest xml doc [@amaitland]
 
 --
 ###### 65.0.0-pre02
