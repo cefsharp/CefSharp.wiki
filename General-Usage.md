@@ -1148,3 +1148,16 @@ Has a very simple class that checks to see if the all the relevant unmanaged res
 It's not `100%` foolproof, if your having problems and all resources exist then disable dependency checking. There are certain scenarios when it's not going to work.
 
 https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-%28Redistribution%29
+
+### Multimedia (Audio/Video)
+
+`CEF` and subsequently `CefSharp` only supports freely available audio and video codecs. To see what the version of `CefSharp` you are working with supports open http://html5test.com/ in a `ChromiumWebBrowser` instance.
+
+- `MP3` patent has expired and as a result is supported in version `65.0.0` on wards.
+- `H264/AAC` are classed as `Proprietary Codecs` and are not supported, they require you to obtain a license. Sites like `Netflix/Twitter/Instagram` use `H264` and as a result their videos won't play. See https://www.fsf.org/licensing/h264-patent-license for some comments from the `Free Software Foundation` on the subject.
+
+Compiling `CEF` with support for `H264/AAC` is outside the scope of this project. The following are provided for reference only, please don't ask for support for compiling `CEF`.
+
+- http://magpcss.org/ceforum/viewtopic.php?f=6&t=13515
+- https://github.com/cefsharp/CefSharp/issues/1934#issuecomment-279305821
+- https://github.com/mitchcapper/CefSharpDockerfiles
