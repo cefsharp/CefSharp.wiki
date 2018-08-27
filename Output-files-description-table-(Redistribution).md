@@ -35,7 +35,7 @@ This list might be out of date or incomplete, for further reference see:
 - ** Locales are conditionally required, features like context menus will show empty items without them. Fonts may show smaller than they should. The `CEF` documentation on the subject states: Without these files arbitrary Web components may display incorrectly.
 
 ## Visual C++
-For versions '65' and above you will need [Visual C++ Redistributable Packages for Visual Studio 2015](https://www.microsoft.com/en-us/download/details.aspx?id=48145)
+For versions `65` and above you will need [Visual C++ Redistributable Packages for Visual Studio 2015](https://www.microsoft.com/en-us/download/details.aspx?id=48145)
 
 For versions `43` and above you will need [Visual C++ Redistributable Packages for Visual Studio 2013](http://www.microsoft.com/en-us/download/details.aspx?id=40784)
 
