@@ -883,20 +883,6 @@ public class BoundObject
 
 //Can use both cefSharp.bindObjectAsync and CefSharp.BindObjectAsync, both do the same
 
-//Version 65 adds some configuration options, the config option must be passed as the first param before the object names 
-CefSharp.BindObjectAsync({ NotifyIfAlreadyBound: true, IgnoreCache: true }, "boundAsync2").then(function(result)
-{
-	boundAsync2.hello('CefSharp').then(function (res)
-	{
-		assert.equal(res, "Hello CefSharp")
-                // NOTE the ability to delete a bound object
-		assert.equal(true, CefSharp.DeleteBoundObject("boundAsync2"), "Object was unbound");
-		assert.ok(window.boundAsync2 === undefined, "boundAsync2 is now undefined");
-	});
-});
-</script>
-```
-
 **Step 3**
 
 The second part of the process is registering the object with the `JavascriptObjectRepository` (accessible though the `browser.JavascriptObjectRepository` property). You have two options for registering an object in `.Net`, the first is registered in advance, this is usually done immediately after you create a `ChromiumWebBrowser` instance. The second options is more flexible and allows objects to be `Resolved` when required.
@@ -938,6 +924,9 @@ browser.JavascriptObjectRepository.ObjectBoundInJavascript += (sender, e) =>
 ```
 
 For reference the set of `QUnit` test cases used are https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/Resources/BindingTest.html
+
+A simply `Multiply` example is available at https://github.com/cefsharp/CefSharp.MinimalExample/commit/9f817888fad8e5f7c602f90170102cec2db29a5f
+
 
 ##### Sync JavaScript Binding (JSB)
 - Uses a `WCF` service for communication
