@@ -3,7 +3,16 @@
 ###### 69.0.0
 WIP on `master` not yet released:
 
---
+---
+###### 67.0.0
+September 5, 2018, CEF 3.3396.1786.gd3e36d0 / Chromium 67.0.3396.79
+
+**`Visual C++ 2015` is now required, see `Breaking Changes` below for more information**
+
+- #2300 WPF Address Binding causing Error Aborted [@amaitland]
+- #2480 Add OSR AccessiblityHandler [@igor-eremyashev]
+
+---
 ###### 67.0.0-pre01
 
 August 9, 2018, CEF 3.3396.1786.gd3e36d0 / Chromium 67.0.3396.79
@@ -22,7 +31,7 @@ August 9, 2018, CEF 3.3396.1786.gd3e36d0 / Chromium 67.0.3396.79
 - #2474 GetScreenInfo - Allow setting of Rect/AvaliableRect  [@alfein]
 - #2477 Move CefSettings into Wpf, WinForms and Offscreen namespaces [@amaitland]
 
---
+---
 ###### 65.0.0
 July 13, 2018, CEF 3.3325.1758.g9aea513 / Chromium 65.0.3325.181
 
@@ -30,7 +39,7 @@ July 13, 2018, CEF 3.3325.1758.g9aea513 / Chromium 65.0.3325.181
 - #2449 Bug fix: handle type=crashpad-handler [@perlun]
 - #2451 Update IFrame.LoadRequest xml doc [@amaitland]
 
---
+---
 ###### 65.0.0-pre02
 June 25, 2018, CEF 3.3325.1758.g9aea513 / Chromium 65.0.3325.181
 
@@ -41,7 +50,7 @@ June 25, 2018, CEF 3.3325.1758.g9aea513 / Chromium 65.0.3325.181
 - #2414 WPF ChromiumWebBrowser is not garbage collected after Dispose(); [@henrihs]
 - #2422 WPF OnMouseWheel scrolls parent ScrollViewer [@amaitland]
 
---
+---
 ###### 65.0.0-pre01
 April 30, 2018, CEF 3.3325.1758.g9aea513 / Chromium 65.0.3325.181
 
@@ -59,14 +68,14 @@ April 30, 2018, CEF 3.3325.1758.g9aea513 / Chromium 65.0.3325.181
 - #2339 EvaluateScriptAsync (IWebBrowser, String,Object[]) incorrectly handles json string argument [@hunkydoryrepair]
 - #2364 FolderSchemeHandlerFactory handle URL encoded paths correctly [@JamesCoyle]
 
---
+---
 ###### 63.0.2
 March 23, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
 
 - #2303 Serialize Dictionary type to V8 object [@WarWithinMe]
 - #2321 Check if the visual is connected [@marinkobabic]
 
---
+---
 ###### 63.0.2
 March 8, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
 
@@ -74,25 +83,25 @@ March 8, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
 - #2283 "The added or subtracted value results in an un-representable DateTime" occurring in 63.0.1 [@GrabzIt]
 - #2305 Async JSB Never resolves promise when returning class [@amaitland]
 
---
+---
 ###### 63.0.1
 Feburary 13, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
 
 - #2273 JavascriptObjectRepository.ResolveObject is not raised unless any object has been registered [@amaitland]
 
---
+---
 ###### 63.0.0
 Feburary 8, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
 
 - #2206 WinForms, cant add UserControl in design mode [@merceyz]
 
---
+---
 ###### 63.0.0-pre03
 January 30, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
 
 - #2247 Includes Bug Fixes for JavaScript Binding v2
 
---
+---
 ###### 63.0.0-pre02
 January 23, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
 
@@ -111,7 +120,7 @@ January 23, 2018, CEF 3.3239.1723.g071d1c1 / Chromium 63.0.3239.132
 - #2248 WPF Improve layout rounding [@amaitland]
 
 
---
+---
 ###### 63.0.0-pre01
 December 29, 2017, Chromium 63.0 /  CEF 3.3239.1716.g735b746 (Chromium 63.0.3239.109)
 
@@ -120,17 +129,17 @@ December 29, 2017, Chromium 63.0 /  CEF 3.3239.1716.g735b746 (Chromium 63.0.3239
 - #2182 WebGL software rendering is broken in CefSharp 57 [@amaitland]
 - #2189 Improve IRequestContextHandler.GetCookieManager type checking 
 
---
+---
 ###### 62.0.0-pre01
 
 See https://github.com/cefsharp/CefSharp/releases/tag/v62.0.0-pre01
  
---
+---
 ###### 57.0.0
 April 18, 2017, Chromium 57.0 / CEF 3.2987.1601(Chromium 57.0.2987.133)
 - #1960 NullReferenceException in ILifeSpanHandler.DoClose [@merceyz] 
 
---
+---
 ###### 57.0.0-pre01
 March 30, 2017, Chromium 57.0 / CEF 3.2987.1597(Chromium 57.0.2987.110)
 
@@ -153,7 +162,7 @@ March 30, 2017, Chromium 57.0 / CEF 3.2987.1597(Chromium 57.0.2987.110)
 - #1991 Change Notification - Remove Plugin and replace with WebPluginInfo [@amaitland]
 - #1994 DefaultResourceHandlerFactory - Changed from Uri.ToString to Uri.AbsoluteUri [@merceyz]
 
---
+---
 ###### 55.0.0
 February 02, 2017, Chromium 55.0 / CEF 3.2883.1552(Chromium 55.0.2883.87)
 
@@ -175,7 +184,7 @@ https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
 - `CefSharp` requires at least `.Net 4.5.2` (Last version to support `.Net 4.0` is `49`)
 - Added `isMainFrame` to `IRequestContextHandler.OnBeforePluginLoad` (CEF API changed)
 
---
+---
 ###### 55.0.0-pre01
 January 16, 2017, Chromium 55.0 / CEF 3.2883.1545(Chromium 55.0.2883.87)
 
@@ -205,7 +214,7 @@ https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
 **Breaking Changes**
 - `CefSharp` requires at least `.Net 4.5.2` (Last version to support `.Net 4.0` is `49`)
 
---
+---
 ###### 53.0.0
 October 10, 2016, Chromium 53.0 / CEF 3.2785.1482 (Chromium 53.0.2785.116)
 - #1002 WPF: ChromiumWebBrowser as child to ScrollViewer prevent focus of HTML elements [@amaitland]
@@ -243,7 +252,7 @@ https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
 - `CefSettings.EnableInternalPdfViewerOffScreen()` has been removed, see known issues above.
 - `CefSharp` requires at least `.Net 4.5.2` (Last version to support `.Net 4.0` is `49`)
 
---
+---
 ###### 51.0.0
 July 15, 2016, Chromium 51.0 / CEF 3.2704.1432(Chromium 51.0.2704.103)
 - CEF version based on the `2704` branch (Chromium `51`): https://bitbucket.org/chromiumembedded/cef/branch/2704
@@ -261,7 +270,7 @@ https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
 **Breaking Changes**
 - `CefSharp` now requires at least `.Net 4.5.2`
 
---
+---
 ###### 51.0.0-pre02
 July 05, 2016, Chromium 51.0 / CEF 3.2704.1432(Chromium 51.0.2704.103)
 - CEF version based on the `2704` branch (Chromium `51`): https://bitbucket.org/chromiumembedded/cef/branch/2704
@@ -284,7 +293,7 @@ https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
 **Breaking Changes**
 - `CefSharp` now requires at least `.Net 4.5.2`
 
---
+---
 ###### 51.0.0-pre01
 June 07, 2016, Chromium 51.0 / CEF 3.2704.1418 (Chromium 51.0.2704.79)
 - CEF version based on the `2704` branch (Chromium `51`): https://bitbucket.org/chromiumembedded/cef/branch/2704
@@ -304,7 +313,7 @@ https://chrome.googleblog.com/2015/11/updates-to-chrome-platform-support.html
 **Breaking Changes**
 - `CefSharp` now requires at least `.Net 4.5.2`
 
---
+---
 ###### 49.0.1
 June 01, 2016, Chromium 49.0 / CEF 3.2623.1401 (Chromium 49.0.2623.110)
 
@@ -317,7 +326,7 @@ June 01, 2016, Chromium 49.0 / CEF 3.2623.1401 (Chromium 49.0.2623.110)
 **Breaking Changes**
 - `IResourceHandler` now implements `IDisposable`
 
---
+---
 ###### 47.0.4
 May 02, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 
@@ -332,7 +341,7 @@ May 02, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 - #1659 : Updated calls to GetBrowserWrapper()  [@edgchen1]
 - #1660 : Fix Issue #1582, Use ToLowerInvariant while converting Javascript Function names to camelCase [@akjana35]
 
---
+---
 ###### 49.0.0
 May 03, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 
@@ -348,7 +357,7 @@ May 03, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 - `IResourceHandler` now exposes all of the underlying `CEF API`, for those that need a simple implementation inherit `ResourceHandler` directly. See #1597 for full details (includes link to updated simplified example).
 - Missing params added to `ILifeSpanHandler.OnBeforePopup`
 
---
+---
 ###### 49.0.0-pre02
 April 11, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 
@@ -359,7 +368,7 @@ April 11, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 
 **Note** There was a minor mistake with the `-pre01` packages so they have been delisted from `Nuget.org`. Also there is a known graphics issue with WPF and OffScreen versions, see #1634 for details.
 
---
+---
 ###### 49.0.0-pre01
 April 4, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 
@@ -378,7 +387,7 @@ April 4, 2016, Chromium 49.0 / CEF 3.2623.1396 (Chromium 49.0.2623.110)
 
 **Note** There is a known graphics issue with `WPF` and `OffScreen` versions, see #1634 for details.
 
---
+---
 ###### 47.0.3
 February 25, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 
@@ -387,7 +396,7 @@ February 25, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 - #1589 : Feature Request - Add Missing methods to IMenuModel [@amaitland]
 - #1594 : Closing popup window UnhandledException  [@amaitland, @turgayselvi]
 
---
+---
 ###### 47.0.2
 January 28, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 
@@ -395,7 +404,7 @@ January 28, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 - Related `CefSharp` branch https://github.com/cefsharp/CefSharp/tree/cefsharp/47
 - #1561 : Bug fix: support for drag & drop from input fields.
 
---
+---
 ###### 47.0.0
 January 22, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 
@@ -404,7 +413,7 @@ January 22, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 - #1538 : Send modifier keys during MousewWheel event [@Sharon98]
 - #1540 : Add BitmapScalingMode binding and demo [@gayaK]
 
---
+---
 ###### 47.0.0-pre01
 January 02, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 
@@ -416,7 +425,7 @@ January 02, 2016, Chromium 47.0 / CEF 3.2526.1362 (Chromium 47.0.2526.80)
 - #1460 : Add IRenderProcessMessageHandler.OnContextCreated [@amaitland]
 - #1469 : Implement OnFocusedNodeChanged [@rlmcneary2]
 
---
+---
 ###### 45.0.0
 November 23, 2015, Chromium 45.0 / CEF 3.2454.1344
 
@@ -425,7 +434,7 @@ See `-pre01` release below for more details
 - #1426 : Add Support for executing a JavascriptCallback with a Struct as a param 
 - #1432 : Add Cef.ExecuteProcess [@amaitland]
 
---
+---
 ###### 45.0.0-pre01
 November 01, 2015, Chromium 45.0 / CEF 3.2454.1344
 
@@ -463,7 +472,7 @@ November 01, 2015, Chromium 45.0 / CEF 3.2454.1344
 - Removed `IRequestHandler.OnBeforePluginLoad` (was moved in the `CEF API`)
 - Rename `ICookieManager.FlushStore` to `ICookieManager.FlushStoreAsync` (now uses a Task to execute)
 
---
+---
 ###### 43.0.1
 October 29, 2015, Chromium 43.0 / CEF 3.2357.1287
 
@@ -478,7 +487,7 @@ October 29, 2015, Chromium 43.0 / CEF 3.2357.1287
 
 See [milestone](https://github.com/cefsharp/CefSharp/issues?utf8=%E2%9C%93&q=milestone%3A43.0.1) for full list of issues
 
---
+---
 ###### 43.0.0
 September 20, 2015, Chromium 43.0 / CEF 3.2357.1287
 
@@ -492,7 +501,7 @@ September 20, 2015, Chromium 43.0 / CEF 3.2357.1287
  - `snapshot_blob.bin`
 - There are `> 700` commits included in this release, the changes are too numerious to mention in this changelog alone, see the `CefSharp 43` release specific wiki page at https://github.com/cefsharp/CefSharp/wiki/CefSharp-43
 
---
+---
 ###### 41.0.1
 August 04, 2015, Chromium 41.0 / CEF 3.2272.32
 
@@ -500,7 +509,7 @@ August 04, 2015, Chromium 41.0 / CEF 3.2272.32
 - #1132 : Fixed NullReferenceException on ControlExtensions.IsActiveControl call [@RomanDidenko]
 - #1167 : VS2015 BrowserSettings options not available in 41? [@amaitland]
 
---
+---
 ###### 41.0.0
 June 24, 2015, Chromium 41.0 / CEF 3.2272.32
 
@@ -510,7 +519,7 @@ June 24, 2015, Chromium 41.0 / CEF 3.2272.32
 - `IKeyboardHandler` made isKeyboardShortcut a ref parameter as initially intended.
 - Removed `IsLoadingChanged` (Was marked as obsolete, use `NavStateChanged` instead)
 
---
+---
 ###### 41.0.0-pre01
 June 9, 2015, Chromium 41.0 / CEF 3.2272.32
 - #1063: CefSharp 41.0.0-pre01 Release Notification [@amaitland]
@@ -519,7 +528,7 @@ June 9, 2015, Chromium 41.0 / CEF 3.2272.32
 - `IDialogHandler.OnFileDialog` API updated to reflect `new CEF API`
 - `IRequestHandler.OnBeforeResourceLoad` changed return type to `CefReturnValue`
 
---
+---
 ###### 39.0.2
 May 25, 2015, Chromium 39.0 / CEF 3.2171.2069
 
@@ -531,7 +540,7 @@ May 25, 2015, Chromium 39.0 / CEF 3.2171.2069
 - #1044: SetCursor CefCursorType parameter [@cuddlyogre]
 - #1049: Make SourceHook virtual for Wpf ChromiumWebBrowser [@Antonyo]
 
---
+---
 ###### 39.0.1
 April 30, 2015, Chromium 39.0 / CEF 3.2171.2069
 
@@ -546,7 +555,7 @@ April 30, 2015, Chromium 39.0 / CEF 3.2171.2069
 - #963: Clipboard ops don't work from WinForms menubar [@rassilon]
 - #986: Add Visual Studio 2015 support [@Erguotou]
  
---
+---
 ###### 39.0.0
 April 07, 2015, Chromium 39.0 / CEF 3.2171.2069
 - #791: Focus improvements, take 5 [@rassilon]
@@ -574,7 +583,7 @@ April 07, 2015, Chromium 39.0 / CEF 3.2171.2069
 - Added `sourceUrl` param to `OnBeforePopup`
 - Remove `IResponse` param from `OnBeforeResourceLoad`
 
---
+---
 ###### 39.0.0-pre03
 February 27, 2015, Chromium 39.0 / CEF 3.2171.1979
 - #693: Cef 2171 - Upgrade to Chromium 39 [@Bodekaer, @amaitland, @bjarteskogoy, @myrnazhou]
@@ -593,7 +602,7 @@ February 27, 2015, Chromium 39.0 / CEF 3.2171.1979
 - #827: Fixed memory leak issues [@dmrzn]
 - #834: Expose Cross-Origin Whitelist from Cef.XXX as static methods [@rassilon]
 
---
+---
 ###### 37.0.0
 December 18, 2014, Chromium 37.0 / CEF 3.2062.1898
 - #664: Add DPI-Aware Manifests for High DPI Support [@jimnoble]
@@ -605,14 +614,14 @@ December 18, 2014, Chromium 37.0 / CEF 3.2062.1898
 - #683: WinForms - Create ManagedCefBrowserAdapter in Constructor [@amaitland]
 - #691: Enhancement - ResourceHandler Encoding [@amaitland]
 
---
+---
 ###### 37.0.0-pre02
 December 5, 2014, Chromium 37.0 / CEF 3.2062.1876
 - #632: Implement Focused property [@sylvain-hamel]
 - #645: Fix #641 - Memory leak: JavascriptRootObjectWrapper is not released on Reload [@sylvain-hamel]
 - #667: Use the typed enum CefEventFlags for modifiers in keyboard events. [@jankurianski]
 
---
+---
 ###### 37.0.0-pre01
 November 27, 2014, Chromium 37.0 / CEF 3.2062.1876
 - #476: Create an 'IgnoreAttribute' so we can hide properties and methods from RegisterJsObject method [@amaitland]
@@ -640,7 +649,7 @@ November 27, 2014, Chromium 37.0 / CEF 3.2062.1876
 - #639: Add IFocusHandler  [@jankurianski]
 - #643: Feature: Expose OnCertificateError to allow host application to decide whether or not it should continue [@sylvain-hamel] 
 
---
+---
 ###### 33.0.2
 October 27, 2014, Chromium 33.0 / CEF 3.1750.1738
 
@@ -652,7 +661,7 @@ October 27, 2014, Chromium 33.0 / CEF 3.1750.1738
 - #514: Update version to 33.0.1 [@amaitland]
 - #526: Nuget - Error if using platform other than `x86` or `x64` [@amaitland]
 
---
+---
 ###### 33.1.0-pre01
 October 10, 2014, Chromium 33.0 / CEF 3.1750.1738
 
@@ -666,7 +675,7 @@ First pre release based on CEF3 to include Js Binding.
 - Rename `LoadCompleted` to `FrameLoadEnd`
 - Rename `CEF` to `Cef`
 
---
+---
 ###### 33.0.0
 October 10, 2014, Chromium 33.0 / CEF 3.1750.1738
 
@@ -718,7 +727,7 @@ October 10, 2014, Chromium 33.0 / CEF 3.1750.1738
 - #492: Upgrade to Cef 1750 [@peters and @amaitland]
 - #499: First 1750 feature - ShowDevTools/CloseDevTools [@amaitland]
 
---
+---
 ###### 31.0.0-pre1
 April 15, 2014, Chromium 31.0 / CEF 3.1650.1562
 
