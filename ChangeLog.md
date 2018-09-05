@@ -7,7 +7,7 @@ WIP on `master` not yet released:
 ###### 67.0.0
 September 5, 2018, CEF 3.3396.1786.gd3e36d0 / Chromium 67.0.3396.79
 
-**`Visual C++ 2015` is now required, see `Breaking Changes` below for more information**
+**`Visual C++ 2015` is now required.
 
 - #2300 WPF Address Binding causing Error Aborted [@amaitland]
 - #2480 Add OSR AccessiblityHandler [@igor-eremyashev]
