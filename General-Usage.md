@@ -813,6 +813,7 @@ CefSharp.IsObjectCached("boundAsync") === true;
 //You can use lowercase version if you like, exactly the same function
 cefSharp.IsObjectCached("boundAsync") === true;
 ```
+---
 
 **The simple workflow would look like:**
 
