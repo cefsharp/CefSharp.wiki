@@ -5,7 +5,7 @@ To get started with `CefSharp` there are a number of articles available that dem
 * [How to use CefSharp in a Winforms application](http://ourcodeworld.com/articles/read/173/how-to-use-cefsharp-chromium-embedded-framework-csharp-in-a-winforms-application) - Note that `AnyCPU` is now supported see https://github.com/cefsharp/CefSharp/issues/1714
 * [Embedded UI Guide](http://www.codeproject.com/Articles/990346/Using-HTML-as-UI-Elements-in-a-WinForms-Applicatio) - **Recommended reading**
 * [Embedding Chrome in your C# App using CefSharp](http://www.codeproject.com/Articles/1058700/Embedding-Chrome-in-your-Csharp-App-using-CefSharp) (Make sure you use the Nuget packages, don't follow the copy assemblies yourself option).
-* [If You Like It, Put an HTML5 UI on It](http://www.codeguru.com/columns/dotnet/if-you-like-it-put-an-html5-ui-on-it.html)
+* [If You Like It, Put a HTML5 UI on It](http://www.codeguru.com/columns/dotnet/if-you-like-it-put-an-html5-ui-on-it.html)
 
 
 #### WinForms VB.Net ####
