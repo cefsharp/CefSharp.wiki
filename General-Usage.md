@@ -88,7 +88,7 @@ Newer versions now support targeting `AnyCPU`, see https://github.com/cefsharp/C
 https://github.com/stever/AppHostCefSharp
 - Due to limited resources only a single version is supported at a time, see https://github.com/cefsharp/CefSharp#release-branches to see which version is current. If you're using an older version and encounter a problem you'll have to upgrade to the current supported version.
 - Only runs on `Windows` and no `App Store` version.
-- There is no `.Net Core` version - `.Net Core` lacks `C++/CLI` support see https://github.com/dotnet/coreclr/issues/659#issuecomment-91341753
+- There is no `.Net Core` version - `Microsoft` has started implementing `C++/CLI` as part of `.Net Core` you can track the issue https://github.com/dotnet/coreclr/issues/18013 They are only adding support for `Windows` initially. See also https://github.com/dotnet/coreclr/issues/659
 - `Sandboxing` has not been implemented as it's technically infeasible to add support directly into `CefSharp`, see #697 for details.
 - `WinForms` on screen keyboard potentially can benefit from `disable-usb-keyboard-detect` command line argument
 https://github.com/cefsharp/CefSharp/issues/1691#issuecomment-323603277
