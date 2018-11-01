@@ -288,7 +288,9 @@ One possible solution is outlined in https://github.com/cefsharp/CefSharp/issues
 
 #### 15. WPF blurry rendering
 
-**NOTE:** The following information is no longer relevant for version `63.0.0` and above. The default is to use `UseLayoutRounding=true` and transparency which is now controller through `BrowserSettings.BackgroundColor` is no longer transparent by default. In certain scenarios it may still be necessary to adjust `RenderOptions.BitmapScalingMode` the default is `HighQuality`, in certain scenarios it maybe required to change this to `RenderOptions.BitmapScalingMode="NearestNeighbor"`
+**NOTE:** If you are struggling with blurry rendering, try setting `UseLayoutRounding=true` on the parent of the ChromiumWebBrowser ... _or even on an ancestor farther up the visual tree_ as this has helped others in the past.
+
+**NOTE:** The following information is no longer relevant for version `63.0.0` and above. The default is to use `UseLayoutRounding=true` and transparency which is now controlled through `BrowserSettings.BackgroundColor` which is no longer transparent by default. In certain scenarios it may still be necessary to adjust `RenderOptions.BitmapScalingMode`. The default is `HighQuality` and in certain scenarios it maybe required to change this to `RenderOptions.BitmapScalingMode="NearestNeighbor"`.
 
 ----
 
