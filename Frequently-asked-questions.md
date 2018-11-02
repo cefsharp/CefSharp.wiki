@@ -290,17 +290,6 @@ One possible solution is outlined in https://github.com/cefsharp/CefSharp/issues
 
 **NOTE:** If you are struggling with blurry rendering, try setting `UseLayoutRounding=true` on the parent of the ChromiumWebBrowser ... _or even on an ancestor farther up the visual tree_ as this has helped others in the past.
 
-**NOTE:** The following information is no longer relevant for version `63.0.0` and above. The default is to use `UseLayoutRounding=true` and transparency which is now controlled through `BrowserSettings.BackgroundColor` which is no longer transparent by default. In certain scenarios it may still be necessary to adjust `RenderOptions.BitmapScalingMode`. The default is `HighQuality` and in certain scenarios it maybe required to change this to `RenderOptions.BitmapScalingMode="NearestNeighbor"`.
-
-----
-
-Try enabling ClearType in WPF (source: [#1045](https://github.com/cefsharp/CefSharp/issues/1045)):
-```
-browser.BrowserSettings = new BrowserSettings()
-{
-    OffScreenTransparentBackground = false
-};
-```
 From the V55 the default `BitmapScalingMode` is `HighQuality`, so the layout of the `ChromiumWebBrowser` has to be aligned to the pixel, see [#1931](https://github.com/cefsharp/CefSharp/issues/1931). The solution is:
 1. Either set `RenderOptions.BitmapScalingMode="NearestNeighbor"`.
 2. Try ` UseLayoutRounding="True"` to the proper parent container. Keep in mind it disables anti-aliasing for children, so set it to `False` for the children of the container where you want to keep the anti-aliasing, see [#166](https://github.com/cefsharp/CefSharp/issues/166#issuecomment-260513694)
