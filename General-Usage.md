@@ -531,6 +531,8 @@ It's a very long MSDN article, but it's necessary reading if your app needs to b
 
 **Note** If you experience black boxes with rendering/resizing then your app likely needs changes to support `High DPI`
 
+Prevent browser from scaling on High DPI use `settings.CefCommandLineArgs.Add("force-device-scale-factor", "1");` command line flag.
+
 #### WinForms
 
 Add the relevant `app.manifest` entries and call `Cef.EnableHighDPISupport()`. It's best make that the first call in your application entry point.
