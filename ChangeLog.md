@@ -9,11 +9,11 @@ November 19, 2018, CEF 3.3497.1841.g7f37a0a / Chromium 69.0.3497.100
 
 **`Visual C++ 2015` is now required, see `Breaking Changes` below for more information**
 
-#2341 Crash on method OnBeforeCommandLineProcessing() when there is Switch parameters without value [@amaitland]
-#2432 Memory leak when using CefSharp.BindObjectAsync().
-#2492 Browser stop redrawing on resize.
-#2515 Resizing iframe stop capturing mouse wheel
-#2523 Rename IJsDialogHandler.OnJSBeforeUnload to OnBeforeUnloadDialog [@amaitland]
+- #2341 Crash on method OnBeforeCommandLineProcessing() when there is Switch parameters without value [@amaitland]
+- #2432 Memory leak when using CefSharp.BindObjectAsync().
+- #2492 Browser stop redrawing on resize.
+- #2515 Resizing iframe stop capturing mouse wheel
+- #2523 Rename IJsDialogHandler.OnJSBeforeUnload to OnBeforeUnloadDialog [@amaitland]
 
 ---
 ###### 67.0.0
