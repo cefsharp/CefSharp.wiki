@@ -884,7 +884,7 @@ public class BoundObject
 })();
 
 //Can use both cefSharp.bindObjectAsync and CefSharp.BindObjectAsync, both do the same
-
+```
 **Step 3**
 
 The second part of the process is registering the object with the `JavascriptObjectRepository` (accessible though the `browser.JavascriptObjectRepository` property). You have two options for registering an object in `.Net`, the first is registered in advance, this is usually done immediately after you create a `ChromiumWebBrowser` instance. The second options is more flexible and allows objects to be `Resolved` when required.
