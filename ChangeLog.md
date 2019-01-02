@@ -4,6 +4,37 @@
 WIP on `master` not yet released:
 
 ---
+###### 71.0.0-pre01
+January 02, 2019, CEF 3.3578.1860.g36610bd / Chromium 71.0.3578.80
+
+**`Visual C++ 2015` is now required**
+
+#657 Dropdowns on a topmost window appear behind the window
+#2127 WPF - Transparency Rendering Too Dark [@maloshuk]
+#2373 Call OnContextCreated and OnContextReleased for each frame [@sukhovy]
+#2433 PassThruResponseFilter/MemoryStreamResponseFilter throw exception when DataIn is greater than DataOut [@juongithub]
+#2527 Feature Request - Add CefRenderHandler::OnAcceleratedPaint [@amaitland]
+#2551 CefTerminationStatus - Add TS_PROCESS_OOM [@amaitland]
+#2553 Investigate changes required for Chromium Site Isolation [@amaitland]
+#2562 OnContextCreated/OnContextDestoryed Frame null exception during navigation [@mitchcapper]
+#2585 WPF - Use nameof for DependencyProperty.Register instead of hardcoded strings [@merceyz]
+#2590 WinForms - Added missing Browsable attribute on JavascriptObjectRepository + Updated DefaultValue attribute on UseParentFormMessageInterceptor [@merceyz]
+#2594 Feature Request - Add IBrowserHost.RunFileDialog [@amaitland]
+#2595 Added SourcePath to CefSharp.Core and CefSharp.BrowserSubprocess.Core [@merceyz]
+#2596 Enabled MultiProcessorCompilation for Core and BrowserSubprocess.Core [@merceyz]
+#2597 Refactoring - Move CefCookie conversion to TypeConversion [@merceyz]
+#2598 OffScreen - Remove Obsolete methods [@amaitland]
+#2599 IBrowserHost.ImeSetComposition - Add ReplacementRange [@amaitland]
+#2600 In Cef.Getxxxx throw Exception if not Cef.IsInitialized [@amaitland]
+#2603 Update Dependency Check [@amaitland]
+#2605 Cef.Get* - Added initialize checks to Cef.Get* [@merceyz]
+#2607 Remove IResponse.ResponseHeaders (replaced by IResponse.Headers) [@amaitland]
+#2612 Rename CefExtension to V8Extension [@amaitland]
+#2613 Add Chromium Extension Support [@amaitland]
+#2614 fix OffScreen spelling in Cef.h [@campersau]
+#2615 Feature Request - Add CefSettings.EnableNetSecurityExpiration [@amaitland]
+
+---
 ###### 69.0.0
 November 19, 2018, CEF 3.3497.1841.g7f37a0a / Chromium 69.0.3497.100
 
