@@ -1,7 +1,14 @@
 #### CEF3-based versions
 
-###### 71.0.0
+###### 73.0.0
 WIP on `master` not yet released:
+
+###### 71.0.0
+January 21, 2019, CEF 3.3578.1863.gbf8cff2 / Chromium 71.0.3578.98
+
+#2139 Feature Request - Expose CefApp::OnRegisterCustomSchemes [@amaitland]
+#2620 Add spaces in exception messages [@campersau]
+#2625 TypeConversion - ToNative improve type checking [@amaitland]
 
 ---
 ###### 71.0.0-pre01
