@@ -843,9 +843,9 @@ public class BoundObject
 	
         //We expect an exception here, so tell VS to ignore
         [DebuggerHidden]
-        public int Div(int divident, int divisor)
+        public int Div(int dividend, int divisor)
         {
-            return divident / divisor;
+            return dividend / divisor;
         }
     }
 }
