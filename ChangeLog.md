@@ -4,6 +4,14 @@
 WIP on `master` not yet released:
 
 ---
+###### 71.0.1
+March 06, 2019, CEF 3.3578.1869.gcc1dc0f / Chromium 71.0.3578.98
+
+- #2638 Crash while disposing CefSharp.WinForms.ChromiumWebBrowser [@mbragg12]
+- #2662 IJavascriptCallback.ExecuteAsync with DateTime as param produces incorrect JavaScript Date [@amaitland]
+- #2667 WinForms Designer Unable to Load CefSharp.Core 
+
+---
 ###### 71.0.0
 January 21, 2019, CEF 3.3578.1863.gbf8cff2 / Chromium 71.0.3578.98
 
