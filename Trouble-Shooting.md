@@ -1,5 +1,20 @@
 For a better understanding of `CefSharp` please start by reading the [General Usage Guide](https://github.com/cefsharp/CefSharp/wiki/General-Usage), it covers a range of topics.
 
+### Log File
+
+By default `CEF` has it's own log file, `Debug.log` which is located in your executing folder. e.g. `bin`. You can change the path/filename of this log file
+
+```c#
+var settings = new CefSettings()
+{
+	LogFile = "Debug.log", //You can customise this path
+	LogSeverity = LogSeverity.Default // You can change the log level
+};
+
+//Perform dependency check to make sure all relevant resources are in our output directory.
+Cef.Initialize(settings, performDependencyCheck: true, browserProcessHandler: null);
+```
+
 ### General Troubleshooting
 
 **1)** Platform Target
@@ -8,15 +23,22 @@ Version `51.0.0` added support for the `AnyCPU` target, see https://github.com/c
 
 **2)** Dependencies still not showing up after adding the `Nuget` packages?
 
-Try closing Visual Studio (not just the solution) and then reopen, some of the `Nuget` black magic used to import the `VC++` dll's doesn't always play nice with Visual Studio. Switching to the newer method of package restore as outlined in http://blog.davidebbo.com/2014/01/the-right-way-to-restore-nuget-packages.html will typically fix the problem permanently.
+Follow the `Post Installation` instructions provided in the Nuget Readme.txt (This file would have been opened when you installed the packages).
 
-### Troubleshooting WinForms installations
+https://github.com/cefsharp/CefSharp/blob/master/NuGet/Readme.txt#L7
 
-The biggest problem that seems to be encountered by developers using `CefSharp` in their own applications is that the browser does not appear when programmed to do so.
+### Dependencies
 
-There are a number of reasons for this, some are already outlined elsewhere, but will be repeated here for completeness.
+A complex set of dependencies are required, these must be distributed with your application.
 
-**1)** _Did you initialize the CefSharp Libraries correctly?_
+https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-%28Redistribution%29
+
+### Installers/Packaging
+
+TODO: 
+ClickOnce (VS Installer) requires additional steps
+
+### Initialize
 
 Before instances of `ChromiumWebBrowser` are created the underlying framework needs to be initialized. If you don't need to configure any settings then this will be done automatically for you by the framework. See https://github.com/cefsharp/CefSharp/wiki/General-Usage#initialize-and-shutdown for more details.
 
@@ -24,49 +46,40 @@ Should you need to specify some settings, like a `CachePath` (so the browser per
 
 The following code will do this for you:
 
-```csharp
-Cef.Initialize(new CefSettings() { CachePath = "Cache" } );
+```c#
+//Set the cache path
+var settings = new CefSettings() { CachePath = "Cache" };
+//Perform dependency check to make sure all relevant resources are in our output directory.
+Cef.Initialize(settings , performDependencyCheck: true, browserProcessHandler: null);
 ```
 
-Remember to also include "using CefSharp;" at the beginning of your code file, so that the correct references can be resolved.
+Remember to also include the relevant using statements, see below for examples.
 
-You can easily add this to your "Program.cs" file in a `WinForms` application as follows:
-
-```csharp
-using System;
-using System.Windows.Forms;
-using CefSharp;
-
-namespace CefBlog3
-{
-  static class Program
-  {
-    [STAThread]
-    static void Main()
-    {
-      Cef.Initialize(new CefSettings() { CachePath = "Cache" } );
-
-      Application.EnableVisualStyles();
-      Application.SetCompatibleTextRenderingDefault(false);
-      Application.Run(new Form1());
-    }
-  }
-}
+```c#
+using CefSharp
+using CefSharp.Wpf
 ```
 
-Remembering to substitute 'Form1' for the name of your main form class. In the `MinimalExample` repository there is a "CefSharp.MinimalExample.WinForms" that should serve as a template to how this is done correctly.
+```c#
+using CefSharp
+using CefSharp.WinForms
+```
 
-**2)** _Where are you calling the initial invocation of the browser?_
+```c#
+using CefSharp
+using CefSharp.OffScreen
+```
+
+### Troubleshooting WinForms
+
+**1)** _Where are you calling the initial invocation of the browser?_
 
 If you need to have the browser not display at startup, then you simply need to pass in an empty string when creating the object, and all you'll receive is a blank browser window.
 
-As above, the simple `WinForms` demo shows how to do this correctly, using the following bit of code:
+This simple `WinForms` demo shows how to do this correctly, using the following bit of code:
 
 ```csharp
-browser = new ChromiumWebBrowser("www.google.com")
-{
-    Dock = DockStyle.Fill,
-};
+browser = new ChromiumWebBrowser("www.google.com");
 toolStripContainer.ContentPanel.Controls.Add(browser);
 ```
 
@@ -74,7 +87,7 @@ Replace the 'www.google.com' string with something like 'string.Empty' if you do
 
 _You'll notice in the above example, that the browser is loaded into a 'toolStripContainer' this is also an important point to note, and is covered in the next check point._
 
-**3)** _Where are you trying to render the browser?_
+**2)** _Where are you trying to render the browser?_
 
 There are many examples out there on the internet that show the browser being added to an application's window by adding it directly to the controls collection of the form.
 
@@ -90,23 +103,11 @@ b) You can hide the browser (For example if you didn't want to show it at start 
 
 Rendering into a common component gives you much more control over the render surface allowing you to do many more things not possible when adding direct to the forms controls.
 
-**4)** _Have you included 'CefSharp.BrowserSubprocess.exe' in your output folder?_
-
-See https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-%28Redistribution%29 for a list of resources that need to be distributed with your application.
-
-_Still no joy?_
-
-If you checked all 4 points above and still can't get the browser output to appear, then there are a couple of other things you can check for a possible cause.
-
-a) In your application output folder be that `Debug` or `Release`, you'll find a plain text file called 'Debug.Log' in many cases that will actually have in it the error that `CEF` encountered when trying to initialize.
-
-b) The developer tools.  Add a button to your form and make a call to "_browser.ShowDevTools()_".  If you can see a document has loaded and you have a DOM in there, then your problem is a display output one and your most likely problem is one of not setting 'Dock' correctly, or some other setting is causing the browser to render offscreen/headless.  If you get a blank tool window, or no tool window at all, then `CefSharp` has failed to initialize correctly, so you have a set-up issue to troubleshoot.
-
 #### Tooltips don't appear
 
 You need to modify your `app.manifest` to include a dependency on `Microsoft.Windows.Common-Controls` like in the `WinForms` example app: https://github.com/cefsharp/CefSharp/blob/master/CefSharp.WinForms.Example/app.manifest#L15
 
-### Troubleshooting WPF installations
+### Troubleshooting WPF
 
 #### Blurry text
 Moved to FAQ [WPF blurry rendering](https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#WPFBlurry).
@@ -126,7 +127,7 @@ GPU acceleration is on by default.  This creates a dependency on graphics cards 
 No-nos:
 
 * Do not create `COM` objects on CEF callback threads.  This will cause shutdown to freeze.
-* If you call `Cef.Shutdown()` explicitly, do not do so on a background thread - this may cause a freeze.  It must be called on the main thread.
+* If you call `Cef.Shutdown()` explicitly, do not do so on a background thread - this may cause a freeze.  It must be called on the main application thread (UI Thread).
 * Calling `Application.Exit()` and then `Environment.Exit()` will cause a hang - just wait for `Application.Exit()` to finish.
 
 Things to try:
@@ -144,15 +145,21 @@ Related issues:
 
 This section covers debugging and diagnosing native/unmanaged crashes in libcef.dll, BrowserSubProcess, and C++ code in general.  When these crashes occur, the C# exception handler does not get called and your application exits.  Windows logs an Error event, which you can find the details of using Windows Event Viewer. `CEF` also has it's own log file, which by default is called `Debug.log`, it will be in your applications executing directory e.g. `bin` directory.
 
+#### Crash Reporting
+
+`CEF` supports the [Crashpad](https://chromium.googlesource.com/crashpad/crashpad/+/master/README.md) crash-reporting system.
+
+For generic `CEF` details on configuring see https://bitbucket.org/chromiumembedded/cef/wiki/CrashReporting.md
+
+**Make sure you set** ExternalHandler=CefSharp.BrowserSubprocess.exe otherwise you main application executable will be used.
+
+It is disabled by default. It provides many options including creating crash dumps to a folder or server
+
 #### Loading native symbols, for easier diagnosis
 
-Download the `Release Symbols` that match the `CEF` version you're using from http://opensource.spotify.com/cefbuilds/index.html (or https://cefbuilds.com/ for older version), then extract `libcef.dll.pdb` into the executing folder (the same directory as `libcef.dll`). It's **very** important that you match the exact version of `CEF`. To identity which version of `CEF` your actually using, easiest way is to check your `packages.config` file, look for the `cef.redist.x86` package, it's version will be something like `3.2526.1362`, that's the exact version of `CEF` you'll need to download for comparison. You can also open `chrome://version` in the browser to determine the version.
+Download the `Release Symbols` that match the `CEF` version you're using from http://opensource.spotify.com/cefbuilds/index.html then extract `libcef.dll.pdb` into the executing folder (the same directory as `libcef.dll`). It's **very** important that you match the exact version of `CEF`. To identity which version of `CEF` your actually using, easiest way is to check your `packages.config` file, look for the `cef.redist.x86` package, it's version will be something like `3.2526.1362`, that's the exact version of `CEF` you'll need to download for comparison. You can also open `chrome://version` in the browser to determine the version.
 
 As of version `55.0.0` symbols are included in the `Nuget` packages, the `pdbs` have been generated using `GitLink` see [#1680](https://github.com/cefsharp/CefSharp/issues/1680) for details. If you see an exception in `libcef.dll` then focus on getting the `CEF` release symbols.
-
-Starting with `55.0.0` the new `crashpad` handler is used, see https://bitbucket.org/chromiumembedded/cef/issues/1995/migrate-from-breakpad-to-crashpad for details. It is disabled by default. It provides many options including creating crash dumps to a folder or server
-
-Older versions typically generate a `mini crashdump` in your user profiles `AppData\Local\CrashDumps` folder. See the next section for more details.
 
 If you obtain a `crashdump` from a users computer you can analyze it in `Visual Studio` at a later point, manually loading the symbols to obtain a symbolized stack trace. If you've never analysed a `crashdump` before check out https://msdn.microsoft.com/en-us/library/windows/desktop/ee416349(v=vs.85).aspx#analyzing_a_minidump there are also many other resources available on the internet.
 
@@ -164,7 +171,7 @@ settings.CefCommandLineArgs.Add("renderer-startup-dialog", "1");
 
 #### Getting a crash report from a customer's computer
 
-Starting with `55.0.0` the new `crashpad` handler is used, see https://bitbucket.org/chromiumembedded/cef/issues/1995/migrate-from-breakpad-to-crashpad for details. It is disabled by default. It provides many options including creating crash dumps to a folder or server.
+See `Crash Reporting` section above for using `Crashpad`.
 
 Older versions Check the `AppData\Local\CrashDumps` folder for `CefSharp.BrowserSubProcess.exe` dumps. To properly analyze a crash and obtain a symbolized stack trace you will need to load debugging symbols (See above). 
 
@@ -199,7 +206,15 @@ If you are lost as to what caused this, reproduce the crash in Visual Studio wit
 - http://stackoverflow.com/a/14385526/4583726
 - http://vadmyst.blogspot.com.au/2008/01/unmanaged-debugging-option-very-useful.html
 
-### JavaScript Memory Debugging
+### Javascript Debugging
+
+The `Chromium DevTools` are available for debugging `Javascript`, you can load `DevTools` programatically using the `ShowDevTools` method (there is a corresponding `CloseDevTools` method also).
+
+http://cefsharp.github.io/api/71.0.0/html/M_CefSharp_WebBrowserExtensions_ShowDevTools_1.htm
+
+Make sure you call this after the browser has been initialized.
+
+#### JavaScript Memory Debugging
 
 - [Google Developers Memory Diagnosis](https://developers.google.com/web/tools/chrome-devtools/profile/memory-problems/memory-diagnosis) (Please note that `CefSharp` doesn't have a `TaskManager`, you can use the `DevTools` to troubleshoot memory usage).
 
