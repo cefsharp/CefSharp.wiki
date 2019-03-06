@@ -10,6 +10,8 @@ March 06, 2019, CEF 3.3578.1869.gcc1dc0f / Chromium 71.0.3578.98
 - #2638 Crash while disposing CefSharp.WinForms.ChromiumWebBrowser [@mbragg12]
 - #2662 IJavascriptCallback.ExecuteAsync with DateTime as param produces incorrect JavaScript Date [@amaitland]
 - #2667 WinForms Designer Unable to Load CefSharp.Core 
+- #2669  Core - BrowserSettings: Fixed a memory leak [@merceyz]
+- #2670 Core - WindowInfo: Fixed a memory leak [@merceyz]
 
 ---
 ###### 71.0.0
