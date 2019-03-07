@@ -1,4 +1,4 @@
-For a better understanding of `CefSharp` please start by reading the [General Usage Guide](https://github.com/cefsharp/CefSharp/wiki/General-Usage), it covers a range of topics.
+For a better understanding of `CefSharp` please start by reading the [General Usage Guide](https://github.com/cefsharp/CefSharp/wiki/General-Usage), it covers a range of topics. The [General Usage#Need to know/Limitations](https://github.com/cefsharp/CefSharp/wiki/General-Usage#need-to-knowlimitations) section has a list of important facts.
 
 ### Log File
 
