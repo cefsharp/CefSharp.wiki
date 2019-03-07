@@ -159,7 +159,7 @@ This section covers debugging and diagnosing native/unmanaged crashes in libcef.
 
 For generic `CEF` details on configuring see https://bitbucket.org/chromiumembedded/cef/wiki/CrashReporting.md
 
-**Make sure you set** ExternalHandler=CefSharp.BrowserSubprocess.exe otherwise you main application executable will be used.
+**Make sure you set** `ExternalHandler=CefSharp.BrowserSubprocess.exe` otherwise you main application executable will be used (which is supported, just requires additional code in your application)
 
 It is disabled by default. It provides many options including creating crash dumps to a folder or server
 
@@ -167,7 +167,7 @@ It is disabled by default. It provides many options including creating crash dum
 
 Download the `Release Symbols` that match the `CEF` version you're using from http://opensource.spotify.com/cefbuilds/index.html then extract `libcef.dll.pdb` into the executing folder (the same directory as `libcef.dll`). It's **very** important that you match the exact version of `CEF`. To identity which version of `CEF` your actually using, easiest way is to check your `packages.config` file, look for the `cef.redist.x86` package, it's version will be something like `3.2526.1362`, that's the exact version of `CEF` you'll need to download for comparison. You can also open `chrome://version` in the browser to determine the version.
 
-As of version `55.0.0` symbols are included in the `Nuget` packages, the `pdbs` have been generated using `GitLink` see [#1680](https://github.com/cefsharp/CefSharp/issues/1680) for details. If you see an exception in `libcef.dll` then focus on getting the `CEF` release symbols.
+The `CefSharp` specific symbols are included in the `Nuget` packages, the `pdbs` have been generated using `GitLink` see [#1680](https://github.com/cefsharp/CefSharp/issues/1680) for details. `GitLink` provides you with the ability to step directly into the `.Net source` directly from your application. If you see an exception in `libcef.dll` then focus on getting the `CEF` release symbols.
 
 If you obtain a `crashdump` from a users computer you can analyze it in `Visual Studio` at a later point, manually loading the symbols to obtain a symbolized stack trace. If you've never analysed a `crashdump` before check out https://msdn.microsoft.com/en-us/library/windows/desktop/ee416349(v=vs.85).aspx#analyzing_a_minidump there are also many other resources available on the internet.
 
