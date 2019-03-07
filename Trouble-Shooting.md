@@ -19,7 +19,7 @@ Cef.Initialize(settings, performDependencyCheck: true, browserProcessHandler: nu
 
 **1)** Platform Target
 
-Version `51.0.0` added support for the `AnyCPU` target, see https://github.com/cefsharp/CefSharp/issues/1714 for details. You can still of course select either **x86** or **x64** when using the `NuGet` packages (This is the simplest option).
+Version `51.0.0` added support for the `AnyCPU` target, see https://github.com/cefsharp/CefSharp/issues/1714 for details. You can still of course select either **x86** or **x64** when using the `NuGet` packages (This is the simplest option). You need to change the `Solution Target` as this is a current limitation (changing at just the project level is not enough). Pull requests welcome with improvements.
 
 **2)** Dependencies still not showing up after adding the `Nuget` packages?
 
@@ -56,18 +56,18 @@ Cef.Initialize(settings , performDependencyCheck: true, browserProcessHandler: n
 Remember to also include the relevant using statements, see below for examples.
 
 ```c#
-using CefSharp
-using CefSharp.Wpf
+using CefSharp;
+using CefSharp.Wpf;
 ```
 
 ```c#
-using CefSharp
-using CefSharp.WinForms
+using CefSharp;
+using CefSharp.WinForms;
 ```
 
 ```c#
-using CefSharp
-using CefSharp.OffScreen
+using CefSharp;
+using CefSharp.OffScreen;
 ```
 
 ### Troubleshooting WinForms
@@ -116,11 +116,19 @@ Moved to FAQ [WPF blurry rendering](https://github.com/cefsharp/CefSharp/wiki/Fr
 
 GPU acceleration is on by default.  This creates a dependency on graphics cards and their drivers, which are notoriously unreliable.  If you experience slow or quirky rendering, try:
 
-* Disable GPU VSync: ```var settings = new CefSharp.CefSettings(); settings.CefCommandLineArgs.Add("disable-gpu-vsync", "1"); Cef.Initialize(settings);```
-* Disable GPU acceleration: ```settings.CefCommandLineArgs.Add("disable-gpu", "1");```
-* Confirm the command line args have filtered through by starting your app and navigating to this URL: ```chrome://version```
+* Disable GPU acceleration (see below)
+* Disable GPU VSync (see below)
+* Confirm the command line args have filtered through by starting your app and navigating to this URL: `chrome://version`
 * Try your app on a different machine, preferably with a different video card.
 * Open `chrome://gpu/` in `Chrome` to see what it says about your `GPU`.
+
+```c#
+var settings = new CefSettings();
+settings.CefCommandLineArgs.Add("disable-gpu", "1"); // Disable GPU acceleration
+settings.CefCommandLineArgs.Add("disable-gpu-vsync", "1"); //Disable GPU vsync
+
+Cef.Initialize(settings);
+```
 
 ### Application freezing on shutdown
 
