@@ -151,7 +151,7 @@ Older version do not support the `WPF` designer this is unfortunate, and a conse
 | 45.0.0 to 49.0.0                     | 2013         | 4.0.0        |
 | 43.0.0 and below                     | 2012         | 4.0.0        |
 
-For `Microsoft's` official guide see [Redistributing Visual C++ Files](https://msdn.microsoft.com/en-us/library/ms235299.aspx) on `MSDN`. To download visit [Visual Studio C++ 2012/2013/2015 redistributables](http://support.microsoft.com/kb/2019667)
+For `Microsoft's` official guide see [Redistributing Visual C++ Files](https://docs.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files) on `MSDN`. To download visit [Visual Studio C++ 2012/2013/2015 redistributables](http://support.microsoft.com/kb/2019667)
 
 A brief summary of your options for installing/including `VC++` with your application are:
 
