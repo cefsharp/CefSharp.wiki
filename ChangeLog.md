@@ -1,7 +1,32 @@
 #### CEF3-based versions
 
-###### 73.0.0
+###### 75.0.0
 WIP on `master` not yet released:
+
+---
+###### 73.0.0-pre01
+
+April 10, 2019, CEF 73.1.12+gee4b49f+chromium-73.0.3683.75 / Chromium 73.0.3683.75
+
+- #1811 WinForms - CreateBrowser Forcing form activation [@amaitland]
+- #2547 WPF/OffScreen resizing issue - Surface invariants violation
+- #2639 Feature Request - Add LogSeverity:Fatal [@amaitland]
+- #2643 CefBrowserHost::CreateBrowser call failed when trying to reuse BrowserSettings instance [@amaitland]
+- #2645 Feature Request - Add optional initialAddress param to WPF constructor [@amaitland]
+- #2646 blob_storage and GPUCache created when on CachePath specified
+- #2651 Improved dispose pattern in ChromiumWebBrowser [@merceyz]
+- #2652 WPF - Refactor RenderHandler implementations [@merceyz]
+- #2654 Fixed message interceptor not working after a render process switch [@merceyz]
+- #2663 Feature Request - Add IBrowserHost.SendTouchEvent [@amaitland]
+- #2665 Feature Request - Add IBrowserHost.SetAudioMuted [@amaitland]
+- #2682 Refactoring - Move CefNavigationEntry conversion to TypeConversion [@merceyz]
+- #2686 Feature Request - Add IDisplayHandler.OnLoadingProgressChange [@amaitland]
+- #2689 Feature Request - Add WPF/OffScreen OnVirtualKeyboardRequested [@amaitland]
+- #2691 WPF - Implement UpdateDragCursor [@joaompneves]
+- #2697 Add Initial IRenderProcessHandler.OnContextCreated/Released implementation [@amaitland]
+- #2701 Reorder dispose pattern in ChromiumWebBrowser [@amaitland]
+- #2702 Fixed spelling error in IJavascriptObjectRepository [@merceyz]
+- #2703 Refactoring - Move Register(async)JsObject to WebBrowserExtensions [@merceyz]
 
 ---
 ###### 71.0.1
