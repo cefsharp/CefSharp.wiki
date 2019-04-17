@@ -28,7 +28,7 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
   * [Request Interception](#request-interception)
   * [ResourceHandler](#resourcehandler)
   * [Response Filtering](#response-filtering)
-  * [Loading Html/css/javascript/etc from disk/database/embedded resource/stream](#loading-html-css-javascript-etc-from-disk-database-embedded-resource-stream)
+  * [Loading Html/css/javascript/etc from disk/database/embedded resource/stream](#loading-htmlcssjavascriptetc-from-diskdatabaseembedded-resourcestream)
 - [File URI (file:///)](#file-uri-file)
 - [Proxy Resolution](#proxy-resolution)
 - [Request Context (Browser Isolation)](#request-context-browser-isolation)
