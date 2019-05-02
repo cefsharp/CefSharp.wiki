@@ -1254,3 +1254,10 @@ Compiling `CEF` with support for `H264/AAC` is outside the scope of this project
 - http://magpcss.org/ceforum/viewtopic.php?f=6&t=13515
 - https://github.com/cefsharp/CefSharp/issues/1934#issuecomment-279305821
 - https://github.com/mitchcapper/CefSharpDockerfiles
+
+### OnScreen (Virtual) Keyboard
+
+The `WinForms` version has built in support for onscreen keyboard, it has been reported that on occasion it doesn't always popup correctly, using `disable-usb-keyboard-detect` command line argument
+https://github.com/cefsharp/CefSharp/issues/1691#issuecomment-323603277 has reported to resolve this problem.
+
+The `WPF` does not have built in support for onscreen (virtual) keyboard, starting with version `73` a new `VirtualKeyboardRequested` event now provides notification when you application should display a virtual keyboard. Unfortunately it's difficult to provide a default implementation that supports `Windows 7, 8.1 and 10` as there is no `.Net API` for display a virtual keyboard. A `Windows 10 Only` example was added in https://github.com/cefsharp/CefSharp/commit/0b57e526158e57e522d46671404c557256529416 If you need to support `Windows 8 and 10` then https://github.com/maximcus/WPFTabTip might be useful. For `Windows 7` https://stackoverflow.com/questions/1168203/incorporating-the-windows-7-onscreen-keyboard-into-a-wpf-app has some suggestions.
