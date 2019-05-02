@@ -8,7 +8,7 @@ Check out the [CefSharp Website](http://cefsharp.github.io/) for a quick overvie
 * [[Quick Start]] - Steps to quickly include CefSharp in your C# WinForms/WPF app
 * [[Frequently Asked Questions]] - Common issues such as JS integration, errors, etc
 * [[Trouble Shooting]] - Common issues such as freezing, graphics/rendering issues, etc
-* [[CefSharp References]] - Companies and projects which using CefSharp in production
+* [[CefSharp References]] - Companies and projects which are using CefSharp in production
 * [[Output files description table (Redistribution)]] - List of files to be included in your app
 * [[CefSharp中文帮助文档]] - Help for the chinese coder to quickly learn CefSharp, etc.
 
