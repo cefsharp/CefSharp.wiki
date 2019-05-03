@@ -7,8 +7,9 @@ WIP on `master` not yet released:
 
 ###### 73.1.130
 
-CEF 73.1.13+g6e3c989+chromium-73.0.3683.75 / Chromium 73.0.3683.75
+May 03, 2019, CEF 73.1.13+g6e3c989+chromium-73.0.3683.75 / Chromium 73.0.3683.75
 
+- #2506 Add support for unsafely-treat-insecure-origin-as-secure 
 - #2714 Feature Request - Add IAudioHandler [@amaitland]
 - #2725 WinForms - DefaultFocusHandler.OnGotFocus NullReferenceException when JS print from popup [@amaitland]
 - #2739 Add TemplatePart Attributes to ChromiumBrowser [@GSonofNun]
