@@ -4,6 +4,17 @@
 WIP on `master` not yet released:
 
 ---
+
+###### 73.1.130
+
+CEF 73.1.13+g6e3c989+chromium-73.0.3683.75 / Chromium 73.0.3683.75
+
+- #2714 Feature Request - Add IAudioHandler [@amaitland]
+- #2725 WinForms - DefaultFocusHandler.OnGotFocus NullReferenceException when JS print from popup [@amaitland]
+- #2739 Add TemplatePart Attributes to ChromiumBrowser [@GSonofNun]
+- #2745 WPF - Implement Touch and Stylus Input [@GSonofNun] **EXPERIMENTAL - NOT ENABLED BY DEFAULT**
+
+---
 ###### 73.1.120-pre01
 
 April 10, 2019, CEF 73.1.12+gee4b49f+chromium-73.0.3683.75 / Chromium 73.0.3683.75
