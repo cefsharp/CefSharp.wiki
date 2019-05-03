@@ -14,6 +14,7 @@ May 03, 2019, CEF 73.1.13+g6e3c989+chromium-73.0.3683.75 / Chromium 73.0.3683.75
 - #2725 WinForms - DefaultFocusHandler.OnGotFocus NullReferenceException when JS print from popup [@amaitland]
 - #2739 Add TemplatePart Attributes to ChromiumBrowser [@GSonofNun]
 - #2745 WPF - Implement Touch and Stylus Input [@GSonofNun] **EXPERIMENTAL - NOT ENABLED BY DEFAULT**
+- #2748 IJavascriptCallback.CanExecute - Improve reliability [@amaitland]
 
 ---
 ###### 73.1.120-pre01
