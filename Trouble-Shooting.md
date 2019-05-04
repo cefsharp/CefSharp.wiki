@@ -216,11 +216,13 @@ If you are lost as to what caused this, reproduce the crash in Visual Studio wit
 
 ### Javascript Debugging
 
-The `Chromium DevTools` are available for debugging `Javascript`, you can load `DevTools` programatically using the `ShowDevTools` method (there is a corresponding `CloseDevTools` method also).
+The `Chromium DevTools` are available for debugging `Javascript`, you can load `DevTools` programatically using the `ShowDevTools` method (there is a corresponding `CloseDevTools` method also). Make sure to add using CefSharp; to your usings statements.
 
 http://cefsharp.github.io/api/71.0.0/html/M_CefSharp_WebBrowserExtensions_ShowDevTools_1.htm
 
 Make sure you call this after the browser has been initialized.
+
+If you are new to DevTools check out the office Chrome guide at https://developers.google.com/web/tools/chrome-devtools/#beginners
 
 #### JavaScript Memory Debugging
 
