@@ -832,21 +832,18 @@ A simple class would look like this:
 ```c#
 public class BoundObject
 {
-    public class AsyncBoundObject
+    //We expect an exception here, so tell VS to ignore
+    [DebuggerHidden]
+    public void Error()
     {
-    	//We expect an exception here, so tell VS to ignore
-        [DebuggerHidden]
-        public void Error()
-        {
-            throw new Exception("This is an exception coming from C#");
-        }
-	
-        //We expect an exception here, so tell VS to ignore
-        [DebuggerHidden]
-        public int Div(int dividend, int divisor)
-        {
-            return dividend / divisor;
-        }
+        throw new Exception("This is an exception coming from C#");
+    }
+
+    //We expect an exception here, so tell VS to ignore
+    [DebuggerHidden]
+    public int Div(int dividend, int divisor)
+    {
+        return dividend / divisor;
     }
 }
 ```
@@ -863,7 +860,7 @@ public class BoundObject
 	
 	boundAsync.div(16, 2).then(function (actualResult)
 	{
-		const expectedResult = 8
+		const expectedResult = 8;
 		assert.equal(expectedResult, actualResult, "Divide 16 / 2 resulted in " + expectedResult);
 	});
 	
@@ -897,12 +894,12 @@ When a `CefSharp.BindObjectAsync` call is made, the `JavascriptObjectRepository`
 browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
 {
 	var repo = e.ObjectRepository;
-	if (e.ObjectName == "boundAsync2")
+	if (e.ObjectName == "boundAsync")
 	{
 		BindingOptions bindingOptions = null; //Binding options is an optional param, defaults to null
 		bindingOptions = BindingOptions.DefaultBinder //Use the default binder to serialize values into complex objects, CamelCaseJavascriptNames = true is the default
 		bindingOptions = new BindingOptions { CamelCaseJavascriptNames = false, Binder = new MyCustomBinder() }); //No camelcase of names and specify a default binder
-		repo.Register("boundAsync2", new AsyncBoundObject(), isAsync: true, options: bindingOptions);
+		repo.Register("boundAsync", new BoundObject(), isAsync: true, options: bindingOptions);
 	}
 };
 ```
@@ -946,7 +943,7 @@ The simple workflow would look like:
 
 - **Step 1** Create a class that you wish to expose to javascript (don't use your `Form/Window` or `Control`)
 - **Step 2** Call `CefSharp.BindObjectAsync` with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("myObject");` (Objects will only be avaliable after the `Promise` has resolved.
-- **Step 3** Regiter your object with the `JavaScriptObjectRepository`
+- **Step 3** Register your object with the `JavaScriptObjectRepository`
 
 **Step 1**
 
