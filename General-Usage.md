@@ -1,5 +1,5 @@
 This guide introduces the general concepts involved when developing an application using `CefSharp`. It's important to remember that **`CefSharp` is a simple .Net wrapper around the Chromium Embedded Framework (CEF)**. CEF is an open source project based on the Google Chromium project. Unlike the Chromium project itself, which focuses mainly on Google Chrome application development, CEF focuses on facilitating embedded browser use cases in third-party applications.
-`CEF` is based on the multi-process Chromium Content API and as a result only a subset of the features that exist in `Chromium` are currently available. For example, support for extensions is not yet avaliable (It may be in the future, check the `CEF Issue Tracker` as there is an open issue regarding support).
+`CEF` is based on the multi-process Chromium Content API and as a result only a subset of the features that exist in `Chromium` are currently available. For example, support for extensions is not yet available (It may be in the future, check the `CEF Issue Tracker` as there is an open issue regarding support).
 
 The `CEF` project has its own site https://bitbucket.org/chromiumembedded/cef/overview and support forum http://magpcss.org/ceforum/index.php if you're dealing with a low level problem or your question is pretty generic you can search or post on the forum. Be sure to mention which `CEF` version you're using, `CefSharp` versions look like `51.0.0`, whilst `CEF` versions are like `3.2840.1493`. Open `about:chrome` or check your `packages.config` to easily determine the version. Post on `ceforum` before opening an issue on the `CEF Issue Tracker`.
 
@@ -447,7 +447,7 @@ There are a few extension methods provided as a convenience.
 - `RegisterResourceHandler(this IWebBrowser browser, string url, Stream stream, string mimeType = ResourceHandler.DefaultMimeType)`: Register a resource handler with the `DefaultResourceHandlerFactory`
 - `UnRegisterResourceHandler(this IWebBrowser browser, string url)`: Unregister a resource handler with the `DefaultResourceHandlerFactory`
 
-For more information on `data:` encoded URI, which contains the body of the request in the URI iteself see https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs
+For more information on `data:` encoded URI, which contains the body of the request in the URI itself see https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs
 
 Generating your own `Data URI` would look something like:
 
@@ -622,7 +622,7 @@ browser.GetMainFrame().ExecuteJavaScriptAsync(script);
 
 #### When can I start executing JavaScript?
 
-`JavaScript` can only be executed within a [V8Context](https://github.com/v8/v8/wiki/Embedder's-Guide#contexts). The `IRenderProcessMessageHandler.OnContextCreated` and `IRenderProcessMessageHandler.OnContextReleased` provide a boundry for when javascript can be executed. Currently these are only called for the main frame, it's created first, so should be sufficent for `99%` of cases. 
+`JavaScript` can only be executed within a [V8Context](https://github.com/v8/v8/wiki/Embedder's-Guide#contexts). The `IRenderProcessMessageHandler.OnContextCreated` and `IRenderProcessMessageHandler.OnContextReleased` provide a boundary for when JavaScript can be executed. Currently these are only called for the main frame, it's created first, so should be sufficient for `99%` of cases. 
 
 It's tempting to start trying to access the `DOM` in `OnFrameLoadStart`, whilst the `V8Context` will have been created and you will be able to execute a script the `DOM` will not have finished loading. If you need to access the `DOM` at it's earliest possible point then subscribe to `DOMContentLoaded`, some examples of executing `JavaScript` are below.
 
@@ -666,7 +666,7 @@ Some notes about executing `JavaScript`:
 
 - Scripts are executed at the frame level, and every page has at least one frame (`MainFrame`).
 - The `IWebBrowser.ExecuteScriptAsync` extension method is left for backwards compatibility, you can use it as a shortcut to execute `js` on the main frame. 
-- If a frame does not contain Javascript then no `V8Context` will be created.
+- If a frame does not contain JavaScript then no `V8Context` will be created.
 - For a frame that doesn't have a context executing a script once the frame has loaded it's possible to create a V8Context using `IFrame.ExecuteJavaScriptAsync`.
 - The `DOM` won't have finished loading when `OnFrameLoadStart` is fired
 - `IRenderProcessMessageHandler.OnContextCreated/OnContextReleased` are only called for the main frame.
@@ -829,7 +829,7 @@ cefSharp.IsObjectCached("boundAsync") === true;
 **The simple workflow would look like:**
 
 - **Step 1** Create a class that you wish to expose to javascript (don't use your `Form/Window` or `Control`)
-- **Step 2** Call `CefSharp.BindObjectAsync` with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("myObject");` (Objects will only be avaliable after the `Promise` has resolved.
+- **Step 2** Call `CefSharp.BindObjectAsync` with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("myObject");` (Objects will only be available after the `Promise` has resolved.
 - **Step 3** Register your object with the `JavaScriptObjectRepository`
 
 **Remember Only Methods are supported.** If you need to set a property, then create `Get`/`Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method. See the `Sync JavaScript Binding` section below for an example. This feature can be used in both methods. The async feature uses `Promise`s, you can throw an exception and pass that to your function. For more details on `Promise` check https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
@@ -942,7 +942,7 @@ A simply `Multiply` example is available at https://github.com/cefsharp/CefSharp
 - Calls are executed in a `sync` fashion and are blocking, long running calls will block the `Render Process` and make your app appear slow or become unresponsive.
 - Supports semi complex object structures
 - Occasionally the `WCF` service doesn't shutdown cleanly and slows down application shutdown
-- It's reccomended that anyone creating a new application use the `Async` version as it's under active development.
+- It's recommended that anyone creating a new application use the `Async` version as it's under active development.
 
 ##### Binding an object in `JavaScript`
 
@@ -950,8 +950,8 @@ Binding is initiated by JavaScript, the `CefSharp.BindObjectAsync` method return
 
 The simple workflow would look like:
 
-- **Step 1** Create a class that you wish to expose to javascript (don't use your `Form/Window` or `Control`)
-- **Step 2** Call `CefSharp.BindObjectAsync` with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("myObject");` (Objects will only be avaliable after the `Promise` has resolved.
+- **Step 1** Create a class that you wish to expose to JavaScript (don't use your `Form/Window` or `Control`)
+- **Step 2** Call `CefSharp.BindObjectAsync` with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("myObject");` (Objects will only be available after the `Promise` has resolved.
 - **Step 3** Register your object with the `JavaScriptObjectRepository`
 
 **Step 1**
@@ -1069,7 +1069,7 @@ _**Please note:**_
 
 Due to `Chromium` changes the older `RegisterAsyncJsObject` method of registering an object no longer works as it previously did, bound objects are no longer available after `cross-site` navigation.
 
-`RegisterAsyncJsObject` is only avaliable using the legacy behavior which will still work for `Single Page Applications` and where only a single domain is used. You will need to set `CefSharpSettings.LegacyJavascriptBindingEnabled = true` before you register your first object. Objects are bound to a `V8Context` upon creation and as such are immediately avaliable 
+`RegisterAsyncJsObject` is only available using the legacy behavior which will still work for `Single Page Applications` and where only a single domain is used. You will need to set `CefSharpSettings.LegacyJavascriptBindingEnabled = true` before you register your first object. Objects are bound to a `V8Context` upon creation and as such are immediately available 
 
 ```c#
 //For legacy biding set the following before your create a `ChromiumWebBrowser` instance
@@ -1084,7 +1084,7 @@ For full details see https://github.com/cefsharp/CefSharp/wiki/General-Usage/156
 #### RegisterJsObject
 Due to `Chromium` changes the older `RegisterJsObject` method of registering an object no longer works as it previously did, bound objects are no longer available after `cross-site` navigation.
 
-`RegisterJsObject` is only avaliable using the legacy behavior which will still work for `Single Page Applications` and where only a single domain is used. You will need to set `CefSharpSettings.LegacyJavascriptBindingEnabled = true` before you register your first object. Objects are bound to a `V8Context` upon creation and as such are immediately avaliable 
+`RegisterJsObject` is only available using the legacy behavior which will still work for `Single Page Applications` and where only a single domain is used. You will need to set `CefSharpSettings.LegacyJavascriptBindingEnabled = true` before you register your first object. Objects are bound to a `V8Context` upon creation and as such are immediately available 
 
 ```c#
 //For legacy biding set the following before your create a `ChromiumWebBrowser` instance
@@ -1210,7 +1210,7 @@ By default `CefSettings.Locale` will dictate which dictionary is used, the defau
 Spellcheck can only be changed dynamically using `spellcheck.dictionaries` preference (important to use the plural version)
 https://bitbucket.org/chromiumembedded/cef/issues/2222/spell-checking-language-cannot-be-changed#comment-38338016
 
-Here are some userful links
+Here are some useful links
 
 http://magpcss.org/ceforum/viewtopic.php?f=6&t=14911&p=33882&hilit=spellcheck#p33882
 https://cs.chromium.org/chromium/src/components/spellcheck/browser/pref_names.cc?type=cs&q=%22spellcheck.dictionary%22&l=11
