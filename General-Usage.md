@@ -21,7 +21,7 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
 - [Threads](#threads)
 - [Initialize and Shutdown](#initialize-and-shutdown)
 - [CefSettings and BrowserSettings](#cefsettings-and-browsersettings)
-- [IBrowser, IFrame and IBrowserHost](#ibrowser--iframe-and-ibrowserhost)
+- [IBrowser, IFrame and IBrowserHost](#ibrowser-iframe-and-ibrowserhost)
 - [Handlers](#handlers)
   * [Request Handling](#request-handling)
   * [Scheme Handler](#scheme-handler)
@@ -33,7 +33,7 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
 - [Proxy Resolution](#proxy-resolution)
 - [Request Context (Browser Isolation)](#request-context-browser-isolation)
 - [Printing](#printing)
-- [High DPI Displays/Support](#high-dpi-displays-support)
+- [High DPI Displays/Support](#high-dpi-displays/support)
   * [WinForms](#winforms)
   * [WPF](#wpf)
   * [OffScreen](#offscreen)
@@ -53,6 +53,14 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
  - [UserAgent](#useragent)
  - [DevTools](#devtools)
  - [Screenshots](#screenshots)
+ - [Win32 Out of Memory](#win32-out-of-memory)
+ - [Load URL with PostData](#load-url-with-postdata)
+ - [Spellchecking](#spellchecking)
+ - [WebAssembly](#webassembly)
+ - [Exception Handling](#exception-handling)
+ - [Dependency Checking](#dependency-checking)
+ - [Multimedia (Audio/Video)](#multimedia-audiovideo)
+ - [OnScreen (Virtual) Keyboard](#onscreen-virtual-keyboard)
 
 ### Release Notes
 
