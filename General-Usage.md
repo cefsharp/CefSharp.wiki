@@ -611,13 +611,18 @@ There are examples in the project source though they are **EXPERIMENTAL** and th
 Simple code may look something like this:
 
 ```c#
-var script = string.Format("document.body.style.background = '{0}'", colors[color_index++]);
-if (color_index >= colors.Length)
-{
-    color_index = 0;
-}
-        
-browser.GetMainFrame().ExecuteJavaScriptAsync(script);
+//There are a number of extension methods that simplify execution, they all work on the main frame
+//They all exists in the CefSharp.WebBrowserExtensions class, make sure you add "using CefSharp;"
+browser.ExecuteScriptAsync("document.body.style.background = 'red';");
+
+// When executing multiple statements, group them together in an anon closure.
+// For Google.com pre-populate the search text box and click the search button
+browser.ExecuteJavaScriptAsync("(function(){ document.getElementsByName('q')[0].value = 'CefSharp Was Here!'; document.getElementsByName('btnK')[0].click(); })();");
+```
+
+If you have a web page with multiple frames you can execute the script on the sub frames 
+```c#
+browser.GetBrowser().GetFrame("SubFrame").ExecuteJavaScriptAsync("document.body.style.background = 'red';");
 ```
 
 #### When can I start executing JavaScript?
