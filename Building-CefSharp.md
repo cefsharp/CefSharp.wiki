@@ -1,6 +1,8 @@
 Information contained on this page is out of date.
 
 __Requirements__:
+* Visual Studio 2019: **Supported**
+* Visual Studio 2017: **Supported**
 * Visual Studio 2015: **Supported**
 * Visual Studio 2013: **Supported**
 * Visual Studio 2012: **Not Supported**
