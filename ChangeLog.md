@@ -1,10 +1,31 @@
 #### CEF3-based versions
 
-###### 75.0.0
-WIP on `master` not yet released:
+###### 75.1.40-pre01
+
+July 23, 2019, CEF 75.1.4+g4210896+chromium-75.0.3770.100 / Chromium 75.0.3770.100
+
+- #2250 SendProcessMessage message not recieved after process switch
+- #2671 IRequest.Headers uses copy semantics instead of reference semantics [@amaitland]
+- #2690 Change ISchemeRegistrar.AddCustomScheme to use SchemeOptions enum [@amaitland]
+- #2710 Refactoring - Remove IsBrowserInitializedChangedEventArgs [@merceyz]
+- #2747 Remove IRequestContext.ResolveHostCached [@amaitland]
+- #2749 IME implementation in WPF [@a-marmer]
+- #2755 UrlRequestFlags.AllowCachedCredentials rename to AllowStoredCredentials [@amaitland]
+- #2756 Kill sub process to avoid hanging forever [@joaompneves]
+- #2758 Feature Request - Async Javascript Binding Add support for returning Task [@amaitland]
+- #2767 Refactor to avoid loading System.ServiceModel assembly [@slozier]
+- #2775 Feature Request - Add Javascript CefSharp.PostMessage [@amaitland]
+- #2782 WPF Experimental IME - Fixed IME window not showing or showing at the wrong location [@mol]
+- #2784 WinForms - Remove EditorBrowsableState.Never [@amaitland]
+- #2809 CEF/Chromium NetworkService API Changes [@amaitland]
+- #2812 OffScreen - ChromiumWebBrowser constructor change RequestContext to IRequestContext [@medoni]
+- #2814 WinForms - Add Shift+Tab to IsInputKey (used when MultiThreadedMessageLoop is disabled) [@eklavyamirani]
+- #2817 WPF - Fix and improve touch and stylus @[kkwpsv]
+- #2822 PdfPrintSettings margin measured in points, not mm [@matthew-a-thomas]
+- #2829 Javascript Integration - Passing empty array in JS now maps to empty list/array instead of null [@angshuman-agarwal]
+- #2834 WPF - Update ZoomLevel xml doc re same origin behaviour [@amaitland]
 
 ---
-
 ###### 73.1.130
 
 May 03, 2019, CEF 73.1.13+g6e3c989+chromium-73.0.3683.75 / Chromium 73.0.3683.75
