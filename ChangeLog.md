@@ -24,6 +24,8 @@ July 23, 2019, CEF 75.1.4+g4210896+chromium-75.0.3770.100 / Chromium 75.0.3770.1
 - #2822 PdfPrintSettings margin measured in points, not mm [@matthew-a-thomas]
 - #2829 Javascript Integration - Passing empty array in JS now maps to empty list/array instead of null [@angshuman-agarwal]
 - #2834 WPF - Update ZoomLevel xml doc re same origin behaviour [@amaitland]
+- #2839 WcfEnabledSubProcess::OnBrowserDestroyed crashes render process when channelFactory null [@amaitland]
+- #2843 WPF - Image Jumps Vertically on Height Change [@chenhuang444]
 
 ---
 ###### 73.1.130
