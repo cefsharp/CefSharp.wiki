@@ -1107,17 +1107,6 @@ For full details see https://github.com/cefsharp/CefSharp/wiki/General-Usage/156
 
 A system-wide installation of Pepper Flash that will be automatically discovered and loaded by `CefSharp` can be downloaded from [Adobe](https://get.adobe.com/flashplayer/otherversions/). Choose the _FP for Opera and Chromium -- PPAPI_ version from the drop down list. To test flash is working, simply load http://www.adobe.com/software/flash/about/.
 
-Technically it's possible to load the `Pepper Flash` DLL directly using command line arguments. I'm only providing the example below as a reference. I make no guarantees that it works or will continue to work. If you experience problems, switch to using the system-wide installer as per above.
-
-```c#
-//Load the pepper flash player that comes with Google Chrome - may be possible to load these values from the registry and query the DLL for it's version info (Step 2 not strictly required it seems)
-var cefSettings = new CefSettings();
-cefSettings.CefCommandLineArgs.Add("ppapi-flash-path", @"C:\Program Files (x86)\Google\Chrome\Application\47.0.2526.106\PepperFlash\pepflashplayer.dll"); //Load a specific pepper flash version (Step 1 of 2)
-cefSettings.CefCommandLineArgs.Add("ppapi-flash-version", "20.0.0.228"); //Load a specific pepper flash version (Step 2 of 2).  Without this step, calling Cef.GetPlugins() will return "11.2.999.999" by default.
-```
-
-It's also technically possible to obtain the `pepflashplayer.dll` from the system-wide installer and include that with your app, using the command line arguments above. Before you go down this path, contact Adobe to make sure you're not breaching their licensing requirements for distribution. 
-
 **Note** When opening flash for the first time a console window will appear for a split second that says `NOT SANDBOXED`. There is an [Issue](https://bugs.chromium.org/p/chromium/issues/detail?id=508002) on the `Chromium` issue tracker, though unfortunately `Google` have marked it as `WontFix`. A few clever people have hacked together some workarounds. They're complex and I've never tried them. Follow the link in https://github.com/cefsharp/CefSharp/issues/1259 for details.
 
 ## Offscreen Rendering (OSR)
