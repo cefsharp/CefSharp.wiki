@@ -213,6 +213,8 @@ If you are lost as to what caused this, reproduce the crash in Visual Studio wit
 
 - http://stackoverflow.com/a/14385526/4583726
 - http://vadmyst.blogspot.com.au/2008/01/unmanaged-debugging-option-very-useful.html
+- [Capturing unhandled exceptions in a mixed native/CLR environment](https://ikriv.com/blog/?p=1440)
+- [General Usage Guide - Unmanaged Exceptions](https://github.com/cefsharp/CefSharp/wiki/General-Usage#exception-handling)
 
 ### Javascript Debugging
 
