@@ -1,8 +1,16 @@
 #### CEF3-based versions
 
+###### 75.1.141
+
+August 14, 2019, CEF 75.1.14+gc81164e+chromium-75.0.3770.100 / Chromium 75.0.3770.100
+
+- #2743 Chromium NetworkService API Changes [@amaitland]
+- #2776 WinForms - Initial Touch Activation Not Working [@amaitland]
+- #2792 Async JavaScript Binding - Long running method response incorrectly resolves promise after navigation [@amaitland]
+
 ###### 75.1.140-pre01
 
-July 23, 2019, CEF 75.1.14+gc81164e+chromium-75.0.3770.100 / Chromium 75.0.3770.100
+July 27, 2019, CEF 75.1.14+gc81164e+chromium-75.0.3770.100 / Chromium 75.0.3770.100
 
 - #2250 SendProcessMessage message not recieved after process switch
 - #2671 IRequest.Headers uses copy semantics instead of reference semantics [@amaitland]
