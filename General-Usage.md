@@ -1247,9 +1247,17 @@ http://www.ikriv.com/blog/?p=1440
 
 ## Dependency Checking
 
-Has a very simple class that checks to see if the all the relevant unmanaged resources are present. 
-- Cef.Initialize
-- Call it directly yourself
+`CefSharp` has a very simple class that checks to see if the all the relevant unmanaged resources are present. 
+
+```c#
+//Perform dependency check to make sure all relevant resources are in our output directory.
+//http://cefsharp.github.io/api/75.1.x/html/M_CefSharp_Cef_Initialize_1.htm
+Cef.Initialize(settings, performDependencyCheck: true, browserProcessHandler: null);
+
+//Manually check
+//http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_DependencyChecker.htm
+DependencyChecker.AssertAllDependenciesPresent(cefSettings.Locale, cefSettings.LocalesDirPath, cefSettings.ResourcesDirPath, cefSettings.PackLoadingDisabled, cefSettings.BrowserSubprocessPath);
+``` 
 
 It's not `100%` foolproof, if your having problems and all resources exist then disable dependency checking. There are certain scenarios when it's not going to work.
 
