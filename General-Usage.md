@@ -300,7 +300,6 @@ Some general notes about the handlers
 - [IContextMenuHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IContextMenuHandler.htm) is for customising the context menu
 - [IFocusHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IFocusHandler.htm) is for focus related notifications
 - [IResourceRequestHandlerFactory](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) is for intercepting resource requests see RequestHandler section
-- [IGeolocationHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IGeolocationHandler.htm) is for gelocation requests
 - [IRenderProcessMessageHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IRenderProcessMessageHandler.htm) is for custom `CefSharp` messages sent from the render process
 - [IFindHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IFindHandler.htm) is for find notifications
 
