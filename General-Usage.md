@@ -288,21 +288,21 @@ browser.DownloadHandler = new DownloadHandler();
 Ideally you should set handlers immediately after your `ChromiumWebBrowser` instances have been instantiated. See the Example projects in the source for more detailed examples, there are currently no default implementations available so you have to implement every method. (If you wish to contribute default implementations then submit a pull request).
 
 Some general notes about the handlers
-- [IDownloadHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IDownloadHandler.htm) needs to be implemented to allow downloading of files, progress notifications, pause, cancel, etc
-- [IRequestHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IRequestHandler.htm) is for dealing with navigation, redirects, resource load notifications etc
-- [IDialogHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IDialogHandler.htm) is for file dialog notifications
-- [IDisplayHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IDisplayHandler.htm) is for address change, status message, console message, fullscreen mode change notifications (and more)
-- [ILoadHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_ILoadHandler.htm) is for load status some of these are mapped to events, use this for popups
-- [ILifeSpanHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_ILifeSpanHandler.htm) is for dealing with popups and close events
-- [IKeyboardHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IKeyboardHandler.htm) is for keyboard events
-- [IJsDialogHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IJsDialogHandler.htm) is for javascript message boxes/popups
-- [IDragHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IDragHandler.htm) is for drag start
+- [IDownloadHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IDownloadHandler.htm) needs to be implemented to allow downloading of files, progress notifications, pause, cancel, etc
+- [IRequestHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IRequestHandler.htm) is for dealing with navigation, redirects, resource load notifications etc
+- [IDialogHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IDialogHandler.htm) is for file dialog notifications
+- [IDisplayHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IDisplayHandler.htm) is for address change, status message, console message, fullscreen mode change notifications (and more)
+- [ILoadHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_ILoadHandler.htm) is for load status some of these are mapped to events, use this for popups
+- [ILifeSpanHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_ILifeSpanHandler.htm) is for dealing with popups and close events
+- [IKeyboardHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IKeyboardHandler.htm) is for keyboard events
+- [IJsDialogHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IJsDialogHandler.htm) is for javascript message boxes/popups
+- [IDragHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IDragHandler.htm) is for drag start
 - [IContextMenuHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IContextMenuHandler.htm) is for customising the context menu
-- [IFocusHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IFocusHandler.htm) is for focus related notifications
-- [IResourceHandlerFactory](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IResourceHandlerFactory.htm) is for intercepting resource requests see RequestHandler section
-- [IGeolocationHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IGeolocationHandler.htm) is for gelocation requests
-- [IRenderProcessMessageHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IRenderProcessMessageHandler.htm) is for custom `CefSharp` messages sent from the render process
-- [IFindHandler](http://cefsharp.github.io/api/55.0.0/html/T_CefSharp_IFindHandler.htm) is for find notifications
+- [IFocusHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IFocusHandler.htm) is for focus related notifications
+- [IResourceRequestHandlerFactory](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) is for intercepting resource requests see RequestHandler section
+- [IGeolocationHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IGeolocationHandler.htm) is for gelocation requests
+- [IRenderProcessMessageHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IRenderProcessMessageHandler.htm) is for custom `CefSharp` messages sent from the render process
+- [IFindHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IFindHandler.htm) is for find notifications
 
 It is possible to modify the response using a `ResponseFilter`. See section below.
 
@@ -412,7 +412,7 @@ It's important that the scheme registration takes place before `Cef.Initialize()
 
 ### Request Interception
 
-`IRequestHandlerFactory.GetResourceHandler()` supports the interception of arbitrary requests. It uses the same `IResourceHandler` class as the scheme handler approach. The `DefaultResourceHandlerFactory` class is used internally and can be used as a reference for implementing your own if required.
+[IResourceRequestHandlerFactory.GetResourceRequestHandler ](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) supports the interception of arbitrary requests. It uses the same `IResourceHandler` class as the scheme handler approach. The `ResourceRequestHandlerFactory` class is used internally and can be used as a reference for implementing your own if required.
 
 The `IWebBrowser.RegisterResourceHandler` and `IWebBrowser.UnRegisterResourceHandler` extension methods provide a simple means of providing an `IResourceHandler` for a given `Url` without having to implement your own factory.
 
@@ -420,32 +420,46 @@ You could for example request a fictitious URL and provide a response just as if
 
 ### ResourceHandler
 
-Both `ISchemeHandlerFactory` handlers and `IResourceHandlerFactory` use the `IResourceHandler` interface to represent the response (stream + headers + status codes, etc). There is a default implementation of `IResourceHandler` which is simply `ResourceHandler`. This class contains many static methods for convenience like `FromStream`, `FromFile` and `FromString`, to simplify your life. Overriding `ResourceHandler` will give you more control of how the underlying `Stream` and response is populated, this is useful for `async` operations. See the examples for how to implement `ProcessRequestAsync`. If you require complete control then implement `IResourceHandler`, however in most cases this is not necessary.
+Both `ISchemeHandlerFactory` handlers and `IResourceRequestHandlerFactory` use the `IResourceHandler` interface to represent the response (stream + headers + status codes, etc). There is a default implementation of `IResourceHandler` which is simply `ResourceHandler`. This class contains many static methods for convenience like `FromStream`, `FromFile` and `FromString`, to simplify your life. Overriding `ResourceHandler` will give you more control of how the underlying `Stream` and response is populated, this is useful for `async` operations. See the examples for how to implement `ProcessRequestAsync`. If you require complete control then implement `IResourceHandler`, however in most cases this is not necessary.
 
-The source contains examples of both `ISchemeHandlerFactory` and `IResourceHandlerFactory` implementations.
+The source contains examples of both `ISchemeHandlerFactory` and `IResourceRequestHandlerFactory` implementations.
 
 ### Response Filtering
 
-`IRequestHandler.GetResourceResponseFilter()` supports filtering of data received in response to requests. You can retrieve the raw response data, you can append data to a response, like injecting some custom CSS at the end of a file. You can rewrite a response if required. Can be used to receive the response of any request, AJAX(`XHRHttpRequest`)/POST/GET.
+`IResourceRequestHandler.GetResourceResponseFilter()` supports filtering of data received in response to requests. You can retrieve the raw response data, you can append data to a response, like injecting some custom CSS at the end of a file. You can rewrite a response if required. Can be used to receive the response of any request, AJAX(`XHRHttpRequest`)/POST/GET.
 
-See the example for some basic implementations of `IResourceFilter`. This is a relatively new feature and quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
+See the example for some basic implementations of `IResourceFilter`. This feature is quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
 
 The basic workflow for obtaining raw data is 
-- Provide filter in `IRequestHandler.GetResourceResponseFilter()`
+- Provide filter in `IResourceRequestHandler.GetResourceResponseFilter()`
 - Store `IResponseFilter` using `IRequest.Identifier` as key (store in dictionary etc.)
 - Copy data to some sort of buffer/stream/etc
-- Access data in `IRequestHandler.OnResourceLoadComplete` based on `IRequest.Identifier` as key
+- Access data in `IResourceRequestHandler.OnResourceLoadComplete` based on `IRequest.Identifier` as key
 
-[Commit](https://github.com/cefsharp/CefSharp/commit/2cb7753b0b774abe94194751106b57bf433e2e9b) demonstrates a very simple example where the response data for the example projects custom scheme is made avalaible. 
+[Commit](https://github.com/cefsharp/CefSharp/commit/2cb7753b0b774abe94194751106b57bf433e2e9b) demonstrates a very simple example where the response data for the example projects custom scheme is made available. 
 
 ### Loading HTML/CSS/JavaScript/etc from disk/database/embedded resource/stream
 
-There are a few extension methods provided as a convenience.
+There are a few extension methods provided as a convenience in the [CefSharp.WebBrowserExtensions](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_WebBrowserExtensions.htm) class.
 
-- `LoadHtml(this IWebBrowser browser, string html, bool base64Encode = false)`: Load a data encoded Uri
-- `LoadHtml(this IWebBrowser browser, string html, string url)`: Register a ResourceHandler with the `DefaultResourceHandlerFactory` and calls Load
-- `RegisterResourceHandler(this IWebBrowser browser, string url, Stream stream, string mimeType = ResourceHandler.DefaultMimeType)`: Register a resource handler with the `DefaultResourceHandlerFactory`
-- `UnRegisterResourceHandler(this IWebBrowser browser, string url)`: Unregister a resource handler with the `DefaultResourceHandlerFactory`
+```c#
+//Load a data encoded Uri
+//NOTE There are limits to the size of a Data Uri, use the overload that takes a Url if you need to load large files
+LoadHtml(this IWebBrowser browser, string html, bool base64Encode = false);
+
+//Register a ResourceHandler with the `ResourceRequestHandlerFactory` and calls browser.Load
+LoadHtml(this IWebBrowser browser, string html, string url)`;
+
+//Register a resource handler with the `ResourceRequestHandlerFactory`
+RegisterResourceHandler(this IWebBrowser browser, string url, Stream stream, string mimeType = 
+ResourceHandler.DefaultMimeType);
+
+//Unregister a resource handler with the `ResourceRequestHandlerFactory`
+UnRegisterResourceHandler(this IWebBrowser browser, string url);
+
+//In `WinForms` you can pass a `HtmlString` directly into the constructor and have it load as a Data Uri
+new ChromiumWebBrowser((CefSharp.Web.HtmlString)"<html><body style='background:red;'>Data Uri Test</body></html>");
+```
 
 For more information on `data:` encoded URI, which contains the body of the request in the URI itself see https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs
 
@@ -459,7 +473,7 @@ browser.Load("data:text/html;base64," + base64EncodedHtml);
 
 ## File URI (file:///)
 
-I strongly advise against using `file:///` when loading from local disk. Different security restrictions apply and there are many limitations. I'd suggest using a `Scheme` handler or implementing your own `IResourceHandlerFactory`. (Loading a `data:` encoded URI is also pretty handy, specially for the `OffScreen` project).
+I strongly advise against using `file:///` when loading from local disk. Different security restrictions apply and there are many limitations. I'd suggest using a `Scheme` handler or implementing your own `IResourceRequestHandlerFactory`. (Loading a `data:` encoded URI is also pretty handy, specially for the `OffScreen` project).
 
 If you choose to ignore this advice you'll have to resolve any issues you have using `file:///` yourself. `ceforum` is the best resource.
 
@@ -1125,7 +1139,7 @@ For the `CefSharp.OffScreen` package, each frame is rendered to a `Bitmap` and e
 
 ## UserAgent
 
-The `UserAgent` can only be set globally and is not changeable at run-time. See http://magpcss.org/ceforum/viewtopic.php?f=6&t=14685&p=33024 for the official response from the CEF maintainer. You can modify the `User-Agent` HTTP header in `IRequestHandler.OnBeforeResourceLoad`, which would need to be done for every request. What it doesn't do is change the `UserAgent` the browser reports to JavaScript.
+The `UserAgent` can only be set globally and is not changeable at run-time. See http://magpcss.org/ceforum/viewtopic.php?f=6&t=14685&p=33024 for the official response from the CEF maintainer. You can modify the `User-Agent` HTTP header in `IResourceRequestHandler.OnBeforeResourceLoad`, which would need to be done for every request. What it doesn't do is change the `UserAgent` the browser reports to JavaScript.
 
 https://github.com/cefsharp/CefSharp/issues/534#issuecomment-60694502
 
