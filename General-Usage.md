@@ -42,7 +42,7 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
 - [JavaScript Integration](#javascript-integration)
   * [1. How do you call a Javascript method from .NET?](#1-how-do-you-call-a-javascript-method-from-net)
     + [When can I start executing `Javascript`?](#when-can-i-start-executing-javascript)
-  * [2. How do you call a Javascript method that return a result?](#2-how-do-you-call-a-javascript-method-that-return-a-result)
+  * [2. How do you call a Javascript method that return a result?](#2-how-do-you-call-a-javascript-method-that-returns-a-result)
   * [3. How do you expose a .NET class to Javascript?](#3-how-do-you-expose-a-net-class-to-javascript)
     + [Async JavaScript Binding (JSB)](#async-javascript-binding-jsb)
     + [Sync JavaScript Binding (JSB)](#sync-javascript-binding-jsb)
@@ -691,12 +691,31 @@ Some notes about executing `JavaScript`:
 
 ### 2. How do you call a JavaScript method that returns a result?
 
-If you need to evaluate code which returns a value, use the `Task<JavascriptResponse> EvaluateScriptAsync(string script, TimeSpan? timeout)` method. JavaScript code is executed asynchronously and as such uses the .Net `Task` class to return a response, which contains error message, result and a success (`bool`) flag.
+If you need to call(evaluate) JavaScript which returns a value, use one of the following
+
+```c#
+//An extension method that evaluates JavaScript against the main frame.
+Task<JavascriptResponse> response = await browser.EvaluateScriptAsync(script);
+//Evaluate javascript directly against a frame
+Task<JavascriptResponse> response = await frame.EvaluateScriptAsync(script);
+```
+
+JavaScript code is executed asynchronously and as such returns `Task<JavascriptResponse>` which contains error message, result and a success (`bool`) flag. Here are the fundamentals you need to know when evaluating `JavaScript`
+
+- Please **make sure you read** [When can I start executing `JavaScript`?](#when-can-i-start-executing-javascript).
+- Scripts are executed at the Frame level, and every page has at least one frame (`MainFrame`).
+- Scripts are executed in the render process and are transmitted via `IPC`, return only the data you require for performance reasons.
+- Primitive data types int, double, date, bool and string are supported.
+- Objects are supported to a degree and will be returned as `IDictionary<string, object>`, the use of the `dynamic` keyword is supported to make accessing the property values easier. 
+- Arrays containing the primitives listed above and objects are supported and will be returned as `IList<object>`.
+- `Array Like` objects like [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) cannot be returned directly use [Array.from](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from) to return and array
+- There are limits to the complexity of the object graph that can be returned, in these cases you may need to turn the JavaScript object into a JSON string with the JavaScript `JSON.toStringify()` method and return that string to your .NET code.  Then you can decode that string into a .NET object with something like JSON.NET. See this MSDN link for more information. (https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx)
 
 ```csharp
 // Get Document Height
 var task = frame.EvaluateScriptAsync("(function() { var body = document.body, html = document.documentElement; return  Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight ); })();", null);
 
+//Continue execution on the UI Thread
 task.ContinueWith(t =>
 {
     if (!t.IsFaulted)
@@ -707,12 +726,17 @@ task.ContinueWith(t =>
 }, TaskScheduler.FromCurrentSynchronizationContext());
 ```
 
-For a more detailed example check out this [Gist](https://gist.github.com/amaitland/9d354376960b0cd9305a#file-oneplusone-cs)
+```javascript
+//As stated above, it's best to return only the data you require, these examples demo taking a `HTMLCollection` and returning and returning a simplified representation.
 
-**Notes**
+//Get all the span elements and create an array that contains their innerText
+Array.from(document.getElementsByTagName('span')).map(x => ( x.innerText));
+//Get all the a tags and create an array that contains a list of objects 
+//Second param is the mapping function
+Array.from(document.getElementsByTagName('a'), x => ({ innerText : x.innerText, href : x.href }));
+```
 
-- Scripts are executed at the frame level, and every page has at least one frame (`MainFrame`)
-- Only trivial values can be returned (like int, bool, string etc) - not a complex (user-defined) type which you have defined yourself. This is because there is no (easy) way to expose a random JavaScript object to the .NET world, at least not today.  However, one possible technique is to turn the JavaScript object you wish to return to your .NET code into a JSON string with the JavaScript `JSON.toStringify()` method and return that string to your .NET code.  Then you can decode that string into a .NET object with something like JSON.NET.  See this MSDN link for more information. (https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx)
+For a more detailed set of examples check out this [Gist](https://gist.github.com/amaitland/9d354376960b0cd9305a#file-oneplusone-cs)
 
 ### 3. How do you expose a .NET class to JavaScript?
 
