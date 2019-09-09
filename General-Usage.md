@@ -501,7 +501,8 @@ Here are some key points:
 - `OffScreen`: Pass `RequestContext` into the constructor
 - `WPF`: Set in your `Control`/`Window` constructor after `InitializeComponent()` is called
 - Plugin load notifications are handled through the `IRequestContextHandler` interface
-- Set `RequestContextSettings.CachePath` to persist cookies, data, localStorage, etc
+- Set [RequestContextSettings.CachePath](http://cefsharp.github.io/api/75.1.x/html/P_CefSharp_RequestContextSettings_CachePath.htm) to persist cookies, data, localStorage, etc
+- [RequestContextSettings.CachePath](http://cefsharp.github.io/api/75.1.x/html/P_CefSharp_RequestContextSettings_CachePath.htm) must be a sub directory of [CefSettings.RootCachePath](http://cefsharp.github.io/api/75.1.x/html/P_CefSharp_AbstractCefSettings_RootCachePath.htm)
 
 ```c#
 //WinForms Examples - WPF and OffScreen are similar, see notes above.
