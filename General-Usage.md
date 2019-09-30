@@ -1102,9 +1102,9 @@ _**Please note:**_
 
 #### RegisterAsyncJsObject
 
-Due to `Chromium` changes the older `RegisterAsyncJsObject` method of registering an object no longer works as it previously did, bound objects are no longer available after `cross-site` navigation.
+`RegisterAsyncJsObject` is only available using the legacy behaviour. You will need to set `CefSharpSettings.LegacyJavascriptBindingEnabled = true` before you register your first object. Objects are bound in every `V8Context` (main frame, sub frames and popups). Objects are immediately available in javascript.
 
-`RegisterAsyncJsObject` is only available using the legacy behavior which will still work for `Single Page Applications` and where only a single domain is used. You will need to set `CefSharpSettings.LegacyJavascriptBindingEnabled = true` before you register your first object. Objects are bound to a `V8Context` upon creation and as such are immediately available 
+**Warning** Browsers that share the same render process (same-origin) will also have the same set of objects bound. For example if you call `RegisterAsyncJsObject` against one `ChromiumWebBrowser` instance, all other `ChromiumWebBrowser` instances that share the same `Render Process` will have that object registered(bound).
 
 ```c#
 //For legacy biding set the following before your create a `ChromiumWebBrowser` instance
@@ -1117,9 +1117,10 @@ For full details see https://github.com/cefsharp/CefSharp/wiki/General-Usage/156
 
 
 #### RegisterJsObject
-Due to `Chromium` changes the older `RegisterJsObject` method of registering an object no longer works as it previously did, bound objects are no longer available after `cross-site` navigation.
 
-`RegisterJsObject` is only available using the legacy behavior which will still work for `Single Page Applications` and where only a single domain is used. You will need to set `CefSharpSettings.LegacyJavascriptBindingEnabled = true` before you register your first object. Objects are bound to a `V8Context` upon creation and as such are immediately available 
+`RegisterJsObject` is only available using the legacy behaviour. You will need to set `CefSharpSettings.LegacyJavascriptBindingEnabled = true` before you register your first object. Objects are bound to a `V8Context` upon creation and as such are immediately available 
+
+**Warning** Browsers that share the same render process (same-origin) will also have the same set of objects bound. For example if you call `RegisterJsObject` against one `ChromiumWebBrowser` instance, all other `ChromiumWebBrowser` instances that share the same `Render Process` will have that object registered(bound).
 
 ```c#
 //For legacy biding set the following before your create a `ChromiumWebBrowser` instance
