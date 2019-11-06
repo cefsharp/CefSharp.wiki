@@ -119,7 +119,7 @@ For `VC++ 2015` you may also need to package the `Universal CRT`, see the `Distr
 
 #### 7. How do I override Javascript `window.alert` actions and similar?
 
-The `ChromiumWebBrowser` controls provide a property called `JsDialogHandler`. This property can be set to a class of yours, which can be used to override the behavior of these dialogs.
+Implement [IJsDialogHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IJsDialogHandler.htm) and assign your instance to the [browser.JsDialogHandler](http://cefsharp.github.io/api/75.1.x/html/P_CefSharp_IWebBrowser_JsDialogHandler.htm) property of the `ChromiumWebBrowser` instance to override the default behaviour. 
 
 <a name="CefSharp_binaries"/>
 
