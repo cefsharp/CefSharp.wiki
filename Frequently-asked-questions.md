@@ -26,17 +26,7 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 
 #### 1. How do you call a Javascript method from .NET?
 
-Simple code may look something like this:
-
-```csharp
-var script = string.Format("document.body.style.background = '{0}'", colors[color_index++]);
-if (color_index >= colors.Length)
-{
-    color_index = 0;
-}
-        
-browser.GetMainFrame().ExecuteJavaScriptAsync(script);
-```
+See [General Usage Guide - How do you call a JavaScript method](https://github.com/cefsharp/CefSharp/wiki/General-Usage#1-how-do-you-call-a-javascript-method-from-net)
 
 ##### When can I start executing `Javascript`?
 
