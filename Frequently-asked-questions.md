@@ -1,18 +1,17 @@
-## Large parts of this document will be replaced with the new [General Usage Guide](https://github.com/cefsharp/CefSharp/wiki/General-Usage) - A must read!
+## Quick FAQ TOC
 
-### Quick FAQ TOC
+This FAQ tries to showcase some cool `CefSharp` features and some of the most common gotcha's. 
+For an in-depth guide to many of the features please read [General Usage Guide](https://github.com/cefsharp/CefSharp/wiki/General-Usage).
 
-This FAQ has ~ 10 items. It tries to showcase some cool CefSharp features and some of the most common gotcha's. 
+For more hints see the growing list of issues labelled as [`faq-able!`](https://github.com/cefsharp/CefSharp/issues?q=label%3Afaq-able!)
 
-For more hints see the growing list of issues labeled as [`faq-able!`](https://github.com/cefsharp/CefSharp/issues?q=label%3Afaq-able!)
-
-* <a href="#CallJS">1. How do you call a Javascript method from .NET?</a>
-* <a href="#CallJSWithResult">2. How do you call a Javascript method that return a result?</a>
-* <a href="#Expose_dotNET">3. How do you expose a .NET class to Javascript?</a>
+* <a href="#CallJS">1. How do you call a JavaScript method from .NET?</a>
+* <a href="#CallJSWithResult">2. How do you call a JavaScript method that return a result?</a>
+* <a href="#Expose_dotNET">3. How do you expose a .NET class to JavaScript?</a>
 * <a href="#Runtime_dependencies">4. "Could not load file or assembly 'CefSharp.Core.dll' or one of its dependencies.</a>
 * <a href="#Wpf_designer">5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?</a>
 * <a href="#Including_vcredist">6. How do I include the Visual Studio C++ 2012/2013/2015 redistributables with my application?</a>
-* <a href="#Override_dialogs">7. How do I override Javascript `window.alert` actions and similar?</a>
+* <a href="#Override_dialogs">7. How do I override JavaScript `window.alert` actions and similar?</a>
 * <a href="#CefSharp_binaries">8. Where are the CefSharp3 binaries?</a>
 * <a href="#XPSupport">9. Windows XP/2003 Support?</a>
 * <a href="#Files_required">10. What files do I need to include when I redistribute an application that uses CefSharp?</a>
@@ -24,29 +23,29 @@ For more hints see the growing list of issues labeled as [`faq-able!`](https://g
 
 <a name="CallJS"/>
 
-#### 1. How do you call a Javascript method from .NET?
+### 1. How do you call a JavaScript method from .NET?
 
 See [General Usage Guide - How do you call a JavaScript method](https://github.com/cefsharp/CefSharp/wiki/General-Usage#1-how-do-you-call-a-javascript-method-from-net)
 
-##### When can I start executing `Javascript`?
+#### When can I start executing `JavaScript`?
 
 See [General Usage Guide - When can I start executing JavaScript](https://github.com/cefsharp/CefSharp/wiki/General-Usage#when-can-i-start-executing-javascript)
 
 <a name="CallJSWithResult"/>
 
-#### 2. How do you call a Javascript method that return a result?
+### 2. How do you call a JavaScript method that return a result?
 
 See [General Usage Guide - How do you call a Javascript method that return a result?](https://github.com/cefsharp/CefSharp/wiki/General-Usage#2-how-do-you-call-a-javascript-method-that-returns-a-result)
 
 <a name="Expose_dotNET"/>
 
-#### 3. How do you expose a .NET class to Javascript?
+### 3. How do you expose a .NET class to JavaScript?
 
 See [General Usage Guide - How do I expose a .Net class](https://github.com/cefsharp/CefSharp/wiki/General-Usage#3-how-do-you-expose-a-net-class-to-javascript)
 
 <a name="Runtime_dependencies"/>
 
-#### 4. Why do I get an error about "Could not load file or assembly 'CefSharp.Core.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run? It runs on my developer machine, though throws an exception when I copy it to another computer?
+### 4. Why do I get an error about "Could not load file or assembly 'CefSharp.Core.dll' or one of its dependencies. The specified module could not be found." when trying to run my CefSharp-based application? It compiles successfully, but does not run? It runs on my developer machine, though throws an exception when I copy it to another computer?
 
 This is a common error, typically one of the following
 
@@ -63,15 +62,13 @@ A list of required files can be found here: [Output files description (Redistrib
 
 <a name="Wpf_designer"/>
 
-#### 5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?
+### 5. Why does the Visual Studio WPF designer not work when I add a ChromiumWebBrowser to my app?
 
-**NOTE** Version `57.0.0` adds minimal designer support, see https://github.com/cefsharp/CefSharp/pull/1989 for details.
-
-Older version do not support the `WPF` designer this is unfortunate, and a consequence of the fact that CefSharp is written in C++ code which in turn references CEF DLL:s. That scenario isn't so well-supported by the Visual Studio designer. [This forum thread](https://groups.google.com/forum/#!topic/cefsharp/rGGXh6wAkCU) explains it a bit further and also gives a possible workaround. I think (unfortunately) that the easiest workaround is to just accept the fact that it's not easy to support and just live with it, but there are also other approaches if you really feel you need it.
+Version `57.0.0` adds minimal designer support, see https://github.com/cefsharp/CefSharp/pull/1989 for details.
 
 <a name="Including_vcredist"/>
 
-#### 6. How do I include the [Visual Studio C++ 2012/2013/2015 redistributables](http://support.microsoft.com/kb/2019667) with my application?
+### 6. How do I include the [Visual Studio C++ 2012/2013/2015 redistributables](http://support.microsoft.com/kb/2019667) with my application?
 
 `CefSharp` requires the `Microsoft VC++ Runtime`.
 
@@ -117,13 +114,13 @@ For `VC++ 2015` you may also need to package the `Universal CRT`, see the `Distr
 
 <a name="Override_dialogs"/>
 
-#### 7. How do I override Javascript `window.alert` actions and similar?
+### 7. How do I override Javascript `window.alert` actions and similar?
 
 Implement [IJsDialogHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IJsDialogHandler.htm) and assign your instance to the [browser.JsDialogHandler](http://cefsharp.github.io/api/75.1.x/html/P_CefSharp_IWebBrowser_JsDialogHandler.htm) property of the `ChromiumWebBrowser` instance to override the default behaviour. 
 
 <a name="CefSharp_binaries"/>
 
-#### 8. Where are the CefSharp3 binaries?
+### 8. Where are the CefSharp3 binaries?
 
 CefSharp3 is released as `Nuget` packages. Please see https://github.com/cefsharp/CefSharp/blob/master/README.md#nuget-packages for the latest stable and pre-release versions.
 
@@ -136,28 +133,26 @@ The simplest option to get up and running quickly is to either select `x86` or `
 
 <a name="XPSupport"/>
 
-#### 9. Windows XP/2003 Support
+### 9. Windows XP/2003 Support
 
-We no longer support `Windows XP/2003`. The official `Nuget` packages are not tested on `Windows XP/2003`. You may have some luck using newer versions that target `VC++ 2013` (There is a known issue with the `VC++ 2012 packages`). (Remembering that the `CefSharp.Example.*` projects are compiled using `.Net 4.5`, so you'll have to re-target them and update code accordingly should you wish to use the provided examples).
-
-Please don't create **new** issues related to `Windows XP`. The following https://github.com/cefsharp/CefSharp/wiki/Windows-XP-No-Longer-Supported `Wiki` page may be useful and can be edited by anyone with a `GitHub` account, so feel free to contribute any information you think may prove useful.
+`Chromium` has removed support for `Windows XP/2003`. It is no longer possible to run `CefSharp` on a computer running `Windows XP/2003`. Please don't create **new** issues related to `Windows XP`. The following https://github.com/cefsharp/CefSharp/wiki/Windows-XP-No-Longer-Supported `Wiki` page may be useful and can be edited by anyone with a `GitHub` account, so feel free to contribute any information you think may prove useful.
 
 <a name="Files_required"/>
 
-#### 10. What files do I need to include when I redistribute an application that uses CefSharp?
+### 10. What files do I need to include when I redistribute an application that uses CefSharp?
 
 See: [Output files description (Redistribution)](https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution))
 
 <a name="BuildCantCopyCef"/>
 
-#### 11. Build process can't copy CEF files
+### 11. Build process can't copy CEF files
 
 Sometimes the build process can't copy CEF files and will retry many times before it finally fails. This happens when CefSharp.BrowserSubprocess.exe is still running even though the application was closed.  
 The solution is to manually kill the CefSharp.BrowserSubprocess.exe using i.e. Task Manager.
 
 <a name="IndexedDBQuotaError"/>
 
-#### 12. Why does IndexedDB return a QuotaExceededError?
+### 12. Why does IndexedDB return a QuotaExceededError?
 
 When working with IndexedDB you must set the CefSettings CachePath to a directory where the current user has write access. In most cases you can use code like this to create a cache directory and pass the setting to Cef during Initialize():
 ```csharp
@@ -173,8 +168,8 @@ Cef.Initialize (settings);
 
 <a name="JSEvent"/>
 
-#### 13. How do you handle a Javascript event in C#?
-
+### 13. How do you handle a Javascript event in C#?
+**THIS SECTION IS OUTDATED AND NEEDS TO BE REWRITTEN**
 ```csharp
 public class BoundObject
 {
@@ -214,12 +209,12 @@ _**Please note:**_
 
 <a name="DragDropWinForms"/>
 
-#### 14. How can I implement WinForms drag & drop?
+### 14. How can I implement WinForms drag & drop?
 One possible solution is outlined in https://github.com/cefsharp/CefSharp/issues/1593#issuecomment-304451518
 
 <a name="WPFBlurry"/>
 
-#### 15. WPF blurry rendering
+### 15. WPF blurry rendering
 
 **NOTE:** If you are struggling with blurry rendering, try setting `UseLayoutRounding=true` on the parent of the ChromiumWebBrowser ... _or even on an ancestor farther up the visual tree_ as this has helped others in the past.
 
