@@ -216,8 +216,22 @@ One possible solution is outlined in https://github.com/cefsharp/CefSharp/issues
 
 ### 15. WPF blurry rendering
 
-**NOTE:** If you are struggling with blurry rendering, try setting `UseLayoutRounding=true` on the parent of the ChromiumWebBrowser ... _or even on an ancestor farther up the visual tree_ as this has helped others in the past.
+There are two common reasons the browser will render incorrectly
 
-From the V55 the default `BitmapScalingMode` is `HighQuality`, so the layout of the `ChromiumWebBrowser` has to be aligned to the pixel, see [#1931](https://github.com/cefsharp/CefSharp/issues/1931). The solution is:
-1. Either set `RenderOptions.BitmapScalingMode="NearestNeighbor"`.
-2. Try ` UseLayoutRounding="True"` to the proper parent container. Keep in mind it disables anti-aliasing for children, so set it to `False` for the children of the container where you want to keep the anti-aliasing, see [#166](https://github.com/cefsharp/CefSharp/issues/166#issuecomment-260513694)
+#### High DPI
+
+If your app is running on a `HighDPI` enabled display/monitor. You will need to make your application `DPI Aware`, see https://github.com/cefsharp/CefSharp/wiki/General-Usage#high-dpi-displayssupport
+
+#### Rounding/BitmapScaling
+
+`WPF` represents `width/height` using the **double** data type, this causes problems as `CEF` uses **int** for `width/height` values. It's necessary to cast double to int, [UseLayoutRounding](https://docs.microsoft.com/en-us/dotnet/api/system.windows.frameworkelement.uselayoutrounding?view=netframework-4.8) is enabled
+by default on the `ChromiumWebBrowser` control to have the values rounded to whole pixel values by `WPF`. `UseLayoutRounding` is inherited by child elements, so it's possible for a parent element
+to override the `UseLayoutRounding` setting.
+
+- Try setting `UseLayoutRounding=true` on the parent of the `ChromiumWebBrowser` or even on an ancestor up the visual tree as this has helped others in the past.
+- UseLayoutRounding disables anti-aliasing for children, so set it to `false` for the children of the container where you want to keep the anti-aliasing, see [#166](https://github.com/cefsharp/CefSharp/issues/166#issuecomment-260513694)
+
+- Every frame is rendered as a bitmap, the default [BitmapScalingMode](https://docs.microsoft.com/en-us/dotnet/api/system.windows.media.bitmapscalingmode?view=netframework-4.8) used is `HighQuality`
+- Changing RenderOptions.BitmapScalingMode` to `NearestNeighbor` may also work
+
+Visual Studios [Live XAML Debugger](https://docs.microsoft.com/en-us/visualstudio/xaml-tools/inspect-xaml-properties-while-debugging?view=vs-2019) is very useful in determining the root cause of the problem.
