@@ -754,6 +754,7 @@ JavaScript Binding (`JSB`) allows for communication between `JavaScript` and `.N
 - Supports `JavaScript callbacks`, through the `IJavascriptCallback` interface, example below
 - Non blocking, calls return a standard [JavaScript Promise](https://developers.google.com/web/fundamentals/primers/promises) (`await` is supported)
 - Method names are transformed to `CamelCase` (the first letter is transformed to lowercase, `MyFunction` becomes `myFunction`).
+- [JavaScript Binding API](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API) details the different methods available.
 
 If your not familiar with all `Chromium` has to offer when it comes to `async programming` here are some very useful articles
 
