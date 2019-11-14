@@ -753,6 +753,7 @@ JavaScript Binding (`JSB`) allows for communication between `JavaScript` and `.N
 - `Methods` can return simple objects, `structs` and `classes` are supported, only a copy of the `Properties` is transferred to `JavaScript`. Think of it like making a `webservice/ajax` call, you get a response object.
 - Supports `JavaScript callbacks`, through the `IJavascriptCallback` interface, example below
 - Non blocking, calls return a standard [JavaScript Promise](https://developers.google.com/web/fundamentals/primers/promises) (`await` is supported)
+- Method names are transformed to `CamelCase` (the first letter is transformed to lowercase, `MyFunction` becomes `myFunction`).
 
 If your not familiar with all `Chromium` has to offer when it comes to `async programming` here are some very useful articles
 
@@ -761,15 +762,15 @@ If your not familiar with all `Chromium` has to offer when it comes to `async pr
 
 ##### Binding an `Async` object in `JavaScript`
 
-Binding is initiated by JavaScript, the `CefSharp.BindObjectAsync` method returns a `Promise` that is resolved when bound objects are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
+Binding is initiated by JavaScript, the [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) method returns a `Promise` that is resolved when bound objects are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
 
 **The simple workflow would look like:**
 
 - **Step 1** Create a class that you wish to expose to javascript (don't use your `Form/Window` or `Control`)
-- **Step 2** Call `CefSharp.BindObjectAsync` with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("myObject");` (Objects will only be available after the `Promise` has resolved.
+- **Step 2** Call [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("myObject");` (Objects will only be available after the `Promise` has resolved.
 - **Step 3** Register your object with the `JavaScriptObjectRepository`
 
-**Remember Only Methods are supported.** If you need to set a property, then create `Get`/`Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method. See the `Sync JavaScript Binding` section below for an example. This feature can be used in both methods. The async feature uses `Promise`s, you can throw an exception and pass that to your function. For more details on `Promise` check https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
+**Remember Only Methods are supported.** If you need to set a property, then create `Get`/`Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method. See the `Sync JavaScript Binding` section below for an example. This feature can be used in both methods. The async feature uses `Promise`s, you can throw an exception and pass that to your function. For more details on `Promise` please read https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
 **Step 1**
 
@@ -794,7 +795,7 @@ public class BoundObject
 }
 ```
 
-**Step 2** Call `CefSharp.BindObjectAsync`, Some examples below of `Binding` an object look like:
+**Step 2** Call [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname), Some examples below of `Binding` an object look like:
 
 **NOTE** This is a two part process, see below the examples for details
 
@@ -804,7 +805,8 @@ public class BoundObject
 {
 	await CefSharp.BindObjectAsync("boundAsync");
 	
-	boundAsync.div(16, 2).then(function (actualResult)
+	//The default is to camel case method names (the first letter of the method name is changed to lowercase)
+        boundAsync.div(16, 2).then(function (actualResult)
 	{
 		const expectedResult = 8;
 		assert.equal(expectedResult, actualResult, "Divide 16 / 2 resulted in " + expectedResult);
@@ -826,13 +828,13 @@ public class BoundObject
 	});
 })();
 
-//Can use both cefSharp.bindObjectAsync and CefSharp.BindObjectAsync, both do the same
 ```
+
 **Step 3**
 
 The second part of the process is registering the object with the `JavascriptObjectRepository` (accessible though the `browser.JavascriptObjectRepository` property). You have two options for registering an object in `.Net`, the first is registered in advance, this is usually done immediately after you create a `ChromiumWebBrowser` instance. The second options is more flexible and allows objects to be `Resolved` when required.
 
-When a `CefSharp.BindObjectAsync` call is made, the `JavascriptObjectRepository` is queries to see if an object with the given name is specified is already registered, if no matching object is found then the `ResolveObject` event is raised. For calls to `CefSharp.BindObjectAsync` without any params, then if objects have already been registered then they will all be bound, if no objects have been registered then `ResolveObject` will be called with the `ObjectName` set to `All`.
+When a [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) call is made, the `JavascriptObjectRepository` is queries to see if an object with the given name is specified is already registered, if no matching object is found then the `ResolveObject` event is raised. For calls to [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) without any params, then if objects have already been registered then they will all be bound, if no objects have been registered then `ResolveObject` will be called with the `ObjectName` set to `All`.
 
 
 ```c#
@@ -857,7 +859,7 @@ To register objects in advance simply use the following
 browser.JavascriptObjectRepository.Register("boundAsync", new BoundObject(), true, options);
 ```
 
-To be notified in `.Net` when objects have been bound in `JavaScript` then you can subscribe to the [ObjectBoundInJavascript](https://github.com/cefsharp/CefSharp/blob/cefsharp/63/CefSharp/IJavascriptObjectRepository.cs#L56) event 
+To be notified in `.Net` when objects have been bound in `JavaScript` then you can subscribe to [ObjectBoundInJavascript](http://cefsharp.github.io/api/75.1.x/html/E_CefSharp_IJavascriptObjectRepository_ObjectBoundInJavascript.htm) event or the [ObjectsBoundInJavascript](http://cefsharp.github.io/api/75.1.x/html/E_CefSharp_IJavascriptObjectRepository_ObjectsBoundInJavascript.htm) event (both events are very similar obviously).
 
 ```c#
 browser.JavascriptObjectRepository.ObjectBoundInJavascript += (sender, e) =>
@@ -874,110 +876,13 @@ A simply `Multiply` example is available at https://github.com/cefsharp/CefSharp
 
 --- 
 
-###### CefSharp.BindObjectAsync(settings, objectName)
-Bind the object that matches objectName, the `IJavascriptObjectRepository.ResolveObject` will be raised with `args.ObjectName` equal to objectName. If no objectName is provided then `All` will be passed as `args.ObjectName`
-
-| Param           | Optional | Remarks |
-| --------------- |:--------:| ---------:|
-| settings        | yes      | A set of key/value pairs that configure the default binding settings. |
-| objectName      | yes      | Name of the object you wish to bind, if no name is provided then All objects will be bound |
-
-**Returns:** a `Promise` that can be `awaited`.
-
-###### Settings
-
-| Settings               | Optional | Remarks |
-| ---------------------- |:--------:| ---------:|
-| NotifyIfAlreadyBound   | yes      | boolean (true/false). If true then triggers the `IJavascriptObjectRepository.ObjectBoundInJavascript` event even if the object is already bound (by default the event will not be called if an object is already bound). . |
-| IgnoreCache            | yes      | If true then the local cache will be ignored and the request to the `IJavascriptObjectRepository` will be made |
-
-**Example 1**
-```javascript
-(async function()
-{
-        //`IJavascriptObjectRepository.ResolveObject` will be called with `args.ObjectName` of `All`.
-	await CefSharp.BindObjectAsync();
-	
-	//Objects will have been bound, you can now access them
-})();
-```
-
-**Example 2**
-```javascript
-(async function()
-{
-	await CefSharp.BindObjectAsync("boundAsync");
-	
-	//Object with name boundAsync will have been bound, you can now access
-})();
-```
-
-**Example 3**
-```javascript
-(async function()
-{
-	await CefSharp.BindObjectAsync({ NotifyIfAlreadyBound: true, IgnoreCache: true }, "boundAsync2");
-	
-	//Object with name boundAsync2 will have been bound, you can now access them.
-        // Cache will have been ignored and notification in `.Net` will have been provided through `IJavascriptObjectRepository.ObjectBoundInJavascript`
-})();
-```
-
-###### CefSharp.DeleteBoundObject(objectName)
-Deletes the object that matches objectName
-
-| Param      | Optional | Remarks |
-| -----------|:--------:| ---------:|
-| objectName | no       | Name of the object to be deleted|
-
-**Returns:** bool, true if successful otherwise false
-
-**Example 1**
-```javascript
-  CefSharp.DeleteBoundObject("boundAsync");
-```
-
-###### CefSharp.RemoveObjectFromCache(objectName)
-Removes the object that matches objectName from the cache
-
-| Param      | Optional | Remarks |
-| ---------- |:--------:| ---------:|
-| objectName | no       | Name of the object to be removed from the cache |
-
-**Returns:** bool, true if successful otherwise false
-
-**Example 1**
-```javascript
-  CefSharp.RemoveObjectFromCache("boundAsync");
-  //You can use lowercase version if you like, exactly the same function
-  cefSharp.removeObjectFromCache("boundAsync");
-```
-
-###### CefSharp.IsObjectCached(objectName)
-Does an object with name `objectName` exist in the cache
-
-| Param      | Optional | Remarks |
-| ---------- |:--------:| ---------:|
-| objectName | no       | Name of the object |
-
-**Returns:** bool, true if cached otherwise false
-
-**Example 1**
-```javascript
-  CefSharp.IsObjectCached("boundAsync") === true;
-  //You can use lowercase version if you like, exactly the same function
-  cefSharp.IsObjectCached("boundAsync") === true;
-```
-
----
-
 #### Sync JavaScript Binding (JSB)
+- It's **recommended** that anyone creating a new application use the [Async JavaScript Binding (JSB)](#async-javascript-binding-jsb) implementation as it's under active development. The `Sync` version will only receive bug fixes for regressions.
 - Uses a `WCF` service for communication
 - Supports both methods and properties
 - Calls are executed in a `sync` fashion and are blocking, long running calls will block the `Render Process` and make your app appear slow or become unresponsive.
 - Supports semi complex object structures
 - Occasionally the `WCF` service doesn't shutdown cleanly and slows down application shutdown
-- It's recommended that anyone creating a new application use the `Async` version as it's under active development.
 
 ##### Binding an object in `JavaScript`
 
