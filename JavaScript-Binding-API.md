@@ -1,5 +1,8 @@
 The Javascript methods that `CefSharp` provides in relation to `JavaScript Binding` are detailed below.
 
+Duplicate methods are provided with different case to suite your preferred coding style.
+You can use `CefSharp.BindObjectAsync` or `cefSharp.bindObjectAsync` depending on your preference.
+
 ---
 #### CefSharp.BindObjectAsync(settings, objectName)
 Bind the object that matches objectName, the `IJavascriptObjectRepository.ResolveObject` will be raised with `args.ObjectName` equal to objectName. If no objectName is provided then `All` will be passed as `args.ObjectName`
