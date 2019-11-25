@@ -1102,7 +1102,7 @@ Both `Offscreen` and `WPF` use _Offscreen Rendering (OSR)_ where every frame is 
 Here are some examples of taking screen shots under windows
 
 - [Capture current view using BitBlt method](https://gist.github.com/jankurianski/f3419d4580517516c24b)
-- [Capture full page using scrolling](https://github.com/joe-williams-cccu/OSIRTv2/blob/3e60d3ce908a1d25a7b4633dc9afdd53256cbb4f/OSIRT/Browser/MainBrowser.cs#L300)
+- [Capture full page using scrolling](https://github.com/WildGenie/OSIRTv2/blob/3e60d3ce908a1d25a7b4633dc9afdd53256cbb4f/OSIRT/Browser/MainBrowser.cs#L300)
 
 ## Win32 Out of Memory
 
