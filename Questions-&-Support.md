@@ -16,6 +16,21 @@
     - Only include nessicary changes to reproduce your problem, don't add code that's not relevant
     - Please don't remove the other examples that aren't relevant, just ignore then and keep your changes **Minimal**
 
+#### No images of code
+
+Please no images of code
+- It's impossible to copy and paste code from an image
+- Images don't scale well on small devices making the code unnecessarily hard to read.
+
+Please use one of the following
+- [GitHub Gist](http://gist.github.com/)
+- [PasteBin](https://pastebin.com/)
+- Fork [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp) and push your changes to `GitHub`.
+
+#### No Images of Exceptions
+
+Please use the `Copy to Clipboard` option when running within `Visual Studio`. Please format your exception to be readible, use the appropriate [Code Markdown](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#code) or use [GitHub Gist](http://gist.github.com/) or [PasteBin](https://pastebin.com/) and provide a link.
+
 #### Some excellent Resources to get you started if you need some additional guidance.
 
 - [Jon Skeet Question Checklist](https://codeblog.jonskeet.uk/2012/11/24/stack-overflow-question-checklist/)
