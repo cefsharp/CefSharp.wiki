@@ -427,15 +427,15 @@ The source contains examples of both `ISchemeHandlerFactory` and `IResourceReque
 
 `IResourceRequestHandler.GetResourceResponseFilter()` supports filtering of data received in response to requests. You can retrieve the raw response data, you can append data to a response, like injecting some custom CSS at the end of a file. You can rewrite a response if required. Can be used to receive the response of any request, AJAX(`XHRHttpRequest`)/POST/GET.
 
-See the example for some basic implementations of `IResourceFilter`. This feature is quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
+See the `CefSharp.Example`project withing the source for some example implementations of `IResourceFilter`. This feature is quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
 
 The basic workflow for obtaining raw data is 
 - Provide filter in `IResourceRequestHandler.GetResourceResponseFilter()`
-- Store `IResponseFilter` using `IRequest.Identifier` as key (store in dictionary etc.)
+- Store `IResponseFilter` in your `IResourceRequestHandler` implementation (there is a `1:1` mapping, one `IResourceRequestHandler` has a single `IResponseFilter`
 - Copy data to some sort of buffer/stream/etc
-- Access data in `IResourceRequestHandler.OnResourceLoadComplete` based on `IRequest.Identifier` as key
+- Access data in `IResourceRequestHandler.OnResourceLoadComplete`
 
-[Commit](https://github.com/cefsharp/CefSharp/commit/2cb7753b0b774abe94194751106b57bf433e2e9b) demonstrates a very simple example where the response data for the example projects custom scheme is made available. 
+[ExampleResourceRequestHandler](https://github.com/cefsharp/CefSharp/blob/cefsharp/75/CefSharp.Example/Handlers/ExampleResourceRequestHandler.cs#L131) demonstrates a very simple example where the response data for the example projects custom scheme is made available. 
 
 ### Loading HTML/CSS/JavaScript/etc from disk/database/embedded resource/stream
 
