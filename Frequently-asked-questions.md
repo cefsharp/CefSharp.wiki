@@ -170,6 +170,8 @@ Cef.Initialize (settings);
 
 ### 13. How do you handle a Javascript event in C#?
 **THIS SECTION IS OUTDATED AND NEEDS TO BE REWRITTEN**
+This section can be greatly simplified using https://github.com/cefsharp/CefSharp/issues/2775
+It is no longer nessicary to bind an object, you simply need to execute some javascript that subscribs to the event your are interested in and call `CefSharp.PostMessage(message);` in javascript and in `.Net` [browser.JavascriptMessageReceived](http://cefsharp.github.io/api/75.1.x/html/E_CefSharp_IWebBrowser_JavascriptMessageReceived.htm) event. 
 ```csharp
 public class BoundObject
 {
