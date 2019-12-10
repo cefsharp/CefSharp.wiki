@@ -1008,37 +1008,12 @@ _**Please note:**_
 
 #### RegisterAsyncJsObject
 
-`RegisterAsyncJsObject` is only available using the legacy behaviour. You will need to set `CefSharpSettings.LegacyJavascriptBindingEnabled = true` before you register your first object. Objects are bound in every `V8Context` (main frame, sub frames and popups). Objects are immediately available in javascript.
-
-**Warning** Browsers that share the same render process (same-origin) will also have the same set of objects bound. For example if you call `RegisterAsyncJsObject` against one `ChromiumWebBrowser` instance, all other `ChromiumWebBrowser` instances that share the same `Render Process` will have that object registered(bound).
-
-```c#
-//For legacy biding set the following before your create a `ChromiumWebBrowser` instance
-CefSharpSettings.LegacyJavascriptBindingEnabled = true;
-
-browser.RegisterAsyncJsObject("boundAsync", new BoundAsyncObject());
-```
-
-For full details see https://github.com/cefsharp/CefSharp/wiki/General-Usage/156732a0d567915551b9e162d93067fa23cf89e3#registerasyncjsobject
+This method will be removed shortly and should not be used. See  [Async JavaScript Binding (JSB)](#async-javascript-binding-jsb) instead.
 
 
 #### RegisterJsObject
 
-`RegisterJsObject` is only available using the legacy behaviour. You will need to set `CefSharpSettings.LegacyJavascriptBindingEnabled = true` before you register your first object. Objects are bound to a `V8Context` upon creation and as such are immediately available 
-
-**Warning** Browsers that share the same render process (same-origin) will also have the same set of objects bound. For example if you call `RegisterJsObject` against one `ChromiumWebBrowser` instance, all other `ChromiumWebBrowser` instances that share the same `Render Process` will have that object registered(bound).
-
-```c#
-//For legacy biding set the following before your create a `ChromiumWebBrowser` instance
-CefSharpSettings.LegacyJavascriptBindingEnabled = true;
-
-browser.RegisterJsObject("bound", new BoundObject());
-```
-
-This method is old and uses WCF to communicate between the Browser Process and Render Process. Calls are made in a synchronous fashion, so long running method calls will block the render process and must be avoided. You can use a `IJavascriptCallback` to execute in an `async` fashion.
-
-
-For full details see https://github.com/cefsharp/CefSharp/wiki/General-Usage/156732a0d567915551b9e162d93067fa23cf89e3#RegisterJsObject
+This method will be removed shortly and should not be used. See [Sync JavaScript Binding (JSB)](#sync-javascript-binding-jsb) instead.
 
 ## Adobe Flash Player (Pepper Flash)
 
