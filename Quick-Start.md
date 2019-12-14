@@ -1,25 +1,31 @@
-`CefSharp` is distributed as `Nuget` packages which can get installed in `Visual Studio` via the `Nuget Package Manager`. `CefSharp` is `Windows` only (a limitation of `VC++` which `CefSharp` is built with).
+To get started with `CefSharp` checkout the [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample) project here on `GitHub`. The project contains basic working examples of the [WinForms](https://github.com/cefsharp/CefSharp.MinimalExample/tree/master/CefSharp.MinimalExample.WinForms), [WPF](https://github.com/cefsharp/CefSharp.MinimalExample/tree/master/CefSharp.MinimalExample.Wpf) and [OffScreen](https://github.com/cefsharp/CefSharp.MinimalExample/tree/master/CefSharp.MinimalExample.OffScreen) versions. 
 
-To get started with `CefSharp` checkout the [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample). There are basic working examples of the [WinForms](https://github.com/cefsharp/CefSharp.MinimalExample/tree/master/CefSharp.MinimalExample.WinForms), [WPF](https://github.com/cefsharp/CefSharp.MinimalExample/tree/master/CefSharp.MinimalExample.Wpf) and [OffScreen](https://github.com/cefsharp/CefSharp.MinimalExample/tree/master/CefSharp.MinimalExample.OffScreen) versions (`c# only`). 
+* The [General Usage Guide](https://github.com/cefsharp/CefSharp/wiki/General-Usage) has details on many of the features currently available, if your curious on how to do something check here first.
+  * [Need to Know/Limitations](https://github.com/cefsharp/CefSharp/wiki/General-Usage#need-to-knowlimitations) has a list of important information
+* [[Output files description table (Redistribution)]] - List of files to be included in your app 
+* [[Frequently Asked Questions]] - Common issues such as JS integration, errors, etc
+* [[Trouble Shooting]] - Common issues such as freezing, graphics/rendering issues, etc
 
-The [General Usage Guide](https://github.com/cefsharp/CefSharp/wiki/General-Usage) has details on many of the features currently available and is updated fairly regularly.
-
-### Nuget Packages
-- [![CefSharp.WinForms](http://img.shields.io/nuget/v/CefSharp.WinForms.svg?style=flat&label=WinForms)](http://www.nuget.org/packages/CefSharp.WinForms/)
-- [![CefSharp.Wpf](http://img.shields.io/nuget/v/CefSharp.Wpf.svg?style=flat&label=Wpf)](http://www.nuget.org/packages/CefSharp.Wpf/)
-- [![CefSharp.OffScreen](http://img.shields.io/nuget/v/CefSharp.OffScreen.svg?style=flat&label=OffScreen)](http://www.nuget.org/packages/CefSharp.OffScreen/)
-
+### Installation
+- Install one of the following via the `Nuget Package Manager` from within `Visual Studio`
+  - [![CefSharp.WinForms](http://img.shields.io/nuget/v/CefSharp.WinForms.svg?style=flat&label=WinForms)](http://www.nuget.org/packages/CefSharp.WinForms/)
+  - [![CefSharp.Wpf](http://img.shields.io/nuget/v/CefSharp.Wpf.svg?style=flat&label=Wpf)](http://www.nuget.org/packages/CefSharp.Wpf/)
+  - [![CefSharp.OffScreen](http://img.shields.io/nuget/v/CefSharp.OffScreen.svg?style=flat&label=OffScreen)](http://www.nuget.org/packages/CefSharp.OffScreen/)
+- Review the [Post Installation](https://github.com/cefsharp/CefSharp/blob/master/NuGet/Readme.txt#L7) steps in the `Readme.txt` file that's opened in `Visual Studio` upon installation.
+- Review the [Release Notes](https://github.com/cefsharp/CefSharp/releases) for the version you just installed, a list of `Known Issues` for the problems we're currently aware of.
 
 ### AnyCPU Support
 For details on using `CefSharp` and targeting `AnyCPU` please see https://github.com/cefsharp/CefSharp/issues/1714 
 - https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpu
 - https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpuprefer32bit
 - https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpucopyfiles
-For `x86` or x64` set your **Solution Target** architecture to `x86` or `x64`, just changing the project target is currently not enough (See https://msdn.microsoft.com/en-us/library/ms185328.aspx#Anchor_0 for details).
+For `x86` or `x64` set your **Solution Target** architecture to `x86` or `x64`, just changing the project target is currently not enough (See https://msdn.microsoft.com/en-us/library/ms185328.aspx#Anchor_0 for details).
 
 
 ---
-The following articles are rather outdated, they are listed here for historic reference only. 
+### Third Party Articles
+
+The following articles are unfortunately **outdated**, if you have written a new up to date article please include a link to it here.
 
 #### WinForms C# ####
 
