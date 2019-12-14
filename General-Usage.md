@@ -933,8 +933,9 @@ A simply `Multiply` example is available at https://github.com/cefsharp/CefSharp
 --- 
 
 #### Sync JavaScript Binding (JSB)
-- It's **recommended** that anyone creating a new application use the [Async JavaScript Binding (JSB)](#async-javascript-binding-jsb) implementation as it's under active development. The `Sync` version will only receive bug fixes for regressions.
-- Uses a `WCF` service for communication
+**THIS IS A LEGACY FEATURE** - anyone creating a new application use the [Async JavaScript Binding (JSB)](#async-javascript-binding-jsb) implementation as it's under active development. The `Sync` version will only receive bug fixes for regressions.
+
+- Uses a `WCF` service for communication (Microsoft have not included support for `WCF` in `.Net Core`, there's no long term future for `WCF`).
 - Supports both methods and properties
 - Calls are executed in a `sync` fashion and are blocking, long running calls will block the `Render Process` and make your app appear slow or become unresponsive.
 - Supports semi complex object structures
