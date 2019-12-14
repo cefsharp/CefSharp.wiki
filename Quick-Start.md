@@ -14,6 +14,30 @@ To get started with `CefSharp` checkout the [CefSharp.MinimalExample](https://gi
 - Review the [Post Installation](https://github.com/cefsharp/CefSharp/blob/master/NuGet/Readme.txt#L7) steps in the `Readme.txt` file that's opened in `Visual Studio` upon installation.
 - Review the [Release Notes](https://github.com/cefsharp/CefSharp/releases) for the version you just installed, a list of `Known Issues` for the problems we're currently aware of.
 - Check out the [API Doc](http://cefsharp.github.io/api/), it's version specific, make sure you pick the correct version.
+- Add a new instance of the browser
+  - For **WPF** use **CefSharp.Wpf.ChromiumWebBrowser**
+    ```xaml
+    <!-- Add a xmlns:wpf="clr-namespace:CefSharp.Wpf;assembly=CefSharp.Wpf" attribute to your parent control -->
+    <!-- Create a new instance in code or in `xaml` -->
+    <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="0,1">
+        <wpf:ChromiumWebBrowser x:Name="Browser" Address="www.google.com"/>
+    </Border>
+    ```
+  - For **WinForms** use  **CefSharp.WinFrorms.ChromiumWebBrowser**
+    ```c#
+    using CefSharp.WinForms;
+    //Create a new instance in code or add via the designer
+    //Set the ChromiumWebBrowser.Address property if to your Url if you use the designer.
+    var browser = new ChromiumWebBrowser("www.google.com");
+    parent.Controls.Add(browser);
+    ```
+  - For **OffScreen** use  **CefSharp.OffScreen.ChromiumWebBrowser**
+    ```c#
+    using CefSharp.OffScreen;
+    //Create a new instance in code
+    var browser = new ChromiumWebBrowser("www.google.com");
+    ```
+TODO: Improve formatting, anyone with a `GitHub` account can help improve this wiki. Please help out!
 
 ### AnyCPU Support
 For details on using `CefSharp` and targeting `AnyCPU` please see https://github.com/cefsharp/CefSharp/issues/1714 
