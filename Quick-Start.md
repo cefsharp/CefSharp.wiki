@@ -13,12 +13,16 @@ To get started with `CefSharp` checkout the [CefSharp.MinimalExample](https://gi
   - [![CefSharp.OffScreen](http://img.shields.io/nuget/v/CefSharp.OffScreen.svg?style=flat&label=OffScreen)](http://www.nuget.org/packages/CefSharp.OffScreen/)
 - Review the [Post Installation](https://github.com/cefsharp/CefSharp/blob/master/NuGet/Readme.txt#L7) steps in the `Readme.txt` file that's opened in `Visual Studio` upon installation.
 - Review the [Release Notes](https://github.com/cefsharp/CefSharp/releases) for the version you just installed, a list of `Known Issues` for the problems we're currently aware of.
+- Check out the [API Doc](http://cefsharp.github.io/api/), it's version specific, make sure you pick the correct version.
 
 ### AnyCPU Support
 For details on using `CefSharp` and targeting `AnyCPU` please see https://github.com/cefsharp/CefSharp/issues/1714 
+
+The following three `MinimalExample` branches demo the different options
 - https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpu
 - https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpuprefer32bit
 - https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpucopyfiles
+
 For `x86` or `x64` set your **Solution Target** architecture to `x86` or `x64`, just changing the project target is currently not enough (See https://msdn.microsoft.com/en-us/library/ms185328.aspx#Anchor_0 for details).
 
 
