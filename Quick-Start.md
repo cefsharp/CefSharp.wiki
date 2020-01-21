@@ -47,7 +47,10 @@ The following three `MinimalExample` branches demo the different options
 - https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpuprefer32bit
 - https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpucopyfiles
 
-For `x86` or `x64` set your **Platform** architecture to `x86` or `x64` see https://docs.microsoft.com/en-gb/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2017 for details. The `Platform` is defined in your projects solution and is changed using the `Build -> Configuration Manager` in `Visual Studio`. If you change the **Platform Target** property in your project the `PlatformCheck` defined in `CefSharp.Common.targets` will display an error on building your project.
+For `x86` or `x64` set your **Platform** architecture to `x86` or `x64` see https://docs.microsoft.com/en-gb/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2017 for details. The `Platform` is defined in your projects solution and is changed using the `Build -> Configuration Manager` in `Visual Studio`. You need only change the `Platform` for your specific project. Your **Platform Target** property should also mirror the same setting.
+
+See the Example image below for `CefSharp.MinimalExample.WinForms` has the `Platform` set to `x64` 
+![Visual Studio Configuration Manager Editing Project Platform Example](https://cefsharp.github.io/images/projectplatform.PNG)
 
 ---
 ### Third-Party Articles
