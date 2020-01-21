@@ -47,7 +47,9 @@ The following three `MinimalExample` branches demo the different options
 - https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpuprefer32bit
 - https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpucopyfiles
 
-For `x86` or `x64` set your **Solution Target** architecture to `x86` or `x64`, just changing the project target is currently not enough (See https://msdn.microsoft.com/en-us/library/ms185328.aspx#Anchor_0 for details).
+For `x86` or `x64` set your **Platform** architecture to `x86` or `x64` see https://docs.microsoft.com/en-gb/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2017 for details. The `Platform` is defined in your projects solution and is changed using the `Build -> Configuration Manager` in `Visual Studio`. If you change the **Platform Target** property in your project the `PlatformCheck` defined in `CefSharp.Common.targets` will display an error on building your project.
+
+change your Platform to x86 or x64 and the relevant files will be copied automatically. For details on changing your Platform see https://docs.microsoft.com/en-gb/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2017
 
 
 ---
