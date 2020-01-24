@@ -427,7 +427,7 @@ The source contains examples of both `ISchemeHandlerFactory` and `IResourceReque
 
 `IResourceRequestHandler.GetResourceResponseFilter()` supports filtering of data received in response to requests. You can retrieve the raw response data, you can append data to a response, like injecting some custom CSS at the end of a file. You can rewrite a response if required. Can be used to receive the response of any request, AJAX(`XHRHttpRequest`)/POST/GET.
 
-See the `CefSharp.Example`project withing the source for some example implementations of `IResourceFilter`. This feature is quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
+See the `CefSharp.Example`project within the source for some example implementations of `IResourceFilter`. This feature is quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
 
 The basic workflow for obtaining raw data is 
 - Provide filter in `IResourceRequestHandler.GetResourceResponseFilter()`
