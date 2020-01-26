@@ -233,7 +233,7 @@ public static void Init()
 }
 ```
 
-There are some settings which can be applied to a specific `ChromiumWebBrowser` instance. If you're using `WPF` you should be able to set `BrowserSettings` in `XAML` (been a long time since I tried it, so there is no example, please contribute one if you get it working).
+There are some settings which can be applied to a specific `ChromiumWebBrowser` instance. If you're using `WPF`, you can specify `BrowserSettings` in `XAML`.
 
 ```c#
 var browser = new ChromiumWebBrowser(url)
@@ -244,6 +244,17 @@ var browser = new ChromiumWebBrowser(url)
         WebGl = CefState.Disabled
     }
 };
+```
+
+```xml
+<!--xmlns:cefSharpCore="clr-namespace:CefSharp;assembly=CefSharp.Core"-->
+<!--xmlns:cefSharpWpf="clr-namespace:CefSharp.Wpf;assembly=CefSharp.Wpf"-->
+
+<cefSharpWpf:ChromiumWebBrowser>
+    <cefSharpWpf:ChromiumWebBrowser.BrowserSettings>
+        <cefSharpCore:BrowserSettings DefaultEncoding="UTF-8"/>
+    </cefSharpWpf:ChromiumWebBrowser.BrowserSettings>
+</cefSharpWpf:ChromiumWebBrowser>
 ```
 
 ## IBrowser, IFrame and IBrowserHost
