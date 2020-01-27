@@ -829,83 +829,35 @@ If your not familiar with all `Chromium` has to offer when it comes to `async pr
 
 ##### Binding an `Async` object in `JavaScript`
 
-Binding is initiated by JavaScript, the [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) method returns a `Promise` that is resolved when bound objects are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
+The [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) method returns a `Promise` that is resolved when bound objects are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
 
 **The simple workflow would look like:**
 
 - **Step 1** Create a class that you wish to expose to javascript (don't use your `Form/Window` or `Control`)
-- **Step 2** Call [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("myObject");` (Objects will only be available after the `Promise` has resolved.
-- **Step 3** Register your object with the `JavaScriptObjectRepository`
+- **Step 2** Register an instance of your class with the `JavaScriptObjectRepository`
+- **Step 3** Call [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("boundAsync");` (Objects will only be available after the `Promise` has resolved.
 
-**Remember Only Methods are supported.** If you need to set a property, then create `Get`/`Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method. See the `Sync JavaScript Binding` section below for an example. This feature can be used in both methods. The async feature uses `Promise`s, you can throw an exception and pass that to your function. For more details on `Promise` please read https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
+**Only Methods are supported.** If you need to set a property, then create `Get`/`Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method. See the `Sync JavaScript Binding` section below for an example. This feature can be used in both methods. The async feature uses `Promise`s, you can throw an exception and pass that to your function. For more details on `Promise` please read https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
-**Step 1**
+**Step 1** Create a class
 
 A simple class would look like this:
 
 ```c#
 public class BoundObject
 {
-    //We expect an exception here, so tell VS to ignore
-    [DebuggerHidden]
-    public void Error()
+    public int Add(int a, int b)
     {
-        throw new Exception("This is an exception coming from C#");
-    }
-
-    //We expect an exception here, so tell VS to ignore
-    [DebuggerHidden]
-    public int Div(int dividend, int divisor)
-    {
-        return dividend / divisor;
+        return a + b;
     }
 }
 ```
 
-**Step 2** Call [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname), Some examples below of `Binding` an object look like:
-
-**NOTE** This is a two part process, see below the examples for details
-
-```javascript
-<script type="text/javascript">
-(async function()
-{
-	await CefSharp.BindObjectAsync("boundAsync");
-	
-	//The default is to camel case method names (the first letter of the method name is changed to lowercase)
-        boundAsync.div(16, 2).then(function (actualResult)
-	{
-		const expectedResult = 8;
-		assert.equal(expectedResult, actualResult, "Divide 16 / 2 resulted in " + expectedResult);
-	});
-	
-	boundAsync.error().catch(function (e)
-    	{
-        	var msg = "Error: " + e + "(" + Date() + ")";
-    	});
-})();
-
-(async () =>
-{
-	await CefSharp.BindObjectAsync("boundAsync");
-	
-	boundAsync.hello('CefSharp').then(function (res)
-	{
-		assert.equal(res, "Hello CefSharp")
-	});
-})();
-
-```
-
-**Step 3**
+**Step 2** Register an instance of your class with the `JavaScriptObjectRepository`
 
 The second part of the process is registering the object with the `JavascriptObjectRepository` (accessible though the `browser.JavascriptObjectRepository` property). You have two options for registering an object in `.Net`, the first is registered in advance, this is usually done immediately after you create a `ChromiumWebBrowser` instance. The second options is more flexible and allows objects to be `Resolved` when required.
 
-When a [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) call is made, the `JavascriptObjectRepository` is queries to see if an object with the given name is specified is already registered, if no matching object is found then the `ResolveObject` event is raised. For calls to [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) without any params, then if objects have already been registered then they will all be bound, if no objects have been registered then `ResolveObject` will be called with the `ObjectName` set to `All`.
-
-
 ```c#
-//When a 
 browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
 {
 	var repo = e.ObjectRepository;
@@ -937,9 +889,28 @@ browser.JavascriptObjectRepository.ObjectBoundInJavascript += (sender, e) =>
 };    
 ```
 
-For reference the set of `QUnit` test cases used are https://github.com/cefsharp/CefSharp/blob/master/CefSharp.Example/Resources/BindingTest.html
+**Step 3** Call [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname)
 
-A simply `Multiply` example is available at https://github.com/cefsharp/CefSharp.MinimalExample/commit/9f817888fad8e5f7c602f90170102cec2db29a5f
+```javascript
+<script type="text/javascript">
+(async function()
+{
+	await CefSharp.BindObjectAsync("boundAsync");
+	
+	//The default is to camel case method names (the first letter of the method name is changed to lowercase)
+	boundAsync.add(16, 2).then(function (actualResult)
+	{
+		const expectedResult = 18;
+		assert.equal(expectedResult, actualResult, "Add 16 + 2 resulted in " + expectedResult);
+	});
+})();
+```
+
+When a [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) call is made, the `JavascriptObjectRepository` is queries to see if an object with the given name is specified is already registered, if no matching object is found then the `ResolveObject` event is raised. For calls to [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) without any params, then if objects have already been registered then they will all be bound, if no objects have been registered then `ResolveObject` will be called with the `ObjectName` set to `All`.
+
+Only the basics are covered in this section, there are many advanced options check out [Advanced Async Javascript Binding](https://github.com/cefsharp/CefSharp/wiki/Advanced-Async-JavaScript-Binding-(JSB))
+
+If you'd like to see a working example then checkout [CefSharp MinimalExample Javascript Binding Demo](https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/javascriptbinding) branch, specifically [commit](https://github.com/cefsharp/CefSharp.MinimalExample/commit/9f817888fad8e5f7c602f90170102cec2db29a5f)
 
 --- 
 
