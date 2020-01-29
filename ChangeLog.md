@@ -1,5 +1,34 @@
 #### CEF3-based versions
 
+###### 79.1.310-pre
+
+January 22, 2020, CEF 79.1.31+gfc9ef34+chromium-79.0.3945.117 / Chromium 79.0.3945.117
+
+- #3018 WinForms - Load/LoadHtml does nothing when called from Form/Control.OnLoad [@amaitland]
+- #3016 API Change - IJavascriptObjectRepository.Register remove isAsync default param [@amaitland]
+- #3009 CefSharp.Common.targets - Improve PlatformCheck error message [@amaitland]
+- #2997 Dev tools shows up as an MDI window on the desktop [@amaitland]
+- #2990 Remove CefSharp.WebBrowserExtensions.RegisterJsObject/RegisterAsyncJsObject [@amaitland]
+- #2988 Feature Request - Add StreamResponseFilter [@amaitland]
+- #2986 GetVisibleNavigationEntry always returns null [@amaitland]
+- #2983 WinForms - Make CefSharp.WinForms.Internals.ControlExtensions.InvokeOnUiThreadIfRequired internal [@amaitland]
+- #2973 WPF IME - Fixed last hangul letter being duplicated [@nyjin]
+- #2957 Feature Request - Add RequestContext.ClearHttpAuthCredentials [@vwmberry95]
+- #2955 Remove IFrame.LoadStringForUrl [@amaitland]
+- #2954 Remove CefSettings.EnableNetSecurityExpiration and RequestContextSettings.EnableNetSecurityExpiration [@amaitland]
+- #2946 Accessing Request/Response Headers for ReadOnly Request/Response throws NotSupportedException [@amaitland]
+- #2932 IFrame.LoadRequest - Add xml doc warning [@amaitland]
+- #2918 Remove IAudioHandler [@amaitland]
+- #2909 JSB - Pass params to IMethodInterceptor.Intercept [@amaitland]
+- #2908 JSB - Pass all params to IBinder.Bind [@amaitland]
+- #2891 BrowserSubprocess - Refactor to support .Net Core [@amaitland]
+- #2885 WPF - Modify CopyMemory EntryPoint to work with .Net Core [@kpreisser]
+- #2873 MethodRunningQueue DeadLock when attempting to Dispose ChromiumWebBrowser [@amaitland]
+- #2332 Feature Request - Add Print preview
+- #2258 WPF Improve Scrollbar/Scroll Drag Usability [@mol @amaitland]
+- #1721 Feature Request - Add IUrlRequest [@davidmi]
+- #228 Feature Request - Add WPF TouchScroll/Multitouch Support [@GSonofNun @kkwpsv]
+
 ###### 75.1.142
 
 November 03, 2019, CEF 75.1.14+gc81164e+chromium-75.0.3770.100 / Chromium 75.0.3770.100
