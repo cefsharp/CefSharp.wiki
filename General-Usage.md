@@ -299,20 +299,20 @@ browser.DownloadHandler = new DownloadHandler();
 Ideally you should set handlers immediately after your `ChromiumWebBrowser` instances have been instantiated. See the Example projects in the source for more detailed examples, there are currently no default implementations available so you have to implement every method. (If you wish to contribute default implementations then submit a pull request).
 
 Some general notes about the handlers
-- [IDownloadHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IDownloadHandler.htm) needs to be implemented to allow downloading of files, progress notifications, pause, cancel, etc
-- [IRequestHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IRequestHandler.htm) is for dealing with navigation, redirects, resource load notifications etc
-- [IDialogHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IDialogHandler.htm) is for file dialog notifications
-- [IDisplayHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IDisplayHandler.htm) is for address change, status message, console message, fullscreen mode change notifications (and more)
-- [ILoadHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_ILoadHandler.htm) is for load status some of these are mapped to events, use this for popups
-- [ILifeSpanHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_ILifeSpanHandler.htm) is for dealing with popups and close events
-- [IKeyboardHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IKeyboardHandler.htm) is for keyboard events
-- [IJsDialogHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IJsDialogHandler.htm) is for javascript message boxes/popups
-- [IDragHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IDragHandler.htm) is for drag start
-- [IContextMenuHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IContextMenuHandler.htm) is for customising the context menu
-- [IFocusHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IFocusHandler.htm) is for focus related notifications
-- [IResourceRequestHandlerFactory](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) is for intercepting resource requests see RequestHandler section
-- [IRenderProcessMessageHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IRenderProcessMessageHandler.htm) is for custom `CefSharp` messages sent from the render process
-- [IFindHandler](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IFindHandler.htm) is for find notifications
+- [IDownloadHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IDownloadHandler.htm) needs to be implemented to allow downloading of files, progress notifications, pause, cancel, etc
+- [IRequestHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IRequestHandler.htm) is for dealing with navigation, redirects, resource load notifications etc
+- [IDialogHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IDialogHandler.htm) is for file dialog notifications
+- [IDisplayHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IDisplayHandler.htm) is for address change, status message, console message, fullscreen mode change notifications (and more)
+- [ILoadHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ILoadHandler.htm) is for load status some of these are mapped to events, use this for popups
+- [ILifeSpanHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ILifeSpanHandler.htm) is for dealing with popups and close events
+- [IKeyboardHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IKeyboardHandler.htm) is for keyboard events
+- [IJsDialogHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IJsDialogHandler.htm) is for javascript message boxes/popups
+- [IDragHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IDragHandler.htm) is for drag start
+- [IContextMenuHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IContextMenuHandler.htm) is for customising the context menu
+- [IFocusHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IFocusHandler.htm) is for focus related notifications
+- [IResourceRequestHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) is for intercepting resource requests see RequestHandler section
+- [IRenderProcessMessageHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IRenderProcessMessageHandler.htm) is for custom `CefSharp` messages sent from the render process
+- [IFindHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IFindHandler.htm) is for find notifications
 
 It is possible to modify the response using a `ResponseFilter`. See section below.
 
@@ -422,7 +422,7 @@ It's important that the scheme registration takes place before `Cef.Initialize()
 
 ### Request Interception
 
-[IResourceRequestHandlerFactory.GetResourceRequestHandler ](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) supports the interception of arbitrary requests. It uses the same `IResourceHandler` class as the scheme handler approach. The `ResourceRequestHandlerFactory` class is used internally and can be used as a reference for implementing your own if required.
+[IResourceRequestHandlerFactory.GetResourceRequestHandler ](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) supports the interception of arbitrary requests. It uses the same `IResourceHandler` class as the scheme handler approach. The `ResourceRequestHandlerFactory` class is used internally and can be used as a reference for implementing your own if required.
 
 The `IWebBrowser.RegisterResourceHandler` and `IWebBrowser.UnRegisterResourceHandler` extension methods provide a simple means of providing an `IResourceHandler` for a given `Url` without having to implement your own factory.
 
@@ -450,7 +450,7 @@ The basic workflow for obtaining raw data is
 
 ### Loading HTML/CSS/JavaScript/etc from disk/database/embedded resource/stream
 
-There are a few extension methods provided as a convenience in the [CefSharp.WebBrowserExtensions](http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_WebBrowserExtensions.htm) class.
+There are a few extension methods provided as a convenience in the [CefSharp.WebBrowserExtensions](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_WebBrowserExtensions.htm) class.
 
 ```c#
 //Load a data encoded Uri
@@ -508,13 +508,13 @@ Here are some key points:
 - By default a Global Request Context will be used (settings shared by all browsers)
 - You can change some (not all) settings at run time using `Preferences`
 - Don't use the command line argument if you wish to change the value using `SetPreference`
-- `SetPreference` must be called on the `CEF UI Thread`. Use [Cef.UIThreadTaskFactory](http://cefsharp.github.io/api/75.1.x/html/P_CefSharp_Cef_UIThreadTaskFactory.htm) to spawn a task on the `CEF UI Thread`
+- `SetPreference` must be called on the `CEF UI Thread`. Use [Cef.UIThreadTaskFactory](http://cefsharp.github.io/api/79.1.x/html/P_CefSharp_Cef_UIThreadTaskFactory.htm) to spawn a task on the `CEF UI Thread`
 - `WinForms`: set the `RequestContext` immediately after you create your browser instance
 - `OffScreen`: Pass `RequestContext` into the constructor
 - `WPF`: Set in your `Control`/`Window` constructor after `InitializeComponent()` is called
 - Plugin load notifications are handled through the `IRequestContextHandler` interface
-- Set [RequestContextSettings.CachePath](http://cefsharp.github.io/api/75.1.x/html/P_CefSharp_RequestContextSettings_CachePath.htm) to persist cookies, data, localStorage, etc
-- [RequestContextSettings.CachePath](http://cefsharp.github.io/api/75.1.x/html/P_CefSharp_RequestContextSettings_CachePath.htm) must be a sub directory of [CefSettings.RootCachePath](http://cefsharp.github.io/api/75.1.x/html/P_CefSharp_AbstractCefSettings_RootCachePath.htm)
+- Set [RequestContextSettings.CachePath](http://cefsharp.github.io/api/79.1.x/html/P_CefSharp_RequestContextSettings_CachePath.htm) to persist cookies, data, localStorage, etc
+- [RequestContextSettings.CachePath](http://cefsharp.github.io/api/79.1.x/html/P_CefSharp_RequestContextSettings_CachePath.htm) must be a sub directory of [CefSettings.RootCachePath](http://cefsharp.github.io/api/79.1.x/html/P_CefSharp_AbstractCefSettings_RootCachePath.htm)
 
 ```c#
 //WinForms Examples - WPF and OffScreen are similar, see notes above.
@@ -813,21 +813,26 @@ JavaScript Binding (`JSB`) allows for communication between `JavaScript` and `.N
 
 **Summary**
 - Uses `Native Chromium IPC` to pass messages back and forth between the Browser Process and  Render Process., and as such is very fast.
-- Only `methods` are supported as the `Native Chromium IPC` is message based (`Property` get/sets cannot be done in an async fashion)
+- Only `methods` are supported as the `Native Chromium IPC` is message based and can only be used in an `async` fashion (`Property` get/sets cannot be done in an async fashion)
 - `Methods` can return simple objects, `structs` and `classes` are supported, only a copy of the `Properties` is transferred to `JavaScript`. Think of it like making a `webservice/ajax` call, you get a response object.
-- Supports `JavaScript callbacks`, through the `IJavascriptCallback` interface, example below
-- Non blocking, calls return a standard [JavaScript Promise](https://developers.google.com/web/fundamentals/primers/promises) (`await` is supported)
-- Method names are transformed to `CamelCase` (the first letter is transformed to lowercase, `MyFunction` becomes `myFunction`).
+- Supports `JavaScript callbacks`, through the [IJavascriptCallback](https://github.com/cefsharp/CefSharp/wiki/Advanced-Async-JavaScript-Binding-(JSB)#javascript-callback)
+- All method calls are non blocking and return a standard [JavaScript Promise](https://developers.google.com/web/fundamentals/primers/promises) that can be `awaited`.
+- Method names are transformed to `CamelCase` (the first letter is transformed to lowercase, `MyFunction` becomes `myFunction`) by default. This is configurable by setting [BindingOptions.CamelCaseJavascriptNames](http://cefsharp.github.io/api/79.1.x/html/P_CefSharp_BindingOptions_CamelCaseJavascriptNames.htm) when you register your object, example below.
 - [JavaScript Binding API](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API) details the different methods available.
+- `Exceptions` in `.Net` are caught and the `Promise` will be `rejected`. 
 
-If your not familiar with all `Chromium` has to offer when it comes to `async programming` here are some very useful articles
+- See the [Advanced Async JavaScript Binding (JSB)
+ Wiki](https://github.com/cefsharp/CefSharp/wiki/Advanced-Async-JavaScript-Binding-(JSB)), **please make sure you finish reading this first**.
 
+If you are not familiar with all `Chromium` has to offer when it comes to `async programming` here are some very useful articles
+
+- https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
 - https://developers.google.com/web/fundamentals/primers/async-functions
 - https://developers.google.com/web/fundamentals/primers/promises
 
 ##### Binding an `Async` object in `JavaScript`
 
-The [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) method is called in `Javascript` to bind an object. [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) returns a `Promise` that is resolved when bound object(s) are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
+The [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) method is called in `Javascript` to bind an object. [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) returns a [Promise](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise) that is resolved when bound object(s) are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
 
 **The simple workflow would look like:**
 
@@ -835,7 +840,7 @@ The [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScr
 - **Step 2** Register an instance of your class with the `JavaScriptObjectRepository`
 - **Step 3** Call [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) with the name of the object you wish to register, e.g. `CefSharp.BindObjectAsync("boundAsync");` (Objects will only be available after the `Promise` has resolved.
 
-**Only Methods are supported.** If you need to set a property, then create `Get`/`Set` methods. You can use a `IJavascriptCallback` to pass a function pointer into a method. See the `Sync JavaScript Binding` section below for an example. This feature can be used in both methods. The async feature uses `Promise`s, you can throw an exception and pass that to your function. For more details on `Promise` please read https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise
+**Only Methods are supported.** If you need to set a property, then create `Get`/`Set` methods.
 
 **Step 1** Create a class
 
@@ -853,7 +858,16 @@ public class BoundObject
 
 **Step 2** Register an instance of your class with the `JavaScriptObjectRepository`
 
-The second part of the process is registering the object with the `JavascriptObjectRepository` (accessible though the `browser.JavascriptObjectRepository` property). You have two options for registering an object in `.Net`, the first is registered in advance, this is usually done immediately after you create a `ChromiumWebBrowser` instance. The second options is more flexible and allows objects to be `Resolved` when required.
+The second part of the process is registering the object with the `JavascriptObjectRepository` (accessible though the [browser.JavascriptObjectRepository](http://cefsharp.github.io/api/79.1.x/html/P_CefSharp_IWebBrowser_JavascriptObjectRepository.htm) property). You have two options for registering an object in `.Net`, the first is registered in advance, this is usually done immediately after you create a `ChromiumWebBrowser` instance. The second options is more flexible and allows objects to be `Resolved` when required.
+
+First Option:
+
+```c#
+//For async object registration (equivalent to the old RegisterAsyncJsObject)
+browser.JavascriptObjectRepository.Register("boundAsync", new BoundObject(), true, options);
+```
+
+Section Option (Preferred):
 
 ```c#
 browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
@@ -869,14 +883,7 @@ browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
 };
 ```
 
-To register objects in advance simply use the following
-
-```c#
-//For async object registration (equivalent to the old RegisterAsyncJsObject)
-browser.JavascriptObjectRepository.Register("boundAsync", new BoundObject(), true, options);
-```
-
-To be notified in `.Net` when objects have been bound in `JavaScript` then you can subscribe to [ObjectBoundInJavascript](http://cefsharp.github.io/api/75.1.x/html/E_CefSharp_IJavascriptObjectRepository_ObjectBoundInJavascript.htm) event or the [ObjectsBoundInJavascript](http://cefsharp.github.io/api/75.1.x/html/E_CefSharp_IJavascriptObjectRepository_ObjectsBoundInJavascript.htm) event (both events are very similar obviously).
+To be notified in `.Net` when objects have been bound in `JavaScript` then you can subscribe to [ObjectBoundInJavascript](http://cefsharp.github.io/api/79.1.x/html/E_CefSharp_IJavascriptObjectRepository_ObjectBoundInJavascript.htm) event or the [ObjectsBoundInJavascript](http://cefsharp.github.io/api/79.1.x/html/E_CefSharp_IJavascriptObjectRepository_ObjectsBoundInJavascript.htm) event (both events are very similar obviously).
 
 ```c#
 browser.JavascriptObjectRepository.ObjectBoundInJavascript += (sender, e) =>
@@ -1186,11 +1193,11 @@ http://www.ikriv.com/blog/?p=1440
 
 ```c#
 //Perform dependency check to make sure all relevant resources are in our output directory.
-//http://cefsharp.github.io/api/75.1.x/html/M_CefSharp_Cef_Initialize_1.htm
+//http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_Cef_Initialize_1.htm
 Cef.Initialize(settings, performDependencyCheck: true, browserProcessHandler: null);
 
 //Manually check
-//http://cefsharp.github.io/api/75.1.x/html/T_CefSharp_DependencyChecker.htm
+//http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_DependencyChecker.htm
 DependencyChecker.AssertAllDependenciesPresent(cefSettings.Locale, cefSettings.LocalesDirPath, cefSettings.ResourcesDirPath, cefSettings.PackLoadingDisabled, cefSettings.BrowserSubprocessPath);
 ``` 
 
