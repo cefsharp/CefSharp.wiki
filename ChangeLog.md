@@ -1,5 +1,22 @@
 #### CEF3-based versions
 
+###### 75.1.142
+
+November 03, 2019, CEF 75.1.14+gc81164e+chromium-75.0.3770.100 / Chromium 75.0.3770.100
+
+- #2930 WPF - Crash after removing browser with height 0 from visual tree and re-attaching [@amaitland]
+- #2642 WinForms/WPF does not work when packaged as WAP (Desktop Bridge) project. [@amaitland]
+- #2881 Add IURLRequest [@davidmi]
+- #2856 WPF - Content appears blurry when the system dpi changes on a per monitor dpi aware app  [@amaitland]
+
+###### 75.1.142
+
+September 09, 2019, CEF 75.1.14+gc81164e+chromium-75.0.3770.100 / Chromium 75.0.3770.100
+
+#2872 LoadHtml/RegisterResourceHandler displays empty page [@amaitland]
+#2879 WPF - Updated #2779 hack to run asynchronous without crashing. [@mol]
+#2894  Add a ".NETCoreApp3.0" dependency to the .nuspec files [@kpreisser]
+
 ###### 75.1.141
 
 August 14, 2019, CEF 75.1.14+gc81164e+chromium-75.0.3770.100 / Chromium 75.0.3770.100
