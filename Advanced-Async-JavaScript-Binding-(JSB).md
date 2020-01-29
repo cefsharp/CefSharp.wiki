@@ -36,3 +36,7 @@ function MyCallback(string msg)
 
 boundAsync.testCallback(MyCallback);
 ```
+
+## Exception Handling
+
+TODO:
