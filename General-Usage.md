@@ -827,7 +827,7 @@ If your not familiar with all `Chromium` has to offer when it comes to `async pr
 
 ##### Binding an `Async` object in `JavaScript`
 
-The [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) method returns a `Promise` that is resolved when bound objects are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
+The [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) method is called in `Javascript` to bind an object. [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) returns a `Promise` that is resolved when bound object(s) are available. Objects are created in the global context (properties of the `window` object). If you call `CefSharp.BindObjectAsync` without any params then all registered objects will be bound. Binding by name is the more descriptive options.
 
 **The simple workflow would look like:**
 
@@ -904,7 +904,7 @@ browser.JavascriptObjectRepository.ObjectBoundInJavascript += (sender, e) =>
 })();
 ```
 
-When a [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) call is made, the `JavascriptObjectRepository` is queries to see if an object with the given name is specified is already registered, if no matching object is found then the `ResolveObject` event is raised. For calls to [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) without any params, then if objects have already been registered then they will all be bound, if no objects have been registered then `ResolveObject` will be called with the `ObjectName` set to `All`.
+When a [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) call is made, the `JavascriptObjectRepository` is queried to see if an object with the given name is already registered, if no matching object is found then the `ResolveObject` event is raised. For calls to [CefSharp.BindObjectAsync](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API#cefsharpbindobjectasyncsettings-objectname) without any params, then if objects have already been registered then they will all be bound, if no objects have been registered then `ResolveObject` will be called with the `ObjectName` set to `All`.
 
 Only the basics are covered in this section, there are many advanced options check out [Advanced Async Javascript Binding](https://github.com/cefsharp/CefSharp/wiki/Advanced-Async-JavaScript-Binding-(JSB))
 
