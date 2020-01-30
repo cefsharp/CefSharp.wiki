@@ -1,5 +1,12 @@
 #### CEF3-based versions
 
+###### 79.1.350
+
+January 29, 2020, CEF 79.1.35+gfebbb4a+chromium-79.0.3945.130 / Chromium 79.0.3945.130
+
+- #3026 Update ReferrerPolicy enum values [@amaitland]
+- #2903 ResourceHandler - Reset Stream.Position when CanSeek [@amaitland]
+
 ###### 79.1.310-pre
 
 January 22, 2020, CEF 79.1.31+gfc9ef34+chromium-79.0.3945.117 / Chromium 79.0.3945.117
