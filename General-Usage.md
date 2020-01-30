@@ -220,14 +220,14 @@ public static void Init()
     // There are many command line arguments that can either be turned on or off
 
     // Enable WebRTC                            
-    settings.CefCommandLineArgs.Add("enable-media-stream", "1");
+    settings.CefCommandLineArgs.Add("enable-media-stream");
     
     //Disable GPU Acceleration
-    settings.CefCommandLineArgs.Add("disable-gpu", "1");
+    settings.CefCommandLineArgs.Add("disable-gpu");
 
     // Don't use a proxy server, always make direct connections. Overrides any other proxy server flags that are passed.
     // Slightly improves Cef initialize time as it won't attempt to resolve a proxy
-    settings.CefCommandLineArgs.Add("no-proxy-server", "1"); 
+    settings.CefCommandLineArgs.Add("no-proxy-server"); 
 
     Cef.Initialize(settings);
 }
