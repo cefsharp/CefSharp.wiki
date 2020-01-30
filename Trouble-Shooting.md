@@ -124,8 +124,8 @@ GPU acceleration is on by default.  This creates a dependency on graphics cards 
 
 ```c#
 var settings = new CefSettings();
-settings.CefCommandLineArgs.Add("disable-gpu", "1"); // Disable GPU acceleration
-settings.CefCommandLineArgs.Add("disable-gpu-vsync", "1"); //Disable GPU vsync
+settings.CefCommandLineArgs.Add("disable-gpu"); // Disable GPU acceleration
+settings.CefCommandLineArgs.Add("disable-gpu-vsync"); //Disable GPU vsync
 
 Cef.Initialize(settings);
 ```
@@ -174,7 +174,7 @@ If you obtain a `crashdump` from a users computer you can analyze it in `Visual 
 If `CefSharp.BrowserSubProcess.exe` is crashing and you can reproduce the crash on your development machine you may find it useful to attach the debugger to `CefSharp.BrowserSubProcess.exe`, add the following command line option. When the message box opens, attach the debugger to the matching process (should be named `Chromium Renderer`). If you have the `libcef.dll.pdb` in the same folder as `libcef.dll` it should load the symbols successfully an when the app crashes hopefully you will have a more detailed crash stack trace.
 
 ```c#
-settings.CefCommandLineArgs.Add("renderer-startup-dialog", "1");
+settings.CefCommandLineArgs.Add("renderer-startup-dialog");
 ```
 
 #### Getting a crash report from a customer's computer
