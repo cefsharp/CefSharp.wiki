@@ -33,7 +33,7 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
 - [Proxy Resolution](#proxy-resolution)
 - [Request Context (Browser Isolation)](#request-context-browser-isolation)
 - [Printing](#printing)
-- [High DPI Displays/Support](#high-dpi-displays/support)
+- [High DPI Displays/Support](#high-dpi-displayssupport)
   * [WinForms](#winforms)
   * [WPF](#wpf)
   * [OffScreen](#offscreen)
