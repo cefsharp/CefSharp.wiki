@@ -324,15 +324,13 @@ Use the HTTP(S) scheme instead of a custom scheme to avoid a range of potential 
 
 If you choose to use a custom scheme (anything other than `http://`, `https://`, etc) you must register it with CEF so that it will behave as expected. If you would like your custom scheme to behave similar to HTTP (support POST requests and enforce HTTP access control (CORS) restrictions) then it should be registered as a "standard" scheme. If you are planning to perform cross-origin requests to other schemes or send POST requests via `XMLHttpRequest` to your scheme handler then you should use the HTTP scheme instead of a custom scheme to avoid potential issues. `IsSecure` and `IsCorsEnabled` params were added recently
 
-For examples, search the project source for `RegisterScheme`.
-
-Handlers can be used with both built-in schemes (`http://`, `https://`, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the `ISchemeHandlerFactory` and `IResourceHandler` classes to handle the request and provide response data. See `ResourceHandler` for the default implementation of `IResourceHandler`, which has lots of useful static helper methods.
+Handlers can be used with both built-in schemes (`http://`, `https://`, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the `ISchemeHandlerFactory` and [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) classes to handle the request and provide response data. See [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) for the default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm), which has lots of useful static helper methods.
 
 ### Scheme Handler
 
-Handlers can be used with both built-in schemes (HTTP, HTTPS, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like “myapp” or “internal”). Implement the `ISchemeHandlerFactory` and `IResourceHandler` classes to handle the request and provide response data. 
+Handlers can be used with both built-in schemes (HTTP, HTTPS, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ISchemeHandlerFactory.htm) and [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) classes to handle the request and provide response data. See [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) for the default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm), which has lots of useful static helper methods.
 
-A scheme handler is registered via the `CefSettings.RegisterScheme` function. For example, you can register a handler for “localfolder://cefsharp/” requests (there is another example below and there are working examples in the project source):
+A scheme handler is registered via the [CefSettings.RegisterScheme](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_AbstractCefSettings_RegisterScheme.htm) function. For example, you can register a handler for 'localfolder://cefsharp/' requests (there is another example below and there are working examples in the project source):
 
 ```c#
 settings.RegisterScheme(new CefCustomScheme
@@ -345,7 +343,7 @@ settings.RegisterScheme(new CefCustomScheme
 });
 ```
 
-The `FolderSchemeHandlerFactory` is a simple default implementation for reading files from disk using a scheme handler. You can use either a custom scheme (In other words, you can provide a URL in the form `customscheme://folder/yourfile`) or a standard scheme (`https://`, `https://`).
+The [FolderSchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_SchemeHandler_FolderSchemeHandlerFactory.htm) is a simple default implementation for reading files from disk using a scheme handler. You can use either a custom scheme (In other words, you can provide a URL in the form `customscheme://folder/yourfile`) or a standard scheme (`https://`, `https://`).
 
 An example of implementing your own factory might look like:
 
@@ -393,7 +391,7 @@ public class CefSharpSchemeHandlerFactory : ISchemeHandlerFactory
 }
 ```
 
-The `ResourceHandler` is provided as a default implementation of `IResourceHandler` and contains many static helper methods for creating classes. A few examples are below, 
+The [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) is provided as a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) and contains many static helper methods for creating classes. A few examples are below, 
 
 ```c#
 ResourceHandler.FromStream(stream, mimeType);
@@ -422,17 +420,48 @@ It's important that the scheme registration takes place before `Cef.Initialize()
 
 ### Request Interception
 
-[IResourceRequestHandlerFactory.GetResourceRequestHandler ](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) supports the interception of arbitrary requests. It uses the same `IResourceHandler` class as the scheme handler approach. The `ResourceRequestHandlerFactory` class is used internally and can be used as a reference for implementing your own if required.
+[IResourceRequestHandlerFactory.GetResourceRequestHandler ](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) supports the interception of arbitrary requests. It uses the same [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) class as the scheme handler approach. The [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) is provided as a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) and contains many static helper methods for creating classes.
 
-The `IWebBrowser.RegisterResourceHandler` and `IWebBrowser.UnRegisterResourceHandler` extension methods provide a simple means of providing an `IResourceHandler` for a given `Url` without having to implement your own factory.
+```c#
+public class CustomResourceRequestHandler : CefSharp.Handler.ResourceRequestHandler
+{
+	protected override IResourceHandler GetResourceHandler(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request)
+	{
+		//ResourceHandler has many static methods for dealing with Streams, 
+		// byte[], files on disk, strings
+		// Alternatively ou can inheir from IResourceHandler and implement
+		// a custom behaviour that suites your requirements.
+		return ResourceHandler.FromString("Welcome to CefSharp!", ".html");
+	}
+}
+
+public class CustomRequestHandler : CefSharp.Handler.RequestHandler
+{
+	protected override IResourceRequestHandler GetResourceRequestHandler(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request, bool isNavigation, bool isDownload, string requestInitiator, ref bool disableDefaultHandling)
+	{
+		//Only intercept specific Url's
+		if (request.Url == "http://cefsharp.test/" || request.Url == "https://cefsharp.test/")
+		{
+			return new CustomResourceRequestHandler();
+		}
+
+		//Default behaviour, url will be loaded normally.
+		return null;
+	}
+}
+
+browser.RequestHandler = new CustomRequestHandler();
+```
+
+The [IWebBrowser.RegisterResourceHandler](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_WebBrowserExtensions_RegisterResourceHandler.htm) and [IWebBrowser.UnRegisterResourceHandler](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_WebBrowserExtensions_UnRegisterResourceHandler.htm) extension methods provide a simple means of providing an [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) for a given `Url` without having to implement your own factory.
 
 You could for example request a fictitious URL and provide a response just as if the site was real. 
 
 ### ResourceHandler
 
-Both `ISchemeHandlerFactory` handlers and `IResourceRequestHandlerFactory` use the `IResourceHandler` interface to represent the response (stream + headers + status codes, etc). There is a default implementation of `IResourceHandler` which is simply `ResourceHandler`. This class contains many static methods for convenience like `FromStream`, `FromFile` and `FromString`, to simplify your life. Overriding `ResourceHandler` will give you more control of how the underlying `Stream` and response is populated, this is useful for `async` operations. See the examples for how to implement `ProcessRequestAsync`. If you require complete control then implement `IResourceHandler`, however in most cases this is not necessary.
+Both [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ISchemeHandlerFactory.htm) handlers and `IResourceRequestHandlerFactory` use the [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) interface to represent the response (stream + headers + status codes, etc). There is a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) which is simply [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm). This class contains many static methods for convenience like `FromStream`, `FromFile` and `FromString`, to simplify your life. Overriding [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) will give you more control of how the underlying `Stream` and response is populated, this is useful for `async` operations. See the examples for how to implement `ProcessRequestAsync`. If you require complete control then implement [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm), however in most cases this is not necessary.
 
-The source contains examples of both `ISchemeHandlerFactory` and `IResourceRequestHandlerFactory` implementations.
+The source contains examples of both [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ISchemeHandlerFactory.htm) and [IResourceRequestHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) implementations.
 
 ### Response Filtering
 
