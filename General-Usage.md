@@ -465,17 +465,54 @@ The source contains examples of both [ISchemeHandlerFactory](http://cefsharp.git
 
 ### Response Filtering
 
-`IResourceRequestHandler.GetResourceResponseFilter()` supports filtering of data received in response to requests. You can retrieve the raw response data, you can append data to a response, like injecting some custom CSS at the end of a file. You can rewrite a response if required. Can be used to receive the response of any request, AJAX(`XHRHttpRequest`)/POST/GET.
+[IResourceRequestHandler.GetResourceResponseFilter()](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_IResourceRequestHandler_GetResourceResponseFilter.htm) supports filtering of data received in response to requests. You can retrieve the raw response data, you can append data to a response, like injecting some custom CSS at the end of a file. You can rewrite a response if required. Can be used to receive the response of any request, AJAX(`XHRHttpRequest`)/POST/GET.
 
-See the `CefSharp.Example`project within the source for some example implementations of `IResourceFilter`. This feature is quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
+The basic example of getting the response as a `UTF8` string is:
+```c#
+public class CustomResourceRequestHandler : CefSharp.Handler.ResourceRequestHandler
+{
+	private readonly System.IO.MemoryStream memoryStream = new System.IO.MemoryStream();
 
-The basic workflow for obtaining raw data is 
-- Provide filter in `IResourceRequestHandler.GetResourceResponseFilter()`
-- Store `IResponseFilter` in your `IResourceRequestHandler` implementation (there is a `1:1` mapping, one `IResourceRequestHandler` has a single `IResponseFilter`
-- Copy data to some sort of buffer/stream/etc
-- Access data in `IResourceRequestHandler.OnResourceLoadComplete`
+	protected override IResponseFilter GetResourceResponseFilter(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request, IResponse response)
+	{
+		return new CefSharp.ResponseFilter.StreamResponseFilter(memoryStream);
+	}
 
-[ExampleResourceRequestHandler](https://github.com/cefsharp/CefSharp/blob/cefsharp/75/CefSharp.Example/Handlers/ExampleResourceRequestHandler.cs#L131) demonstrates a very simple example where the response data for the example projects custom scheme is made available. 
+	protected override void OnResourceLoadComplete(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request, IResponse response, UrlRequestStatus status, long receivedContentLength)
+	{
+		//You can now get the data from the stream
+		var bytes = memoryStream.ToArray();
+
+		if (response.Charset == "utf-8")
+		{
+			var str = System.Text.Encoding.UTF8.GetString(bytes);
+		}
+		else
+		{
+			//Deal with different encoding here
+		}
+	}
+}
+
+public class CustomRequestHandler : CefSharp.Handler.RequestHandler
+{
+	protected override IResourceRequestHandler GetResourceRequestHandler(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request, bool isNavigation, bool isDownload, string requestInitiator, ref bool disableDefaultHandling)
+	{
+		//Only intercept specific Url's
+		if (request.Url == "http://cefsharp.github.io/" || request.Url == "https://cefsharp.github.io/")
+		{
+			return new CustomResourceRequestHandler();
+		}
+
+		//Default behaviour, url will be loaded normally.
+		return null;
+	}
+}
+
+browser.RequestHandler = new CustomRequestHandler();
+```
+
+Currently [StreamResponseFilter](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResponseFilter_StreamResponseFilter.htm) is the only filter provided as part of the framework. See the `CefSharp.Example`project within the source for additional example implementations of [IResourceFilter](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResponseFilter.htm). This feature is quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
 
 ### Loading HTML/CSS/JavaScript/etc from disk/database/embedded resource/stream
 
