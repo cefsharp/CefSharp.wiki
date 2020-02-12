@@ -85,19 +85,22 @@ A brief summary of your options for installing/including `VC++` with your applic
 
 - Install the `Microsoft Visual C++ Redistributable Package` on every machine on which you wish to run your `CefSharp` based application. Once installed updates can then be managed via `Windows Update`.
 - You can either set the `Visual Studio C++` redistributables as pre-requisites of the installer (i.e. ClickOnce or WiX Toolset)
-- Copying over to your project the contents of this folder (Only present if you have the matching version of Visual Studio installed on your computer):
+- Copying over to your project the contents of this folder (**Only present if you have the matching version of Visual Studio installed on your computer**):
 
 ```
+# Visual Studio 2012
 # For VC++ 2012 (x86)
 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.CRT
 # For VC++ 2012 (x64)
 C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x64\Microsoft.VC110.CRT
 
+# Visual Studio 2013
 # For VC++ 2013 (x86)
 C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x86\Microsoft.VC120.CRT
 # For VC++ 2013 (x64)
 C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x64\Microsoft.VC120.CRT
 
+# Visual Studio 2015
 # For VC++ 2015 (x86)
 C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\redist\x86\Microsoft.VC140.CRT
 # For VC++ 2015 (x64)
