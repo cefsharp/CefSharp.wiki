@@ -165,7 +165,16 @@ It is disabled by default. It provides many options including creating crash dum
 
 #### Loading native symbols, for easier diagnosis
 
-Download the `Release Symbols` that match the `CEF` version you're using from http://opensource.spotify.com/cefbuilds/index.html then extract `libcef.dll.pdb` into the executing folder (the same directory as `libcef.dll`). It's **very** important that you match the exact version of `CEF`. To identity which version of `CEF` your actually using, easiest way is to check your `packages.config` file, look for the `cef.redist.x86` package, it's version will be something like `3.2526.1362`, that's the exact version of `CEF` you'll need to download for comparison. You can also open `chrome://version` in the browser to determine the version.
+To obtain a meaningful stack trace you need to load the relevant `pdb` files.
+
+For crashes in `libcef.dll`
+  - Download the **Release Symbols** that match the `CEF` version you're using from http://opensource.spotify.com/cefbuilds/index.html.
+  - Extract `libcef.dll.pdb` into the executing folder (the same directory as `libcef.dll`).
+
+To identity the `CEF` version use one of the following options:
+  - Check the [Release Notes](https://github.com/cefsharp/CefSharp/releases) here on `GitHub`.
+  - You can also open `chrome://version` in the browser to determine the version.
+  - Check your `packages.config` file, look for the `cef.redist.x86` package, it's version will be something like `79.1.36`, that's the short version `CEF` you'll need to download. The full version will look like `79.1.36+g90301bd+chromium-79.0.3945.130`
 
 The `CefSharp` specific symbols are included in the `Nuget` packages, the `pdbs` have been generated using `GitLink` see [#1680](https://github.com/cefsharp/CefSharp/issues/1680) for details. `GitLink` provides you with the ability to step directly into the `.Net source` directly from your application. If you see an exception in `libcef.dll` then focus on getting the `CEF` release symbols.
 
