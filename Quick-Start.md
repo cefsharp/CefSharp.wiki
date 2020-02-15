@@ -27,7 +27,7 @@ To get started with `CefSharp` checkout the [CefSharp.MinimalExample](https://gi
     ```c#
     using CefSharp.WinForms;
     //Create a new instance in code or add via the designer
-    //Set the ChromiumWebBrowser.Address property if to your Url if you use the designer.
+    //Set the ChromiumWebBrowser.Address property to your Url if you use the designer.
     var browser = new ChromiumWebBrowser("www.google.com");
     parent.Controls.Add(browser);
     ```
