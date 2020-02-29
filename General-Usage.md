@@ -846,7 +846,7 @@ JavaScript code is executed asynchronously and as such returns `Task<JavascriptR
 
 ```csharp
 // Get Document Height
-var task = frame.EvaluateScriptAsync("(function() { var body = document.body, html = document.documentElement; return  Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight ); })();", null);
+var task = frame.EvaluateScriptAsync("(function() { var body = document.body, html = document.documentElement; return  Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight ); })();");
 
 //Continue execution on the UI Thread
 task.ContinueWith(t =>
