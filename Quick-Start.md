@@ -23,7 +23,7 @@ To get started with `CefSharp` checkout the [CefSharp.MinimalExample](https://gi
         <wpf:ChromiumWebBrowser x:Name="Browser" Address="www.google.com"/>
     </Border>
     ```
-  - For **WinForms** use  **CefSharp.WinFrorms.ChromiumWebBrowser**
+  - For **WinForms** use  **CefSharp.WinForms.ChromiumWebBrowser**
     ```c#
     using CefSharp.WinForms;
     //Create a new instance in code or add via the designer
