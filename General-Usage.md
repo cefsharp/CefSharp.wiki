@@ -122,6 +122,8 @@ When debugging a problem, the first place to check is this log file as it contai
 
 By default `CefSharp` comes with a default implementation of the `render` process called `CefSharp.BrowserSubProcess.exe`. This process will be spawned multiple times to represent separate processes as described above. It is possible as of version `51.0.0` to provide your own custom `BrowserSubProcess`, as the executable is now a very simple wrapper around the underlying `VC++` implementation.
 
+https://bitbucket.org/chromiumembedded/cef/issues/2498/add-support-for-site-per-process#comment-54186905 has details on the current default process model.
+
 ## Threads
 
 CEF uses multiple threads for different levels of processing. The `browser` process for example contains the following commonly-referenced threads:
