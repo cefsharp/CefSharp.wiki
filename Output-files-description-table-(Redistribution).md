@@ -193,7 +193,7 @@ It's **important** to note that whilst some of these files are officially classe
     <td rowspan="2">
       SwiftShader support
       <br/>
-      Without these files WebGL will not function in software-only mode when the GPU
+      Without these files WebGL will not function in software-only mode when the GPU is not available or disabled.
     </td>
     <td>All</td>
   </tr>
