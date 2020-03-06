@@ -1,6 +1,6 @@
-List of files when deploying CEF/CefSharp. The Nuget packages copy all these files to your bin directory by default.
+List of CEF/CefSharp required and optional resources. The Nuget packages copy both the required and optional files to your bin directory by default.
 <br/>
-It's **important** to note that whilst some of these files are official classed as option specific features won't run without them.
+It's **important** to note that whilst some of these files are officially classed as optional specific features won't run without them. It is recommended to redistribute all files with your application to avoid potential problems.
 <br/>
 <br/>
 <table>
