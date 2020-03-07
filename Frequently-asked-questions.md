@@ -174,45 +174,42 @@ Cef.Initialize (settings);
 <a name="JSEvent"/>
 
 ### 13. How do you handle a Javascript event in C#?
-**THIS SECTION IS OUTDATED AND NEEDS TO BE REWRITTEN**
-This section can be greatly simplified using https://github.com/cefsharp/CefSharp/issues/2775
-It is no longer nessicary to bind an object, you simply need to execute some javascript that subscribs to the event your are interested in and call `CefSharp.PostMessage(message);` in javascript and in `.Net` [browser.JavascriptMessageReceived](http://cefsharp.github.io/api/75.1.x/html/E_CefSharp_IWebBrowser_JavascriptMessageReceived.htm) event. 
-```csharp
-public class BoundObject
-{
-    public void OnFrameLoadEnd (object sender, FrameLoadEndEventArgs e)
-    {
-      if(e.Frame.IsMain)
-      {
-        browser.ExecuteScriptAsync(@"
-          document.body.onmouseup = function()
-          {
-            bound.onSelected(window.getSelection().toString());
-          }
-        ");
-      }
-    }
+For basic communication you can use [CefSharp.PostMessage(message);](https://github.com/cefsharp/CefSharp/issues/2775) in Javascript to send a message to .Net which triggers the [browser.JavascriptMessageReceived](http://cefsharp.github.io/api/79.1.x/html/E_CefSharp_IWebBrowser_JavascriptMessageReceived.htm) event.
 
-    public void OnSelected(string selected)
-    {
-        MessageBox.Show("The user selected some text [" + selected + "]");
-    }
+```c#
+// After your ChromiumWebBrowser instance has been instantiated (for WPF directly after `InitializeComponent();` in the control constructor).
+// Subscribe to the following events
+browser.JavascriptMessageReceived += OnBrowserJavascriptMessageReceived;
+browser.FrameLoadEnd += OnFrameLoadEnd;
+
+public void OnFrameLoadEnd (object sender, FrameLoadEndEventArgs e)
+{
+  if(e.Frame.IsMain)
+  {
+    //In the main frame we inject some javascript that's run on mouseUp
+	//You can hook any javascript event you like.
+	browser.ExecuteScriptAsync(@"
+	  document.body.onmouseup = function()
+	  {
+		//CefSharp.PostMessage can be used to communicate between the browser
+		//and .Net, in this case we pass a simple string,
+		//complex objects are supported, passing a reference to Javascript methods
+		//is also supported.
+		//See https://github.com/cefsharp/CefSharp/issues/2775#issuecomment-498454221 for details
+		CefSharp.PostMessage(window.getSelection().toString());
+	  }
+	");
+  }
 }
 
-// ...
-
-// After your ChromiumWebBrowser has been instantiated (for WPF directly after `InitializeComponent();` in the control constructor).
-var obj = new BoundObject();
-browser.RegisterJsObject("bound", obj);
-browser.FrameLoadEnd += obj.OnFrameLoadEnd ;
+private void OnBrowserJavascriptMessageReceived(object sender, JavascriptMessageReceivedEventArgs e)
+{
+	var windowSelection = (string)e.Message;
+	//DO SOMETHING WITH THIS MESSAGE
+	//This event is called on a CEF Thread, to access your UI thread
+	//use Control.BeginInvoke/Dispatcher.BeginInvoke
+}
 ```
-_**Please note:**_
-- `RegisterJsObject` should be called directly after you create an instance of `ChromiumWebBrowser`
-- `"bound"` is the name of the object that will be created as a top-level object accessible to any JS scripts running on the webpage. You can use whatever you like, but ensure it does not conflict with an existing JS object, and that the names match in C# and JS.
-- This sample injects JS code into the webpage on-the-fly using the `FrameLoadEnd` event. If you have control of the webpage, you can simply add the JS code into the webpage.
-- We call the `OnSelected` C# method with a single string argument. You can use any number of arguments, or none, but they must all be primitive types.
-- Ensure you cast complex JS objects to strings or convert them to JSON when passing them.
-- Since CefSharp will be searching for the method `OnSelected` by its name, ensure your obfuscator does NOT rename the method to something else, or it will not be executed.
 
 <a name="DragDropWinForms"/>
 
