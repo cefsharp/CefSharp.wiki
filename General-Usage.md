@@ -1148,9 +1148,41 @@ For the `CefSharp.OffScreen` package, each frame is rendered to a `Bitmap` and e
 
 ## UserAgent
 
-The `UserAgent` can only be set globally and is not changeable at run-time. See http://magpcss.org/ceforum/viewtopic.php?f=6&t=14685&p=33024 for the official response from the CEF maintainer. You can modify the `User-Agent` HTTP header in `IResourceRequestHandler.OnBeforeResourceLoad`, which would need to be done for every request. What it doesn't do is change the `UserAgent` the browser reports to JavaScript.
+The `UserAgent` can only be set globally and is not changeable at run-time. See http://magpcss.org/ceforum/viewtopic.php?f=6&t=14685&p=33024 for the official response from the CEF maintainer.
 
-https://github.com/cefsharp/CefSharp/issues/534#issuecomment-60694502
+You can modify the `User-Agent` HTTP header in `IResourceRequestHandler.OnBeforeResourceLoad`, which would need to be done for every request. What it doesn't do is change the `UserAgent` the browser reports to JavaScript.
+
+```c#
+public class CustomResourceRequestHandler : CefSharp.Handler.ResourceRequestHandler
+{
+	protected override CefReturnValue OnBeforeResourceLoad(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request, IRequestCallback callback)
+	{
+		//Set the header by name, override the existing value
+		request.SetHeaderByName("user-agent", "MyBrowser CefSharp Browser", true);
+
+		return CefReturnValue.Continue;
+	}
+}
+
+public class CustomRequestHandler : CefSharp.Handler.RequestHandler
+{
+	protected override IResourceRequestHandler GetResourceRequestHandler(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request, bool isNavigation, bool isDownload, string requestInitiator, ref bool disableDefaultHandling)
+	{
+		//Where possible only intercept specific Url's
+		//Load https://www.whatismybrowser.com/detect/what-is-my-user-agent in the browser and you'll
+		//see our custom user agent
+		if (request.Url == "https://www.whatismybrowser.com/detect/what-is-my-user-agent")
+		{
+			return new CustomResourceRequestHandler();
+		}
+
+		//Default behaviour, url will be loaded normally.
+		return null;
+	}
+}
+
+browser.RequestHandler = new CustomRequestHandler();
+```
 
 ## DevTools
 
