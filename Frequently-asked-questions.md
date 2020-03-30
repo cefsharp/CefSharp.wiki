@@ -207,6 +207,7 @@ private void OnBrowserJavascriptMessageReceived(object sender, JavascriptMessage
 	var windowSelection = (string)e.Message;
 	//DO SOMETHING WITH THIS MESSAGE
 	//This event is called on a CEF Thread, to access your UI thread
+        //You can cast sender to ChromiumWebBrowser
 	//use Control.BeginInvoke/Dispatcher.BeginInvoke
 }
 ```
