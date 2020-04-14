@@ -102,7 +102,7 @@ It's **important** to note that whilst some of these files are officially classe
     <td>All</td>
   </tr>
   <tr>
-    <td>snapshot_blob.bin</td>
+    <td>v8_context_snapshot.bin</td>
     <td><b>Yes</b></td>
     <td>All</td>
   </tr>
