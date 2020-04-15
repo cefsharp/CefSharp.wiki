@@ -1082,7 +1082,7 @@ First Option:
 browser.JavascriptObjectRepository.Register("boundAsync", new BoundObject(), true, options);
 ```
 
-Section Option (Preferred):
+Second Option (Preferred):
 
 ```c#
 browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
