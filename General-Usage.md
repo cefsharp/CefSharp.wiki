@@ -1288,22 +1288,69 @@ After applying the Large Address Aware linker setting to your executable, if you
 
 ## Load URL with PostData
 
-Use `IFrame.LoadRequest`, here is a basic example
+There are two methods for Loading a Url with `Post Data`, the first is to modify an existing `Request`. In the example below we'll add post data to the `Request` if we visit http://httpbin.org/post 
+
+```c#
+public class CustomRequestHandler : CefSharp.Handler.RequestHandler
+{
+	protected override IResourceRequestHandler GetResourceRequestHandler(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request, bool isNavigation, bool isDownload, string requestInitiator, ref bool disableDefaultHandling)
+	{
+		//Where possible only intercept specific Url's
+		//Load http://httpbin.org/post in the browser and you'll
+		//see the post data
+		if (request.Url == "http://httpbin.org/post")
+		{
+			return new CustomResourceRequestHandler();
+		}
+
+		//Default behaviour, url will be loaded normally.
+		return null;
+	}
+}
+
+public class CustomResourceRequestHandler : CefSharp.Handler.ResourceRequestHandler
+{
+	protected override CefReturnValue OnBeforeResourceLoad(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request, IRequestCallback callback)
+	{
+                //Modify the request to add post data
+		//Make sure to read https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST
+		var postData = new PostData();
+
+		postData.AddData("test=123&data=456");
+
+		request.Method = "POST";
+		request.PostData = postData;
+
+
+		return CefReturnValue.Continue;
+	}
+}
+
+//Load http://httpbin.org/post in the browser to see the post data
+browser = new ChromiumWebBrowser("http://httpbin.org/post");
+browser.RequestHandler = new CustomRequestHandler();
+```
+
+The second method is to use [IFrame.LoadRequest](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_IFrame_LoadRequest.htm), this method can only be used if you have first successfully performed a navigation. For example, you must navigate to say google.com before you can call [IFrame.LoadRequest](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_IFrame_LoadRequest.htm). Loading `about:blank` isn't sufficient as it is a special case and doesn't spawn a render process.
 
 ```c#
 public void LoadCustomRequestExample()
 {
-	var frame = WebBrowser.GetMainFrame();
+	var frame = browser.GetMainFrame();
 
 	//Create a new request knowing we'd like to use PostData
 	var request = frame.CreateRequest(initializePostData:true);
 	request.Method = "POST";
-	request.Url = "custom://cefsharp/PostDataTest.html";
+	request.Url = "http://httpbin.org/post";
+        //Set AllowStoredCredentials so cookies are sent with Request
+        request.Flags = UrlRequestFlags.AllowStoredCredentials;
 	request.PostData.AddData("test=123&data=456");
 
 	frame.LoadRequest(request);
 }
 ```
+
+The [browser.LoadUrlWithPostData](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_WebBrowserExtensions_LoadUrlWithPostData.htm) extension method can be used for simple cases, it calls `LoadRequest` and the same restrictions regarding having performed a successful navigation apply.
 
 ## Spellchecking
 By default `CefSettings.Locale` will dictate which dictionary is used, the default being `en-US`. It is possible to configure many aspects of spell checking `enable/disable` on the fly, change `dictionary` on the fly, even enable multiple dictionaries. Use `RequestContext.SetPreference` (See the `RequestContext` section of this document for details on how to set a preference).
