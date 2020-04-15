@@ -827,16 +827,49 @@ It's a very long MSDN article, but it's necessary reading if your app needs to b
 
 ## MultiThreadedMessageLoop
 
-`CefSharp` by default uses `setting.MultiThreadedMessageLoop = true`. This enables your application to get up and running very quickly, there are some important things to note and this may not be suitable for everyone. It is configurable.
+`CefSharp` by default uses `setting.MultiThreadedMessageLoop = true`. This enables your application to get up and running very quickly, there are some important things to note and this may not be suitable for everyone. 
 
 - Uses a different thread for the message pump.
-- The CEF UI thread is different to your application's UI thread, which can cause some disconnects in message processing. One example is opening a menu and clicking within the browser control with the menu staying open. 
-- The WinForms control will not receive any of the standard mouse/keyboard events you'd typically see.
+- The CEF UI thread is different to your application's UI thread, which can cause some disconnects in message processing. 
+    - One example is opening a menu and clicking within the browser control with the menu staying open.
+- Low level Win32 messages don't propagate between `CEF` and `WinForms`
 
-It is possible to integrate CEF into your app's existing message loop (see https://github.com/cefsharp/CefSharp/issues/1748).
-Typically this would only be required for WinForms developers, as most of the WPF integration is forwarding WPF events to CEF, so they're basically proxied. There are working examples of integrating into your applications message loop in the source.
+It is possible to integrate CEF into your app's existing message loop. A very minimal implementation of integrating CEF into your existing message loop involves using a timer that's called 30/60 times per second on the UI thread.
+
+```c#
+var settings = new CefSettings();
+settings.MultiThreadedMessageLoop = false; //This defaults to true
+
+Cef.Initialize(settings);
+
+- For WPF use [DispatcherTimer](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatchertimer?view=netframework-4.8)
+- For WinForms use [Timer](https://docs.microsoft.com/en-us/dotnet/api/system.windows.forms.timer?view=netframework-4.8)
+
+//Set the timer Interval to 30 times per second, can be increased to 60 if required
+//For WPF
+timer.Interval = TimeSpan.FromMilliseconds(1000 / 30);
+//For WinForms
+timer.Interval = 1000 / 30;
+timer.Tick += UiThreadTimerTick;
+timer.Start();
+
+//Before closing your app
+//Calling Cef.DoMessageLoopWork() after Cef.Shutdown has been called will result in
+//an access violation, make sure you stop you timer first.
+timer.Tick -= UiThreadTimerTick;
+timer.Stop();
+
+private void UiThreadTimerTick(object sender, EventArgs e)
+{
+    //Must be called on the UI Thread.
+    Cef.DoMessageLoopWork();
+}
+```
+
+A more advanced option involves setting [CefSettings.ExternalMessagePump = true;] and implementing (http://cefsharp.github.io/api/79.1.x/html/P_CefSharp_AbstractCefSettings_ExternalMessagePump.htm) [IBrowserProcessHandler.OnScheduleMessagePumpWork](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_IBrowserProcessHandler_OnScheduleMessagePumpWork.htm). This allows `CEF` to notify when it needs to perform work, in some instances this may make your application more responsive. See https://github.com/cefsharp/CefSharp/issues/1748 for additional details. There are more advanced/working examples contained within the projects source.
 
 You can hook the message loop whilst using `MultiThreadedMessageLoop`, though this is quite complex. The project source contains an example at https://github.com/cefsharp/CefSharp/blob/v53.0.0/CefSharp.WinForms.Example/BrowserTabUserControl.cs#L224
+You can use this method to obtain Win32 mouse messages.
 
 ## Popups
 
