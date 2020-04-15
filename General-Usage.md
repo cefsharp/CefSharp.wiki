@@ -461,9 +461,59 @@ You could for example request a fictitious URL and provide a response just as if
 
 ### ResourceHandler
 
-Both [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ISchemeHandlerFactory.htm) handlers and `IResourceRequestHandlerFactory` use the [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) interface to represent the response (stream + headers + status codes, etc). There is a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) which is simply [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm). This class contains many static methods for convenience like `FromStream`, `FromFile` and `FromString`, to simplify your life. Overriding [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) will give you more control of how the underlying `Stream` and response is populated, this is useful for `async` operations. See the examples for how to implement `ProcessRequestAsync`. If you require complete control then implement [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm), however in most cases this is not necessary.
+Both [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ISchemeHandlerFactory.htm) handlers and `IResourceRequestHandlerFactory` use the [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) interface to represent the response (stream + headers + status codes, etc). There is a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) which is simply [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm).
+
+[ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) contains many static methods for convenience
+-  [ResourceHandler.FromString](http://cefsharp.github.io/api/79.1.x/html/Overload_CefSharp_ResourceHandler_FromString.htm)
+- [ResourceHandler.FromByteArray](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_ResourceHandler_FromByteArray.htm)
+- [ResourceHandler.ForErrorMessage](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_ResourceHandler_ForErrorMessage.htm)
+- [ResourceHandler.FromStream](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_ResourceHandler_FromStream.htm)
+- [ResourceHandler.FromFile](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_ResourceHandler_FromFile.htm)
+
 
 The source contains examples of both [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ISchemeHandlerFactory.htm) and [IResourceRequestHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) implementations.
+
+Examples of how to implement `ResourceHandler.ProcessRequestAsync`. If you require complete control then implement [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm), however in most cases this is not necessary.
+
+```c#
+A simple example of a ResourceHandler that downloads a file from the internet.
+public class ExampleResourceHandler : ResourceHandler
+{
+	public override CefReturnValue ProcessRequestAsync(IRequest request, ICallback callback)
+	{
+		Task.Run(() =>
+		{
+			using (callback)
+			{
+				var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://samples.mplayerhq.hu/SWF/zeldaADPCM5bit.swf");
+
+				var httpWebResponse = (HttpWebResponse)httpWebRequest.GetResponse();
+
+				// Get the stream associated with the response.
+				var receiveStream = httpWebResponse.GetResponseStream();
+				var mime = httpWebResponse.ContentType;
+
+				var stream = new MemoryStream();
+				receiveStream.CopyTo(stream);
+				httpWebResponse.Close();
+
+				//Reset the stream position to 0 so the stream can be copied into the underlying unmanaged buffer
+				stream.Position = 0;
+
+				//Populate the response values
+				ResponseLength = stream.Length;
+				MimeType = mime;
+				StatusCode = (int)HttpStatusCode.OK;
+				Stream = stream;
+
+				callback.Continue();
+			}
+		});
+
+		return CefReturnValue.ContinueAsync;
+	}
+}
+```
 
 ### Response Filtering
 
