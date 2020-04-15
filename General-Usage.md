@@ -396,7 +396,9 @@ public class CefSharpSchemeHandlerFactory : ISchemeHandlerFactory
 }
 ```
 
-The [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) is provided as a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) and contains many static helper methods for creating classes. A few examples are below, 
+The [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) is provided as a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) and contains many static helper methods for creating classes. See the [Resource Handler](#resourcehandler) section below for further details.
+
+A few examples of using the static methods are: 
 
 ```c#
 ResourceHandler.FromStream(stream, mimeType);
@@ -421,11 +423,11 @@ public static void Init()
 	Cef.Initialize(settings);
 }
 ```
-It's important that the scheme registration takes place before `Cef.Initialize()` is called.
+It's **important** that the scheme registration takes place before `Cef.Initialize()` is called.
 
 ### Request Interception
 
-[IResourceRequestHandlerFactory.GetResourceRequestHandler ](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) supports the interception of arbitrary requests. It uses the same [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) class as the scheme handler approach. The [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) is provided as a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) and contains many static helper methods for creating classes.
+[IResourceRequestHandlerFactory.GetResourceRequestHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) supports the interception of arbitrary requests. It uses the same [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) class as the scheme handler approach. The [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) is provided as a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) and contains many static helper methods for creating classes. See the [Resource Handler](#resourcehandler) section below for further details.
 
 ```c#
 public class CustomResourceRequestHandler : CefSharp.Handler.ResourceRequestHandler
@@ -473,6 +475,13 @@ Both [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefShar
 - [ResourceHandler.FromStream](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_ResourceHandler_FromStream.htm)
 - [ResourceHandler.FromFilePath](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_ResourceHandler_FromFilePath.htm)
 
+A few examples of using the static methods are: 
+
+```c#
+ResourceHandler.FromStream(stream, mimeType);
+ResourceHandler.FromString(htmlString, includePreamble:true, mimeType:Cef.GetMimeType(fileExtension));
+ResourceHandler.FromFilePath("CefSharp.Core.xml", mimeType);
+```
 
 The source contains examples of both [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ISchemeHandlerFactory.htm) and [IResourceRequestHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) implementations.
 
