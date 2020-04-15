@@ -866,7 +866,7 @@ private void UiThreadTimerTick(object sender, EventArgs e)
 }
 ```
 
-A more advanced option involves setting [CefSettings.ExternalMessagePump = true;] and implementing (http://cefsharp.github.io/api/79.1.x/html/P_CefSharp_AbstractCefSettings_ExternalMessagePump.htm) [IBrowserProcessHandler.OnScheduleMessagePumpWork](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_IBrowserProcessHandler_OnScheduleMessagePumpWork.htm). This allows `CEF` to notify when it needs to perform work, in some instances this may make your application more responsive. See https://github.com/cefsharp/CefSharp/issues/1748 for additional details. There are more advanced/working examples contained within the projects source.
+A more advanced option involves setting [CefSettings.ExternalMessagePump = true;](http://cefsharp.github.io/api/79.1.x/html/P_CefSharp_AbstractCefSettings_ExternalMessagePump.htm) and implementing  [IBrowserProcessHandler.OnScheduleMessagePumpWork](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_IBrowserProcessHandler_OnScheduleMessagePumpWork.htm). This allows `CEF` to notify when it needs to perform work, in some instances this may make your application more responsive. See https://github.com/cefsharp/CefSharp/issues/1748 for additional details. There are more advanced/working examples contained within the projects source.
 
 You can hook the message loop whilst using `MultiThreadedMessageLoop`, though this is quite complex. The project source contains an example at https://github.com/cefsharp/CefSharp/blob/v53.0.0/CefSharp.WinForms.Example/BrowserTabUserControl.cs#L224
 You can use this method to obtain Win32 mouse messages.
