@@ -320,11 +320,14 @@ It is possible to modify the response using a `ResponseFilter`. See section belo
 
 ### Request Handling
 
-CEF supports two approaches for handling network requests inside of an application. The scheme handler approach allows registration of a handler for requests targeting a particular origin (scheme + domain). The request interception approach allows handling of arbitrary requests at the application's discretion.
+CEF supports two approaches for handling network requests inside of an application.
+
+1. The [Scheme Handler](#scheme-handler) approach allows registration of a handler for requests targeting a particular origin (scheme + domain).
+2. The [Request Interception](#request-interception) approach allows handling of arbitrary requests at the application's discretion.
 
 Use the HTTP(S) scheme instead of a custom scheme to avoid a range of potential issues.
 
-If you choose to use a custom scheme (anything other than `http://`, `https://`, etc) you must register it with CEF so that it will behave as expected. If you would like your custom scheme to behave similar to HTTP (support POST requests and enforce HTTP access control (CORS) restrictions) then it should be registered as a "standard" scheme. If you are planning to perform cross-origin requests to other schemes or send POST requests via `XMLHttpRequest` to your scheme handler then you should use the HTTP scheme instead of a custom scheme to avoid potential issues. `IsSecure` and `IsCorsEnabled` params were added recently
+If you choose to use a custom scheme (anything other than `http://`, `https://`, etc) you must register it with CEF so that it will behave as expected. If you would like your custom scheme to behave similar to HTTP (support POST requests and enforce HTTP access control (CORS) restrictions) then it should be registered as a "standard" scheme. If you are planning to perform cross-origin requests to other schemes or send POST requests via `XMLHttpRequest` to your scheme handler then you should use the HTTP scheme instead of a custom scheme to avoid potential issues. `IsSecure` and `IsCorsEnabled` params were added recently.
 
 Handlers can be used with both built-in schemes (`http://`, `https://`, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the `ISchemeHandlerFactory` and [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) classes to handle the request and provide response data. See [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) for the default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm), which has lots of useful static helper methods.
 
@@ -397,7 +400,7 @@ The [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_Resou
 
 ```c#
 ResourceHandler.FromStream(stream, mimeType);
-ResourceHandler.FromString(htmlString, includePreamble:true, mimeType:ResourceHandler.GetMimeType(fileExtension));
+ResourceHandler.FromString(htmlString, includePreamble:true, mimeType:Cef.GetMimeType(fileExtension));
 ResourceHandler.FromFilePath("CefSharp.Core.xml", mimeType);
 ```
 
@@ -468,7 +471,7 @@ Both [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefShar
 - [ResourceHandler.FromByteArray](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_ResourceHandler_FromByteArray.htm)
 - [ResourceHandler.ForErrorMessage](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_ResourceHandler_ForErrorMessage.htm)
 - [ResourceHandler.FromStream](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_ResourceHandler_FromStream.htm)
-- [ResourceHandler.FromFile](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_ResourceHandler_FromFile.htm)
+- [ResourceHandler.FromFilePath](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_ResourceHandler_FromFilePath.htm)
 
 
 The source contains examples of both [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ISchemeHandlerFactory.htm) and [IResourceRequestHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) implementations.
