@@ -1407,7 +1407,7 @@ public class CustomResourceRequestHandler : CefSharp.Handler.ResourceRequestHand
 {
 	protected override CefReturnValue OnBeforeResourceLoad(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request, IRequestCallback callback)
 	{
-                //Modify the request to add post data
+				//Modify the request to add post data
 		//Make sure to read https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST
 		var postData = new PostData();
 
@@ -1415,7 +1415,9 @@ public class CustomResourceRequestHandler : CefSharp.Handler.ResourceRequestHand
 
 		request.Method = "POST";
 		request.PostData = postData;
-                //Set additional Request headers as required.
+		//Set the Content-Type header to whatever suites your requirement
+		request.SetHeaderByName("Content-Type", "application/x-www-form-urlencoded", true);
+		//Set additional Request headers as required.
 
 		return CefReturnValue.Continue;
 	}
