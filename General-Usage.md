@@ -1415,7 +1415,7 @@ public class CustomResourceRequestHandler : CefSharp.Handler.ResourceRequestHand
 
 		request.Method = "POST";
 		request.PostData = postData;
-
+                //Set additional Request headers as required.
 
 		return CefReturnValue.Continue;
 	}
