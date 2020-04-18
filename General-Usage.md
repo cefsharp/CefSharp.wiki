@@ -1275,6 +1275,8 @@ This method will be removed shortly and should not be used. See [Sync JavaScript
 
 ## Adobe Flash Player (Pepper Flash)
 
+**NOTE**: Flash is now deprecated and `Chromium` will be removing support, see https://www.chromium.org/flash-roadmap#TOC-Upcoming-Changes for further details. Starting with version `81` it is now disabled by default see https://github.com/cefsharp/CefSharp/issues/3048#issuecomment-592263009
+
 A system-wide installation of Pepper Flash that will be automatically discovered and loaded by `CefSharp` can be downloaded from [Adobe](https://get.adobe.com/flashplayer/otherversions/). Choose the _FP for Opera and Chromium -- PPAPI_ version from the drop down list. To test flash is working, simply load http://www.adobe.com/software/flash/about/.
 
 **Note** When opening flash for the first time a console window will appear for a split second that says `NOT SANDBOXED`. There is an [Issue](https://bugs.chromium.org/p/chromium/issues/detail?id=508002) on the `Chromium` issue tracker, though unfortunately `Google` have marked it as `WontFix`. A few clever people have hacked together some workarounds. They're complex and I've never tried them. Follow the link in https://github.com/cefsharp/CefSharp/issues/1259 for details.
