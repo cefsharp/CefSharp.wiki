@@ -213,7 +213,7 @@ This list might be out of date or incomplete, for further reference see:
 - ** Locales are conditionally required, features like context menus will show empty items without them. Fonts may show smaller than they should. The `CEF` documentation on the subject states: Without these files arbitrary Web components may display incorrectly.
 
 ## Visual C++
-You will need at a minimum [Visual C++ Redistributable Packages for Visual Studio 2015](https://www.microsoft.com/en-us/download/details.aspx?id=48145). VC++ 2017/2019 are backwards compatible, if you are either installed that will be sufficient.
+For the current version, you will need at a minimum [Visual C++ Redistributable Packages for Visual Studio 2015](https://www.microsoft.com/en-us/download/details.aspx?id=48145). VC++ 2017/2019 are backwards compatible, if you are either installed that will be sufficient. If you are using an older version of CefSharp, then you need to refer to the table found at [CefSharp FAQ #6](https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#6-how-do-i-include-the-visual-studio-c-201220132015-redistributables-with-my-application).
 
 `VC++` is distributed in both `x86` and `x64` variants, make sure you install the version matching your target architecture. (i.e. when targeting x86, x86 redistributable packages are needed).
 
