@@ -81,7 +81,7 @@ Version `57.0.0` adds minimal designer support, see https://github.com/cefsharp/
 
 For `Microsoft's` official guide see [Redistributing Visual C++ Files](https://docs.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files) on `MSDN`. To download visit [Visual Studio C++ 2012/2013/2015 redistributables](http://support.microsoft.com/kb/2019667)
 
-* Visual C++ 2015 is the minimum version, VC++ 2017/2019 are backwards compatible. 
+* Current version requires Visual C++ 2015 as the minimum version, VC++ 2017/2019 are backwards compatible. If using older versions of CefSharp, then refer to above table.
 
 A brief summary of your options for installing/including `VC++` with your application are:
 
