@@ -235,7 +235,7 @@ Filter类有了，那我们如何知道数据流的具体长度呢？这就需�
             }  
         }  
 ```  
-此方法位IRequestHandler的一部分实现，通过实现函数：IRequestHandler.GetResourceResponseFilter得到资源文件的长度，然后长度传入Filter,在Filter中控制从而得到整个数据的真正长度。
+此方法为IRequestHandler的一部分实现，通过实现函数：IRequestHandler.GetResourceResponseFilter得到资源文件的长度，然后长度传入Filter,在Filter中控制从而得到整个数据的真正长度。
 ### <a id="a3_5" name="a3_5"/>3.5 文件进一步获取，获取完整内容（优化，Content-Length不一致）
 由于，部分站点，返回数据是分片了的，即：不能通过，Content-Length的长度来判断，程序的流是否完成。  
 所以需要其他方式处理，即：单个http请求完成的时候，会调用Complete方法，所以可以在这里处理。  
