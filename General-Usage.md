@@ -388,7 +388,7 @@ public class CefSharpSchemeHandlerFactory : ISchemeHandlerFactory
 		if (ResourceDictionary.TryGetValue(fileName, out resource) && !string.IsNullOrEmpty(resource))
 		{
 			var fileExtension = Path.GetExtension(fileName);
-			return ResourceHandler.FromString(resource, fileExtension);
+			return ResourceHandler.FromString(resource, , mimeType: Cef.GetMimeType(fileExtension));
 		}
 
 		return null;
@@ -438,7 +438,7 @@ public class CustomResourceRequestHandler : CefSharp.Handler.ResourceRequestHand
 		// byte[], files on disk, strings
 		// Alternatively ou can inheir from IResourceHandler and implement
 		// a custom behaviour that suites your requirements.
-		return ResourceHandler.FromString("Welcome to CefSharp!", ".html");
+		return ResourceHandler.FromString("Welcome to CefSharp!", mimeType: Cef.GetMimeType("html"));
 	}
 }
 
