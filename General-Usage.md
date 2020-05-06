@@ -312,7 +312,7 @@ Some general notes about the handlers
 - [IDragHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IDragHandler.htm) is for drag start
 - [IContextMenuHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IContextMenuHandler.htm) is for customising the context menu
 - [IFocusHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IFocusHandler.htm) is for focus related notifications
-- [IResourceRequestHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) is for intercepting resource requests see RequestHandler section
+- [IResourceRequestHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) is an interface unique to CefSharp and allows for intercepting resource requests without having to implement a IRequestHandler and IResourceRequestHandler.
 - [IRenderProcessMessageHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IRenderProcessMessageHandler.htm) is for custom `CefSharp` messages sent from the render process
 - [IFindHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IFindHandler.htm) is for find notifications
 
@@ -427,7 +427,7 @@ It's **important** that the scheme registration takes place before `Cef.Initiali
 
 ### Request Interception
 
-[IResourceRequestHandlerFactory.GetResourceRequestHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) supports the interception of arbitrary requests. It uses the same [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) class as the scheme handler approach. The [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) is provided as a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) and contains many static helper methods for creating classes. See the [Resource Handler](#resourcehandler) section below for further details.
+[IResourceRequestHandler.GetResourceRequestHandler](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_IResourceRequestHandler_GetResourceHandler.htm) supports the interception of arbitrary requests. It uses the same [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) class as the scheme handler approach. The [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) is provided as a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) and contains many static helper methods for creating classes. See the [Resource Handler](#resourcehandler) section below for further details.
 
 ```c#
 public class CustomResourceRequestHandler : CefSharp.Handler.ResourceRequestHandler
@@ -460,13 +460,13 @@ public class CustomRequestHandler : CefSharp.Handler.RequestHandler
 browser.RequestHandler = new CustomRequestHandler();
 ```
 
-The [IWebBrowser.RegisterResourceHandler](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_WebBrowserExtensions_RegisterResourceHandler.htm) and [IWebBrowser.UnRegisterResourceHandler](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_WebBrowserExtensions_UnRegisterResourceHandler.htm) extension methods provide a simple means of providing an [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) for a given `Url` without having to implement your own factory.
+The [IWebBrowser.RegisterResourceHandler](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_WebBrowserExtensions_RegisterResourceHandler.htm) and [IWebBrowser.UnRegisterResourceHandler](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_WebBrowserExtensions_UnRegisterResourceHandler.htm) extension methods provide a simple means of providing an [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) for a given `Url`.
 
 You could for example request a fictitious URL and provide a response just as if the site was real. 
 
 ### ResourceHandler
 
-Both [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ISchemeHandlerFactory.htm) handlers and `IResourceRequestHandlerFactory` use the [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) interface to represent the response (stream + headers + status codes, etc). There is a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) which is simply [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm).
+Both [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ISchemeHandlerFactory.htm) and [IResourceRequestHandler.GetResourceHandler](http://cefsharp.github.io/api/79.1.x/html/M_CefSharp_IResourceRequestHandler_GetResourceHandler.htm) use the [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) interface to represent the response (stream + headers + status codes, etc). There is a default implementation of [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm) which is simply [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm).
 
 [ResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResourceHandler.htm) contains many static methods for convenience
 -  [ResourceHandler.FromString](http://cefsharp.github.io/api/79.1.x/html/Overload_CefSharp_ResourceHandler_FromString.htm)
@@ -483,7 +483,7 @@ ResourceHandler.FromString(htmlString, includePreamble:true, mimeType:Cef.GetMim
 ResourceHandler.FromFilePath("CefSharp.Core.xml", mimeType);
 ```
 
-The source contains examples of both [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ISchemeHandlerFactory.htm) and [IResourceRequestHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) implementations.
+The source contains detailed examples of [ISchemeHandlerFactory](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ISchemeHandlerFactory.htm).
 
 Examples of how to implement `ResourceHandler.ProcessRequestAsync`. If you require complete control then implement [IResourceHandler](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResourceHandler.htm), however in most cases this is not necessary.
 
