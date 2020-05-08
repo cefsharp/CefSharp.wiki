@@ -1,5 +1,9 @@
 #### CEF3-based versions
 
+This page is no longer being updated. The release notes contain the same information.
+
+See https://github.com/cefsharp/CefSharp/releases for the Release notes including changes/known issues
+
 ###### 79.1.350
 
 January 29, 2020, CEF 79.1.35+gfebbb4a+chromium-79.0.3945.130 / Chromium 79.0.3945.130
