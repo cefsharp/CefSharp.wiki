@@ -92,13 +92,15 @@ It's **important** to note that whilst some of these files are officially classe
   </tr>
   <tr>
     <td>natives_blob.bin</td>
-    <td><b>Yes</b></td>
-    <td rowspan="3">V8 snapshot data</td>
-    <td>All</td>
+    <td></td>
+    <td rowspan="1">V8 snapshot data. Not used after version 81. <br />
+<b>Required</b> in versions older than 81. See <a href="https://github.com/cefsharp/CefSharp/issues/3057">#3057</a>.</td>
+    <td>81-</td>
   </tr>
   <tr>
     <td>snapshot_blob.bin</td>
     <td><b>Yes</b></td>
+    <td rowspan="2">V8 snapshot data.</td>
     <td>All</td>
   </tr>
   <tr>
