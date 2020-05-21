@@ -576,7 +576,59 @@ public class CustomRequestHandler : CefSharp.Handler.RequestHandler
 browser.RequestHandler = new CustomRequestHandler();
 ```
 
-Currently [StreamResponseFilter](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResponseFilter_StreamResponseFilter.htm) is the only filter provided as part of the framework. See the `CefSharp.Example`project within the source for additional example implementations of [IResourceFilter](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResponseFilter.htm). This feature is quite complex to implement. Make sure you read over and debug the existing examples before asking any questions.
+Currently [StreamResponseFilter](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_ResponseFilter_StreamResponseFilter.htm) is the only filter provided as part of the framework.
+
+A simple response filter that copies dataIn to dataOut. Data is streamed in chunks, typically 64kb in size.
+```c#
+/// <summary>
+/// PassThruResponseFilter - copies all data from DataIn to DataOut.
+/// Upstream documentation link
+/// https://magpcss.org/ceforum/apidocs3/projects/(default)/CefResponseFilter.html#Filter(void*,size_t,size_t&,void*,size_t,size_t&)
+/// </summary>
+public class PassThruResponseFilter : IResponseFilter
+{
+	bool IResponseFilter.InitFilter()
+	{
+		return true;
+	}
+
+	FilterStatus IResponseFilter.Filter(Stream dataIn, out long dataInRead, Stream dataOut, out long dataOutWritten)
+	{
+		if (dataIn == null)
+		{
+			dataInRead = 0;
+			dataOutWritten = 0;
+
+			return FilterStatus.Done;
+		}
+
+		//Calculate how much data we can read, in some instances dataIn.Length is
+		//greater than dataOut.Length
+		dataInRead = Math.Min(dataIn.Length, dataOut.Length);
+		dataOutWritten = dataInRead;
+
+		var readBytes = new byte[dataInRead];
+		dataIn.Read(readBytes, 0, readBytes.Length);
+		dataOut.Write(readBytes, 0, readBytes.Length);
+
+		//If we read less than the total amount avaliable then we need
+		//return FilterStatus.NeedMoreData so we can then write the rest
+		if (dataInRead < dataIn.Length)
+		{
+			return FilterStatus.NeedMoreData;
+		}
+
+		return FilterStatus.Done;
+	}
+
+	public void Dispose()
+	{
+
+	}
+}
+```
+
+See the `CefSharp.Example`project within the source for additional example implementations of [IResourceFilter](http://cefsharp.github.io/api/79.1.x/html/T_CefSharp_IResponseFilter.htm). This feature is **quite complex** to implement. Make sure you read over and debug the existing examples before asking any questions.
 
 ### Loading HTML/CSS/JavaScript/etc from disk/database/embedded resource/stream
 
