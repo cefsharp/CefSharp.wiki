@@ -672,15 +672,21 @@ If you choose to ignore this advice you'll have to resolve any issues you have u
 
 ## Proxy Resolution
 
-Proxy settings are configured in CEF using the same command-line flags as Google Chrome. Proxy settings can be changed at run time using the **Preferences feature**.
+There are two options for configuring a proxy server.
+1. CEF using the same command-line flags as Google Chrome.
+    - See https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage.md#markdown-header-proxy-resolution
+	- If you specify a proxy using command line args you will be unable to change it at runtime using `SetPreference`.
+	- All `ChromiumWebBrowser` instances will share the same proxy
+2. Proxy settings can be set/changed at runtime using [IRequestContext.SetPreference](http://cefsharp.github.io/api/81.3.x/html/M_CefSharp_IRequestContext_SetPreference.htm)
+    - [IRequestContext.SetPreference](http://cefsharp.github.io/api/81.3.x/html/M_CefSharp_IRequestContext_SetPreference.htm) must be called on the `CEF UI` thread (see above for threading info).
+	- It is possible to specify the proxy settings on a per `Request Context` basis allowing you to have different `ChromiumWebBrowser` instances using different proxies.
+	- Read the [Request Context](#request-context-browser-isolation) section below for more details and a basic code example.
 
-https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage.md#markdown-header-proxy-resolution
+If the proxy requires authentication the [IRequestHandler.GetAuthCredentials()](http://cefsharp.github.io/api/81.3.x/html/M_CefSharp_IRequestHandler_GetAuthCredentials.htm) callback will be executed with an `isProxy` value of `true` to retrieve the username and password.
 
-If the proxy requires authentication the `IRequestHandler.GetAuthCredentials()` callback will be executed with an `isProxy` value of `true` to retrieve the username and password.
+Some Additional examples of setting proxy using `Preferences` in `CefSharp` are available at http://stackoverflow.com/questions/36095566/cefsharp-3-set-proxy-at-runtime
 
-Examples of setting proxy using `Preferences` in `CefSharp` are available at http://stackoverflow.com/questions/36095566/cefsharp-3-set-proxy-at-runtime
 
-Setting preferences must be done on the `CEF UI` thread (see above for threading info). It is possible to specify the proxy settings on a per `Request Context` basis (see below).
 
 ## Request Context (Browser Isolation)
 
