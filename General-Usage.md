@@ -678,15 +678,13 @@ There are two options for configuring a proxy server.
 	- If you specify a proxy using command line args you will be unable to change it at runtime using `SetPreference`.
 	- All `ChromiumWebBrowser` instances will share the same proxy
 2. Proxy settings can be set/changed at runtime using [IRequestContext.SetPreference](http://cefsharp.github.io/api/81.3.x/html/M_CefSharp_IRequestContext_SetPreference.htm)
-    - [IRequestContext.SetPreference](http://cefsharp.github.io/api/81.3.x/html/M_CefSharp_IRequestContext_SetPreference.htm) must be called on the `CEF UI` thread (see above for threading info).
+    - [IRequestContext.SetPreference](http://cefsharp.github.io/api/81.3.x/html/M_CefSharp_IRequestContext_SetPreference.htm) must be called on the `CEF UI` thread. Use [Cef.UIThreadTaskFactory](http://cefsharp.github.io/api/79.1.x/html/P_CefSharp_Cef_UIThreadTaskFactory.htm) to spawn a task on the `CEF UI Thread`. `IRequestContextHandler` methods are already called on the `CEF UI` thread so you can call `SetPreference` directly.
 	- It is possible to specify the proxy settings on a per `Request Context` basis allowing you to have different `ChromiumWebBrowser` instances using different proxies.
 	- Read the [Request Context](#request-context-browser-isolation) section below for more details and a basic code example.
 
 If the proxy requires authentication the [IRequestHandler.GetAuthCredentials()](http://cefsharp.github.io/api/81.3.x/html/M_CefSharp_IRequestHandler_GetAuthCredentials.htm) callback will be executed with an `isProxy` value of `true` to retrieve the username and password.
 
 Some Additional examples of setting proxy using `Preferences` in `CefSharp` are available at http://stackoverflow.com/questions/36095566/cefsharp-3-set-proxy-at-runtime
-
-
 
 ## Request Context (Browser Isolation)
 
