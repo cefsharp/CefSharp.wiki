@@ -53,6 +53,7 @@ This is a common error, typically one of the following
 2. Not all dependencies are present in the executing folder. `CefSharp` includes `unmanaged` dll's and resources, these are copied to the executing folder via two `.props` file which are included in your project when you install the `Nuget` packages. See list of required files below, make sure the required files are present. 
 3. You packaged your application for distribution via an installer and it doesn't run on the target machine. Installers don't include the `unmanaged` resources by default, you'll need to add them manually. For `ClickOnce`, see #1314 for some pointers and solutions other users have come up with. 
 4. "Generate serialization assembly" is set to "On" or "Auto" in Properties->Build tab.  Setting this to "Off" seems to resolve the issue.
+5. If run on Windows Server Core, some Direct X dependencies may not be installed. Install the [Server Core App Compatibility Feature on Demand](https://docs.microsoft.com/en-us/windows-server/get-started-19/install-fod-19) to resolve this issue.
 
 A list of required files can be found here: [Output files description (Redistribution)](https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution))
 
