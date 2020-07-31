@@ -25,13 +25,24 @@ Bind the object that matches objectName, the `IJavascriptObjectRepository.Resolv
 ```javascript
 (async function()
 {
+        //`IJavascriptObjectRepository.ResolveObject` will be called with `args.ObjectName` of `All`.
+	await CefSharp.BindObjectAsync();
+	
+	//Objects will have been bound, you can now access them
+})();
+```
+
+**Example 2**
+```javascript
+(async function()
+{
 	await CefSharp.BindObjectAsync("boundAsync");
 	
 	//Object with name boundAsync will have been bound, you can now access
 })();
 ```
 
-**Example 2**
+**Example 3**
 ```javascript
 (async function()
 {
