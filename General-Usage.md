@@ -86,21 +86,19 @@ Newer versions now support targeting `AnyCPU`, see https://github.com/cefsharp/C
 ## Need to Know/Limitations
 
 - Specifying a `CachePath` is required for persistence of cookies, saving of passwords, etc, an `In-Memory` cache is used by default (similar to `Incogneto`). See [Initialize and Shutdown](#initialize-and-shutdown) section below for an example of Initializing CEF with a `CachePath` below.
-- Not currently possible to `Clear Cache` see http://magpcss.org/ceforum/viewtopic.php?f=6&t=11992 for official response. You can define a different cache per `RequestContext`, see `RequestContext` section of this document.
+- You can clear the disk cache using see [Network.clearBrowserCache](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-clearBrowserCache) see [#3158](https://github.com/cefsharp/CefSharp/issues/3165) for details on executing `DevTools` commands.
 - Add an `app.manifest` to your app for `HiDPI` support, app compatibility (running on `Windows 10`) and tooltips in `WinForms`. The examples contain sample `app.manifest` files. **This is very important** (http://magpcss.org/ceforum/viewtopic.php?f=6&t=14721)
 - An error in the logs similar to `Check failed: fallback_available == base::win::GetVersion() > base::win::VERSION_WIN8 (1 vs. 0)` is a sign your application needs a `app.manifest` with the relevant `compatibility` entries.
-- `WPF` version lacks touch support (not yet implement in `CEF`), you can use the `WindowsFormsHost` to host the `WinForms` version in `WPF`, you'll see a performance benefit also.
 - `CEF` can only be `Initialized/Shutdown` once per process, see the section below for full details, this is a limitation of the underlying `Chromium` framework.
 - `Minimal` designer support was added for both `WPF` and `WinForms` in version `57.0.0`, see [#1989 (WPF)](https://github.com/cefsharp/CefSharp/pull/1989) and [#1946 (WinForms)](https://github.com/cefsharp/CefSharp/pull/1946) for details. Designer support requires you target `x86` (In theory `AnyCPU` should also work, not yet tested). `Visual Studio` is `x86` so you cannot use the `x64` version. For older versions there is no designer support (designer will throw an exception).
-- Only runs in the default `AppDomain`, there are some workarounds like those at https://github.com/flole/CefSharp.AppDomain and
+- Only runs in the default **AppDomain**, there are some workarounds like those at https://github.com/flole/CefSharp.AppDomain and
 https://github.com/stever/AppHostCefSharp
 - Due to limited resources only a single version is supported at a time, see https://github.com/cefsharp/CefSharp#release-branches to see which version is current. If you're using an older version and encounter a problem you'll have to upgrade to the current supported version.
 - Only runs on `Windows` and no `App Store` version.
-- There is no `.Net Core` version - `Microsoft` has started implementing `C++/CLI` as part of `.Net Core` you can track the issue https://github.com/dotnet/coreclr/issues/18013 They are only adding support for `Windows` initially. See also https://github.com/dotnet/coreclr/issues/659
+- .Net Core is supported though additional steps are required see https://github.com/cefsharp/CefSharp.MinimalExample#net-core-support
 - `Sandboxing` has not been implemented as it's technically infeasible to add support directly into `CefSharp`, see #697 for details.
 - `WinForms` on screen keyboard potentially can benefit from `disable-usb-keyboard-detect` command line argument
 https://github.com/cefsharp/CefSharp/issues/1691#issuecomment-323603277
-- Prevent browser from scaling on `High DPI` use `settings.CefCommandLineArgs.Add("force-device-scale-factor", "1");` command line flag.
 - `WPF` users with `High DPI` monitors are recommended to install `.Net 4.6` on their target machines, as there is a bug in the `.Net Framework` that can potentially cause a `MILERR_WIN32ERROR Exception` see #2035 for details
 - `CEF` does not currently support `PNaCl` which is required to load `Google Earth` see http://magpcss.org/ceforum/viewtopic.php?f=6&t=15761
 
