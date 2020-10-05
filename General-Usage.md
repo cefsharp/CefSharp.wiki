@@ -807,6 +807,8 @@ There are two main methods to specify the default DPI awareness of a process:
 1. [Through an application manifest setting](https://docs.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process#setting-default-awareness-with-the-application-manifest) (This is generally the preferred option)
 2. [Programmatically through an API call](https://docs.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process#setting-default-awareness-programmatically)
 
+Windows 10 1703 has additional improvements see https://blogs.windows.com/windowsdeveloper/2017/04/04/high-dpi-scaling-improvements-desktop-applications-windows-10-creators-update/ for more details. 
+
 ### WinForms High DPI
 
 #### App.manifest
