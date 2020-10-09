@@ -802,16 +802,22 @@ Desktop applications using `WinForms/WPF` need to be made [DPI Aware](https://do
 
 **Note** If you mouse cursor is incorrectly positioned in the browser or the browser displays black boxes/border with rendering/resizing then your app needs to be made `DPI Aware`. Other parts of your application may also appear blurry or incorrectly-sized.
 
-There are two main methods to specify the default DPI awareness of a process:
+There are a number of options used to configue the DPI awareness of a process:
 
 1. [Through an application manifest setting](https://docs.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process#setting-default-awareness-with-the-application-manifest) (This is generally the preferred option)
-2. [Programmatically through an API call](https://docs.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process#setting-default-awareness-programmatically)
+2. Via [app.config](https://docs.microsoft.com/en-us/dotnet/desktop/winforms/high-dpi-support-in-windows-forms?view=netframeworkdesktop-4.8#configuring-your-windows-forms-app-for-high-dpi-support) (**WinForms Only** where targeting .Net 4.7 and above)
+3. [Programmatically through an API call](https://docs.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process#setting-default-awareness-programmatically)
 
 Windows 10 1703 has additional improvements see https://blogs.windows.com/windowsdeveloper/2017/04/04/high-dpi-scaling-improvements-desktop-applications-windows-10-creators-update/ for more details. 
 
 ### WinForms High DPI
 
+Starting with the .NET Framework 4.7, Windows Forms includes enhancements for common high DPI and dynamic DPI scenarios. In previous versions of the .NET Framework, you used the manifest to add high DPI support. This approach is no longer recommended, since it overrides settings defined on the app.config file. Make sure to read [High DPI support in Windows Forms](https://docs.microsoft.com/en-us/dotnet/desktop/winforms/high-dpi-support-in-windows-forms?view=netframeworkdesktop-4.8) for further details from Microsoft.
+
 #### App.manifest
+**IMPORTANT**
+If you are targeting `.Net 4.7` or above `Microsoft` reccommends configuring `DPI Awareness` via the `app.config` rather than `app.manifest`. Make sure to read [High DPI support in Windows Forms](https://docs.microsoft.com/en-us/dotnet/desktop/winforms/high-dpi-support-in-windows-forms?view=netframeworkdesktop-4.8) for further details from Microsoft.
+ 
 Set the default awareness using the [application manifest](https://docs.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process#setting-default-awareness-with-the-application-manifest). The following example is PerMonitor DPI Aware on Win 10 1703 and above and PerMonitor DPI aware on older version. Make sure you read https://docs.microsoft.com/en-us/windows/win32/hidpi/high-dpi-desktop-application-development-on-windows#dpi-awareness-mode which discusses the different `DPI Awareness` options
 
 ```
@@ -826,7 +832,7 @@ Set the default awareness using the [application manifest](https://docs.microsof
 </assembly>
 ```
 
-#### Programatically 
+#### Programmatically 
 Setting High DPI in code you can use the [Cef.EnableHighDPISupport();](http://cefsharp.github.io/api/84.4.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm) helper method. This calls the `Chromium` [base::win::EnableHighDPISupport();](https://cs.chromium.org/search/?q=EnableHighDPISupport()&sq=package:chromium&type=cs) function. You then have exactly the same settings as `Chromium` uses.
 
 [Cef.EnableHighDPISupport();](http://cefsharp.github.io/api/84.4.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm)  **must** be called very early on in your application execution, preferably in your application entry point (Program.Main).
