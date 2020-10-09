@@ -818,7 +818,7 @@ Starting with the .NET Framework 4.7, Windows Forms includes enhancements for co
 **IMPORTANT**
 If you are targeting `.Net 4.7` or above `Microsoft` reccommends configuring `DPI Awareness` via the `app.config` rather than `app.manifest`. Make sure to read [High DPI support in Windows Forms](https://docs.microsoft.com/en-us/dotnet/desktop/winforms/high-dpi-support-in-windows-forms?view=netframeworkdesktop-4.8) for further details from Microsoft.
  
-Set the default awareness using the [application manifest](https://docs.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process#setting-default-awareness-with-the-application-manifest). The following example is PerMonitor DPI Aware on Win 10 1703 and above and PerMonitor DPI aware on older version. Make sure you read https://docs.microsoft.com/en-us/windows/win32/hidpi/high-dpi-desktop-application-development-on-windows#dpi-awareness-mode which discusses the different `DPI Awareness` options
+Set the default awareness using the [application manifest](https://docs.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process#setting-default-awareness-with-the-application-manifest). The following example is PerMonitor DPI Aware on Win 10 1703 and above and PerMonitor DPI aware on older version. Make sure you read https://docs.microsoft.com/en-us/windows/win32/hidpi/high-dpi-desktop-application-development-on-windows#dpi-awareness-mode which discusses the different `DPI Awareness` options. If you project doesn't already have an `app.manifest` use the `Visual Studio New Item` template to add one rather than doing so manually to ensure the relevant `<ApplicationManifest/>` entry in your `csproj/vbproj` file is added (it's a special type).
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -843,7 +843,10 @@ The [CefSharp.MinimalExample.WinForms](https://github.com/cefsharp/CefSharp.Mini
 
 #### App.manifest
 
-Add the relevant `app.manifest` entries. It should roughly look like the following (You need to add some xmlns entries to the top level root element, see https://github.com/cefsharp/CefSharp/blob/cefsharp/79/CefSharp.Wpf.Example/app.manifest for a working example)
+Add the relevant entries see [Turn on Windows level Per monitor DPI awareness in app.manifest](https://github.com/microsoft/WPF-Samples/blob/master/PerMonitorDPI/readme.md#1turn-on-windows-level-per-monitor-dpi-awareness-in-appmanifest) for Microsofts reccommendations.
+
+For a working example see https://github.com/cefsharp/CefSharp/blob/cefsharp/84/CefSharp.Wpf.Example/app.manifest for a working example.
+If you project doesn't already have an `app.manifest` use the `Visual Studio New Item` template to add one rather than doing so manually to ensure the relevant `<ApplicationManifest/>` entry in your `csproj/vbproj` file is added (it's a special type).
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
