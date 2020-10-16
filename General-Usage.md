@@ -1052,12 +1052,13 @@ JavaScript code is executed asynchronously and as such returns `Task<JavascriptR
 
 - Please **make sure you read** [When can I start executing `JavaScript`?](#when-can-i-start-executing-javascript).
 - Scripts are executed at the Frame level, and every page has at least one frame (`MainFrame`).
-- Scripts are executed in the render process and are transmitted via `IPC`, return only the data you require for performance reasons.
+- Scripts are executed in the render process and are transmitted via `IPC`, return **only the data you require** for performance reasons.
 - Primitive data types int, double, date, bool and string are supported.
 - Objects are supported to a degree and will be returned as `IDictionary<string, object>`, the use of the `dynamic` keyword is supported to make accessing the property values easier. 
+- You cannot directly return a `DOM` [Element](https://developer.mozilla.org/en-US/docs/Web/API/Element) (or anything with a cyclic dependency), you need to create a new object that has just the information you need to return.
 - Arrays containing the primitives listed above and objects are supported and will be returned as `IList<object>`.
 - `Array Like` objects like [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) cannot be returned directly use [Array.from](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from) to return and array
-- There are limits to the complexity of the object graph that can be returned, in these cases you may need to turn the JavaScript object into a JSON string with the JavaScript `JSON.toStringify()` method and return that string to your .NET code.  Then you can decode that string into a .NET object with something like JSON.NET. See this MSDN link for more information. (https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx)
+- There are limits to the complexity of the object graph that can be returned (graphs with cyclic dependencies aren't supported currently), in these cases you may need to turn the JavaScript object into a JSON string with the JavaScript `JSON.toStringify()` method and return that string to your .NET code.  Then you can decode that string into a .NET object with something like JSON.NET. See this MSDN link for more information. (https://msdn.microsoft.com/en-us/library/ie/cc836459(v=vs.94).aspx)
 
 ```csharp
 // Get Document Height
@@ -1075,16 +1076,21 @@ task.ContinueWith(t =>
 ```
 
 ```javascript
-//As stated above, it's best to return only the data you require, these examples demo taking a `HTMLCollection` and returning and returning a simplified representation.
+//As stated above, it's best to return only the data you require, these examples demo taking a `HTMLCollection` and returning a simplified representation.
 
 //Get all the span elements and create an array that contains their innerText
 Array.from(document.getElementsByTagName('span')).map(x => ( x.innerText));
 //Get all the a tags and create an array that contains a list of objects 
 //Second param is the mapping function
 Array.from(document.getElementsByTagName('a'), x => ({ innerText : x.innerText, href : x.href }));
+
+//List of Links, click represents a function pointer which can be used to execute the link click)
+//In .Net the http://cefsharp.github.io/api/84.4.x/html/T_CefSharp_IJavascriptCallback.htm is used
+//to represent the function.
+Array.from(document.getElementsByTagName('a')).map(x => ({ innerText: x.innerText, click:  x.click}));
 ```
 
-For a more detailed set of examples check out this [Gist](https://gist.github.com/amaitland/9d354376960b0cd9305a#file-oneplusone-cs)
+Additional examples see [Gist](https://gist.github.com/amaitland/9d354376960b0cd9305a#file-oneplusone-cs)
 
 ### 3. How do you expose a .NET class to JavaScript?
 
