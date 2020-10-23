@@ -1039,13 +1039,19 @@ Some notes about executing `JavaScript`:
 
 ### 2. How do you call a JavaScript method that returns a result?
 
-If you need to call(evaluate) JavaScript which returns a value, use one of the following
+If you need to call(evaluate) JavaScript which returns a value, use one of the following:
 
 ```c#
 //An extension method that evaluates JavaScript against the main frame.
 Task<JavascriptResponse> response = await browser.EvaluateScriptAsync(script);
 //Evaluate javascript directly against a frame
 Task<JavascriptResponse> response = await frame.EvaluateScriptAsync(script);
+
+//An extension method that evaluates Javascript Promise against the main frame.
+//Uses Promise.resolve to return the script execution into a promise regardless of the return type
+//This method differs from EvaluateScriptAsync in that your script **must return** a value
+//Examples below
+Task<JavascriptResponse>javascriptResponse = await browser.EvaluateScriptAsPromiseAsync(script);
 ```
 
 JavaScript code is executed asynchronously and as such returns `Task<JavascriptResponse>` which contains error message, result and a success (`bool`) flag. Here are the fundamentals you need to know when evaluating `JavaScript`
@@ -1060,8 +1066,34 @@ JavaScript code is executed asynchronously and as such returns `Task<JavascriptR
 - `Array Like` objects like [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) cannot be returned directly use [Array.from](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from) to return and array
 - There are limits to the complexity of the object graph that can be returned (graphs with cyclic references aren't supported currently), in these cases you may need to turn the JavaScript object into a JSON string with the JavaScript `JSON.stringify()` method and return that string to your .NET code. Then you can decode that string into a .NET object with something like JSON.NET. See [MDN JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) for more details. See https://stackoverflow.com/a/46881092/4583726 for some guidence on using `JSON.stringify` with `HTMLElement`.
 
-```csharp
-// Get Document Height
+```c#
+//Start with something simple, the following will return the value 2 as type int
+//Don't use the `return` keyword
+Task<JavascriptResponse> response = await frame.EvaluateScriptAsync("1 + 1");
+
+//A javascript IFFE will be evaluated and it's result returned.
+//https://developer.mozilla.org/en-US/docs/Glossary/IIFE
+//If you want to execute multiple lines of javascript then an IIFE is recommended to
+//avoid any variable scoping issues
+var script = @"(function() { let val = 1 + 1; return val; })();";
+Task<JavascriptResponse> response = await frame.EvaluateScriptAsync(script);
+
+//If your script uses a Promise then you must use the EvaluateScriptAsPromiseAsync method, it differs slightly
+//in that you must return the value.
+//The following will return a Promise that after one second resolves with a simple objec
+var script = "return new Promise(function(resolve, reject) { setTimeout(resolve.bind(null, { a: 'CefSharp', b: 42, }), 1000); });"
+Task<JavascriptResponse> javascriptResponse = await browser.EvaluateScriptAsPromiseAsync(script);
+//You can access the object using the dynamic keyword for convenience.
+dynamic result = javascriptResponse.Result;
+var a = result.a;
+var b = result.b;
+
+//EvaluateScriptAsPromiseAsync calls Promise.resolve internally so even if your code doesn't
+//return a Promise it will still execute successfully.
+var script = @"return (function() { return 1 + 1; })();";
+Task<JavascriptResponse> response = await frame.EvaluateScriptAsPromiseAsync(script);
+
+// An example that gets the Document Height
 var task = frame.EvaluateScriptAsync("(function() { var body = document.body, html = document.documentElement; return  Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight ); })();");
 
 //Continue execution on the UI Thread
