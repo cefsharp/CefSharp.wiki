@@ -1106,28 +1106,28 @@ task.ContinueWith(t =>
         EvaluateJavaScriptResult = response.Success ? (response.Result ?? "null") : response.Message;
     }
 }, TaskScheduler.FromCurrentSynchronizationContext());
-```
 
-```javascript
 //HTMLElement/HTMLCollection Examples
 //As stated above, you cannot return a HTMLElement/HTMLCollection directly.
 //It's best to return only the data you require, here are some examples of using Array.from to convert a HTMLCollection  into an array of objects
 //which can be returned to your .Net application.
 
 //Get all the span elements and create an array that contains their innerText
-Array.from(document.getElementsByTagName('span')).map(x => ( x.innerText));
+var script = @"Array.from(document.getElementsByTagName('span')).map(x => ( x.innerText));";
+Task<JavascriptResponse> response = await frame.EvaluateScriptAsync(script);
+
 //Get all the a tags and create an array that contains a list of objects 
 //Second param is the mapping function
-Array.from(document.getElementsByTagName('a'), x => ({ innerText : x.innerText, href : x.href }));
+var script = @"Array.from(document.getElementsByTagName('a'), x => ({ innerText : x.innerText, href : x.href }));";
+Task<JavascriptResponse> response = await frame.EvaluateScriptAsync(script);
 
 //List of Links, click represents a function pointer which can be used to execute the link click)
 //In .Net the http://cefsharp.github.io/api/85.3.x/html/T_CefSharp_IJavascriptCallback.htm is used
 //to represent the function.
-Array.from(document.getElementsByTagName('a')).map(x => ({ innerText: x.innerText, click: x.click}));
-```
+var script = @"Array.from(document.getElementsByTagName('a')).map(x => ({ innerText: x.innerText, click: x.click}));";
+Task<JavascriptResponse> response = await frame.EvaluateScriptAsync(script);
 
-```c#
-//Execute the following Against google.com to get the `I'm Feeling Lucky` button then click the button in .Net
+//Execute the following against google.com to get the `I'm Feeling Lucky` button then click the button in .Net
 //NOTE: This is a simple example, you could return an aggregate object consisting of data from multiple html elements.
 const string script = @"(function()
 {
