@@ -976,7 +976,8 @@ Simple code may look something like this:
 //They all exists in the CefSharp.WebBrowserExtensions class, make sure you add "using CefSharp;"
 browser.ExecuteScriptAsync("document.body.style.background = 'red';");
 
-// When executing multiple statements, group them together in an anon closure.
+// When executing multiple statements, group them together in an IIFE
+// https://developer.mozilla.org/en-US/docs/Glossary/IIFE
 // For Google.com pre-populate the search text box and click the search button
 browser.ExecuteJavaScriptAsync("(function(){ document.getElementsByName('q')[0].value = 'CefSharp Was Here!'; document.getElementsByName('btnK')[0].click(); })();");
 ```
@@ -1051,10 +1052,10 @@ Task<JavascriptResponse> response = await frame.EvaluateScriptAsync(script);
 //Uses Promise.resolve to return the script execution into a promise regardless of the return type
 //This method differs from EvaluateScriptAsync in that your script **must return** a value
 //Examples below
-Task<JavascriptResponse>javascriptResponse = await browser.EvaluateScriptAsPromiseAsync(script);
+Task<JavascriptResponse> response = await browser.EvaluateScriptAsPromiseAsync(script);
 ```
 
-JavaScript code is executed asynchronously and as such returns `Task<JavascriptResponse>` which contains error message, result and a success (`bool`) flag. Here are the fundamentals you need to know when evaluating `JavaScript`
+JavaScript code is executed asynchronously and as such returns [Task<JavascriptResponse>](http://cefsharp.github.io/api/85.3.x/html/Properties_T_CefSharp_JavascriptResponse.htm) which contains error message, result and a success (`bool`) flag. Here are the fundamentals you need to know when evaluating `JavaScript`
 
 - Please **make sure you read** [When can I start executing `JavaScript`?](#when-can-i-start-executing-javascript).
 - Scripts are executed at the Frame level, and every page has at least one frame (`MainFrame`).
@@ -1108,7 +1109,10 @@ task.ContinueWith(t =>
 ```
 
 ```javascript
-//As stated above, it's best to return only the data you require, these examples demo taking a `HTMLCollection` and returning a simplified representation.
+//HTMLElement/HTMLCollection Examples
+//As stated above, you cannot return a HTMLElement/HTMLCollection directly.
+//It's best to return only the data you require, here are some examples of using Array.from to convert a HTMLCollection  into an array of objects
+//which can be returned to your .Net application.
 
 //Get all the span elements and create an array that contains their innerText
 Array.from(document.getElementsByTagName('span')).map(x => ( x.innerText));
@@ -1119,7 +1123,33 @@ Array.from(document.getElementsByTagName('a'), x => ({ innerText : x.innerText, 
 //List of Links, click represents a function pointer which can be used to execute the link click)
 //In .Net the http://cefsharp.github.io/api/85.3.x/html/T_CefSharp_IJavascriptCallback.htm is used
 //to represent the function.
-Array.from(document.getElementsByTagName('a')).map(x => ({ innerText: x.innerText, click:  x.click}));
+Array.from(document.getElementsByTagName('a')).map(x => ({ innerText: x.innerText, click: x.click}));
+```
+
+```c#
+//Execute the following Against google.com to get the `I'm Feeling Lucky` button then click the button in .Net
+//NOTE: This is a simple example, you could return an aggregate object consisting of data from multiple html elements.
+const string script = @"(function()
+{
+  let element = document.getElementsByName('btnI')[0];
+  let obj = {};
+  obj.id = element.id;
+  obj.nodeValue = element.nodeValue;
+  obj.localName = element.localName;
+  obj.tagName = element.tagName;
+  obj.innerText = element.innerText;
+  obj.click = element.click;
+  obj.attributes = Array.from(element.attributes).map(x => ({name: x.name, value: x.value}));
+
+  return obj;
+})();";
+
+var javascriptResponse = await browser.EvaluateScriptAsync(script);
+dynamic result = javascriptResponse.Result;
+var clickJavascriptCallback = (IJavascriptCallback)result.click;
+await clickJavascriptCallback.ExecuteAsync();
+//Dispose of the click callback when done
+clickJavascriptCallback.Dispose();
 ```
 
 Additional examples see [Gist](https://gist.github.com/amaitland/9d354376960b0cd9305a#file-oneplusone-cs)
