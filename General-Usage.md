@@ -276,14 +276,14 @@ browser.MainFrame.LoadUrl(someurl);
 
 ## Handlers
 
-`CefSharp` provides some events for convenience like the following (See [IWebBrowser](https://github.com/cefsharp/CefSharp/blob/master/CefSharp/IWebBrowser.cs) source/doc for all common events and detailed information on their usage):
+`CefSharp` provides some events for convenience like the following (See [IWebBrowser](http://cefsharp.github.io/api/85.3.x/html/T_CefSharp_IWebBrowser.htm) API doc for all common events and detailed information on their usage):
 
-- `ConsoleMessage`
-- `StatusMessage`
-- `FrameLoadStart`
-- `FrameLoadEnd`
-- `LoadError`
-- `LoadingStateChanged`
+- [ConsoleMessage](http://cefsharp.github.io/api/85.3.x/html/E_CefSharp_IWebBrowser_ConsoleMessage.htm)
+- [StatusMessage](http://cefsharp.github.io/api/85.3.x/html/E_CefSharp_IWebBrowser_StatusMessage.htm)
+- [FrameLoadStart](http://cefsharp.github.io/api/85.3.x/html/E_CefSharp_IWebBrowser_FrameLoadStart.htm)
+- [FrameLoadEnd](http://cefsharp.github.io/api/85.3.x/html/E_CefSharp_IWebBrowser_FrameLoadEnd.htm)
+- [LoadError](http://cefsharp.github.io/api/85.3.x/html/E_CefSharp_IWebBrowser_LoadError.htm)
+- [LoadingStateChanged](http://cefsharp.github.io/api/85.3.x/html/E_CefSharp_IWebBrowser_LoadingStateChanged.htm)
 
 These are simple events that expose a small percentage of the underlying handlers that `CEF` provides. These events are only called for the main browser, for popup handling you can access the notifications using `IDisplayHandler` and `ILoadHandler`.
 
