@@ -1104,7 +1104,7 @@ JavaScript Binding (`JSB`) allows for communication between `JavaScript` and `.N
 - `Methods` can return simple objects, `structs` and `classes` are supported, only a copy of the `Properties` is transferred to `JavaScript`. Think of it like making a `webservice/ajax` call, you get a response object.
 - Supports `JavaScript callbacks`, through the [IJavascriptCallback](https://github.com/cefsharp/CefSharp/wiki/Advanced-Async-JavaScript-Binding-(JSB)#javascript-callback)
 - All method calls are non blocking and return a standard [JavaScript Promise](https://developers.google.com/web/fundamentals/primers/promises) that can be `awaited`.
-- Method names are transformed to `CamelCase` (the first letter is transformed to lowercase, `MyFunction` becomes `myFunction`) by default. This is configurable by setting [BindingOptions.CamelCaseJavascriptNames](http://cefsharp.github.io/api/85.3.x/html/P_CefSharp_BindingOptions_CamelCaseJavascriptNames.htm) when you register your object, example below.
+- Method names are transformed to `CamelCase` (the first letter is transformed to lowercase, `MyFunction` becomes `myFunction`) by default. This is configurable by setting [browser.JavascriptObjectRepository.NameConverter](http://cefsharp.github.io/api/85.3.x/html/P_CefSharp_IJavascriptObjectRepository_NameConverter.htm) property before registering your objects, set to null to disable name conversion, detailed example below.
 - [JavaScript Binding API](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API) details the different methods available.
 - `Exceptions` in `.Net` are caught and the `Promise` will be `rejected`. 
 
@@ -1151,7 +1151,7 @@ First Option:
 
 ```c#
 //For async object registration (equivalent to the old RegisterAsyncJsObject)
-browser.JavascriptObjectRepository.Register("boundAsync", new BoundObject(), true, options);
+browser.JavascriptObjectRepository.Register("boundAsync", new BoundObject(), true, BindingOptions.DefaultBinder);
 ```
 
 Second Option (Preferred):
@@ -1163,8 +1163,13 @@ browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
 	if (e.ObjectName == "boundAsync")
 	{
 		BindingOptions bindingOptions = null; //Binding options is an optional param, defaults to null
-		bindingOptions = BindingOptions.DefaultBinder //Use the default binder to serialize values into complex objects, CamelCaseJavascriptNames = true is the default
-		bindingOptions = new BindingOptions { CamelCaseJavascriptNames = false, Binder = new MyCustomBinder() }); //No camelcase of names and specify a default binder
+		bindingOptions = BindingOptions.DefaultBinder //Use the default binder to serialize values into complex objects
+		bindingOptions = new BindingOptions { Binder = new MyCustomBinder() }); //Specify a custom binder
+		repo.NameConverter = null; //No CamelCase of Javascript Names
+		//For backwards compatability reasons the default NameConverter doesn't change the case of the objects returned from methods calls.
+		//https://github.com/cefsharp/CefSharp/issues/2442
+		//Use the new name converter to bound object method names and property names of returned objects converted to camelCase
+		repo.NameConverter = new CamelCaseJavascriptNameConverter();
 		repo.Register("boundAsync", new BoundObject(), isAsync: true, options: bindingOptions);
 	}
 };
@@ -1209,7 +1214,7 @@ If you'd like to see a working example then checkout [CefSharp MinimalExample Ja
 #### Sync JavaScript Binding (JSB)
 **THIS IS A LEGACY FEATURE** - anyone creating a new application use the [Async JavaScript Binding (JSB)](#async-javascript-binding-jsb) implementation as it's under active development. The `Sync` version will only receive bug fixes for regressions.
 
-- Uses a `WCF` service for communication (Microsoft have not included support for `WCF` in `.Net Core`, there's no long term future for `WCF`).
+- Uses a `WCF` service for communication (Microsoft have not included support for `WCF` in `.Net Core/.Net 5.0`, there's no long term future for `WCF`).
 - Supports both methods and properties
 - Calls are executed in a `sync` fashion and are blocking, long running calls will block the `Render Process` and make your app appear slow or become unresponsive.
 - Supports semi complex object structures
@@ -1306,7 +1311,6 @@ The second part of the process is registering the object with the `JavascriptObj
 
 When a `CefSharp.BindObjectAsync` call is made, the `JavascriptObjectRepository` is queries to see if an object with the given name is specified is already registered, if no matching object is found then the `ResolveObject` event is raised. For calls to `CefSharp.BindObjectAsync` without any params, then if objects have already been registered then they will all be bound, if no objects have been registered then `ResolveObject` will be called with the `ObjectName` set to `All`.
 
-
 ```c#
 //When a 
 browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
@@ -1315,14 +1319,18 @@ browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
 	if (e.ObjectName == "boundAsync2")
 	{
 		BindingOptions bindingOptions = null; //Binding options is an optional param, defaults to null
-		bindingOptions = BindingOptions.DefaultBinder //Use the default binder to serialize values into complex objects, CamelCaseJavascriptNames = true is the default
-		bindingOptions = new BindingOptions { CamelCaseJavascriptNames = false, Binder = new MyCustomBinder() }); //No camelcase of names and specify a default binder
+		bindingOptions = BindingOptions.DefaultBinder //Use the default binder to serialize values into complex objects,
+		bindingOptions = new BindingOptions { Binder = new MyCustomBinder() }); //No camelcase of names and specify a custom binder
+		//For backwards compatability reasons the default NameConverter doesn't change the case of the objects returned from methods calls.
+		//https://github.com/cefsharp/CefSharp/issues/2442
+		//Use the new name converter to bound object method names and property names of returned objects converted to camelCase
+		repo.NameConverter = new CamelCaseJavascriptNameConverter();
 		repo.Register("bound", new BoundObject(), isAsync: false, options: bindingOptions);
 	}
 };
 ```
 
-In the actual JS code, you would use the object like this (default is to CamelCaseJavascriptNames, this is controllable via binding options, see above for an example).
+In the actual JS code, you would use the object like this (default is to CamelCase Javascript Names, this is controllable via [JavascriptObjectRepository.NameConverter](http://cefsharp.github.io/api/85.3.x/html/P_CefSharp_IJavascriptObjectRepository_NameConverter.htm), see above for an example).
 
 ```javascript
 bound.myProperty; // use this syntax to access the property
@@ -1332,18 +1340,17 @@ bound.testCallback(callback); //Pass a function in to use as a callback
 
 _**Please note:**_
 - **DO NOT REGISTER YOUR FORM/WINDOW/CONTROL**. Create a class and proxy calls if required.
-- By default, methods and properties are changed into _camelCase_ (i.e. the first letter is lower-cased) to make its usage be natural in JavaScript code. For `39.0.1` and greater this is optional and this behavior can be specified.
+- By default, methods and properties are changed into _camelCase_ (i.e. the first letter is lower-cased) to make its usage be natural in JavaScript code. To disable set [browser.JavascriptObjectRepository.NameConverter](http://cefsharp.github.io/api/85.3.x/html/P_CefSharp_IJavascriptObjectRepository_NameConverter.htm) to null
 - Complex objects are supported for properties (where applicable) so you can now do `bound.subObject.myFunction()` and `bound.subObject.myProperty = 1`.
 - Complex object support for functions is now possible thorugh the `IBinder` interface, you can implement your own or use the `DefaultBinder` e.g. `repo.Register("bound", new BoundObject(), BindingOptions.DefaultBinder);`
 
 #### RegisterAsyncJsObject
 
-This method will be removed shortly and should not be used. See  [Async JavaScript Binding (JSB)](#async-javascript-binding-jsb) instead.
-
+This method has been removed. See [Async JavaScript Binding (JSB)](#async-javascript-binding-jsb) instead.
 
 #### RegisterJsObject
 
-This method will be removed shortly and should not be used. See [Sync JavaScript Binding (JSB)](#sync-javascript-binding-jsb) instead.
+This has been removed. See [Sync JavaScript Binding (JSB)](#sync-javascript-binding-jsb) instead.
 
 ## Adobe Flash Player (Pepper Flash)
 
