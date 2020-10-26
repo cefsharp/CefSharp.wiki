@@ -1438,7 +1438,9 @@ For the `CefSharp.OffScreen` package, each frame is rendered to a `Bitmap` and e
 
 ## UserAgent
 
-The `UserAgent` can only be set globally and is not changeable at run-time. See http://magpcss.org/ceforum/viewtopic.php?f=6&t=14685&p=33024 for the official response from the CEF maintainer.
+You can specify a custom UserAgent by setting http://cefsharp.github.io/api/85.3.x/html/P_CefSharp_CefSettingsBase_UserAgent.htm
+
+The `UserAgent` can be changed at runtime using the DevTools protocol see https://stackoverflow.com/a/64543667/4583726 for an example. 
 
 You can modify the `User-Agent` HTTP header in `IResourceRequestHandler.OnBeforeResourceLoad`, which would need to be done for every request. What it doesn't do is change the `UserAgent` the browser reports to JavaScript.
 
