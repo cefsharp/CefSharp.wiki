@@ -168,7 +168,7 @@ It is disabled by default. It provides many options including creating crash dum
 To obtain a meaningful stack trace you need to load the relevant `pdb` files.
 
 For crashes in `libcef.dll`
-  - Download the **Release Symbols** that match the `CEF` version you're using from http://opensource.spotify.com/cefbuilds/index.html.
+  - Download the **Release Symbols** that match the `CEF` version you're using from https://cef-builds.spotifycdn.com/index.html
   - Extract `libcef.dll.pdb` into the executing folder (the same directory as `libcef.dll`).
 
 To identity the `CEF` version use one of the following options:
