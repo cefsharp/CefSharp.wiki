@@ -1,6 +1,6 @@
 The Javascript methods that `CefSharp` provides in relation to `JavaScript Binding` are detailed below.
 
-Duplicate methods are provided with different case to suite your preferred coding style.
+Duplicate methods are provided with different case to suit your preferred coding style.
 You can use `CefSharp.BindObjectAsync` or `cefSharp.bindObjectAsync` depending on your preference.
 
 ---
@@ -18,7 +18,7 @@ Bind the object that matches objectName, the `IJavascriptObjectRepository.Resolv
 
 | Settings               | Optional | Remarks |
 | ---------------------- |:--------:| ---------:|
-| NotifyIfAlreadyBound   | yes      | boolean (true/false). If true then triggers the `IJavascriptObjectRepository.ObjectBoundInJavascript` event even if the object is already bound (by default the event will not be called if an object is already bound). . |
+| NotifyIfAlreadyBound   | yes      | boolean (true/false). If true then triggers the `IJavascriptObjectRepository.ObjectBoundInJavascript` event even if the object is already bound (by default the event will not be called if an object is already bound). |
 | IgnoreCache            | yes      | If true then the local cache will be ignored and the request to the `IJavascriptObjectRepository` will be made |
 
 **Example 1**
