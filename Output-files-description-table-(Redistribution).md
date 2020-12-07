@@ -8,7 +8,7 @@ It's **important** to note that whilst some of these files are officially classe
     <td colspan="4">
       <b>CefSharp Required Resources</b>
       <br/>
-      The follow are required by CefSharp.
+      The following are required by CefSharp.
     </td>
   </tr>
   <tr>
