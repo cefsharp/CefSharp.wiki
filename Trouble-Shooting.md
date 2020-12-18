@@ -180,6 +180,12 @@ AppName=CefSharp.MinimalExample
 ExternalHandler=CefSharp.BrowserSubprocess.exe
 ```
 
+Load one of the following URLs in a `ChromiumWebBrowser` instance to cause a crash:
+
+- Main (browser) process crash: chrome://inducebrowsercrashforrealz
+- Renderer process crash: chrome://crash
+- GPU process crash: chrome://gpucrash
+
 #### Loading native symbols, for easier diagnosis
 
 To obtain a meaningful stack trace you need to load the relevant `pdb` files.
