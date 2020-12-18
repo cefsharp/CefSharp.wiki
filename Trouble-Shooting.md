@@ -155,13 +155,30 @@ This section covers debugging and diagnosing native/unmanaged crashes in libcef.
 
 #### Crash Reporting
 
-`CEF` supports the [Crashpad](https://chromium.googlesource.com/crashpad/crashpad/+/master/README.md) crash-reporting system.
+`CEF` supports the [Crashpad](https://chromium.googlesource.com/crashpad/crashpad/+/master/README.md) crash-reporting system. For generic `CEF` details on configuring see https://bitbucket.org/chromiumembedded/cef/wiki/CrashReporting.md
 
-For generic `CEF` details on configuring see https://bitbucket.org/chromiumembedded/cef/wiki/CrashReporting.md
+##### Summary
+- Disabled by default
+- Provides many options including creating crash dumps to a folder or server
+- [crash_reporter.cfg](https://bitbucket.org/chromiumembedded/cef/wiki/CrashReporting.md#markdown-header-configuration) needs to be placed next to your main application executable.
+- **Make sure you set** `ExternalHandler=CefSharp.BrowserSubprocess.exe` otherwise you main application executable will be used (which is supported, just requires additional code in your application)
 
-**Make sure you set** `ExternalHandler=CefSharp.BrowserSubprocess.exe` otherwise you main application executable will be used (which is supported, just requires additional code in your application)
+Example [crash_reporter.cfg](https://bitbucket.org/chromiumembedded/cef/wiki/CrashReporting.md#markdown-header-configuration) which generates crash dumps in the `"C:\Users\[CurrentUser]\AppData\Local\[AppName]\User Data` folder.
 
-It is disabled by default. It provides many options including creating crash dumps to a folder or server
+```ini
+# Crash reporting is configured using an INI-style config file named
+# "crash_reporter.cfg". This file must be placed next to
+# the main application executable. 
+# Comments start with a hash character and must be on their own line.
+# See https://bitbucket.org/chromiumembedded/cef/wiki/CrashReporting.md
+# for further details
+
+[Config]
+ProductName=CefSharp.MinimalExample.WinForms
+ProductVersion=1.0.0
+AppName=CefSharp.MinimalExample
+ExternalHandler=CefSharp.BrowserSubprocess.exe
+```
 
 #### Loading native symbols, for easier diagnosis
 
