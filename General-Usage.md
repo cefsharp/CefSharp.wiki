@@ -1665,3 +1665,28 @@ The `WinForms` version has built in support for onscreen keyboard, it has been r
 https://github.com/cefsharp/CefSharp/issues/1691#issuecomment-323603277 has reported to resolve this problem.
 
 The `WPF` does not have built in support for onscreen (virtual) keyboard, starting with version `73` a new `VirtualKeyboardRequested` event now provides notification when you application should display a virtual keyboard. Unfortunately it's difficult to provide a default implementation that supports `Windows 7, 8.1 and 10` as there is no `.Net API` for display a virtual keyboard. A `Windows 10 Only` example was added in https://github.com/cefsharp/CefSharp/commit/0b57e526158e57e522d46671404c557256529416 If you need to support `Windows 8 and 10` then https://github.com/maximcus/WPFTabTip might be useful. For `Windows 7` https://stackoverflow.com/questions/1168203/incorporating-the-windows-7-onscreen-keyboard-into-a-wpf-app has some suggestions.
+
+## Protocol Execution
+
+The following example calls [Process.Start](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.process.start?view=net-5.0) to open a `mailto` link with the default associated mail client.
+
+
+```c#
+public class CustomRequestHandler : CefSharp.Handler.RequestHandler
+{
+	protected override bool OnBeforeBrowse(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request, bool userGesture, bool isRedirect)
+	{
+		//For security reasons you should perform validation on the url to confirm that it's safe before proceeding.
+		if (request.Url.StartsWith("mailto:"))
+		{
+			//Cancel the request and defer to to Windows to open the Url with the associated
+			//Handler (in this case the default email client should be opened).
+			Process.Start(request.Url);
+			return true;
+		}
+		return base.OnBeforeBrowse(chromiumWebBrowser, browser, frame, request, userGesture, isRedirect);
+	}
+}
+
+browser.RequestHandler = new CustomRequestHandler();
+```
