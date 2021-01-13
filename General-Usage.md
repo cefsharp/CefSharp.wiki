@@ -1438,9 +1438,22 @@ For the `CefSharp.OffScreen` package, each frame is rendered to a `Bitmap` and e
 
 ## UserAgent
 
-You can specify a custom UserAgent by setting https://cefsharp.github.io/api/86.0.x/html/P_CefSharp_CefSettingsBase_UserAgent.htm
+You can specify a custom UserAgent by setting the [CefSettings.UserAgent](https://cefsharp.github.io/api/86.0.x/html/P_CefSharp_CefSettingsBase_UserAgent.htm) property. This change is applied globally and will be the default for all browser instances.
+```c#
+var settings = new CefSettings();
+settings.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.88 Safari/537.36 - Testing 123";
+Cef.Initialize(settings);
+```
 
-The `UserAgent` can be changed at runtime using the DevTools protocol see https://stackoverflow.com/a/64543667/4583726 for an example. 
+Starting with version `85`, the `UserAgent` can be changed at runtime using the DevTools protocol.
+```c#
+using (var client = chromiumWebBrowser.GetDevToolsClient())
+{
+	_ = client.Network.SetUserAgentOverrideAsync("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.88 Safari/537.36 - Testing 123");
+}
+```
+
+To change the `UserAgent` at runtime before the browser has made it's first request see https://gist.github.com/amaitland/0b05701710064203171bfd05f5002514#file-setuseragentoverrideasync-cs for an example.
 
 You can modify the `User-Agent` HTTP header in `IResourceRequestHandler.OnBeforeResourceLoad`, which would need to be done for every request. What it doesn't do is change the `UserAgent` the browser reports to JavaScript.
 
