@@ -30,6 +30,15 @@ It's **important** to note that whilst some of these files are officially classe
     <td>All</td>
   </tr>
   <tr>
+    <td>Ijwhost.dll</td>
+    <td><b>Yes</b></td>
+    <td>
+      For <strong>CefSharp.WinForms.NETCore/CefSharp.Wpf.NETCore/CefSharp.OffScreen.NETCore</strong> packages this file is <strong>required</strong><br/>
+      To support C++/CLI libraries in .NET Core, ijwhost was created as a shim for finding and loading the runtime. All C++/CLI libraries are linked to this shim, such that ijwhost.dll is found/loaded when the C++/CLI library is loaded.
+    </td>
+    <td>&gt;= 87.1.x</td>
+  </tr>
+  <tr>
     <td>CefSharp.Core.Runtime.dll</td>
     <td><b>Yes</b></td>
     <td>Architecture specific (x86/x64/ARM64) C++/CLI library for CefSharp</td>
