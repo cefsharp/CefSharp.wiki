@@ -30,6 +30,12 @@ It's **important** to note that whilst some of these files are officially classe
     <td>All</td>
   </tr>
   <tr>
+    <td>CefSharp.Core.Runtime.dll</td>
+    <td><b>Yes</b></td>
+    <td>Architecture specific (x86/x64/ARM64) C++/CLI library for CefSharp</td>
+    <td>&gt;= 87.1.x</td>
+  </tr>
+  <tr>
     <td>CefSharp.Core.dll</td>
     <td><b>Yes</b></td>
     <td>Core library for CefSharp</td>
