@@ -3,7 +3,7 @@ Information contained on this page is out of date.
 __Requirements__:
 * Visual Studio 2019: **Supported**
 * Visual Studio 2017: **Supported**
-* Visual Studio 2015: **Not Supported**
+* Visual Studio 2015: **Supported**
 * Visual Studio 2013: **Not Supported**
 * Visual Studio 2012: **Not Supported**
 * Visual Studio 2010: **Not Supported**, if you rebuild the `cef.sdk` NuGet via [cef-binary](https://github.com/cefsharp/cef-binary)'s `build.ps1` yourself first. See issue [#810](https://github.com/cefsharp/CefSharp/issues/810).
