@@ -71,8 +71,15 @@ Version `57.0.0` adds minimal designer support, see https://github.com/cefsharp/
 
 ### 6. How do I include the [Visual Studio C++ 2012/2013/2015 redistributables](http://support.microsoft.com/kb/2019667) with my application?
 
-`CefSharp` requires the `Microsoft VC++ Runtime`.
+`CefSharp` requires the `Microsoft Visual C++ Runtime`.
 
+For versions **87.1.132** and above
+| CefSharp Nuget Package                         | VC++ Version   | .Net Version             |
+|------------------------------------------------|----------------|--------------------------|
+| WinForms/WPF/OffScreen                         | 2015 or higher | 4.5.2 or higher          |
+| WinForms.NETCore/WPF.NETCore/OffScreen.NETCore | 2019           | .Net Core 3.1 or Net 5.0 |
+
+For versions older than **87.1.132**
 | CefSharp Version                     | VC++ Version | .Net Version |
 |--------------------------------------|--------------|--------------|
 | 65.0.0 and above                     | 2015*        | 4.5.2        |
@@ -80,9 +87,9 @@ Version `57.0.0` adds minimal designer support, see https://github.com/cefsharp/
 | 45.0.0 to 49.0.0                     | 2013         | 4.0.0        |
 | 43.0.0 and below                     | 2012         | 4.0.0        |
 
-For `Microsoft's` official guide see [Redistributing Visual C++ Files](https://docs.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files) on `MSDN`. To download visit [Visual Studio C++ 2012/2013/2015 redistributables](http://support.microsoft.com/kb/2019667)
+&ast; Visual C++ 2015 is the minimum version, VC++ 2017/2019 are backwards compatible.
 
-* Current version requires Visual C++ 2015 as the minimum version, VC++ 2017/2019 are backwards compatible. If using an older versions of CefSharp, then refer to above table.
+For `Microsoft's` official guide see [Redistributing Visual C++ Files](https://docs.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files) on `MSDN`. To download visit [Visual Studio C++ redistributables](http://support.microsoft.com/kb/2019667).
 
 A brief summary of your options for installing/including `VC++` with your application are:
 
