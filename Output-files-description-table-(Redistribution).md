@@ -1,6 +1,7 @@
 List of CEF/CefSharp required and optional resources. The Nuget packages copy both the required and optional files to your bin directory by default.
 <br/>
 It's **important** to note that whilst some of these files are officially classed as optional specific features won't run without them. It is recommended to redistribute all files with your application to avoid potential problems.
+Occasionally CEF makes a change and this table becomes out of date, see [CEF README.redistrib.txt](https://github.com/chromiumembedded/cef/blob/master/tools/distrib/win/README.redistrib.txt) for the official reference.
 <br/>
 <br/>
 <table>
