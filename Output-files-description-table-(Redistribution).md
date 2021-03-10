@@ -32,9 +32,9 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
   </tr>
   <tr>
     <td>Ijwhost.dll</td>
-    <td><b>Yes</b></td>
+    <td><b>Yes*</b></td>
     <td>
-      For <strong>CefSharp.WinForms.NETCore/CefSharp.Wpf.NETCore/CefSharp.OffScreen.NETCore</strong> packages this file is <strong>required</strong><br/>
+      <strong>Only</strong> when using the <strong>CefSharp.WinForms.NETCore/CefSharp.Wpf.NETCore/CefSharp.OffScreen.NETCore</strong> packages this file is <strong>required</strong>.<br/>
       To support C++/CLI libraries in .NET Core, ijwhost was created as a shim for finding and loading the runtime. All C++/CLI libraries are linked to this shim, such that ijwhost.dll is found/loaded when the C++/CLI library is loaded.
     </td>
     <td>&gt;= 87.1.x</td>
