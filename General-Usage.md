@@ -487,7 +487,9 @@ The source contains detailed examples of [ISchemeHandlerFactory](https://cefshar
 Examples of how to implement `ResourceHandler.ProcessRequestAsync`. If you require complete control then implement [IResourceHandler](https://cefsharp.github.io/api/88.2.x/html/T_CefSharp_IResourceHandler.htm), however in most cases this is not necessary.
 
 ```c#
-A simple example of a ResourceHandler that downloads a file from the internet.
+//A simple example of a ResourceHandler that downloads a file from the internet.
+//A task is called to perform processing then executes the callback when the response is ready.
+//You could do Database queries + html generation or other backend type operation
 public class ExampleResourceHandler : ResourceHandler
 {
 	public override CefReturnValue ProcessRequestAsync(IRequest request, ICallback callback)
@@ -496,7 +498,7 @@ public class ExampleResourceHandler : ResourceHandler
 		{
 			using (callback)
 			{
-				var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://samples.mplayerhq.hu/SWF/zeldaADPCM5bit.swf");
+				var httpWebRequest = (HttpWebRequest)WebRequest.Create("https://raw.githubusercontent.com/cefsharp/CefSharp/master/README.md");
 
 				var httpWebResponse = (HttpWebResponse)httpWebRequest.GetResponse();
 
