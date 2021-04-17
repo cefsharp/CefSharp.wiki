@@ -678,11 +678,42 @@ There are two options for configuring a proxy server.
 	- If you specify a proxy using command line args you will be unable to change it at runtime using `SetPreference`.
 	- All `ChromiumWebBrowser` instances will share the same proxy
 2. Proxy settings can be set/changed at runtime using [IRequestContext.SetPreference](https://cefsharp.github.io/api/89.0.x/html/M_CefSharp_IRequestContext_SetPreference.htm)
-    - [IRequestContext.SetPreference](https://cefsharp.github.io/api/89.0.x/html/M_CefSharp_IRequestContext_SetPreference.htm) must be called on the `CEF UI` thread. Use [Cef.UIThreadTaskFactory](https://cefsharp.github.io/api/89.0.x/html/P_CefSharp_Cef_UIThreadTaskFactory.htm) to spawn a task on the `CEF UI Thread`. `IRequestContextHandler` methods are already called on the `CEF UI` thread so you can call `SetPreference` directly.
+    - [IRequestContext.SetPreference](https://cefsharp.github.io/api/89.0.x/html/M_CefSharp_IRequestContext_SetPreference.htm) must be called on the `CEF UI` thread. Use [Cef.UIThreadTaskFactory](https://cefsharp.github.io/api/89.0.x/html/P_CefSharp_Cef_UIThreadTaskFactory.htm) to spawn a task on the `CEF UI Thread`. `IRequestContextHandler` methods are already called on the `CEF UI` thread so you can call `SetPreference` directly. Alternatively call [IRequestContext.SetPreferenceAsync](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_RequestContextExtensions_SetPreferenceAsync.htm) which can be called on any Thread (will invoke onto the CEF UI Thread if required).
 	- It is possible to specify the proxy settings on a per `Request Context` basis allowing you to have different `ChromiumWebBrowser` instances using different proxies.
 	- Read the [Request Context](#request-context-browser-isolation) section below for more details and a basic code example.
 
 If the proxy requires authentication the [IRequestHandler.GetAuthCredentials()](https://cefsharp.github.io/api/89.0.x/html/M_CefSharp_IRequestHandler_GetAuthCredentials.htm) callback will be executed with an `isProxy` value of `true` to retrieve the username and password.
+
+```c#
+//Create a new RequestContext that users a specific proxy server
+//By default an in memory cache is used
+var requestContext = RequestContext
+	.Configure()
+	.WithProxyServer("127.0.0.1", 8080)
+	.Create();
+
+//Create a RequestContext with a proxy and cache path
+//Making sure that CachePath is equal to or a child of CefSettings.RootCachePath
+//See https://github.com/cefsharp/CefSharp/issues/3111#issuecomment-629713608 for more info on cache path
+var requestContext = RequestContext
+	.Configure()
+	.WithProxyServer("127.0.0.1", 8080)
+	.WithCachePath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CefSharp\\Cache"))
+	.Create();
+
+//Set the proxy at runtime, the RequestContext must be initialized
+Cef.UIThreadTaskFactory.StartNew(delegate
+{
+	string errorMessage;
+
+	if (!requestContext.CanSetPreference("proxy"))
+	{
+		//Unable to set proxy, if you set proxy via command line args it cannot be modified.
+	}
+
+	success = requestContext.SetProxy("127.0.0.1", 8080, out errorMessage);
+});
+```
 
 Some Additional examples of setting proxy using `Preferences` in `CefSharp` are available at http://stackoverflow.com/questions/36095566/cefsharp-3-set-proxy-at-runtime
 
