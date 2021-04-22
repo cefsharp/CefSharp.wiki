@@ -1740,12 +1740,16 @@ browser.RequestHandler = new CustomRequestHandler();
 
 ## Cookie Manager
 
-It's possible to create/retrive/update/delete cookies via the [ICookieManager](http://cefsharp.github.io/api/89.0.x/html/T_CefSharp_ICookieManager.htm). By default all browsers share the same [ICookieManager](http://cefsharp.github.io/api/89.0.x/html/T_CefSharp_ICookieManager.htm) which can be accessed via
+It's possible to create/retrieve/update/delete cookies via the [ICookieManager](http://cefsharp.github.io/api/89.0.x/html/T_CefSharp_ICookieManager.htm). By default all browsers share the same [ICookieManager](http://cefsharp.github.io/api/89.0.x/html/T_CefSharp_ICookieManager.htm) which can be accessed via
 [Cef.GetGlobalCookieManager](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_Cef_GetGlobalCookieManager.htm).
-The cookie managers storage is created in an async fashion, whilst this method may return a cookie manager instance, there may be a short delay before you can create/retrive/update/delete cookies.
+The cookie managers storage is created in an async fashion, whilst this method may return a cookie manager instance, there may be a short delay before you can create/retrieve/update/delete cookies.
 
+### Create/Update Cookie
 
-Create/Update a cookie (using the name of an existing cookie will update it's value/expiry/etc) using [ICookieManager.SetCookie](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_ICookieManager_SetCookie.htm)
+Using [ICookieManager.SetCookie](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_ICookieManager_SetCookie.htm).
+  - Using the name of an existing cookie will update it's value/expiry/etc.
+  - Cookie will be created in an async fashion, see [ICookieManager.SetCookieAsync](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_AsyncExtensions_SetCookieAsync.htm) below if you need to wait for the cookie to be created.
+
 ```c#
 using CefSharp;
 
@@ -1777,7 +1781,9 @@ var success = await cookieManager.SetCookieAsync("custom://cefsharp/home.html", 
 });
 ```
 
-Delete cookies using [ICookieManager.DeleteCookiesAsync](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_AsyncExtensions_DeleteCookiesAsync.htm) or [ICookieManager.DeleteCookies](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_ICookieManager_DeleteCookies.htm)
+### Delete Cookie(s)
+
+Using [ICookieManager.DeleteCookiesAsync](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_AsyncExtensions_DeleteCookiesAsync.htm) or [ICookieManager.DeleteCookies](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_ICookieManager_DeleteCookies.htm) you can delete just a single cookie by name, all cookies for a Url or all cookies for the [ICookieManager](http://cefsharp.github.io/api/89.0.x/html/T_CefSharp_ICookieManager.htm)
 ```c#
 using CefSharp;
 
@@ -1787,18 +1793,25 @@ var cookieManager = Cef.GetGlobalCookieManager();
 await cookieManager.DeleteCookiesAsync(url: "custom://cefsharp/home.html", name: "CefSharpTestCookie");
 
 //Delete all cookies for a Url
-cookieManager.DeleteCookiesAsync(url: "custom://cefsharp/home.html");
+await cookieManager.DeleteCookiesAsync(url: "custom://cefsharp/home.html");
 
 //Delete all cookies for the cookie manager
 await cookieManager.DeleteCookiesAsync();
 ```
 
-//Get All cookies for a Url using [ICookieManager.VisitUrlCookiesAsync](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_AsyncExtensions_VisitUrlCookiesAsync.htm)
+### Retrieve Cookies
+
+Get all cookies for a Url using [ICookieManager.VisitUrlCookiesAsync](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_AsyncExtensions_VisitUrlCookiesAsync.htm)
 ```c#
 using CefSharp;
 
 var cookieManager = Cef.GetGlobalCookieManager();
 
+//Using await
+var result = await cookieManager.VisitUrlCookiesAsync("custom://cefsharp/home.html", includeHttpOnly: false);
+var cookieCount = result.Count;
+
+//Using ContinueWith
 cookieManager.VisitUrlCookiesAsync("custom://cefsharp/home.html", includeHttpOnly: false).ContinueWith(t =>
 {
 	if (t.Status == TaskStatus.RanToCompletion)
@@ -1829,8 +1842,10 @@ var result = await cookieManager.VisitUrlCookiesAsync("custom://cefsharp/home.ht
 var cookieCount = result.Count;
 ```
 
+### Cookie Manager Initialized
 
-If you need to wait for the Cookie Store to initialize so you can set cookies before your first `ChromiumWebBrowser` is created there are a few options.
+If you need to wait for the Cookie Store to initialize so you can set cookies before your first `ChromiumWebBrowser` is created there are a few options including:
+
 ```c#
 using CefSharp;
 
