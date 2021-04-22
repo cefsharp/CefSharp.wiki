@@ -61,6 +61,7 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
  - [Dependency Checking](#dependency-checking)
  - [Multimedia (Audio/Video)](#multimedia-audiovideo)
  - [OnScreen (Virtual) Keyboard](#onscreen-virtual-keyboard)
+ - [Cookie Manager](#cookie-manager)
 
 ## Release Notes
 
@@ -1735,4 +1736,144 @@ public class CustomRequestHandler : CefSharp.Handler.RequestHandler
 }
 
 browser.RequestHandler = new CustomRequestHandler();
+```
+
+## Cookie Manager
+
+It's possible to create/retrive/update/delete cookies via the [ICookieManager](http://cefsharp.github.io/api/89.0.x/html/T_CefSharp_ICookieManager.htm). By default all browsers share the same [ICookieManager](http://cefsharp.github.io/api/89.0.x/html/T_CefSharp_ICookieManager.htm) which can be accessed via
+[Cef.GetGlobalCookieManager](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_Cef_GetGlobalCookieManager.htm).
+The cookie managers storage is created in an async fashion, whilst this method may return a cookie manager instance, there may be a short delay before you can create/retrive/update/delete cookies.
+
+
+Create/Update a cookie (using the name of an existing cookie will update it's value/expiry/etc) using [ICookieManager.SetCookie](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_ICookieManager_SetCookie.htm)
+```c#
+using CefSharp;
+
+var cookieManager = Cef.GetGlobalCookieManager();
+
+//success == false if an invalid URL is specified or if cookies cannot be accessed.
+//The cookie itself will be created/updated async, use SetCookieAsync (example below) to be sure
+//the cookie has been created/updated successfully.
+var success = cookieManager.SetCookie("custom://cefsharp/home.html", new Cookie
+{
+	Name = "CefSharpTestCookie",
+	Value = "ILikeCookies",
+	Expires = DateTime.Now.AddDays(1)
+});
+```
+
+Cookies are created in an async fashion, using [ICookieManager.SetCookieAsync](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_AsyncExtensions_SetCookieAsync.htm) if you need to make sure the cookie has been created before continuing then use
+```c#
+using CefSharp;
+
+var cookieManager = Cef.GetGlobalCookieManager();
+
+//If success == true the cookie will have been created/updated successfully.
+var success = await cookieManager.SetCookieAsync("custom://cefsharp/home.html", new Cookie
+{
+	Name = "CefSharpTestCookie",
+	Value = "ILikeCookies",
+	Expires = DateTime.Now.AddDays(1)
+});
+```
+
+Delete cookies using [ICookieManager.DeleteCookiesAsync](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_AsyncExtensions_DeleteCookiesAsync.htm) or [ICookieManager.DeleteCookies](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_ICookieManager_DeleteCookies.htm)
+```c#
+using CefSharp;
+
+var cookieManager = Cef.GetGlobalCookieManager();
+
+//Delete cookies by name
+await cookieManager.DeleteCookiesAsync(url: "custom://cefsharp/home.html", name: "CefSharpTestCookie");
+
+//Delete all cookies for a Url
+cookieManager.DeleteCookiesAsync(url: "custom://cefsharp/home.html");
+
+//Delete all cookies for the cookie manager
+await cookieManager.DeleteCookiesAsync();
+```
+
+//Get All cookies for a Url using [ICookieManager.VisitUrlCookiesAsync](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_AsyncExtensions_VisitUrlCookiesAsync.htm)
+```c#
+using CefSharp;
+
+var cookieManager = Cef.GetGlobalCookieManager();
+
+cookieManager.VisitUrlCookiesAsync("custom://cefsharp/home.html", includeHttpOnly: false).ContinueWith(t =>
+{
+	if (t.Status == TaskStatus.RanToCompletion)
+	{
+		//All the cookies for the specified URL
+		var cookies = t.Result;
+
+		foreach (var cookie in cookies)
+		{
+			Debug.WriteLine("CookieName: " + cookie.Name);
+		}
+	}
+	else
+	{
+		Debug.WriteLine("No Cookies found");
+	}
+});
+```
+
+If you are using multiple [RequestContexts](#request-context-browser-isolation) then you can use the [IWebBrowser.GetCookieManager](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_WebBrowserExtensions_GetCookieManager.htm) extension method.
+(All instances of `ChromiumWebBrowser` implement `IWebBrowser`). This will also work when using the default Global Cookie Manager.
+
+```c#
+using CefSharp;
+
+var cookieManager = chromiumWebBrowser.GetCookieManager();
+var result = await cookieManager.VisitUrlCookiesAsync("custom://cefsharp/home.html", includeHttpOnly: false);
+var cookieCount = result.Count;
+```
+
+
+If you need to wait for the Cookie Store to initialize so you can set cookies before your first `ChromiumWebBrowser` is created there are a few options.
+```c#
+using CefSharp;
+
+public class BrowserProcessHandler : IBrowserProcessHandler
+{
+	void IBrowserProcessHandler.OnContextInitialized()
+	{
+		//The Global CookieManager has been initialized, you can now create/retrieve/update/delete cookies
+		var cookieManager = Cef.GetGlobalCookieManager();
+
+		
+	}
+
+	void IBrowserProcessHandler.OnScheduleMessagePumpWork(long delay)
+	{
+		
+	}
+
+	public virtual void Dispose()
+	{
+
+	}
+}
+
+var settings = new CefSettings()
+{
+	//By default CefSharp will use an in-memory cache, you need to specify a Cache Folder to persist data
+	CachePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CefSharp\\Cache")
+};
+
+Cef.Initialize(settings, performDependencyCheck: true, browserProcessHandler: new BrowserProcessHandler());
+```
+
+Alternatively [Cef.GetGlobalCookieManager](http://cefsharp.github.io/api/89.0.x/html/M_CefSharp_Cef_GetGlobalCookieManager.htm) takes a [ICompletionCallback](http://cefsharp.github.io/api/89.0.x/html/T_CefSharp_ICompletionCallback.htm)
+param which can be used to wait for the cookie store to be initialized. [TaskCompletionCallback](http://cefsharp.github.io/api/89.0.x/html/T_CefSharp_TaskCompletionCallback.htm) is a default implement that exposes a Task.
+
+```c#
+using CefSharp;
+
+var callback = new TaskCompletionCallback();
+var cookieManager = Cef.GetGlobalCookieManager(callback);
+
+await callback.Task.ConfigureAwait(false);
+
+return cookieManager;
 ```
