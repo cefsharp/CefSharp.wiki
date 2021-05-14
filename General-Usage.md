@@ -683,8 +683,6 @@ There are two options for configuring a proxy server.
 	- It is possible to specify the proxy settings on a per `Request Context` basis allowing you to have different `ChromiumWebBrowser` instances using different proxies.
 	- Read the [Request Context](#request-context-browser-isolation) section below for more details and a basic code example.
 
-If the proxy requires authentication the [IRequestHandler.GetAuthCredentials()](https://cefsharp.github.io/api/89.0.x/html/M_CefSharp_IRequestHandler_GetAuthCredentials.htm) callback will be executed with an `isProxy` value of `true` to retrieve the username and password.
-
 ```c#
 //Create a new RequestContext that users a specific proxy server
 //By default an in memory cache is used
@@ -717,6 +715,38 @@ Cef.UIThreadTaskFactory.StartNew(delegate
 ```
 
 Some Additional examples of setting proxy using `Preferences` in `CefSharp` are available at http://stackoverflow.com/questions/36095566/cefsharp-3-set-proxy-at-runtime
+
+### Proxy Authentication
+
+If the proxy requires authentication the [IRequestHandler.GetAuthCredentials()](https://cefsharp.github.io/api/89.0.x/html/M_CefSharp_IRequestHandler_GetAuthCredentials.htm) method will be executed with an `isProxy` value of `true` to retrieve the username and password.
+
+Example of providing UserName/Password for Proxy
+```c#
+browser.RequestHandler = new CustomRequestHandler();
+
+public class CustomRequestHandler : CefSharp.Handler.RequestHandler
+{
+	protected override bool GetAuthCredentials(IWebBrowser chromiumWebBrowser, IBrowser browser, string originUrl, bool isProxy, string host, int port, string realm, string scheme, IAuthCallback callback)
+	{
+		//Cast IWebBrowser to ChormiumWebBrowser if you need to access the UI control
+		//You can Invoke onto the UI Thread if you need to show a dialog
+		var b = (ChromiumWebBrowser)chromiumWebBrowser;
+
+		if(isProxy)
+		{
+			using (callback)
+			{
+				callback.Continue(username: "user", password: "pass");
+			}
+
+			return true;
+		}
+
+		//Return false to cancel the request
+		return false;
+	}
+}
+```
 
 ## Request Context (Browser Isolation)
 
