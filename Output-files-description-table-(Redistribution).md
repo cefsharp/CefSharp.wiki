@@ -156,39 +156,21 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
     <td>All</td>
   </tr>
   <tr>
-    <td>cef.pak</td>
+    <td>resources.pak</td>
     <td>No</td>
     <td rowspan="3">These files contain non-localized resources used by CEF, Chromium and Blink. Without these files arbitrary Web components may display incorrectly.
     </td>
-    <td>All</td>
+    <td>&gt;= 90.6.x</td>
   </tr>
   <tr>
-    <td>cef_100_percent.pak</td>
+    <td>chrome_100_percent.pak</td>
     <td>No</td>
-    <td>All</td>
+    <td>&gt;= 90.6.x</td>
   </tr>
   <tr>
-    <td>cef_200_percent.pak</td>
+    <td>chrome_200_percent.pak</td>
     <td>No</td>
-    <td>All</td>
-  </tr>
-  <tr>
-    <td>cef_extensions.pak</td>
-    <td>No</td>
-    <td>This file contains non-localized resources required for extension loading.
-    Pass the `--disable-extensions` command-line flag to disable use of this
-    file. Without this file components that depend on the extension system,
-    such as the PDF viewer, will not function.
-    </td>
-    <td>All</td>
-  </tr>
-  <tr>
-    <td>devtools_resources.pak</td>
-    <td>No</td>
-    <td>This file contains non-localized resources required for Chrome Developer
-    Tools. Without this file Chrome Developer Tools will not function.
-    </td>
-    <td>All</td>
+    <td>&gt;= 90.6.x</td>
   </tr>
   <tr>
     <td>d3dcompiler_47.dll</td>
@@ -224,6 +206,50 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
     <td>swiftshader\libGLESv2.dll</td>
     <td>No</td>
     <td>All</td>
+  </tr>
+  <tr>
+    <td><del>cef.pak</del></td>
+    <td><del>No</del></td>
+    <td rowspan="3">
+      <strong>These file has been replaced by resources.pak, chrome_100_percent.pak and chrome_200_percent.pak in versions 90.6.50 and above</strong>
+      <br/>
+      These files contain non-localized resources used by CEF, Chromium and Blink. Without these files arbitrary Web components may display incorrectly.
+    </td>
+    <td>&lt;= 89.0.x</td>
+  </tr>
+  <tr>
+    <td><del>cef_100_percent.pak</del></td>
+    <td><del>No</del></td>
+    <td>&lt;= 89.0.x</td>
+  </tr>
+  <tr>
+    <td><del>cef_200_percent.pak</del></td>
+    <td><del>No</del></td>
+    <td>&lt;= 89.0.x</td>
+  </tr>
+  <tr>
+    <td><del>cef_extensions.pak</del></td>
+    <td><del>No</del></td>
+    <td>
+      <strong>This file has been replaced by resources.pak in versions 90.6.50 and above</strong>
+      <br/>
+      This file contains non-localized resources required for extension loading.
+      Pass the `--disable-extensions` command-line flag to disable use of this
+      file. Without this file components that depend on the extension system,
+      such as the PDF viewer, will not function.
+    </td>
+    <td>&lt;= 89.0.x</td>
+  </tr>
+  <tr>
+    <td><del>devtools_resources.pak</del></td>
+    <td><del>No</del></td>
+    <td>
+      <strong>This file has been replaced by resources.pak in versions 90.6.50 and above</strong>
+      <br/>    
+      This file contains non-localized resources required for Chrome Developer
+      Tools. Without this file Chrome Developer Tools will not function.
+    </td>
+    <td>&lt;= 89.0.x</td>
   </tr>
 </table>
 
