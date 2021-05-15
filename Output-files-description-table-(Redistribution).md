@@ -156,19 +156,19 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
     <td>All</td>
   </tr>
   <tr>
-    <td>cef.pak<br><s>resources.pak</td>
+    <td>cef.pak</td>
     <td>No</td>
     <td rowspan="3">These files contain non-localized resources used by CEF, Chromium and Blink. Without these files arbitrary Web components may display incorrectly.
     </td>
     <td>All</td>
   </tr>
   <tr>
-    <td>cef_100_percent.pak<br><s>chrome_100_percent.pak</s></td>
+    <td>cef_100_percent.pak</td>
     <td>No</td>
     <td>All</td>
   </tr>
   <tr>
-    <td>cef_200_percent.pak<br><s>chrome_200_percent.pak</s></td>
+    <td>cef_200_percent.pak</td>
     <td>No</td>
     <td>All</td>
   </tr>
