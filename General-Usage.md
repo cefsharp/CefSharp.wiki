@@ -1597,9 +1597,10 @@ When using the `32bit` version make sure your application is large address aware
 
 As per suggestion in http://magpcss.org/ceforum/viewtopic.php?f=6&t=15120#p34802 it appears that setting The Large Address Aware linker setting on your application executable when running as a 32bit application may now be necessary where high memory load is experienced.
 
-https://msdn.microsoft.com/en-us/library/wz223b1z.aspx
+- https://msdn.microsoft.com/en-us/library/wz223b1z.aspx
+- https://www.nuget.org/packages/LargeAddressAware/
 
-The default x86 SubProcess shipped with CefSharp is large address aware, you should make your application aware as well.
+The default x86 SubProcess shipped with CefSharp is large address aware, you should make your application large address aware as well.
 
 After applying the Large Address Aware linker setting to your executable, if your still experiencing the exact same problem then discuss your issue at http://magpcss.org/ceforum/viewtopic.php?f=6&t=15120
 
