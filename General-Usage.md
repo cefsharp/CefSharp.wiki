@@ -942,7 +942,7 @@ settings.CefCommandLineArgs.Add("disable-gpu-compositing");
 Cef.Initialize(settings);
 ```
 
-Alternatively you can try the [force-device-scale-factor](https://peter.sh/experiments/chromium-command-line-switches/#force-device-scale-factor)  command line flag.
+Alternatively you can try the [force-device-scale-factor](https://peter.sh/experiments/chromium-command-line-switches/#force-device-scale-factor)  command line flag. This should only be used in conjunction with the WinForms implementation. 
 
 ```c#
 var settings = new CefSettings();
