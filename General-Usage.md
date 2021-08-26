@@ -1573,7 +1573,24 @@ Open `http://localhost:8088` in Chrome.
 
 ## Screenshots
 
-The underlying CEF web browser is not particularly well suited to taking screenshots. Here are some notes and caveats:
+You can capture a screenshot using the DevTools protocol, both PNG (default) and JPG formats are supported. This approach can be used in the WinForms/WPF/OffScreen versions.
+
+- [Page.CaptureScreenshotAsync](https://cefsharp.github.io/api/92.0.x/html/M_CefSharp_DevTools_Page_PageClient_CaptureScreenshotAsync.htm)
+- DevTools [Page.captureScreenshot](https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot) API for upstream documentation.
+
+The example below shows capturing with default settings. Additionally you can specify viewport size, quality, and other options.
+
+```c#
+//Make sure to dispose of our observer registration when done
+//If you need to make multiple calls then reuse the devtools client
+//and Dispose when done.
+using (var devToolsClient = chromiumWebBrowser.GetDevToolsClient())
+{
+	var result = await devToolsClient.Page.CaptureScreenshotAsync();
+
+	return result.Data;
+}
+```
 
 ### OffScreen/WPF
 
@@ -1586,10 +1603,7 @@ Both `Offscreen` and `WPF` use _Offscreen Rendering (OSR)_ where every frame is 
 
 ### WinForms
 
-Here are some examples of taking screen shots under windows
-
-- [Capture current view using BitBlt method](https://gist.github.com/jankurianski/f3419d4580517516c24b)
-- [Capture full page using scrolling](https://github.com/WildGenie/OSIRTv2/blob/3e60d3ce908a1d25a7b4633dc9afdd53256cbb4f/OSIRT/Browser/MainBrowser.cs#L300)
+See example [above](#Screenshots)
 
 ## Win32 Out of Memory
 
