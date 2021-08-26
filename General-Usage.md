@@ -1592,6 +1592,8 @@ using (var devToolsClient = chromiumWebBrowser.GetDevToolsClient())
 }
 ```
 
+Additionally the DevTools protocol can be used to stream frames using [Page.screencastFrame](https://chromedevtools.github.io/devtools-protocol/tot/Page/#event-screencastFrame). [Page Domain](https://cefsharp.github.io/api/92.0.x/html/T_CefSharp_DevTools_Page_PageClient.htm) API doc for methods/events currently exposed.
+
 ### OffScreen/WPF
 
 Both `Offscreen` and `WPF` use _Offscreen Rendering (OSR)_ where every frame is rendered to a bitmap. It is still a web browser under the hood and not particularly well suited for this scenario. Here are some notes:
