@@ -49,7 +49,7 @@ See [General Usage Guide - How do I expose a .Net class](https://github.com/cefs
 
 This is a common error, typically one of the following
 
-1. *VC++ 2013/2015 Redistributable Package* is required in order to run CefSharp on non developer machines. See FAQ #6 below for more information. You can include the required dlls as part of your application. 
+1. *VC++ 2015/2019 Redistributable Package* is required in order to run CefSharp on non developer machines. See FAQ #6 below for more information. You can include the required dlls as part of your application. 
 2. Not all dependencies are present in the executing folder. `CefSharp` includes `unmanaged` dll's and resources, these are copied to the executing folder via two `.props` file which are included in your project when you install the `Nuget` packages. See list of required files below, make sure the required files are present. 
 3. You packaged your application for distribution via an installer and it doesn't run on the target machine. Installers don't include the `unmanaged` resources by default, you'll need to add them manually. For `ClickOnce`, see #1314 for some pointers and solutions other users have come up with. 
 4. "Generate serialization assembly" is set to "On" or "Auto" in Properties->Build tab.  Setting this to "Off" seems to resolve the issue.
@@ -72,6 +72,12 @@ Version `57.0.0` adds minimal designer support, see https://github.com/cefsharp/
 ### 6. How do I include the [Visual Studio C++ 2012/2013/2015 redistributables](http://support.microsoft.com/kb/2019667) with my application?
 
 `CefSharp` requires the `Microsoft Visual C++ Runtime`.
+
+For versions **91.1.111** and above
+| CefSharp Nuget Package                         | VC++ Version   | .Net Version             |
+|------------------------------------------------|----------------|--------------------------|
+| WinForms/WPF/OffScreen                         | 2019           | 4.5.2 or higher          |
+| WinForms.NETCore/WPF.NETCore/OffScreen.NETCore | 2019           | .Net Core 3.1 or Net 5.0 |
 
 For versions **87.1.132** and above
 | CefSharp Nuget Package                         | VC++ Version   | .Net Version             |
@@ -98,17 +104,11 @@ A brief summary of your options for installing/including `VC++` with your applic
 - Copying over to your project the contents of this folder (**Only present if you have the matching version of Visual Studio installed on your computer and if you have chosen the option `Desktop development with C++` during the installation process**):
 
 ```
-# Visual Studio 2012
-# For VC++ 2012 (x86)
-C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x86\Microsoft.VC110.CRT
-# For VC++ 2012 (x64)
-C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\redist\x64\Microsoft.VC110.CRT
-
-# Visual Studio 2013
-# For VC++ 2013 (x86)
-C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x86\Microsoft.VC120.CRT
-# For VC++ 2013 (x64)
-C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x64\Microsoft.VC120.CRT
+# Visual Studio 2019
+# Example for VC++ 2019 (x86) using VS 2019 Community would look something like:
+C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Redist\MSVC\14.29.30133\x64\Microsoft.VC142.CRT
+# Example for VC++ 2019 (x64) using VS 2019 Community would look something like:
+C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Redist\MSVC\14.29.30133\x64\Microsoft.VC142.CRT
 
 # Visual Studio 2015
 # For VC++ 2015 (x86)
@@ -117,9 +117,7 @@ C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\redist\x86\Microsoft.VC14
 C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\redist\x64\Microsoft.VC140.CRT
 ```
 
-With the 3rd approach you won't need to install the prerequisite `Visual C++ 2012/2013/2015 Runtime Files` to your client. If you build your own from source what you deploy of course has to match your build environment. For the official `Nuget` releases see the [Releases Branches](https://github.com/cefsharp/CefSharp#release-branches) table for details.
-
-For `VC++ 2013` `JetBrains` have a [Microsoft.VC120.CRT.JetBrains](https://www.nuget.org/packages/Microsoft.VC120.CRT.JetBrains/12.0.21005.2) package on `Nuget.org`, appears to include the relevant files, you would still need to hook up some sort of post build task to copy them to your bin folder.
+With the 3rd approach you won't need to install the prerequisite `Visual C++ 2015/2019 Runtime Files` to your client. If you build your own from source what you deploy of course has to match your build environment. For the official `Nuget` releases see the [Releases Branches](https://github.com/cefsharp/CefSharp#release-branches) table for details.
 
 For `VC++ 2015` you may also need to package the `Universal CRT`, see the `Distributing Software that uses the Universal CRT` section  of https://blogs.msdn.microsoft.com/vcblog/2015/03/03/introducing-the-universal-crt/ the last dot point titled `App-local deployment of the Universal CRT is supported` has details. Windows 10 includes the `Universal CRT` as an operating system component and there is no need to copy those files. UPDATE: See also https://docs.microsoft.com/en-us/cpp/windows/universal-crt-deployment?view=vs-2019
 
