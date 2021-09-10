@@ -68,8 +68,8 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
 Release notes are available for each version at https://github.com/cefsharp/CefSharp/releases please take the time to read over them if you're having problems or curious about what's changed. Check the **Known Issues** section if you're having problems and there are usually notes that contain useful info about a release.
 
 ## Software Requirements
-`CefSharp` uses Visual C++(`VC++`) to interface with the underlying native C++ API, as a result it will only run on Windows. (There is no Windows APP Store version). `CefSharp` releases on every second `Chromium` version, e.g. 47, 49, 51
-Each `CefSharp` release has it's own branch, see https://github.com/cefsharp/CefSharp#release-branches for details and requirements for each branch are listed there. `Google` recently removed support for older operating systems like Windows XP, Vista and their server counterparts. If you require your app to run on these operating systems then check the releases for more details https://github.com/cefsharp/CefSharp/releases
+`CefSharp` uses Visual C++(`VC++`) to interface with the underlying native C++ API, as a result it will only run on Windows. (There is no Windows APP Store version).
+Each `CefSharp` release has it's own branch, see https://github.com/cefsharp/CefSharp#release-branches for details and requirements for each branch are listed there.
 
 **CefSharp requires**:
 - Microsoft `.Net 4.5.2` or greater
