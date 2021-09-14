@@ -138,7 +138,7 @@ Can only called `Initialize` once per process (application). Running multiple in
 
 See [Request Context (Browser Isolation)](#request-context-browser-isolation) for details on how to change settings at runtime, isolate browser instances, set different cache paths for different instances.
 
-It's important to note that it's necessary to initialize the underlying `CEF` library. This can be achieved in one of two ways, explicitly and implicitly. When you create a new instance of `ChromiumWebBrowser` it will check if CEF has been initialized and if not, initialize it for you with the defaults. For those wishing to specify some custom settings then you can explicitly initialize `CEF` yourself like below:
+It's important to note that it's necessary to initialize the underlying `CEF` library. This can be achieved in one of two ways, manually calling `Cef.Initialize` before creating your first `ChromiumWebBrowser` instance, secondly if you don't need to specify any custom settings then the first `ChromiumWebBrowser` instance you create will call `Cef.Initialize` if it hasn't been called already. For those wishing to specify some custom settings then you can initialize `CEF` yourself like below:
 
 ```c#
 public static void Init()
