@@ -671,6 +671,8 @@ browser.Load("data:text/html;base64," + base64EncodedHtml);
 [RequestHandler](https://cefsharp.github.io/api/93.1.x/html/T_CefSharp_Handler_RequestHandler.htm) and [ResourceRequestHandler](https://cefsharp.github.io/api/93.1.x/html/T_CefSharp_Handler_ResourceRequestHandler.htm)
 can be used to intercept network requests, add headers, add post data, read response headers, perform redirects, etc.
 
+For loading resources from memory/disk/database see [Resource Handling](#resource-handling)
+
 The following provides an example of how to only allow loading of resources from a specific host.
 
 ```c#
