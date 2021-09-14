@@ -23,12 +23,13 @@ This document is based on https://bitbucket.org/chromiumembedded/cef/wiki/Genera
 - [CefSettings and BrowserSettings](#cefsettings-and-browsersettings)
 - [IBrowser, IFrame and IBrowserHost](#ibrowser-iframe-and-ibrowserhost)
 - [Handlers](#handlers)
-  * [Request Handling](#request-handling)
+  * [Resource Handling](#resource-handling)
   * [Scheme Handler](#scheme-handler)
   * [Request Interception](#request-interception)
   * [ResourceHandler](#resourcehandler)
   * [Response Filtering](#response-filtering)
   * [Loading Html/css/javascript/etc from disk/database/embedded resource/stream](#loading-htmlcssjavascriptetc-from-diskdatabaseembedded-resourcestream)
+  * [Request Handling](#request-handling)
 - [File URI (file:///)](#file-uri-file)
 - [Proxy Resolution](#proxy-resolution)
 - [Request Context (Browser Isolation)](#request-context-browser-isolation)
@@ -318,9 +319,9 @@ Some general notes about the handlers
 
 It is possible to modify the response using a `ResponseFilter`. See section below.
 
-### Request Handling
+### Resource Handling
 
-CEF supports two approaches for handling network requests inside of an application.
+CEF supports two approaches for loading resource requests from memory/disk/database
 
 1. The [Scheme Handler](#scheme-handler) approach allows registration of a handler for requests targeting a particular origin (scheme + domain).
 2. The [Request Interception](#request-interception) approach allows handling of arbitrary requests at the application's discretion.
@@ -663,6 +664,69 @@ Generating your own `Data URI` would look something like:
 const string html = "<html><head><title>Test</title></head><body><h1>Html Encoded in URL!</h1></body></html>";
 var base64EncodedHtml = Convert.ToBase64String(Encoding.UTF8.GetBytes(html));
 browser.Load("data:text/html;base64," + base64EncodedHtml);
+```
+
+### Request Handling
+
+[RequestHandler](https://cefsharp.github.io/api/93.1.x/html/T_CefSharp_Handler_RequestHandler.htm) and [ResourceRequestHandler](https://cefsharp.github.io/api/93.1.x/html/T_CefSharp_Handler_ResourceRequestHandler.htm)
+can be used to intercept network requests, add headers, add post data, read response headers, perform redirects, etc.
+
+The following provides an example of how to only allow loading of resources from a specific host.
+
+```c#
+public class CustomResourceRequestHandler : CefSharp.Handler.ResourceRequestHandler
+{
+	protected override CefReturnValue OnBeforeResourceLoad(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request, IRequestCallback callback)
+	{
+		if (Uri.TryCreate(request.Url, uriKind: UriKind.Absolute, out Uri result))
+		{
+			if (string.Compare(result.Host, "www.google.com", StringComparison.OrdinalIgnoreCase) == 0)
+			{
+				return CefReturnValue.Continue;
+			}
+		}
+
+		return CefReturnValue.Cancel;
+
+		//If you wanted to perform some sort of database lookup to validate the Url then you should use a Task for processing
+		//System.Threading.Tasks.Task.Run(() =>
+		//{
+		//    using (callback)
+		//    {
+		//        if (Uri.TryCreate(request.Url, uriKind: UriKind.Absolute, out Uri uri))
+		//        {
+		//            //Query  Database here and confirm Url matches
+		//            var validUrl = string.Compare(uri.Host, "www.google.com", StringComparison.OrdinalIgnoreCase) == 0;
+
+		//            //Continue if it's a valid Url
+		//            callback.Continue(validUrl);
+		//        }
+		//        else
+		//        {
+		//            //Failed to parse the Url, we'll cancel
+		//            callback.Cancel();
+		//        }
+		//    }
+		//});
+
+		//return CefReturnValue.ContinueAsync;
+	}
+}
+
+public class CustomRequestHandler : CefSharp.Handler.RequestHandler
+{
+	protected override IResourceRequestHandler GetResourceRequestHandler(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IRequest request, bool isNavigation, bool isDownload, string requestInitiator, ref bool disableDefaultHandling)
+	{
+		//Use our custom ResourceRequestHandler to hook OnBeforeResourceLoad
+		return new CustomResourceRequestHandler();
+
+		//For the default behaviour, return null
+		//url will be loaded normally.
+		//return null;
+	}
+}
+
+browser.RequestHandler = new CustomRequestHandler();
 ```
 
 ## File URI (file:///)
