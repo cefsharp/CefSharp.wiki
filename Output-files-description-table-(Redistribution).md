@@ -264,7 +264,7 @@ This list might be out of date or incomplete, for further reference see:
 ## Visual C++
 See [Requirements](#Requirements) section below for a detailed table of requirements.
 
-For the `CefSharp.WinForms/CefSharp.Wpf/CefSharp.OffScreen` packages you will need [Visual C++ Redistributable Packages for Visual Studio 2019](https://www.microsoft.com/en-us/download/details.aspx?id=48145), for the `CefSharp.WinForms.NETCore/CefSharp.Wpf.NETCore/CefSharp.OffScreen.NETCore` packages you will need [Visual C++ Redistribution Packages for Visual Studio 2019](https://support.microsoft.com/en-us/topic/the-latest-supported-visual-c-downloads-2647da03-1eea-4433-9aff-95f26a218cc0).
+For the `CefSharp.WinForms/CefSharp.Wpf/CefSharp.OffScreen` packages you will need [Visual C++ Redistributable Packages for Visual Studio 2019](https://support.microsoft.com/en-us/topic/the-latest-supported-visual-c-downloads-2647da03-1eea-4433-9aff-95f26a218cc0), for the `CefSharp.WinForms.NETCore/CefSharp.Wpf.NETCore/CefSharp.OffScreen.NETCore` packages you will need [Visual C++ Redistribution Packages for Visual Studio 2019](https://support.microsoft.com/en-us/topic/the-latest-supported-visual-c-downloads-2647da03-1eea-4433-9aff-95f26a218cc0).
 
 `VC++` is distributed in both `x86` and `x64` variants, make sure you install the version matching your target architecture. (i.e. when targeting x86, x86 redistributable/runtime packages are needed).
 
@@ -291,19 +291,19 @@ See [Requirements](#Requirements) section below.
     <td>CefSharp.Wpf</td>
     <td>.Net 4.5.2</td>
     <td>VC++ 2019 or greater</td>
-    <td><a href="https://www.microsoft.com/en-us/download/details.aspx?id=48145">Visual C++ Redistributable Packages for Visual Studio 2019</a></td>
+    <td><a href="https://support.microsoft.com/en-us/topic/the-latest-supported-visual-c-downloads-2647da03-1eea-4433-9aff-95f26a218cc0">Visual C++ Redistributable Packages for Visual Studio 2019</a></td>
   </tr>
   <tr>
     <td>CefSharp.WinForms</td>
     <td>.Net 4.5.2</td>
     <td>VC++ 2019 or greater</td>
-    <td><a href="https://www.microsoft.com/en-us/download/details.aspx?id=48145">Visual C++ Redistributable Packages for Visual Studio 2019</a></td>
+    <td><a href="https://support.microsoft.com/en-us/topic/the-latest-supported-visual-c-downloads-2647da03-1eea-4433-9aff-95f26a218cc0">Visual C++ Redistributable Packages for Visual Studio 2019</a></td>
   </tr>
   <tr>
     <td>CefSharp.OffScreen</td>
     <td>.Net 4.5.2</td>
     <td>VC++ 2019 or greater</td>
-    <td><a href="https://www.microsoft.com/en-us/download/details.aspx?id=48145">Visual C++ Redistributable Packages for Visual Studio 2019</a></td>
+    <td><a href="https://support.microsoft.com/en-us/topic/the-latest-supported-visual-c-downloads-2647da03-1eea-4433-9aff-95f26a218cc0">Visual C++ Redistributable Packages for Visual Studio 2019</a></td>
   </tr>
   <tr>
     <td>CefSharp.Wpf.NETCore</td>
