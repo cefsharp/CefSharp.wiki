@@ -1733,7 +1733,7 @@ browser = new ChromiumWebBrowser("http://httpbin.org/post");
 browser.RequestHandler = new CustomRequestHandler();
 ```
 
-The second method is to use [IFrame.LoadRequest](https://cefsharp.github.io/api/93.1.x/html/M_CefSharp_IFrame_LoadRequest.htm), this method can only be used if you have first successfully performed a navigation. For example, you must navigate to say google.com before you can call [IFrame.LoadRequest](https://cefsharp.github.io/api/93.1.x/html/M_CefSharp_IFrame_LoadRequest.htm). Loading `about:blank` isn't sufficient as it is a special case and doesn't spawn a render process.
+The second method is to use [IFrame.LoadRequest](https://cefsharp.github.io/api/93.1.x/html/M_CefSharp_IFrame_LoadRequest.htm), this method can only be used if you have first successfully performed to a domain of the same origin. For example, you must navigate to say http://httpbin.org/ before you can call [IFrame.LoadRequest](https://cefsharp.github.io/api/93.1.x/html/M_CefSharp_IFrame_LoadRequest.htm) for http://httpbin.org/post.
 
 ```c#
 public void LoadCustomRequestExample()
