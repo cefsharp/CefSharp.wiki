@@ -175,16 +175,26 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
   <tr>
     <td>d3dcompiler_47.dll</td>
     <td>No</td>
-    <td rowspan="3">
-      Angle and Direct3D support.
+    <td>
+      <strong>Direct3D</strong> support.
       <br/>
-      Without these files HTML5 accelerated content like 2D canvas, 3D CSS and WebGL will not function.
+      Support for GPU accelerated rendering of HTML5 content like 2D canvas, 3D CSS
+      and WebGL. Without this file the aforementioned capabilities may fail when GPU
+      acceleration is enabled (default in most cases). Use of this bundled version
+      is recommended instead of relying on the possibly old and untested system
+      installed version.
     </td>
     <td>All</td>
   </tr>
   <tr>
     <td>libEGL.dll</td>
     <td>No</td>
+    <td rowspan="2">
+      <strong>ANGLE</strong> support
+      <br/>
+      Support for rendering of HTML5 content like 2D canvas, 3D CSS and WebGL.
+      Without these files the aforementioned capabilities may fail.
+    </td>
     <td>All</td>
   </tr>
   <tr>
@@ -193,12 +203,37 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
     <td>All</td>
   </tr>
   <tr>
+    <td>vk_swiftshader.dll</td>
+    <td>No</td>
+    <td rowspan="3">
+      <strong>SwANGLE</strong> support
+      <br/>
+      Support for software rendering of HTML5 content like 2D canvas, 3D CSS and
+      WebGL using SwiftShader's Vulkan library as ANGLE's Vulkan backend. Without
+      these files the aforementioned capabilities may fail when GPU acceleration is
+      disabled or unavailable.
+    </td>
+    <td>&gt;=94.4.50</td>
+  </tr>
+  <tr>
+    <td>vk_swiftshader_icd.json</td>
+    <td>No</td>
+    <td>&gt;=94.4.50</td>
+  </tr>
+  <tr>
+    <td>vulkan-1.dll</td>
+    <td>No</td>
+    <td>&gt;=94.4.50</td>
+  </tr>
+  <tr>
     <td>swiftshader\libEGL.dll</td>
     <td>No</td>
     <td rowspan="2">
-      SwiftShader support
+      <strong>SwiftShader</strong> support
       <br/>
-      Without these files WebGL will not function in software-only mode when the GPU is not available or disabled.
+      Deprecated support for software rendering using SwiftShader's GL libraries.
+      Used as an alternative to SwANGLE when the `--use-gl=swiftshader-webgl`
+      command-line flag is specified.
     </td>
     <td>All</td>
   </tr>
