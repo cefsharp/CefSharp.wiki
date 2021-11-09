@@ -196,6 +196,7 @@ In summary
 
 The `CefSettings` structure allows configuration of application-wide CEF settings. Some commonly configured members include:
 
+* `AcceptLanguageList` comma delimited ordered list of language codes without any whitespace that will be used in the "Accept-Language" HTTP header.
 * `BrowserSubprocessPath` The path to a separate executable that will be launched for sub-processes. Typically there is no need to change this.
 * `MultiThreadedMessageLoop` the default is True in `CefSharp`, though it is possible to integrate `CEF` into your apps existing message loop see [MultiThreadedMessageLoop Section](#multithreadedmessageloop) below.
 * `CommandLineArgsDisabled` Set to true to disable configuration of browser process features using standard CEF and Chromium command-line arguments.
