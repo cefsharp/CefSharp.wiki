@@ -1659,7 +1659,34 @@ using (var devToolsClient = chromiumWebBrowser.GetDevToolsClient())
 }
 ```
 
-Additionally the DevTools protocol can be used to stream frames using [Page.screencastFrame](https://chromedevtools.github.io/devtools-protocol/tot/Page/#event-screencastFrame). [Page Domain](https://cefsharp.github.io/api/93.1.x/html/T_CefSharp_DevTools_Page_PageClient.htm) API doc for methods/events currently exposed.
+The example below queries the current size of the content and captures currently rendered content.
+Note: Pages that delay load their content will need to be forced to render before you can take
+a whole page screenshot.
+
+```c#
+using (var devToolsClient = chromiumWebBrowser.GetDevToolsClient())
+{
+	//Get the content size
+	var layoutMetricsResponse = await devToolsClient.Page.GetLayoutMetricsAsync();
+	var contentSize = layoutMetricsResponse.ContentSize;
+
+	var viewPort = new Viewport()
+	{
+		Height= contentSize.Height,
+		Width = contentSize.Width,
+		X = 0,
+		Y = 0,
+		Scale = 1 
+	};
+
+	// https://bugs.chromium.org/p/chromium/issues/detail?id=1198576#c17
+	var result = await devToolsClient.Page.CaptureScreenshotAsync(clip: viewPort, fromSurface:true, captureBeyondViewport: true);
+
+	return result.Data;
+}
+```
+
+Additionally the DevTools protocol can be used to stream frames using [Page.screencastFrame](https://chromedevtools.github.io/devtools-protocol/tot/Page/#event-screencastFrame). [Page Domain](https://cefsharp.github.io/api/93.1.x/html/T_CefSharp_DevTools_Page_PageClient.htm) API doc for methods/events currently avaliable.
 
 ### OffScreen/WPF
 
