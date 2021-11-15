@@ -118,11 +118,28 @@ When debugging a problem, the first place to check is this log file as it contai
 
 ## Processes
 
-`CEF` runs using multiple processes. The main process which handles window creation, painting and network access is called the `browser` process. This is generally the same process as the host application and the majority of the application logic will run in the browser process. Blink rendering and JavaScript execution occur in a separate `render` process. Some application logic, such as JavaScript bindings, will also run in the render process. The default process model will spawn a new render process for each unique origin (scheme + domain). Other processes will be spawned as needed, such as “plugin” processes to handle plugins like Flash and “gpu” processes to handle accelerated compositing.
+`CEF` uses the same multiprocess model as `Chromium`. The main process which handles window creation and painting is referred to as the `browser` process.
+This is generally the same process as the host application and the majority of the application logic will run in the browser process.
+Blink rendering and JavaScript execution occur in a separate `render` process. Some application logic, such as JavaScript bindings, will also run in the render process.
 
-By default `CefSharp` comes with a default implementation of the `render` process called `CefSharp.BrowserSubProcess.exe`. This process will be spawned multiple times to represent separate processes as described above. It is possible as of version `51.0.0` to provide your own custom `BrowserSubProcess`, as the executable is now a very simple wrapper around the underlying `VC++` implementation.
+- `Render Processes` (--type=renderer) - V8(Javascript) and rendering
+- `GPU Process` (--type=gpu-process) - handles GPU accelerated compositing
+- `Network Service` (--type=utility --utility-sub-type=network.mojom.NetworkService) - Entire Chromium network stack runs in this process
+- `Storage Service` (--type=utility --utility-sub-type=storage.mojom.StorageService) - html5 storage e.g. localStorage
+- `Audio Service` (--type=utility --utility-sub-type=audio.mojom.AudioService) - Playing of audio
+- `CrashPad Handler` (--type=crashpad-handler) - creates crash dumps
 
-https://bitbucket.org/chromiumembedded/cef/issues/2498/add-support-for-site-per-process#comment-54186905 has details on the current default process model.
+By default a spare renderer process will be created for use with a future browser or navigation.
+
+`CefSharp` comes with a process called `CefSharp.BrowserSubProcess.exe` which will be spawned multiple times to represent separate processes as described above.
+Opening `Task Manager` and seeing multiple instances of `CefSharp.BrowserSubProcess.exe` is perfectly  normal and required for the browser to function correctly.
+It is possible as of version `51.0.0` to provide your own custom `BrowserSubProcess`. An example of self hosting the BrowserSubProcess using your own executable
+using `WinForms` is avalaible as part of the [MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample/blob/cefsharp/95/CefSharp.MinimalExample.WinForms/Program.PublishSingleFile.cs#L25)
+
+Resources:
+- https://www.chromium.org/servicification
+- https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/servicification.md#overview
+- https://bitbucket.org/chromiumembedded/cef/issues/2498/add-support-for-site-per-process#comment-54186905 has details on the current default process model.
 
 ## Threads
 
