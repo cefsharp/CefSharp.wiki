@@ -131,12 +131,12 @@ Blink rendering and JavaScript execution occur in a separate `render` process. S
 - `Audio Service` (--type=utility --utility-sub-type=audio.mojom.AudioService) - Playing of audio
 - `CrashPad Handler` (--type=crashpad-handler) - creates crash dumps
 
-By default a spare renderer process may be created on initial browser creation or cross- origin navigation. This spare process may be used with a future cross-origin navigation or discarded on application shutdown.
+By default a spare renderer process may be created on initial browser creation or cross- origin navigation. This spare process may be used with a future cross-origin navigation or discarded on when [Cef.Shutdown](#initialize-and-shutdown) has been called.
 
 `CefSharp` comes with a process called `CefSharp.BrowserSubProcess.exe` which will be spawned multiple times to represent separate processes as described above.
 Opening `Task Manager` and seeing multiple instances of `CefSharp.BrowserSubProcess.exe` is perfectly  normal and required for the browser to function correctly.
 It is possible as of version `51.0.0` to provide your own custom `BrowserSubProcess`. An example of self hosting the BrowserSubProcess using your own executable
-using `WinForms` is avalaible as part of the [MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample/blob/cefsharp/95/CefSharp.MinimalExample.WinForms/Program.PublishSingleFile.cs#L25)
+using `WinForms` is available as part of the [MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample/blob/cefsharp/95/CefSharp.MinimalExample.WinForms/Program.PublishSingleFile.cs#L25)
 
 Resources:
 - https://www.chromium.org/servicification
