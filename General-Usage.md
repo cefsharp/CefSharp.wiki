@@ -1194,15 +1194,15 @@ If you need to call(evaluate) JavaScript which returns a value, use one of the f
 
 ```c#
 //An extension method that evaluates JavaScript against the main frame.
-Task<JavascriptResponse> response = await browser.EvaluateScriptAsync(script);
+JavascriptResponse response = await browser.EvaluateScriptAsync(script);
 //Evaluate javascript directly against a frame
-Task<JavascriptResponse> response = await frame.EvaluateScriptAsync(script);
+JavascriptResponse response = await frame.EvaluateScriptAsync(script);
 
 //An extension method that evaluates Javascript Promise against the main frame.
 //Uses Promise.resolve to return the script execution into a promise regardless of the return type
 //This method differs from EvaluateScriptAsync in that your script **must return** a value
 //Examples below
-Task<JavascriptResponse> response = await browser.EvaluateScriptAsPromiseAsync(script);
+JavascriptResponse response = await browser.EvaluateScriptAsPromiseAsync(script);
 ```
 
 JavaScript code is executed asynchronously and as such returns [Task<JavascriptResponse>](https://cefsharp.github.io/api/95.7.x/html/Properties_T_CefSharp_JavascriptResponse.htm) which contains error message, result and a success (`bool`) flag. Here are the fundamentals you need to know when evaluating `JavaScript`
@@ -1220,20 +1220,27 @@ JavaScript code is executed asynchronously and as such returns [Task<JavascriptR
 ```c#
 //Start with something simple, the following will return the value 2 as type int
 //Don't use the `return` keyword
-Task<JavascriptResponse> response = await frame.EvaluateScriptAsync("1 + 1");
+//chromiumWebBrowser.EvaluateScriptAsync executes on the main frame, scripts can be executed
+//per frame if required
+JavascriptResponse response = await frame.EvaluateScriptAsync("1 + 1");
+JavascriptResponse response = await chromiumWebBrowser.EvaluateScriptAsync("1 + 1");
+
+var onePlusOne = (int)response.Result;
 
 //A javascript IFFE will be evaluated and it's result returned.
 //https://developer.mozilla.org/en-US/docs/Glossary/IIFE
 //If you want to execute multiple lines of javascript then an IIFE is recommended to
 //avoid any variable scoping issues
 var script = @"(function() { let val = 1 + 1; return val; })();";
-Task<JavascriptResponse> response = await frame.EvaluateScriptAsync(script);
+JavascriptResponse response = await frame.EvaluateScriptAsync(script);
+
+var onePlusOne = (int)response.Result;
 
 //If your script uses a Promise then you must use the EvaluateScriptAsPromiseAsync method, it differs slightly
 //in that you must return the value.
 //The following will return a Promise that after one second resolves with a simple objec
 var script = "return new Promise(function(resolve, reject) { setTimeout(resolve.bind(null, { a: 'CefSharp', b: 42, }), 1000); });"
-Task<JavascriptResponse> javascriptResponse = await browser.EvaluateScriptAsPromiseAsync(script);
+JavascriptResponse javascriptResponse = await browser.EvaluateScriptAsPromiseAsync(script);
 //You can access the object using the dynamic keyword for convenience.
 dynamic result = javascriptResponse.Result;
 var a = result.a;
@@ -1242,7 +1249,7 @@ var b = result.b;
 //EvaluateScriptAsPromiseAsync calls Promise.resolve internally so even if your code doesn't
 //return a Promise it will still execute successfully.
 var script = @"return (function() { return 1 + 1; })();";
-Task<JavascriptResponse> response = await frame.EvaluateScriptAsPromiseAsync(script);
+JavascriptResponse response = await frame.EvaluateScriptAsPromiseAsync(script);
 
 // An example that gets the Document Height
 var task = frame.EvaluateScriptAsync("(function() { var body = document.body, html = document.documentElement; return  Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight ); })();");
@@ -1264,18 +1271,18 @@ task.ContinueWith(t =>
 
 //Get all the span elements and create an array that contains their innerText
 var script = @"Array.from(document.getElementsByTagName('span')).map(x => ( x.innerText));";
-Task<JavascriptResponse> response = await frame.EvaluateScriptAsync(script);
+JavascriptResponse response = await frame.EvaluateScriptAsync(script);
 
 //Get all the a tags and create an array that contains a list of objects 
 //Second param is the mapping function
 var script = @"Array.from(document.getElementsByTagName('a'), x => ({ innerText : x.innerText, href : x.href }));";
-Task<JavascriptResponse> response = await frame.EvaluateScriptAsync(script);
+JavascriptResponse response = await frame.EvaluateScriptAsync(script);
 
 //List of Links, click represents a function pointer which can be used to execute the link click)
 //In .Net the https://cefsharp.github.io/api/95.7.x/html/T_CefSharp_IJavascriptCallback.htm is used
 //to represent the function.
 var script = @"Array.from(document.getElementsByTagName('a')).map(x => ({ innerText: x.innerText, click: x.click}));";
-Task<JavascriptResponse> response = await frame.EvaluateScriptAsync(script);
+JavascriptResponse response = await frame.EvaluateScriptAsync(script);
 
 //Execute the following against google.com to get the `I'm Feeling Lucky` button then click the button in .Net
 //NOTE: This is a simple example, you could return an aggregate object consisting of data from multiple html elements.
@@ -1294,12 +1301,31 @@ const string script = @"(function()
   return obj;
 })();";
 
-var javascriptResponse = await browser.EvaluateScriptAsync(script);
+var javascriptResponse = await chromiumWebBrowser.EvaluateScriptAsync(script);
 dynamic result = javascriptResponse.Result;
 var clickJavascriptCallback = (IJavascriptCallback)result.click;
 await clickJavascriptCallback.ExecuteAsync();
 //Dispose of the click callback when done
 clickJavascriptCallback.Dispose();
+
+//Get all rows/cells for the first table in the DOM
+//dynamic can be used in c# to simplify accessing the result
+var response = await chromiumWebBrowser.EvaluateScriptAsync(@"(function (){
+	let srcTable = document.getElementsByTagName('table')[0];
+	return Array.from(srcTable.rows, row => Array.from(row.cells, cell => cell.innerText));
+	})();
+");
+
+dynamic arr = response.Result;
+
+foreach(dynamic row in arr)
+{
+	foreach(var cell in row)
+	{
+		var data = (string)cell;
+	}
+}
+
 ```
 
 Additional examples see [Gist](https://gist.github.com/amaitland/9d354376960b0cd9305a#file-oneplusone-cs)
