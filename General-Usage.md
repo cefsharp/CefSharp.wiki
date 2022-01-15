@@ -2075,7 +2075,7 @@ await callback.Task.ConfigureAwait(false);
 return cookieManager;
 ```
 
-### SSL/TLS Certificate Errors
+## SSL/TLS Certificate Errors
 
 #### Option 1 (Preferred)
 Implement [IRequestHandler.OnCertificateError](https://cefsharp.github.io/api/96.0.x/html/M_CefSharp_IRequestHandler_OnCertificateError.htm) - this method will be called for every invalid certificate. If you only wish to override a few methods of [IRequestHandler](https://cefsharp.github.io/api/96.0.x/html/T_CefSharp_IRequestHandler.htm) then you can inherit from [RequestHandler](https://cefsharp.github.io/api/96.0.x/html/T_CefSharp_Handler_RequestHandler.htm) and override the methods you are interested in specifically, in this case [OnCertificateError](https://cefsharp.github.io/api/96.0.x/html/M_CefSharp_Handler_RequestHandler_OnCertificateError.htm)
