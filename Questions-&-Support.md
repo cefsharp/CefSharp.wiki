@@ -14,7 +14,7 @@
   - Can you reproduce the problem with the `MinimalExample`?
     - Fork to provide a sample of your problem
     - Squash all your changes into a single commit
-    - Only include nessicary changes to reproduce your problem, don't add code that's not relevant
+    - Only include necessary changes to reproduce your problem, don't add code that's not relevant
     - Please don't remove the other examples that aren't relevant, just ignore then and keep your changes **Minimal**
 
 #### No images of code
@@ -26,11 +26,11 @@ Please no images of code
 Please use one of the following
 - [GitHub Gist](http://gist.github.com/)
 - [PasteBin](https://pastebin.com/)
-- Fork [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp) and push your changes to `GitHub`.
+- Fork [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample) and push your changes to `GitHub`.
 
 #### No Images of Exceptions
 
-Please use the `Copy to Clipboard` option when running within `Visual Studio`. Please format your exception to be readible, use the appropriate [Code Markdown](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#code) or use [GitHub Gist](http://gist.github.com/) or [PasteBin](https://pastebin.com/) and provide a link.
+Please use the `Copy to Clipboard` option when running within `Visual Studio`. Please format your exception to be readable, use the appropriate [Code Markdown](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#code) or use [GitHub Gist](http://gist.github.com/) or [PasteBin](https://pastebin.com/) and provide a link.
 
 #### Some excellent Resources to get you started if you need some additional guidance.
 
