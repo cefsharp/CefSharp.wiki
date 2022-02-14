@@ -6,14 +6,31 @@ To get started with `CefSharp` checkout the [CefSharp.MinimalExample](https://gi
 * [[Frequently Asked Questions]] - Common issues such as JS integration, errors, etc
 * [[Trouble Shooting]] - Common issues such as freezing, graphics/rendering issues, etc
 
-### Installation
+## Installation (MS .Net 4.5.2, .Net 4.6.x, .Net 4.7.x and .Net 4.8)
 - Install one of the following via the `Nuget Package Manager` from within `Visual Studio`
   - [![CefSharp.WinForms](http://img.shields.io/nuget/v/CefSharp.WinForms.svg?style=flat&label=WinForms)](http://www.nuget.org/packages/CefSharp.WinForms/)
   - [![CefSharp.Wpf](http://img.shields.io/nuget/v/CefSharp.Wpf.svg?style=flat&label=Wpf)](http://www.nuget.org/packages/CefSharp.Wpf/)
   - [![CefSharp.OffScreen](http://img.shields.io/nuget/v/CefSharp.OffScreen.svg?style=flat&label=OffScreen)](http://www.nuget.org/packages/CefSharp.OffScreen/)
+
 - Review the [Post Installation](https://github.com/cefsharp/CefSharp/blob/master/NuGet/Readme.txt#L7) steps in the `Readme.txt` file that's opened in `Visual Studio` upon installation.
 - Review the [Release Notes](https://github.com/cefsharp/CefSharp/releases) for the version you just installed, a list of `Known Issues` for the problems we're currently aware of.
 - Check out the [API Doc](http://cefsharp.github.io/api/), it's version specific, make sure you pick the correct version.
+- When targeting `AnyCPU` with `Prefer32bit = true` then no further action is required. Your application is `32bit` and will include the `32bit` binaries/resources.
+- When targeting `AnyCPU` please see https://github.com/cefsharp/CefSharp/issues/1714. The `MinimalExample` demos `AnyCPU` support and can be used as a reference.
+- For architecture specific builds then set your **PlatformTarget** to `x86` or `x64`. 
+
+## Installation (MS .Net Core 3.1/.Net 5.0/.Net 6.0)
+- Install one of the following via the `Nuget Package Manager` from within `Visual Studio`
+  - [![CefSharp.WinForms.NETCore](http://img.shields.io/nuget/v/CefSharp.WinForms.NETCore.svg?style=flat&label=CefSharp.WinForms.NETCore)](http://www.nuget.org/packages/CefSharp.WinForms.NETCore/)
+  - [![CefSharp.Wpf.NETCore](http://img.shields.io/nuget/v/CefSharp.Wpf.NETCore.svg?style=flat&label=CefSharp.Wpf.NETCore)](http://www.nuget.org/packages/CefSharp.Wpf.NETCore/)
+  - [![CefSharp.OffScreen.NETCore](http://img.shields.io/nuget/v/CefSharp.OffScreen.NETCore.svg?style=flat&label=CefSharp.OffScreen.NETCore)](http://www.nuget.org/packages/CefSharp.OffScreen.NETCore/)
+
+- Review the [Post Installation](https://github.com/cefsharp/CefSharp/blob/master/NuGet/PackageReference/Readme.txt#L7) steps in the `Readme.txt` file that's opened in `Visual Studio` upon installation.
+- Review the [Release Notes](https://github.com/cefsharp/CefSharp/releases) for the version you just installed, a list of `Known Issues` for the problems we're currently aware of.
+- Check out the [API Doc](http://cefsharp.github.io/api/), it's version specific, make sure you pick the correct version.
+
+## Code Examples
+
 - Add a new instance of the browser
   - For **WPF** use **CefSharp.Wpf.ChromiumWebBrowser**
     ```xaml
@@ -27,30 +44,23 @@ To get started with `CefSharp` checkout the [CefSharp.MinimalExample](https://gi
     ```c#
     using CefSharp.WinForms;
     //Create a new instance in code or add via the designer
-    //Set the ChromiumWebBrowser.Address property to your Url if you use the designer.
     var browser = new ChromiumWebBrowser("www.google.com");
     parent.Controls.Add(browser);
+
+    //Load a different url
+    browser.LoadUrl("https://github.com");
     ```
-  - For **OffScreen** use  **CefSharp.OffScreen.ChromiumWebBrowser**
+  - For **OffScreen** use **CefSharp.OffScreen.ChromiumWebBrowser**
     ```c#
     using CefSharp.OffScreen;
     //Create a new instance in code
     var browser = new ChromiumWebBrowser("www.google.com");
+
+    //Load a different url
+    browser.LoadUrl("https://github.com");
     ```
 TODO: Improve formatting, anyone with a `GitHub` account can help improve this wiki. Please help out!
 
-### AnyCPU Support
-For details on using `CefSharp` and targeting `AnyCPU` please see https://github.com/cefsharp/CefSharp/issues/1714 
-
-The following three `MinimalExample` branches demo the different options
-- https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpu
-- https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpuprefer32bit
-- https://github.com/cefsharp/CefSharp.MinimalExample/tree/demo/anycpucopyfiles
-
-For `x86` or `x64` set your **Platform** architecture to `x86` or `x64` see https://docs.microsoft.com/en-gb/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2017 for details. The `Platform` is defined in your projects solution and is changed using the `Build -> Configuration Manager` in `Visual Studio`. You need only change the `Platform` for your specific project. Your **Platform Target** property should also mirror the same setting.
-
-See the Example image below for `CefSharp.MinimalExample.WinForms` has the `Platform` set to `x64` 
-![Visual Studio Configuration Manager Editing Project Platform Example](https://cefsharp.github.io/images/projectplatform.PNG)
 
 ---
 ### Third-Party Articles
