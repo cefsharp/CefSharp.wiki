@@ -25,6 +25,48 @@ To get started with `CefSharp` checkout the [CefSharp.MinimalExample](https://gi
   - [![CefSharp.Wpf.NETCore](http://img.shields.io/nuget/v/CefSharp.Wpf.NETCore.svg?style=flat&label=CefSharp.Wpf.NETCore)](http://www.nuget.org/packages/CefSharp.Wpf.NETCore/)
   - [![CefSharp.OffScreen.NETCore](http://img.shields.io/nuget/v/CefSharp.OffScreen.NETCore.svg?style=flat&label=CefSharp.OffScreen.NETCore)](http://www.nuget.org/packages/CefSharp.OffScreen.NETCore/)
 
+I strongly suggest setting a [RuntimeIdentifier](https://docs.microsoft.com/en-us/dotnet/core/tools/csproj#runtimeidentifier). I've done my best to make the packages work when no `RuntimeIdentifier` is specified, there are use cases when you will need to specify a `<RuntimeIdentifier/>` for the packages to work correctly. 
+
+Specify a [RuntimeIdentifier](https://docs.microsoft.com/en-us/dotnet/core/tools/csproj#runtimeidentifier). Use **one** of the following in your proj file.
+```xml
+<RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x86</RuntimeIdentifier>
+<RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+<!-- Will default to your current machine architecture, in most cases this will be win-x64 -->
+<RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
+
+<!--
+You should also set
+SelfContained = false (otherwise the whole .Net Framework will be included in your bin folder
+-->
+<SelfContained Condition="'$(SelfContained)' == ''">false</SelfContained>
+```
+
+Without a `RuntimeIdentifier` the required files will hopefully be copied to the output folder, as I said there are likely cases where it won't work.
+
+If your proj file specifies multiple platforms e.g. `<Platforms>x86;x64</Platforms>` then I'd suggest using the following:
+
+```xml
+<PropertyGroup Condition="'$(PlatformTarget)' == 'x86'">
+  <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x86</RuntimeIdentifier>
+  <SelfContained Condition="'$(SelfContained)' == ''">false</SelfContained>
+</PropertyGroup>
+
+<PropertyGroup Condition="'$(PlatformTarget)' == 'x64'">
+  <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+  <SelfContained Condition="'$(SelfContained)' == ''">false</SelfContained>
+</PropertyGroup>
+
+<PropertyGroup Condition="'$(PlatformTarget)' == 'arm64'">
+  <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-arm64</RuntimeIdentifier>
+  <SelfContained Condition="'$(SelfContained)' == ''">false</SelfContained>
+</PropertyGroup>
+```
+
+#### SelfPublish and SelfContained
+
+You will need to self host the `BrowserSubProcess` using your main application executable.
+See https://github.com/cefsharp/CefSharp/issues/3407 for details
+
 - Review the [Post Installation](https://github.com/cefsharp/CefSharp/blob/master/NuGet/PackageReference/Readme.txt#L7) steps in the `Readme.txt` file that's opened in `Visual Studio` upon installation.
 - Review the [Release Notes](https://github.com/cefsharp/CefSharp/releases) for the version you just installed, a list of `Known Issues` for the problems we're currently aware of.
 - Check out the [API Doc](http://cefsharp.github.io/api/), it's version specific, make sure you pick the correct version.
