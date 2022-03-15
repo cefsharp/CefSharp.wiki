@@ -1908,7 +1908,7 @@ public class CustomRequestHandler : CefSharp.Handler.RequestHandler
 		//For security reasons you should perform validation on the url to confirm that it's safe before proceeding.
 		if (request.Url.StartsWith("mailto:"))
 		{
-			//Cancel the request and defer to to Windows to open the Url with the associated
+			//Cancel the request and defer to Windows to open the Url with the associated
 			//Handler (in this case the default email client should be opened).
 			Process.Start(request.Url);
 			return true;
