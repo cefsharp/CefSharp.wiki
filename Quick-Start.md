@@ -82,8 +82,10 @@ See https://github.com/cefsharp/CefSharp/issues/3407 for details
         <wpf:ChromiumWebBrowser x:Name="Browser" Address="www.google.com"/>
     </Border>
     ```
+
   - For **WinForms** use  **CefSharp.WinForms.ChromiumWebBrowser**
     ```c#
+    using CefSharp;
     using CefSharp.WinForms;
     //Create a new instance in code or add via the designer
     var browser = new ChromiumWebBrowser("www.google.com");
@@ -92,8 +94,10 @@ See https://github.com/cefsharp/CefSharp/issues/3407 for details
     //Load a different url
     browser.LoadUrl("https://github.com");
     ```
+
   - For **OffScreen** use **CefSharp.OffScreen.ChromiumWebBrowser**
     ```c#
+    using CefSharp;
     using CefSharp.OffScreen;
     //Create a new instance in code
     var browser = new ChromiumWebBrowser("www.google.com");
@@ -103,6 +107,17 @@ See https://github.com/cefsharp/CefSharp/issues/3407 for details
     ```
 TODO: Improve formatting, anyone with a `GitHub` account can help improve this wiki. Please help out!
 
+- Evaluate Javascript
+```c#
+// Add usage statement to access additional functionality
+// e.g. EvaluateScriptAsync
+using CefSharp;
+var response = await browser.EvaluateScriptAsync("1 + 1");
+if(response.Success)
+{
+    var result = response.Result;
+}
+```
 
 ---
 ### Third-Party Articles
