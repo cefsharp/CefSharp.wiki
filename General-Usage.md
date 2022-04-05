@@ -836,7 +836,7 @@ public class CustomRequestHandler : CefSharp.Handler.RequestHandler
 
 ## Request Context (Browser Isolation)
 
-You can isolate browser instances, including providing custom cache paths, different proxy settings, different cookie managers, and many other things using a `RequestContext`. In newer versions loading of PPAPI plugins is governed at the `RequestContext` level. In `CEF` terms the underlying class is `CefRequestContext`.
+You can isolate browser instances, including providing custom cache paths, different proxy settings, different cookie managers, and many other things using a `RequestContext`. In `CEF` terms the underlying class is `CefRequestContext`.
 
 Here are some key points:
 
@@ -847,7 +847,6 @@ Here are some key points:
 - `WinForms`: set the `RequestContext` immediately after you create your browser instance
 - `OffScreen`: Pass `RequestContext` into the constructor
 - `WPF`: Set in your `Control`/`Window` constructor after `InitializeComponent()` is called
-- Plugin load notifications are handled through the `IRequestContextHandler` interface
 - Set [RequestContextSettings.CachePath](https://cefsharp.github.io/api/99.2.x/html/P_CefSharp_RequestContextSettings_CachePath.htm) to persist cookies, data, localStorage, etc
 - [RequestContextSettings.CachePath](https://cefsharp.github.io/api/99.2.x/html/P_CefSharp_RequestContextSettings_CachePath.htm) **must** be equal to or a child of [CefSettings.RootCachePath](https://cefsharp.github.io/api/99.2.x/html/P_CefSharp_AbstractCefSettings_RootCachePath.htm) see https://github.com/cefsharp/CefSharp/issues/3111#issuecomment-629713608
 
@@ -879,8 +878,9 @@ See the project source for more detailed examples.
 //When you are already on the CEF UI Thread you can use the following
 string errorMessage;
 //You can set most preferences using a `.` notation rather than having to create a complex set of dictionaries.
+//Disable resizing of text areas
 //The default is true, you can change to false to disable
-context.SetPreference("webkit.webprefs.plugins_enabled", true, out errorMessage);
+context.SetPreference("webkit.webprefs.text_areas_are_resizable", true, out errorMessage);
 //Change the minimum font size to 24pt
 context.SetPreference("webkit.webprefs.minimum_font_size", 24, out errorMessage);
 
