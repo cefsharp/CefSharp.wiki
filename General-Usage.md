@@ -897,23 +897,18 @@ Cef.UIThreadTaskFactory.StartNew(delegate
 
 Setting preferences in OnRequestContextInitialized (this approach is recommended for setting a proxy as it will be called before the browser attempts to load any web page)
 ```c#
-public class RequestContextHandler : IRequestContextHandler
+public class RequestContextHandler : CefSharp.Handler.RequestContextHandler
 {
-	IResourceRequestHandler IRequestContextHandler.GetResourceRequestHandler(IBrowser browser, IFrame frame, IRequest request, bool isNavigation, bool isDownload, string requestInitiator, ref bool disableDefaultHandling)
+	protected override IResourceRequestHandler GetResourceRequestHandler(IBrowser browser, IFrame frame, IRequest request, bool isNavigation, bool isDownload, string requestInitiator, ref bool disableDefaultHandling)
 	{
-            //Return null for the default behaviour
-            return null;
+		// Return null for the default behaviour
+		// Implement CefSharp.IResourceRequestHandler or inherit from CefSharp.Handler.ResourceRequestHandler
+		// To handle resource requests at the RequestContext level
+
+		return null;
 	}
 
-	bool IRequestContextHandler.OnBeforePluginLoad(string mimeType, string url, bool isMainFrame, string topOriginUrl, WebPluginInfo pluginInfo, ref PluginPolicy pluginPolicy)
-	{
-	    //pluginPolicy = PluginPolicy.Disable;
-	    //return true;
-
-    	    return false;
-	}
-
-	void IRequestContextHandler.OnRequestContextInitialized(IRequestContext requestContext)
+	protected override void OnRequestContextInitialized(IRequestContext requestContext)
 	{
 		//You can set preferences here on your newly initialized request context.
 		//Note, there is called on the CEF UI Thread, so you can directly call SetPreference
@@ -923,7 +918,11 @@ public class RequestContextHandler : IRequestContextHandler
 		string errorMessage;
 		var success = requestContext.SetPreference("webkit.webprefs.minimum_font_size", 24, out errorMessage);
 
-		//You can set the proxy with code similar to the code below
+		//Set proxy to fixed_servers
+		//Make sure to include using CefSharp; to access this extension method
+		var setProxySuccess = requestContext.SetProxy("scheme", "host", port: 8080, out string error);
+
+		//Alternatively you can set the proxy with code similar to the code below
 		//https://stackoverflow.com/questions/36095566/cefsharp-3-set-proxy-at-runtime has some additional examples
 		//var v = new Dictionary<string, object>
 		//{
