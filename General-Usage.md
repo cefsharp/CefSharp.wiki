@@ -103,7 +103,7 @@ https://github.com/stever/AppHostCefSharp
 - `WinForms` on screen keyboard potentially can benefit from `disable-usb-keyboard-detect` command line argument
 https://github.com/cefsharp/CefSharp/issues/1691#issuecomment-323603277
 - `WPF` users with `High DPI` monitors are recommended to install `.Net 4.6` on their target machines, as there is a bug in the `.Net Framework` that can potentially cause a `MILERR_WIN32ERROR Exception` see #2035 for details
-- `CEF` does not currently support `PNaCl` which is required to load `Google Earth` see http://magpcss.org/ceforum/viewtopic.php?f=6&t=15761
+- `Google Earth` currently requires `SharedBufferArray` which is disabled by default see https://github.com/cefsharp/CefSharp/discussions/3826#discussioncomment-1383028 on how to enable.
 
 ## Examples
 
