@@ -857,6 +857,18 @@ Here are some key points:
 browser = new ChromiumWebBrowser();
 browser.RequestContext = new RequestContext();
 
+// Use RequestContext.Configure to create a RequestContext using a 
+// Fluent style interface, can be used to set proxy, set preferences, cachePath
+// Use WithSharedSettings to share settings with another RequestContext
+// This one will share the same CachePath as the Global RequestContext
+var ctx = RequestContext.Configure()
+                .WithSharedSettings(Cef.GetGlobalRequestContext())
+                .WithPreference("webkit.webprefs.minimum_font_size", 24)
+                .Create();
+
+browser = new ChromiumWebBrowser("www.google.com");
+browser.RequestContext = ctx;
+
 //CustomRequestContextHanler needs to implement `IRequestContextHandler`
 //Default settings will be used, this means an in-memory cache (no data persisted)
 browser = new ChromiumWebBrowser();
