@@ -20,6 +20,7 @@ For more hints see the growing list of issues labelled as [`faq-able!`](https://
 * <a href="#JSEvent">13. How do you handle a Javascript event in C#?</a>
 * <a href="#DragDropWinForms">14. How can I implement WinForms drag & drop?</a>
 * <a href="#WPFBlurry">15. WPF blurry rendering</a>
+* <a href="#NetCoreBadImageFormatException">16. .Net Core 3.1/.Net 5/6/7+ BadImageFormatException</a>
 
 <a name="CallJS"/>
 
@@ -248,3 +249,20 @@ to override the `UseLayoutRounding` setting.
 - Changing RenderOptions.BitmapScalingMode` to `NearestNeighbor` may also work
 
 Visual Studios [Live XAML Debugger](https://docs.microsoft.com/en-us/visualstudio/xaml-tools/inspect-xaml-properties-while-debugging?view=vs-2019) is very useful in determining the root cause of the problem.
+
+<a name="NetCoreBadImageFormatException"/>
+
+### .Net Core 3.1/.Net 5/6/7+ BadImageFormatException
+
+When using `.Net Core 3.1/Net 5/6/7+` a `BadImageFormatException` can be very misleading.
+
+> Our diagnostics for mixed-mode assembly loading need a bit of work since they throw a BadImageFormatException for basically every failure.
+
+As per https://github.com/dotnet/runtime/issues/31743#issuecomment-582168696
+
+Basically any failure from the `.Net Runtime` when loading a mixed mode assembly (`VC++ dll like CefSharp.Core.Runtime.dll`) will cause a `BadImageFormatException`. Hopefully one day `Microsoft` will improve the error messaging.
+
+Most common cause are:
+- Missing [Microsoft Visual C++ Runtime](https://docs.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022) 
+- Forgetting to distribute `ijwhost.dll` (must be next to `CefSharp.Core.Runtime.dll`). 
+- The bitness of the dlls doesn't match, for instance you are trying to load an `x64` dll from an `x86` executable.
