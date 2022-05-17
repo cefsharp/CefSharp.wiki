@@ -355,15 +355,15 @@ Handlers can be used with both built-in schemes (`http://`, `https://`, etc) and
 
 Handlers can be used with both built-in schemes (HTTP, HTTPS, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the [ISchemeHandlerFactory](https://cefsharp.github.io/api/100.0.x/html/T_CefSharp_ISchemeHandlerFactory.htm) and [IResourceHandler](https://cefsharp.github.io/api/100.0.x/html/T_CefSharp_IResourceHandler.htm) classes to handle the request and provide response data. See [ResourceHandler](https://cefsharp.github.io/api/100.0.x/html/T_CefSharp_ResourceHandler.htm) for the default implementation of [IResourceHandler](https://cefsharp.github.io/api/100.0.x/html/T_CefSharp_IResourceHandler.htm), which has lots of useful static helper methods.
 
-A scheme handler is registered via the [CefSettings.RegisterScheme](https://cefsharp.github.io/api/100.0.x/html/M_CefSharp_AbstractCefSettings_RegisterScheme.htm) function. For example, you can register a handler for 'localfolder://cefsharp/' requests (there is another example below and there are working examples in the project source):
+A scheme handler is registered via the [CefSettings.RegisterScheme](https://cefsharp.github.io/api/100.0.x/html/M_CefSharp_AbstractCefSettings_RegisterScheme.htm) function. For example, you can register a handler for 'https://cefsharp.test/' requests (there is another example below and there are working examples in the project source):
 
 ```c#
 settings.RegisterScheme(new CefCustomScheme
 {
-	SchemeName = "localfolder",
-	DomainName = "cefsharp",
+	SchemeName = "https",
+	DomainName = "cefsharp.test",
 	SchemeHandlerFactory = new FolderSchemeHandlerFactory(rootFolder: @"..\..\..\..\CefSharp.Example\Resources",
-							hostName: "cefsharp", //Optional param no hostname/domain checking if null
+							hostName: "cefsharp.test", //Optional param no hostname/domain checking if null
 							defaultPage: "home.html") //Optional param will default to index.html
 });
 ```
