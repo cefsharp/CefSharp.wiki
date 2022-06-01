@@ -107,18 +107,6 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
     <td>All</td>
   </tr>
   <tr>
-    <td><del>natives_blob.bin</del></td>
-    <td><del>Yes</del></td>
-    <td>
-      V8 snapshot data.
-      <ul>
-        <li>Version 81.3.x and above the <b>natives_blob.bin</b> file has been removed (<a href="https://github.com/cefsharp/CefSharp/issues/3057">#3057</a>).</li>
-        <li>Version 79.1.x and below the file is <b>required</b>.</li>
-      </ul>
-    </td>
-    <td><= 79.1.x</td>
-  </tr>
-  <tr>
     <td>snapshot_blob.bin</td>
     <td><b>Yes</b></td>
     <td rowspan="2">V8 snapshot data.</td>
@@ -226,21 +214,50 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
     <td>&gt;=94.4.50</td>
   </tr>
   <tr>
-    <td>swiftshader\libEGL.dll</td>
-    <td>No</td>
+    <td colspan="4">
+      <b>CEF Deprecated resources:</b>
+      <br/>
+      The following components were included in older version and are <strong>no longer distributed</strong> with the runtime.
+    </td>
+  </tr>
+  <tr>
+    <th>Filename</th>
+    <th>Required</th>
+    <th>Description</th>
+    <th>Version</th>
+  </tr>
+  <tr>
+    <td><del>natives_blob.bin</del></td>
+    <td><del>Yes</del></td>
+    <td>
+      V8 snapshot data.
+      <ul>
+        <li>Version 81.3.x and above the <b>natives_blob.bin</b> file has been removed (<a href="https://github.com/cefsharp/CefSharp/issues/3057">#3057</a>).</li>
+        <li>Version 79.1.x and below the file is <b>required</b>.</li>
+      </ul>
+    </td>
+    <td><= 79.1.x</td>
+  </tr>
+  <tr>
+    <td><del>swiftshader\libEGL.dll</del></td>
+    <td><del>No</del></td>
     <td rowspan="2">
       <strong>SwiftShader</strong> support
       <br/>
       Deprecated support for software rendering using SwiftShader's GL libraries.
       Used as an alternative to SwANGLE when the `--use-gl=swiftshader-webgl`
       command-line flag is specified.
+      <ul>
+        <li>Version 102.0.x and above the <b>swiftshader</b> folder has been removed (<a href="https://github.com/cefsharp/CefSharp/issues/4085">#4085</a>).</li>
+        <li>Version 101.0.180 and below the folder is optional.</li>
+      </ul>
     </td>
-    <td>All</td>
+    <td>&lt;= 101.0.180</td>
   </tr>
   <tr>
-    <td>swiftshader\libGLESv2.dll</td>
-    <td>No</td>
-    <td>All</td>
+    <td><del>swiftshader\libGLESv2.dll</del></td>
+    <td><del>No</del></td>
+    <td>&lt;= 101.0.180</td>
   </tr>
   <tr>
     <td><del>cef.pak</del></td>
