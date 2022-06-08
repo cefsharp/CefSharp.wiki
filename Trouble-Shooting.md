@@ -258,7 +258,7 @@ The `Chromium DevTools` are available for debugging `Javascript`, you can load `
 ```c#
 using CefSharp;
 
-//WinForms
+//OffScreen
 browser.BrowserInitialized += (sender, args) =>
 {
     browser.ShowDevTools();
