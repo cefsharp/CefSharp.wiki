@@ -258,7 +258,7 @@ The `Chromium DevTools` are available for debugging `Javascript`, you can load `
 ```c#
 using CefSharp;
 
-//OffScreen
+//**OffScreen**
 browser.BrowserInitialized += (sender, args) =>
 {
     browser.ShowDevTools();
@@ -266,14 +266,30 @@ browser.BrowserInitialized += (sender, args) =>
 
 using CefSharp;
 
-//WinForms
+//**WinForms**
 browser.IsBrowserInitializedChanged += (sender, args) =>
 {
     browser.ShowDevTools();
 };
 
+//**WinForms (alternative)**
+// If you see the DevTools window flickering 
+// it's likely vying for focus with your form
+// open DevTools on your UI Thread.
 using CefSharp;
-//WPF
+
+browser.IsBrowserInitializedChanged += (sender, args) =>
+{
+    var browser = (ChromiumWebBrowser)sender;
+
+    browser.BeginInvoke((Action)delegate
+    {
+	browser.ShowDevTools();
+    });
+};
+
+using CefSharp;
+//**WPF**
 browser.IsBrowserInitializedChanged += (sender, args) =>
 {
     if ((bool)args.NewValue)
