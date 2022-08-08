@@ -185,9 +185,6 @@ public class Program
         [STAThread]
         public static void Main()
         {
-            //For Windows 7 and above, best to include relevant app.manifest entries as well
-            Cef.EnableHighDPISupport();
-	    
             //We're going to manually call Cef.Shutdown below, this maybe required in some complex scenarios
             CefSharpSettings.ShutdownOnExit = false;
 
@@ -962,21 +959,21 @@ Desktop applications using `WinForms/WPF` need to be made [DPI Aware](https://do
 
 **Note** If you mouse cursor is incorrectly positioned in the browser or the browser displays black boxes/border with rendering/resizing then your app needs to be made `DPI Aware`. Other parts of your application may also appear blurry or incorrectly-sized.
 
-There are a number of options used to configue the DPI awareness of a process:
+There are a number of options used to configure the DPI awareness of a process:
 
 1. [Through an application manifest setting](https://docs.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process#setting-default-awareness-with-the-application-manifest) (This is generally the preferred option)
-2. Via [app.config](https://docs.microsoft.com/en-us/dotnet/desktop/winforms/high-dpi-support-in-windows-forms?view=netframeworkdesktop-4.8#configuring-your-windows-forms-app-for-high-dpi-support) (**WinForms Only** where targeting .Net 4.7 and above)
-3. [Programmatically through an API call](https://docs.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process#setting-default-awareness-programmatically)
+2. Via [app.config](https://docs.microsoft.com/en-us/dotnet/desktop/winforms/high-dpi-support-in-windows-forms?view=netframeworkdesktop-4.8#configuring-your-windows-forms-app-for-high-dpi-support) (**WinForms Only** where targeting .Net 4.7 and above). **IMPORTANT** There is a mistake in the `Microsoft` documentation see https://github.com/dotnet/docs-desktop/issues/1485
+3. [Programmatically through an API call](https://docs.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process#setting-default-awareness-programmatically). This is not recommended for WinForms or WPF.
 
 Windows 10 1703 has additional improvements see https://blogs.windows.com/windowsdeveloper/2017/04/04/high-dpi-scaling-improvements-desktop-applications-windows-10-creators-update/ for more details. 
 
 ### WinForms High DPI
 
-Starting with the .NET Framework 4.7, Windows Forms includes enhancements for common high DPI and dynamic DPI scenarios. In previous versions of the .NET Framework, you used the manifest to add high DPI support. This approach is no longer recommended, since it overrides settings defined on the app.config file. Make sure to read [High DPI support in Windows Forms](https://docs.microsoft.com/en-us/dotnet/desktop/winforms/high-dpi-support-in-windows-forms?view=netframeworkdesktop-4.8) for further details from Microsoft.
+Starting with the .NET Framework 4.7, Windows Forms includes enhancements for common high DPI and dynamic DPI scenarios. In previous versions of the .NET Framework, you used the app.manifest to add high DPI support. This approach is no longer recommended, since it overrides settings defined on the app.config file. Make sure to read [High DPI support in Windows Forms](https://docs.microsoft.com/en-us/dotnet/desktop/winforms/high-dpi-support-in-windows-forms?view=netframeworkdesktop-4.8) for further details from Microsoft. **IMPORTANT** There is a mistake in the `Microsoft` documentation see https://github.com/dotnet/docs-desktop/issues/1485
 
 #### App.manifest
 **IMPORTANT**
-If you are targeting `.Net 4.7` or above `Microsoft` reccommends configuring `DPI Awareness` via the `app.config` rather than `app.manifest`. Make sure to read [High DPI support in Windows Forms](https://docs.microsoft.com/en-us/dotnet/desktop/winforms/high-dpi-support-in-windows-forms?view=netframeworkdesktop-4.8) for further details from Microsoft.
+If you are targeting `.Net 4.7` or above `Microsoft` recommends configuring `DPI Awareness` via the `app.config` rather than `app.manifest`. Make sure to read [High DPI support in Windows Forms](https://docs.microsoft.com/en-us/dotnet/desktop/winforms/high-dpi-support-in-windows-forms?view=netframeworkdesktop-4.8) for further details from Microsoft. **IMPORTANT** There is a mistake in the `Microsoft` documentation see https://github.com/dotnet/docs-desktop/issues/1485
  
 Set the default awareness using the [application manifest](https://docs.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process#setting-default-awareness-with-the-application-manifest). The following example is PerMonitor DPI Aware on Win 10 1703 and above and PerMonitor DPI aware on older version. Make sure you read https://docs.microsoft.com/en-us/windows/win32/hidpi/high-dpi-desktop-application-development-on-windows#dpi-awareness-mode which discusses the different `DPI Awareness` options. If you project doesn't already have an `app.manifest` use the `Visual Studio New Item` template to add one rather than doing so manually to ensure the relevant `<ApplicationManifest/>` entry in your `csproj/vbproj` file is added (it's a special type).
 
@@ -993,19 +990,16 @@ Set the default awareness using the [application manifest](https://docs.microsof
 ```
 
 #### Programmatically 
-Setting High DPI in code you can use the [Cef.EnableHighDPISupport();](https://cefsharp.github.io/api/102.0.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm) helper method. This calls the `Chromium` [base::win::EnableHighDPISupport();](https://cs.chromium.org/search/?q=EnableHighDPISupport()&sq=package:chromium&type=cs) function. You then have exactly the same settings as `Chromium` uses.
 
-[Cef.EnableHighDPISupport();](https://cefsharp.github.io/api/102.0.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm)  **must** be called very early on in your application execution, preferably in your application entry point (Program.Main).
-
-The [CefSharp.MinimalExample.WinForms](https://github.com/cefsharp/CefSharp.MinimalExample/tree/master/CefSharp.MinimalExample.WinForms) project contains a working example.
+For WinForms use the app.config option if possible or app.manifest if using an older version. Setting DPI Awareness programatically is not reccomended.
 
 ### WPF High DPI
 
 #### App.manifest
 
-Add the relevant entries see [Turn on Windows level Per monitor DPI awareness in app.manifest](https://github.com/microsoft/WPF-Samples/blob/master/PerMonitorDPI/readme.md#1turn-on-windows-level-per-monitor-dpi-awareness-in-appmanifest) for Microsofts reccommendations.
+Add the relevant entries see [Turn on Windows level Per monitor DPI awareness in app.manifest](https://github.com/microsoft/WPF-Samples/blob/master/PerMonitorDPI/readme.md#1turn-on-windows-level-per-monitor-dpi-awareness-in-appmanifest) for Microsoft recommendations.
 
-For a working example see https://github.com/cefsharp/CefSharp/blob/cefsharp/84/CefSharp.Wpf.Example/app.manifest for a working example.
+For a working example see https://github.com/cefsharp/CefSharp/blob/cefsharp/103/CefSharp.Wpf.Example/app.manifest for a working example.
 If you project doesn't already have an `app.manifest` use the `Visual Studio New Item` template to add one rather than doing so manually to ensure the relevant `<ApplicationManifest/>` entry in your `csproj/vbproj` file is added (it's a special type).
 
 ```
@@ -1020,17 +1014,24 @@ If you project doesn't already have an `app.manifest` use the `Visual Studio New
 </assembly>
 ```
 
-#### Programatically 
+#### Programmatically 
 
-`WPF` applications by default have an automatically generated `Program.Main` entry point which makes it harder to programatically set the `DPI`. See https://stackoverflow.com/a/26890426/4583726 for how to create a `Program.Main` then you can call [Cef.EnableHighDPISupport();](https://cefsharp.github.io/api/102.0.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm). This  **must** be called very early on in your application execution, preferably the first call in your custom Program.Main.
+`WPF` applications by default have an automatically generated `Program.Main` entry point which makes it harder to programmatically set the `DPI`. See https://stackoverflow.com/a/26890426/4583726 for how to create a `Program.Main` then you can call [Cef.EnableHighDPISupport();](https://cefsharp.github.io/api/102.0.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm). This  **must** be called very early on in your application execution, preferably the first call in your custom Program.Main.
+
+**Using `app.manifest` is preferred.**
 
 ### OffScreen High DPI
 
-Add the relevant `app.manifest` entries or call `Cef.EnableHighDPISupport()` (see above for an example). Read the `WinForms` section above, choose which option suites your needs.
+Add the relevant `app.manifest` entries or call `Cef.EnableHighDPISupport()`.
+
+#### Programmatically 
+Setting High DPI in code you can use the [Cef.EnableHighDPISupport();](https://cefsharp.github.io/api/102.0.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm) helper method. This calls the `Chromium` [base::win::EnableHighDPISupport();](https://cs.chromium.org/search/?q=EnableHighDPISupport()&sq=package:chromium&type=cs) function. You then have exactly the same settings as `Chromium` uses.
+
+[Cef.EnableHighDPISupport();](https://cefsharp.github.io/api/102.0.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm)  **must** be called very early on in your application execution, preferably in your application entry point (Program.Main).
 
 ### High DPI Additional Info
 
-`Chromium` by default performs all rendering in separate sub-process. Specifically the `GPU Compositor` needs to have a `DPI Awareness` that matches your main application. Currently the default used by the `CefSharp.BrowserSubprocess.exe` is `Per Monitor DPI Aware`. As a workaround use the `disable-gpu-compositing` command line arg and the `DPI Awareness` of your main application process will be used instead of the `DPI Awareness` specified by the `GPU Process` (which is used for `GPU Compositing`). Disabling `GPU Compositing` may have an impact on performance, when https://github.com/cefsharp/CefSharp/issues/2927 is complete it will be possible to programatically set the `DPI Awareness` used by the `CefSharp.BrowserSubprocess.exe`
+`Chromium` by default performs all rendering in separate sub-process. Specifically the `GPU Compositor` needs to have a `DPI Awareness` that matches your main application. Currently the default used by the `CefSharp.BrowserSubprocess.exe` is `Per Monitor DPI Aware`. As a workaround use the `disable-gpu-compositing` command line arg and the `DPI Awareness` of your main application process will be used instead of the `DPI Awareness` specified by the `GPU Process` (which is used for `GPU Compositing`). Disabling `GPU Compositing` may have an impact on performance, when https://github.com/cefsharp/CefSharp/issues/2927 is complete it will be possible to programmatically set the `DPI Awareness` used by the `CefSharp.BrowserSubprocess.exe`
 
 ```c#
 var settings = new CefSettings();
