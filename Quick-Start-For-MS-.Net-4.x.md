@@ -14,15 +14,15 @@ Install one of the following via the `Nuget Package Manager` from within Visual 
 
 ### 3.0 Read the Docs
 
-    - Review the [Post Installation](https://github.com/cefsharp/CefSharp/blob/master/NuGet/Readme.txt#L7) steps in the `Readme.txt` file that's opened in `Visual Studio` upon installation.
-    - Review the [Release Notes](https://github.com/cefsharp/CefSharp/releases) for the version you just installed, a list of `Known Issues` for the problems we're currently aware of.
-   - Check out the [API Doc](http://cefsharp.github.io/api/), it's version specific, make sure you pick the correct version.
+- Review the [Post Installation](https://github.com/cefsharp/CefSharp/blob/master/NuGet/Readme.txt#L7) steps in the `Readme.txt` file that's opened in `Visual Studio` upon installation.
+- Review the [Release Notes](https://github.com/cefsharp/CefSharp/releases) for the version you just installed, a list of `Known Issues` for the problems we're currently aware of.
+- Check out the [API Doc](http://cefsharp.github.io/api/), it's version specific, make sure you pick the correct version.
 
 ### 4.0 Add app.manifest to your application
 
 
 
-### 5.0 Add a ChromiumWebBrowser to your application.
+### 5.0 Add ChromiumWebBrowser to your application.
 
 <table>
 <tr>
