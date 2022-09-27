@@ -48,7 +48,41 @@ If your proj file specifies multiple platforms e.g. `<Platforms>x86;x64</Platfor
     - Review the [Release Notes](https://github.com/cefsharp/CefSharp/releases) for the version you just installed, a list of `Known Issues` for the problems we're currently aware of.
    - Check out the [API Doc](http://cefsharp.github.io/api/), it's version specific, make sure you pick the correct version.
 
-### 4.0 Add ChromiumWebBrowser to your application.
+### 4.0 Add app.manifest to your application
+
+Add an [app.manifest](https://learn.microsoft.com/en-us/windows/win32/sbscs/application-manifests) to your exe if you don't already have one, it's required for Windows 10 compatibility, GPU Acceleration, HighDPI support and tooltips. See https://learn.microsoft.com/en-us/windows/win32/w8cookbook/windows-version-check#declaring-windows-10-compatibility-with-an-app-manifest
+
+```xml
+<!-- example.exe.manifest -->
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1" xmlns:asmv3="urn:schemas-microsoft-com:asm.v3">
+    <assemblyIdentity
+        type="win32"
+        name="Contoso.ExampleApplication.ExampleBinary"
+        version="1.2.3.4"
+        processorArchitecture="x86"
+    />
+    <description>Contoso Example Application</description>
+    <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+        <application>
+            <!-- Windows 10 -->
+            <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/> <!-- * ADD THIS LINE * -->
+            <!-- Windows 8.1 -->
+            <supportedOS Id="{1f676c76-80e1-4239-95bb-83d0f6d0da78}"/>
+            <!-- Windows 8 -->
+            <supportedOS Id="{4a2f28e3-53b9-4441-ba9c-d69d4a4a6e38}"/>
+            <!-- Windows 7 -->
+            <supportedOS Id="{35138b9a-5d96-4fbd-8e2d-a2440225f93a}"/>
+            <!-- Windows Vista -->
+            <supportedOS Id="{e2011457-1546-43c5-a5fe-008deee3d3f0}"/> 
+        </application>
+    </compatibility>
+</assembly>
+```
+
+The https://github.com/cefsharp/CefSharp.MinimalExample project contains an example app.manifest file in the root of the WPF/WinForms/OffScreen examples. 
+
+### 5.0 Add ChromiumWebBrowser to your application.
 
 <table>
 <tr>
@@ -104,7 +138,9 @@ browser.LoadUrl("https://github.com");
 </tr>
 </table>
     
-### 4.1 Execute some JavaScript (optional)
+### 5.1 Execute some JavaScript (optional)
+
+See https://github.com/cefsharp/CefSharp/wiki/General-Usage#javascript-integration for more details
 
 ```c#
 // Add usage statement to access additional functionality
@@ -117,7 +153,7 @@ if(response.Success)
 }
 ```
 
-### 5.0 Publish
+### 6.0 Publish
 
 ```
 # For x86
@@ -128,7 +164,7 @@ dotnet publish -c Release -f net5.0 -r win-x64
 dotnet publish -c Release -f net5.0 -r win-arm64
 ```
 
-### 6.0 SelfPublish and SelfContained (Optional)
+### 7.0 SelfPublish and SelfContained (Optional)
 
 You will need to self host the `BrowserSubProcess` using your main application executable.
 See https://github.com/cefsharp/CefSharp/issues/3407 for details
