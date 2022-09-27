@@ -10,4 +10,4 @@ To get started with `CefSharp` checkout the [CefSharp.MinimalExample](https://gi
 Use the instructions at [Quick Start For MS .Net 4.x](https://github.com/cefsharp/CefSharp/wiki/Quick-Start-For-MS-.Net-4.x)
 
 ## Installation (MS .Net Core 3.1/.Net 5.0/.Net 6.0)
-Use the instructions at [Quick Start for .Net 5.0 or greater](https://github.com/cefsharp/CefSharp/wiki/Quick-Start--for-MS-.Net-5.0-or-greater)
+Use the instructions at [Quick Start for .Net 5.0 or greater](https://github.com/cefsharp/CefSharp/wiki/Quick-Start-For-MS-.Net-5.0-or-greater.md)
