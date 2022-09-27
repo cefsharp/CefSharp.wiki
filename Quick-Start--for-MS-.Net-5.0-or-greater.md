@@ -48,7 +48,7 @@ If your proj file specifies multiple platforms e.g. `<Platforms>x86;x64</Platfor
     - Review the [Release Notes](https://github.com/cefsharp/CefSharp/releases) for the version you just installed, a list of `Known Issues` for the problems we're currently aware of.
    - Check out the [API Doc](http://cefsharp.github.io/api/), it's version specific, make sure you pick the correct version.
 
-### 4.0 Add a ChromiumWebBrowser to your application.
+### 4.0 Add ChromiumWebBrowser to your application.
 
 <table>
 <tr>
