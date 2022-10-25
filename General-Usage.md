@@ -1101,30 +1101,180 @@ You can use this method to obtain Win32 mouse messages.
 ## Popups
 
 A common request is to control popup creation. Implement `ILifeSpanHandler.OnBeforePopup` to control how popups are created. To cancel popup creation altogether simply `return true;`.
+You can use the default [LifeSpanHandler](https://cefsharp.github.io/api/105.3.x/html/T_CefSharp_WinForms_Handler_LifeSpanHandler.htm) implemention to avoid implementing the whole interface.
 
 ```c#
-bool ILifeSpanHandler.OnBeforePopup(IWebBrowser browserControl, IBrowser browser, IFrame frame, string targetUrl, string targetFrameName, WindowOpenDisposition targetDisposition, bool userGesture, IPopupFeatures popupFeatures, IWindowInfo windowInfo, IBrowserSettings browserSettings, ref bool noJavascriptAccess, out IWebBrowser newBrowser)
-{
-    //Set newBrowser to null unless you're attempting to host the popup in a new instance of ChromiumWebBrowser
-    newBrowser = null;
+chromiumWebBrowser.LifeSpanHandler = new LifeSpanHandler();
 
-    return true; //Return true to cancel the popup creation
+public class LifeSpanHandler : CefSharp.Handler.LifeSpanHandler
+{
+	protected override bool OnBeforePopup(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, string targetUrl, string targetFrameName, WindowOpenDisposition targetDisposition, bool userGesture, IPopupFeatures popupFeatures, IWindowInfo windowInfo, IBrowserSettings browserSettings, ref bool noJavascriptAccess, out IWebBrowser newBrowser)
+	{
+		newBrowser = null;
+		
+		//Return true to cancel the popup creation
+		return true;
+	}
 }
 ```
 
-You can cancel popup creation and open the URL in a new `ChromiumWebBrowser` instance of your choosing using this method. It is important to note the parent-child relationship will not exist using this method. So in general it's not recommended. 
+You can cancel popup creation and open targetUrl in a new `ChromiumWebBrowser` instance. It is important to note the parent-child relationship will not exist using this method. So in general it's not recommended. 
 
-**EXPERIMENTAL** OPTION 1:
-Allows you to host the popup using the `newBrowser` param in `OnBeforePopup`. There are some known issues (search on the `GitHub` project). If you use this method and experience a problem then you will have to take responsibility and get the problem resolved with the CEF project. It's also important to note that the events like `LoadingStateChanged` etc are not called for popups. If you use this method, implement the relevant handler.
+### WinForms - Hosting Popup using TAB Control
 
-**EXPERIMENTAL** OPTION 2:
-Use `IWindowInfo.SetAsChild` to specify the parent handle. To use this in WPF you would need to use the WinForms host.
-Using this method you would need to handle the move and resize events. This would roughly look like:
+For WinForms you can use the build in [LifeSpanHandler](https://cefsharp.github.io/api/105.3.x/html/T_CefSharp_WinForms_Handler_LifeSpanHandler.htm) implementation to host a popup browser as a TAB.
 
-- Grab the `IBrowserHost` from the newly created `IBrowser` instance that represents the popup then subscribe to window move notifications and call `NotifyMoveOrResizeStarted`
-- Call `SetWindowPos` on the browser HWND when the size changes (set to 0,0 when hidden to stop rendering)
+```c#
+browser.LifeSpanHandler = CefSharp.WinForms.Handler.LifeSpanHandler
+	.Create()
+	.OnPopupCreated((ctrl, targetUrl) =>
+	{
+		//Add popup to new parent control e.g. Tab
+		parent.Controls.Add(ctrl);
+	})
+	.OnPopupDestroyed((ctrl, popupBrowser) =>
+	{
+		//If browser is disposed or the handle has been released then we don't
+		//need to remove the tab (likely removed from menu)
+		if (!ctrl.IsDisposed && ctrl.IsHandleCreated)
+		{
+			parent.Controls.Remove(ctrl);
+		}
+	}).Build(); 
+```
 
-There are examples in the project source though they are **EXPERIMENTAL** and there are no guarantees they're working. Option 2 has an incomplete example though reports suggest it works well, though the person never contributed a working example.
+### WPF - Hosting Popup in new Window (EXPERIMENTAL)
+
+Allows you to host the popup using the `newBrowser` param in `OnBeforePopup` in WPF.
+There are some known **UPSTREAM** issues with this approach and will need to be fixed in [CEF](https://bitbucket.org/chromiumembedded/cef).
+
+```c#
+/// <summary>
+/// WPF - EXPERIMENTAL LifeSpanHandler implementation that demos hosting a popup in a new ChromiumWebBrowser instance
+/// hosted in a new Window.
+/// </summary>
+public class ExperimentalLifespanHandler : CefSharp.Handler.LifeSpanHandler
+{
+	[DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+	private static extern int GetWindowText(IntPtr hWnd, StringBuilder lpString, int nMaxCount);
+
+	[DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+	private static extern int GetWindowTextLength(IntPtr hWnd);
+
+	private static string GetWindowTitle(IntPtr hWnd)
+	{
+		// Allocate correct string length first
+		int length = GetWindowTextLength(hWnd);
+		var sb = new StringBuilder(length + 1);
+		GetWindowText(hWnd, sb, sb.Capacity);
+		return sb.ToString();
+	}
+
+	protected override bool OnBeforePopup(IWebBrowser browserControl, IBrowser browser, IFrame frame, string targetUrl, string targetFrameName, WindowOpenDisposition targetDisposition, bool userGesture, IPopupFeatures popupFeatures, IWindowInfo windowInfo, IBrowserSettings browserSettings, ref bool noJavascriptAccess, out IWebBrowser newBrowser)
+	{
+		var chromiumWebBrowser = (ChromiumWebBrowser)browserControl;
+
+		ChromiumWebBrowser popupChromiumWebBrowser = null;
+
+		var windowX = (windowInfo.X == int.MinValue) ? double.NaN : windowInfo.X;
+		var windowY = (windowInfo.Y == int.MinValue) ? double.NaN : windowInfo.Y;
+		var windowWidth = (windowInfo.Width == int.MinValue) ? double.NaN : windowInfo.Width;
+		var windowHeight = (windowInfo.Height == int.MinValue) ? double.NaN : windowInfo.Height;
+
+		// Invoke onto the WPF UI Thread to create a new Window/UI Control
+		chromiumWebBrowser.Dispatcher.Invoke(() =>
+		{
+			var owner = System.Windows.Window.GetWindow(chromiumWebBrowser);
+			popupChromiumWebBrowser = new ChromiumWebBrowser();
+
+			popupChromiumWebBrowser.SetAsPopup();
+			popupChromiumWebBrowser.LifeSpanHandler = this;
+
+			var popup = new System.Windows.Window
+			{
+				Left = windowX,
+				Top = windowY,
+				Width = windowWidth,
+				Height = windowHeight,
+				Content = popupChromiumWebBrowser,
+				Owner = owner,
+				Title = targetFrameName
+			};
+
+			var windowInteropHelper = new System.Windows.Interop.WindowInteropHelper(popup);
+			//Create the handle Window handle (In WPF there's only one handle per window, not per control)
+			var handle = windowInteropHelper.EnsureHandle();
+
+			//The parentHandle value will be used to identify monitor info and to act as the parent window for dialogs,
+			//context menus, etc. If parentHandle is not provided then the main screen monitor will be used and some
+			//functionality that requires a parent window may not function correctly.
+			windowInfo.SetAsWindowless(handle);
+
+			popup.Closed += (o, e) =>
+			{
+				var w = o as System.Windows.Window;
+				if (w != null && w.Content is IWebBrowser)
+				{
+					(w.Content as IWebBrowser).Dispose();
+					w.Content = null;
+				}
+			};
+		});
+
+		newBrowser = popupChromiumWebBrowser;
+
+		return false;
+	}
+
+	protected override void OnAfterCreated(IWebBrowser browserControl, IBrowser browser)
+	{
+		if (!browser.IsDisposed && browser.IsPopup)
+		{
+			var windowTitle = GetWindowTitle(browser.GetHost().GetWindowHandle());
+
+			//CEF doesn't currently provide an option to determine if the new Popup is
+			//DevTools so we use a hackyworkaround to check the Window Title.
+			//DevTools is hosted in it's own popup, we don't perform any action here
+			if (windowTitle != "DevTools")
+			{
+				var chromiumWebBrowser = (ChromiumWebBrowser)browserControl;
+
+				chromiumWebBrowser.Dispatcher.Invoke(() =>
+				{
+					var owner = System.Windows.Window.GetWindow(chromiumWebBrowser);
+
+					if (owner != null && owner.Content == browserControl)
+					{
+						owner.Show();
+					}
+				});
+			}
+		}
+	}
+
+	protected override void OnBeforeClose(IWebBrowser browserControl, IBrowser browser)
+	{
+		if (!browser.IsDisposed && browser.IsPopup)
+		{
+			//DevTools is hosted in it's own popup, we don't perform any action here
+			if (!browser.MainFrame.Url.Equals("devtools://devtools/devtools_app.html"))
+			{
+				var chromiumWebBrowser = (ChromiumWebBrowser)browserControl;
+
+				chromiumWebBrowser.Dispatcher.Invoke(() =>
+				{
+					var owner = System.Windows.Window.GetWindow(chromiumWebBrowser);
+
+					if (owner != null && owner.Content == browserControl)
+					{
+						owner.Close();
+					}
+				});
+			}
+		}
+	}
+}
+```
 
 ## JavaScript Integration
 
