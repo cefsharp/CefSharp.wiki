@@ -2190,3 +2190,141 @@ settings.CefCommandLineArgs.Add("ignore-certificate-errors");
 
 Cef.Initialize(settings);
 ```
+
+## Saving Downloads
+
+To enable saving of downloaded files you need to assign an instance of [IDownloadHandler](https://cefsharp.github.io/api/107.1.x/html/T_CefSharp_IDownloadHandler.htm) to the [ChromiumWebBrowser.DownloadHandler](https://cefsharp.github.io/api/107.1.x/html/P_CefSharp_IWebBrowser_DownloadHandler.htm) property.
+
+The examples below will use the **Fluent implementation** for ease of use, you can use any of the following:
+- Create an inline implementing using [CefSharp.Fluent.DownloadHandler.Create](https://cefsharp.github.io/api/107.1.x/html/M_CefSharp_Fluent_DownloadHandler_Create.htm)
+- Create a class that inherits from [DownloadHandler](https://cefsharp.github.io/api/107.1.x/html/T_CefSharp_Handler_DownloadHandler.htm) and override only the methods you require.
+- Create a class that directly implements [IDownloadHandler](https://cefsharp.github.io/api/107.1.x/html/T_CefSharp_IDownloadHandler.htm) interface.
+
+#### Always save to specific folder
+
+```c#
+using CefSharp.Fluent;
+
+//Save all files to temp folder, update to whatever suites you.
+var userTempPath = System.IO.Path.GetTempPath();
+
+chromiumWebBrowser.DownloadHandler =
+                    DownloadHandler.UseFolder(userTempPath,
+                        (chromiumBrowser, browser, downloadItem, callback) =>
+                        {
+                            // To access the UI you'll need to use the Dispatcher.InvokeAsync (WPF)
+                            // or Control.BeginInvoke (WinForms)
+                            if(downloadItem.IsComplete)
+                            {
+                                //TODO: Add code here
+                            }
+                            else if(downloadItem.IsCancelled)
+                            {
+                                //TODO: Add code here
+                            }
+                        });
+```
+
+
+#### Ask user where to save files
+
+```c#
+using CefSharp.Fluent;
+
+chromiumWebBrowser.DownloadHandler =
+                    Fluent.DownloadHandler.AskUser((chromiumBrowser, browser, downloadItem, callback) =>
+                        {
+                            // To access the UI you'll need to use the Dispatcher.InvokeAsync (WPF)
+                            // or Control.BeginInvoke (WinForms)
+                            if(downloadItem.IsComplete)
+                            {
+                                //TODO: Add code here
+                            }
+                            else if(downloadItem.IsCancelled)
+                            {
+                                //TODO: Add code here
+                            }
+                        });
+
+```
+
+#### Save download WPF Example
+
+A simple WPF example might look something like the following:
+
+```c#
+using CefSharp.Fluent;
+
+browser.DownloadHandler = CefSharp.Fluent.DownloadHandler
+	.Create()
+	.CanDownload((chromiumWebBrowser, browser, url, requestMethod) =>
+	{
+		//All all downloads
+		return true;
+	})
+	.OnBeforeDownload((chromiumWebBrowser, browser, downloadItem, callback) =>
+	{
+		UpdateDownloadAction("OnBeforeDownload", downloadItem);
+
+		callback.Continue("", showDialog: true);
+
+	}).OnDownloadUpdated((chromiumWebBrowser, browser, downloadItem, callback) =>
+	{
+		UpdateDownloadAction("OnDownloadUpdated", downloadItem);
+	})
+	.Build();
+	
+private void UpdateDownloadAction(string downloadAction, DownloadItem downloadItem)
+{
+  // Invoke on the WPF UI Thread
+	this.Dispatcher.InvokeAsync(() =>
+	{
+		var viewModel = (BrowserTabViewModel)this.DataContext;
+		viewModel.LastDownloadAction = downloadAction;
+		viewModel.DownloadItem = downloadItem;
+	});
+}
+```
+
+#### Hide popup window opened by download
+
+For downloads that open a popup window it maybe desirable to hide that popup once the download has started, closing once complete or cancelled.
+
+```c#
+[DllImport("user32.dll")]
+[return: MarshalAs(UnmanagedType.Bool)]
+private static extern bool IsWindowVisible(IntPtr hWnd);
+
+[DllImport("user32.dll")]
+private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+var tempPath = System.IO.Path.GetTempPath();
+
+browser.DownloadHandler =
+	Fluent.DownloadHandler.UseFolder(tempPath,
+		(chromiumBrowser, browser, downloadItem, callback) =>
+		{
+      // To access the UI you'll need to use the Dispatcher.InvokeAsync (WPF)
+      // or Control.BeginInvoke (WinForms)
+			if (downloadItem.IsComplete || downloadItem.IsCancelled)
+			{
+				if (browser.IsPopup && !browser.HasDocument)
+				{
+					browser.GetHost().CloseBrowser(true);
+				}
+			}
+			//TODO: You may wish to customise this condition to better suite your
+			//requirements. 
+			else if(downloadItem.ReceivedBytes < 100)
+			{
+				var popupHwnd = browser.GetHost().GetWindowHandle();
+
+				var visible = IsWindowVisible(popupHwnd);
+				if(visible)
+				{
+					const int SW_HIDE = 0;
+					ShowWindow(popupHwnd, SW_HIDE);
+				}
+			}
+		});
+```
