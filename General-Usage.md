@@ -1717,13 +1717,56 @@ browser.RequestHandler = new CustomRequestHandler();
 
 ## DevTools
 
-You can open DevTools from within CefSharp. Not all features work. Anything that's missing needs to be implemented in CEF.
+The `Chromium DevTools` are available for debugging `Javascript`, you can load `DevTools` programatically using the [chromiumWebBrowser.ShowDevTools()](https://cefsharp.github.io/api/109.1.x/html/M_CefSharp_WebBrowserExtensions_ShowDevTools_1.htm) method (there is a corresponding [chromiumWebBrowser.CloseDevTools()](https://cefsharp.github.io/api/109.1.x/html/M_CefSharp_WebBrowserExtensions_CloseDevTools_1.htm) method also). Make sure to add `using CefSharp;` to your usings statements.
+If you are new to DevTools check out the official [Chrome guide](https://developers.google.com/web/tools/chrome-devtools/#beginners).
+
+**Make sure you call this after the browser has been initialized.**
 
 ```c#
-browser.ShowDevTools();
+using CefSharp;
+
+//**OffScreen**
+browser.BrowserInitialized += (sender, args) =>
+{
+    browser.ShowDevTools();
+};
+
+using CefSharp;
+
+//**WinForms**
+browser.IsBrowserInitializedChanged += (sender, args) =>
+{
+    browser.ShowDevTools();
+};
+
+//**WinForms (alternative)**
+// If you see the DevTools window flickering 
+// it's likely vying for focus with your form
+// open DevTools on your UI Thread.
+using CefSharp;
+
+browser.IsBrowserInitializedChanged += (sender, args) =>
+{
+    var browser = (ChromiumWebBrowser)sender;
+
+    browser.BeginInvoke((Action)delegate
+    {
+	    browser.ShowDevTools();
+    });
+};
+
+using CefSharp;
+//**WPF**
+browser.IsBrowserInitializedChanged += (sender, args) =>
+{
+    if ((bool)args.NewValue)
+    {
+        browser.ShowDevTools();
+    }
+};
 ```
 
-You can connect Chrome to a running instance. This will likely give you more options (not all that exist within Chrome unfortunately).
+Alternatively you can connect Chrome to a running instance.
 
 ```c#
 var settings = new CefSettings();
