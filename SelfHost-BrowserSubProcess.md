@@ -7,7 +7,7 @@ It is possible and in some cases **required** that you `Self Host` the `BrowserS
 - You **MUST** set performDependencyCheck to **false**.
 - For `.Net Core 3.1/5/6/7` when Publishing a Single file you **must** `Self Host`.
 - Better user experience when it comes to firewall permission prompts.
-- DPI Awareness with match that of your application. 
+- DPI Awareness will match that of your application. 
 - `32bit executables` should be made [LargeAddressAware](https://learn.microsoft.com/en-us/cpp/build/reference/largeaddressaware-handle-large-addresses?view=msvc-170). See also https://github.com/cefsharp/CefSharp/wiki/General-Usage#win32-out-of-memory
 - If running on `Terminal Server` then make your application [TSAware](https://learn.microsoft.com/en-us/cpp/build/reference/tsaware-create-terminal-server-aware-application?view=msvc-170)
 
