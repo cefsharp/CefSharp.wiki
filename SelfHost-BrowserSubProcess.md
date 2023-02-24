@@ -9,6 +9,7 @@ It is possible and in some cases **required** that you `Self Host` the `BrowserS
 - Better user experience when it comes to firewall permission prompts.
 - DPI Awareness will match that of your application. 
 - `32bit executables` should be made [LargeAddressAware](https://learn.microsoft.com/en-us/cpp/build/reference/largeaddressaware-handle-large-addresses?view=msvc-170). See also https://github.com/cefsharp/CefSharp/wiki/General-Usage#win32-out-of-memory
+- For `64bit` executables increasing the [Stack Size to 8mb](https://github.com/cefsharp/CefSharp/issues/3986) to match `Chromium` is recommended.
 - If running on `Terminal Server` then make your application [TSAware](https://learn.microsoft.com/en-us/cpp/build/reference/tsaware-create-terminal-server-aware-application?view=msvc-170)
 
 #### WinForms
@@ -49,7 +50,7 @@ public static class Program
 #### WPF
 
 For `WPF` there are a few steps required as the compiler generates the **Main** method for you. You need to:
-- Create your own custom entry point (typically adding a `Program.cs` file with a `static Main` method)
+- Create your own custom entry point (typically adding a `Program.cs` file with a `static Main` method) that calls [Application.Run](https://learn.microsoft.com/en-us/dotnet/api/system.windows.application.run?view=windowsdesktop-7.0)
 - Change the `<StartupObject/>` to use your own main method, (Right click Properties on your project, Startup Object is a dropdown or edit your proj file manually).
 
 Your `proj` file should look something like:
