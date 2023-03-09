@@ -13,8 +13,10 @@ Use **one** of the following in your proj file.
 ```xml
 <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x86</RuntimeIdentifier>
 <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
-<!-- Will default to your current build architecture, in most cases this will be win-x86 -->
+<!-- Use $(NETCoreSdkRuntimeIdentifier) in most cases this will be win-x86 -->
 <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
+<!-- .Net 7.0 introduces a new UseCurrentRuntimeIdentifier property-->
+<UseCurrentRuntimeIdentifier Condition="'$(UseCurrentRuntimeIdentifier)' == ''">true</UseCurrentRuntimeIdentifier>
 
 <!--
 You should also set
@@ -149,11 +151,11 @@ if(response.Success)
 
 ```
 # For x86
-dotnet publish -c Release -f net5.0 -r win-x86
+dotnet publish -c Release -f net6.0-windows -r win-x86
 # For x64
-dotnet publish -c Release -f net5.0 -r win-x64
+dotnet publish -c Release -f net6.0-windows -r win-x64
 # For arm64
-dotnet publish -c Release -f net5.0 -r win-arm64
+dotnet publish -c Release -f net6.0-windows -r win-arm64
 ```
 
 ### 7.0 SelfPublish and SelfContained (Optional)
