@@ -28,6 +28,7 @@ Class MyLifeSpanHandler : Inherits WinForms.Handler.LifeSpanHandler
     Browser.LifeSpanHandler = Me
     Browser.Dock = DockStyle.Fill
 
+    'This is a simple test, you can get better detail from targetDisposition
     If popupFeatures.IsPopup Then
      'Create your popup form
      Dim Frm = New MyPopupFrm
