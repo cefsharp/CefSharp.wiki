@@ -1,4 +1,4 @@
-### To intercept `OnBeforePopup` messages from CEFSharp, implement your own `Winforms.LifeSpanHandler`
+### Implement your own `Winforms.LifeSpanHandler`
 
 When creating your own ChromiumWebBrowser instance, set the LifeSpanHandler to your own handler. You can use a global lifespan handler, rather than one for each browser.
 
@@ -10,7 +10,7 @@ Dim MyBrowser As New ChromiumWebBrowser()
 MyBrowser.LifeSpanHandler = HandlerInstance
 ```
 
-### The LifespanHandler receives the event when a new popup is needed.
+### Handling `OnBeforePopup` in the` LifespanHandler`.
 
 CEF will navigate the newBrowser and create a new  renderer instance where needed. If the URL is on the the same site as the opener, it will use the same renderer.
 
