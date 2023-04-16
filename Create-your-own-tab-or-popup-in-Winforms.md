@@ -64,8 +64,8 @@ When a popup is closed by CEF e.g. from script, the `DoClose()` event is raised 
   Dim Browser = CType(chromiumWebBrowser, ChromiumWebBrowser)
   'Simple way to identify your popup
   If Browser.Name = "MyPopup" Then
+   'Close the parent form or tab from it's thread. (You may have to dispose related objects).
    Browser.BeginInvoke(
-    'Close the parent form or tab from it's thread. (You may have to dispose related objects).`
     Sub() Browser.Parent.Dispose())
    'Cancel default close message from CEF
    Return True
