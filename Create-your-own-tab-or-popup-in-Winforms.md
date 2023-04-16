@@ -24,6 +24,8 @@ Class MyLifeSpanHandler : Inherits WinForms.Handler.LifeSpanHandler
    Sub()
     'Create browser without URL and set as popup
     Browser = New ChromiumWebBrowser()
+    'Identify popup to use in DoClose
+    Browser.Name - "MyPopup"
     Browser.SetAsPopup
     Browser.LifeSpanHandler = Me
     Browser.Dock = DockStyle.Fill
@@ -49,5 +51,26 @@ Class MyLifeSpanHandler : Inherits WinForms.Handler.LifeSpanHandler
   'Return false (True cancels any popup)
   Return False
  End Function
-End Class
+
+ 'Other functions in LifeSpanHandler...
+```
+### Handling `DoClose` request to close the popup
+When a popup is closed by CEF, e.g. from script, the `DoClose()` event is raised in the `LifeSpanHandler`.
+
+``` vb
+ 'Function inside MyLifeSpanHandler
+ Protected Overrides Function DoClose(WebBrowser As IWebBrowser, browser As IBrowser) As Boolean
+  'Get ChromiumWebBrowser 
+  Dim Browser = CType(chromiumWebBrowser, ChromiumWebBrowser)
+  If Browser.Name = "MyPopup" Then
+   Browser.BeginInvoke(
+    'Close the parent form or tab. (You may have to dispose related objects).`
+    Sub() Browser.Parent.Dispose())
+   'Cancel default close message from CEF
+   Return True
+  Else
+   'Not our popup so allow close message from CEF
+   Return False
+  End If
+ End Function
 ```
