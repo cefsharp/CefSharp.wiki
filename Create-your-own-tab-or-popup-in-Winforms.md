@@ -55,7 +55,7 @@ Class MyLifeSpanHandler : Inherits WinForms.Handler.LifeSpanHandler
  'Other functions in LifeSpanHandler...
 ```
 ### Handling `DoClose` request to close the popup
-When a popup is closed by CEF: e.g. from script, the `DoClose()` event is raised in the `LifeSpanHandler`.
+When a popup is closed by CEF e.g. from script, the `DoClose()` event is raised in the `LifeSpanHandler`.
 
 ``` vb
  'Function inside MyLifeSpanHandler
