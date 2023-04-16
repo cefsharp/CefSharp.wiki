@@ -61,7 +61,7 @@ When a popup is closed by CEF e.g. from script, the `DoClose()` event is raised 
  'Function inside MyLifeSpanHandler
  Protected Overrides Function DoClose(WebBrowser As IWebBrowser, browser As IBrowser) As Boolean
   'Get ChromiumWebBrowser 
-  Dim Browser = CType(chromiumWebBrowser, ChromiumWebBrowser)
+  Dim Browser = CType(WebBrowser, ChromiumWebBrowser)
   'Simple way to identify your popup
   If Browser.Name = "MyPopup" Then
    'Close the parent form or tab from it's thread. (You may have to dispose related objects).
