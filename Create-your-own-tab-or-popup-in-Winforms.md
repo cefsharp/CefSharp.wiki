@@ -25,7 +25,7 @@ Class MyLifeSpanHandler : Inherits WinForms.Handler.LifeSpanHandler
     'Create browser without URL and set as popup
     Browser = New ChromiumWebBrowser()
     'Identify popup to use in DoClose
-    Browser.Name - "MyPopup"
+    Browser.Name = "MyPopup"
     Browser.SetAsPopup
     Browser.LifeSpanHandler = Me
     Browser.Dock = DockStyle.Fill
