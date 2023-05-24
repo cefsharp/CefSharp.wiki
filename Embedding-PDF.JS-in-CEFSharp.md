@@ -129,7 +129,12 @@ End Sub
 ' Redirect to original if history or reload
 Function OnBeforeBrowse(WebBrowser As IWebBrowser, browser As IBrowser, frame As IFrame, request As IRequest, userGesture As Boolean, isRedirect As Boolean) As Boolean Implements IRequestHandler.OnBeforeBrowse
 	' Cancel if reloading PDF
-	Return PDFIsReload(Request.Url)
+	If PDFIsReload(Request.Url)
+		Return True
+	Else
+		PDFLoading = False
+		Return False
+	End If
 End Function
 ```
 
