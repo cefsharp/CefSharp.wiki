@@ -24,7 +24,7 @@ It's UI is acccessible as HTML and CSS files, so can also be skinned to your own
 #### Reloading and history
 The PDF.JS viewer is loaded with a query string of the original url e.g `pdfjs://viewer/web/viewer.html?https://original.com/pdffile.pdf`, *this is not used by the viewer, only to navigate on reload or history*.
 
-When the browser reloads or history is navigated, cancel the navigation and reload the original Url to trigger the download and viewer loading.
+When the browser reloads or history is navigated, cancel the navigation and reload the original PDF Url to trigger the download and viewer loading.
 
 #### Browser address
 
