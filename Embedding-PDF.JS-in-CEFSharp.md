@@ -76,7 +76,7 @@ addEventListener("webviewerloaded", function(){
 })
 ```
 
-You could do this in `Browser.LoadingStateChanged`, but as the viewer loads asynchronously, it may not be completed when the page as finished loading.
+You could do this in `Browser.LoadingStateChanged`, but as the viewer loads asynchronously, it may not be completed when the page is finished loading.
 
 ``` vb
 Private Sub Browser_LoadingStateChanged(Sender As Object, e As LoadingStateChangedEventArgs) Handles Browser.LoadingStateChanged
