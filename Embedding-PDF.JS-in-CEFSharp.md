@@ -135,7 +135,7 @@ Private Function PDFBeforeDownload(Item As DownloadItem) As Boolean
 		PDFCacheUrl = $"pdfjs://viewer/cache/{Item.SuggestedFileName}"
 
 		' Navigate viewer with original url used to reload when needed
-		Navigate($"pdfjs://viewer/web/viewer.html?{Item.Url}")
+		Browser.LoadUrl($"pdfjs://viewer/web/viewer.html?{Item.Url}")
 		Return True
 	Else
 		Return False
