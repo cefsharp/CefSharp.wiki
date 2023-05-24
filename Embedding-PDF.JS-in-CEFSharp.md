@@ -2,7 +2,7 @@
 
 PDF.JS is Mozilla's open source PDF renderer, available [here](https://mozilla.github.io/pdf.js/). The same one that is used in Firefox.
 
-The advantage of PDF.JS is that it has a complete API for manipulating the viewer and PDF, that is accessible from javascript.
+PDF.JS has a complete API for manipulating the viewer and PDF, that is accessible from JavaScript.
 
 It's UI is acccessible as HTML and CSS files, so can also be skinned to your own theme.
 
