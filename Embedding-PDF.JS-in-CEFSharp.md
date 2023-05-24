@@ -193,3 +193,11 @@ Private Function PDFIsReload(Url As String) As Boolean
 	End If
 End Function
 ```
+
+### Other things you may want to implement
+
+* Handle IsCancelled and IsValid properties in DownloadItem
+* Keep reference to callback handler to cancel download externally
+* Implement stop command to cancel download of the PDF
+
+Those will depend on your implementation, and how you want to handle the PDF.JS viewer when the download fails or is cancelled.
