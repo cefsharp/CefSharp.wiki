@@ -2,15 +2,18 @@
 
 PDF.JS is Mozilla's open source PDF renderer, available [here](https://mozilla.github.io/pdf.js/). The same one that is used in Firefox.
 
-PDF.JS has a complete API for manipulating the viewer and PDF, that is accessible from javascript.
+#### There are several advantages to using PDF.JS
 
-It's UI is acccessible as HTML and CSS files, so can also be skinned to your own theme.
+* Has a complete API for manipulating the viewer and PDF, accessible from javascript.
+* All loaded from local HTML, CSS and JS files, so can be easily modified.
+* Page navigation from the index is added to browser history
+* Restores last scroll position when revisiting the document
 
 #### To use it in CEFSharp:
 * unzip pdf.js in a convenient folder for your project
 * Add a sub folder to download and read PDFs
 * Register the folder in a custom scheme handler
-* Add javascript to post message when viewer loaded
+* Add JavaScript to post message when viewer loaded
 * disable the default PDF extension in CEFSharp
 
 #### Basic code flow
