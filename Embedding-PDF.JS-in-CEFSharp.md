@@ -2,7 +2,7 @@
 
 PDF.JS is Mozilla's open source PDF renderer, available [here](https://mozilla.github.io/pdf.js/). The same one that is used in Firefox.
 
-PDF.JS has a complete API for manipulating the viewer and PDF, that is accessible from JavaScript.
+PDF.JS has a complete API for manipulating the viewer and PDF, that is accessible from javascript.
 
 It's UI is acccessible as HTML and CSS files, so can also be skinned to your own theme.
 
@@ -30,7 +30,7 @@ When the browser reloads or history is navigated, cancel the navigation and relo
 
 As the browser will use the custom scheme Url, you may need to provide your own address property to return the PDF Url. e.g.
 
-``` basic
+``` vb
 Readonly Property Address() As String
 	Get
 		Return If(Browser.Address.StartsWith("pdfjs"), PDFSourceUrl, Browser.Address)
@@ -49,7 +49,7 @@ web           pdf.js viewer
 ```
 ### Create custom scheme handler for root folder
 
-``` basic
+``` vb
 Friend PDFEnabled As Boolean
 Friend PDFCachePath As String
 
@@ -76,9 +76,21 @@ addEventListener("webviewerloaded", function(){
 })
 ```
 
+You could do this in `Browser.LoadingStateChanged`, but as the viewer loads asynchronously, it may not be completed when that page as finished loading.
+
+``` vb
+Private Sub Browser_LoadingStateChanged(Sender As Object, e As LoadingStateChangedEventArgs) Handles Browser.LoadingStateChanged
+	If Not e.IsLoading Then
+		PDFViewer = True
+		PDFOpenInViewer()
+	End If
+End Sub
+
+```
+
 ### Add download and request handlers
 
-``` basic
+``` vb
 'Set download and request handlers
 Browser.DownloadHandler = Me
 Browser.RequestHandler = Me
@@ -113,7 +125,7 @@ End Sub
 
 ### Handle history navigation or reload of PDF
 
-``` basic
+``` vb
 ' Redirect to original if history or reload
 Function OnBeforeBrowse(WebBrowser As IWebBrowser, browser As IBrowser, frame As IFrame, request As IRequest, userGesture As Boolean, isRedirect As Boolean) As Boolean Implements IRequestHandler.OnBeforeBrowse
 	' Cancel if reloading PDF
@@ -123,7 +135,7 @@ End Function
 
 ### Helper functions to handle PDFs
 
-``` basic
+``` vb
 ' Check and navigate to viewer if needed
 Private Function PDFBeforeDownload(Item As DownloadItem) As Boolean
 	If PDFIsDownload(Item) Then
