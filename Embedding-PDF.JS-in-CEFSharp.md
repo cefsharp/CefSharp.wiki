@@ -31,17 +31,6 @@ This means that on history navigation, the PDF will be loaded from the custom sc
 
 If you want to reload from the server, you would need to implement your own `Reload(IgnoreCache)` method.
 
-#### Browser address
-You can provide the original PDF url, derived from the query of the custom scheme url. e.g.
-
-``` vb
-Readonly Property Address() As String
-	Get
-		Return If(Browser.Address.StartsWith("pdfjs"), Browser.Address.split("=").Last, Browser.Address)
-	End Get
-End Property
-```
-
 ### Download PDF.JS and copy it to a convenient folder
 
 Example folder structure with cache folder added for PDF downloads:
@@ -104,6 +93,17 @@ Private Function PDFIsDownload(Item As DownloadItem) As Boolean
 	Return PDFEnabled And Item.MimeType = "application/pdf"
 End Function
 
+```
+
+#### Browser address
+You can provide the original PDF url, derived from the query of the custom scheme url. e.g.
+
+``` vb
+Readonly Property Address() As String
+	Get
+		Return If(Browser.Address.StartsWith("pdfjs"), Browser.Address.split("=").Last, Browser.Address)
+	End Get
+End Property
 ```
 
 ### Other things you may want to implement
