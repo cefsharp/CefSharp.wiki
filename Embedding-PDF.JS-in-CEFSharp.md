@@ -74,6 +74,7 @@ Private PDFSavePath As String = ""
 
 Private Sub OnBeforeDownload(chromiumWebBrowser As IWebBrowser, browser As IBrowser, downloadItem As DownloadItem, callback As IBeforeDownloadCallback) Implements IDownloadHandler.OnBeforeDownload
 	If PDFIsDownload(downloadItem) Then
+		'Probably want to use an MD5 file name here
 		PDFSavePath = $"{PDFCachePath}{downloadItem.SuggestedFileName}"
 		PDFCacheUrl = $"pdfjs://viewer/cache/{downloadItem.SuggestedFileName}"
 		callback.Continue(PDFSavePath, False)
@@ -90,7 +91,7 @@ End Sub
 
 ' Is the download a PDF?
 Private Function PDFIsDownload(Item As DownloadItem) As Boolean
-	Return PDFEnabled And Item.MimeType = "application/pdf"
+	Return PDFEnabled And Item.MimeType = "application/pdf" And Not Item.Url.StartsWith("blob")
 End Function
 
 ```
