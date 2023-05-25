@@ -131,8 +131,8 @@ End Sub
 ``` vb
 ' Redirect to original if history or reload
 Function OnBeforeBrowse(WebBrowser As IWebBrowser, browser As IBrowser, frame As IFrame, request As IRequest, userGesture As Boolean, isRedirect As Boolean) As Boolean Implements IRequestHandler.OnBeforeBrowse
-	' Amend URL if PDF reloading
-	PDFIsReload(Request.Url)
+	' Cancel if reloading PDF
+	Return PDFIsReload(Request.Url)
 End Function
 ```
 
@@ -185,14 +185,16 @@ Private Function PDFIsDownload(Item As DownloadItem) As Boolean
 End Function
 
 ' Is the navigation a reload of PDF viewer?
-Private Sub PDFIsReload(ByRef Url As String)
+Private Function PDFIsReload(Url As String) As Boolean
 	If Not PDFLoading And Url.StartsWith("pdfjs") Then
-		' Amend the Url to trigger PDF download
-		Url = PDFUrl(Url)
+		' Trigger a download of the source url
+		Browser.LoadUrl(Url.Split("?").Last)
+		Return True
 	Else
 		PDFLoading = False
+		Return False
 	End If
-End Sub
+End Function
 ```
 
 ### Other things you may want to implement
