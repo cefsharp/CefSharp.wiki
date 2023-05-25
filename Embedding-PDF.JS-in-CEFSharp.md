@@ -13,7 +13,7 @@ PDF.JS is Mozilla's open source PDF renderer, available [here](https://mozilla.g
 * unzip pdf.js in a convenient folder for your project
 * Add a sub folder to download and read PDFs
 * Register the folder in a custom scheme handler
-* Add JavaScript to post message when viewer loaded
+* Add javascript to post message when viewer loaded
 * disable the default PDF extension in CEFSharp
 
 #### Basic code flow
@@ -131,8 +131,8 @@ End Sub
 ``` vb
 ' Redirect to original if history or reload
 Function OnBeforeBrowse(WebBrowser As IWebBrowser, browser As IBrowser, frame As IFrame, request As IRequest, userGesture As Boolean, isRedirect As Boolean) As Boolean Implements IRequestHandler.OnBeforeBrowse
-	' Cancel if reloading PDF
-	Return PDFIsReload(Request.Url)
+	' Amend URL if PDF reloading
+	PDFIsReload(Request.Url)
 End Function
 ```
 
@@ -185,16 +185,14 @@ Private Function PDFIsDownload(Item As DownloadItem) As Boolean
 End Function
 
 ' Is the navigation a reload of PDF viewer?
-Private Function PDFIsReload(Url As String) As Boolean
+Private Sub PDFIsReload(ByRef Url As String)
 	If Not PDFLoading And Url.StartsWith("pdfjs") Then
-		' Trigger a download of the source url
-		Browser.LoadUrl(Url.Split("?").Last)
-		Return True
+		' Amend the Url to trigger PDF download
+			Url = PDFUrl(Url)
 	Else
 		PDFLoading = False
-		Return False
 	End If
-End Function
+End Sub
 ```
 
 ### Other things you may want to implement
