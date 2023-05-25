@@ -27,7 +27,7 @@ The PDF.JS viewer is loaded with a query string of the local scheme url and PDF 
 
 *The query parameter file is used by the viewer, url is used to provide the PDF url*.
 
-This means that on history navigation, the PDF will be loaded from the custom scheme, as expected.
+This means that on reload and history navigation, the PDF will be loaded from the custom scheme, as expected.
 
 If you want to reload from the server, you would need to implement your own `Reload(IgnoreCache)` method.
 
