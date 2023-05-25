@@ -188,7 +188,7 @@ End Function
 Private Sub PDFIsReload(ByRef Url As String)
 	If Not PDFLoading And Url.StartsWith("pdfjs") Then
 		' Amend the Url to trigger PDF download
-			Url = PDFUrl(Url)
+		Url = PDFUrl(Url)
 	Else
 		PDFLoading = False
 	End If
