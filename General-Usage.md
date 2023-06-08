@@ -295,14 +295,14 @@ browser.MainFrame.LoadUrl(someurl);
 
 ## Handlers
 
-`CefSharp` provides some events for convenience like the following (See [IWebBrowser](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IWebBrowser.htm) API doc for all common events and detailed information on their usage):
+`CefSharp` provides some events for convenience like the following (See [IWebBrowser](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IWebBrowser.htm) API doc for all common events and detailed information on their usage):
 
-- [ConsoleMessage](https://cefsharp.github.io/api/111.2.x/html/E_CefSharp_IChromiumWebBrowserBase_ConsoleMessage.htm)
-- [StatusMessage](https://cefsharp.github.io/api/111.2.x/html/E_CefSharp_IChromiumWebBrowserBase_StatusMessage.htm)
-- [FrameLoadStart](https://cefsharp.github.io/api/111.2.x/html/E_CefSharp_IChromiumWebBrowserBase_FrameLoadStart.htm)
-- [FrameLoadEnd](https://cefsharp.github.io/api/111.2.x/html/E_CefSharp_IChromiumWebBrowserBase_FrameLoadEnd.htm)
-- [LoadError](https://cefsharp.github.io/api/111.2.x/html/E_CefSharp_IChromiumWebBrowserBase_LoadError.htm)
-- [LoadingStateChanged](https://cefsharp.github.io/api/111.2.x/html/E_CefSharp_IChromiumWebBrowserBase_LoadingStateChanged.htm)
+- [ConsoleMessage](https://cefsharp.github.io/api/112.2.x/html/E_CefSharp_IChromiumWebBrowserBase_ConsoleMessage.htm)
+- [StatusMessage](https://cefsharp.github.io/api/112.2.x/html/E_CefSharp_IChromiumWebBrowserBase_StatusMessage.htm)
+- [FrameLoadStart](https://cefsharp.github.io/api/112.2.x/html/E_CefSharp_IChromiumWebBrowserBase_FrameLoadStart.htm)
+- [FrameLoadEnd](https://cefsharp.github.io/api/112.2.x/html/E_CefSharp_IChromiumWebBrowserBase_FrameLoadEnd.htm)
+- [LoadError](https://cefsharp.github.io/api/112.2.x/html/E_CefSharp_IChromiumWebBrowserBase_LoadError.htm)
+- [LoadingStateChanged](https://cefsharp.github.io/api/112.2.x/html/E_CefSharp_IChromiumWebBrowserBase_LoadingStateChanged.htm)
 
 These are simple events that expose a small percentage of the underlying handlers that `CEF` provides. These events are only called for the main browser, for popup handling you can access the notifications using `IDisplayHandler` and `ILoadHandler`.
 
@@ -319,20 +319,20 @@ browser.DownloadHandler = new DownloadHandler();
 Ideally you should set handlers immediately after your `ChromiumWebBrowser` instances have been instantiated. See the Example projects in the source for more detailed examples, there are currently no default implementations available so you have to implement every method. (If you wish to contribute default implementations then submit a pull request).
 
 Some general notes about the handlers
-- [IDownloadHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IDownloadHandler.htm) needs to be implemented to allow downloading of files, progress notifications, pause, cancel, etc
-- [IRequestHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IRequestHandler.htm) is for dealing with navigation, redirects, resource load notifications etc
-- [IDialogHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IDialogHandler.htm) is for file dialog notifications
-- [IDisplayHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IDisplayHandler.htm) is for address change, status message, console message, fullscreen mode change notifications (and more)
-- [ILoadHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ILoadHandler.htm) is for load status some of these are mapped to events, use this for popups
-- [ILifeSpanHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ILifeSpanHandler.htm) is for dealing with popups and close events
-- [IKeyboardHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IKeyboardHandler.htm) is for keyboard events
-- [IJsDialogHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IJsDialogHandler.htm) is for javascript message boxes/popups
-- [IDragHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IDragHandler.htm) is for drag start
-- [IContextMenuHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IContextMenuHandler.htm) is for customising the context menu
-- [IFocusHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IFocusHandler.htm) is for focus related notifications
-- [IResourceRequestHandlerFactory](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) is an interface unique to CefSharp and allows for intercepting resource requests without having to implement a IRequestHandler and IResourceRequestHandler.
-- [IRenderProcessMessageHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IRenderProcessMessageHandler.htm) is for custom `CefSharp` messages sent from the render process
-- [IFindHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IFindHandler.htm) is for find notifications
+- [IDownloadHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IDownloadHandler.htm) needs to be implemented to allow downloading of files, progress notifications, pause, cancel, etc
+- [IRequestHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IRequestHandler.htm) is for dealing with navigation, redirects, resource load notifications etc
+- [IDialogHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IDialogHandler.htm) is for file dialog notifications
+- [IDisplayHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IDisplayHandler.htm) is for address change, status message, console message, fullscreen mode change notifications (and more)
+- [ILoadHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ILoadHandler.htm) is for load status some of these are mapped to events, use this for popups
+- [ILifeSpanHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ILifeSpanHandler.htm) is for dealing with popups and close events
+- [IKeyboardHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IKeyboardHandler.htm) is for keyboard events
+- [IJsDialogHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IJsDialogHandler.htm) is for javascript message boxes/popups
+- [IDragHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IDragHandler.htm) is for drag start
+- [IContextMenuHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IContextMenuHandler.htm) is for customising the context menu
+- [IFocusHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IFocusHandler.htm) is for focus related notifications
+- [IResourceRequestHandlerFactory](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResourceRequestHandlerFactory.htm) is an interface unique to CefSharp and allows for intercepting resource requests without having to implement a IRequestHandler and IResourceRequestHandler.
+- [IRenderProcessMessageHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IRenderProcessMessageHandler.htm) is for custom `CefSharp` messages sent from the render process
+- [IFindHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IFindHandler.htm) is for find notifications
 
 It is possible to modify the response using a `ResponseFilter`. See section below.
 
@@ -347,13 +347,13 @@ Use the HTTP(S) scheme instead of a custom scheme to avoid a range of potential 
 
 If you choose to use a custom scheme (anything other than `http://`, `https://`, etc) you must register it with CEF so that it will behave as expected. If you would like your custom scheme to behave similar to HTTP (support POST requests and enforce HTTP access control (CORS) restrictions) then it should be registered as a "standard" scheme. If you are planning to perform cross-origin requests to other schemes or send POST requests via `XMLHttpRequest` to your scheme handler then you should use the HTTP scheme instead of a custom scheme to avoid potential issues. `IsSecure` and `IsCorsEnabled` params were added recently.
 
-Handlers can be used with both built-in schemes (`http://`, `https://`, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the `ISchemeHandlerFactory` and [IResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResourceHandler.htm) classes to handle the request and provide response data. See [ResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ResourceHandler.htm) for the default implementation of [IResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResourceHandler.htm), which has lots of useful static helper methods.
+Handlers can be used with both built-in schemes (`http://`, `https://`, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the `ISchemeHandlerFactory` and [IResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResourceHandler.htm) classes to handle the request and provide response data. See [ResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ResourceHandler.htm) for the default implementation of [IResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResourceHandler.htm), which has lots of useful static helper methods.
 
 ### Scheme Handler
 
-Handlers can be used with both built-in schemes (HTTP, HTTPS, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the [ISchemeHandlerFactory](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ISchemeHandlerFactory.htm) and [IResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResourceHandler.htm) classes to handle the request and provide response data. See [ResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ResourceHandler.htm) for the default implementation of [IResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResourceHandler.htm), which has lots of useful static helper methods.
+Handlers can be used with both built-in schemes (HTTP, HTTPS, etc) and custom schemes. When using a built-in scheme choose a domain name unique to your application (like `myapp` or `internal`). Implement the [ISchemeHandlerFactory](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ISchemeHandlerFactory.htm) and [IResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResourceHandler.htm) classes to handle the request and provide response data. See [ResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ResourceHandler.htm) for the default implementation of [IResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResourceHandler.htm), which has lots of useful static helper methods.
 
-A scheme handler is registered via the [CefSettings.RegisterScheme](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_AbstractCefSettings_RegisterScheme.htm) function. For example, you can register a handler for 'https://cefsharp.test/' requests (there is another example below and there are working examples in the project source):
+A scheme handler is registered via the [CefSettings.RegisterScheme](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_AbstractCefSettings_RegisterScheme.htm) function. For example, you can register a handler for 'https://cefsharp.test/' requests (there is another example below and there are working examples in the project source):
 
 ```c#
 settings.RegisterScheme(new CefCustomScheme
@@ -366,7 +366,7 @@ settings.RegisterScheme(new CefCustomScheme
 });
 ```
 
-The [FolderSchemeHandlerFactory](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_SchemeHandler_FolderSchemeHandlerFactory.htm) is a simple default implementation for reading files from disk using a scheme handler. You can use either a custom scheme (In other words, you can provide a URL in the form `customscheme://folder/yourfile`) or a standard scheme (`https://`, `https://`).
+The [FolderSchemeHandlerFactory](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_SchemeHandler_FolderSchemeHandlerFactory.htm) is a simple default implementation for reading files from disk using a scheme handler. You can use either a custom scheme (In other words, you can provide a URL in the form `customscheme://folder/yourfile`) or a standard scheme (`https://`, `https://`).
 
 An example of implementing your own factory might look like:
 
@@ -414,7 +414,7 @@ public class CefSharpSchemeHandlerFactory : ISchemeHandlerFactory
 }
 ```
 
-The [ResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ResourceHandler.htm) is provided as a default implementation of [IResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResourceHandler.htm) and contains many static helper methods for creating classes. See the [Resource Handler](#resourcehandler) section below for further details.
+The [ResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ResourceHandler.htm) is provided as a default implementation of [IResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResourceHandler.htm) and contains many static helper methods for creating classes. See the [Resource Handler](#resourcehandler) section below for further details.
 
 A few examples of using the static methods are: 
 
@@ -445,7 +445,7 @@ It's **important** that the scheme registration takes place before `Cef.Initiali
 
 ### Request Interception
 
-[IResourceRequestHandler.GetResourceRequestHandler](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_IResourceRequestHandler_GetResourceHandler.htm) supports the interception of arbitrary requests. It uses the same [IResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResourceHandler.htm) class as the scheme handler approach. The [ResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ResourceHandler.htm) is provided as a default implementation of [IResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResourceHandler.htm) and contains many static helper methods for creating classes. See the [Resource Handler](#resourcehandler) section below for further details.
+[IResourceRequestHandler.GetResourceRequestHandler](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_IResourceRequestHandler_GetResourceHandler.htm) supports the interception of arbitrary requests. It uses the same [IResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResourceHandler.htm) class as the scheme handler approach. The [ResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ResourceHandler.htm) is provided as a default implementation of [IResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResourceHandler.htm) and contains many static helper methods for creating classes. See the [Resource Handler](#resourcehandler) section below for further details.
 
 ```c#
 public class CustomResourceRequestHandler : CefSharp.Handler.ResourceRequestHandler
@@ -478,20 +478,20 @@ public class CustomRequestHandler : CefSharp.Handler.RequestHandler
 browser.RequestHandler = new CustomRequestHandler();
 ```
 
-The [IWebBrowser.RegisterResourceHandler](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_WebBrowserExtensions_RegisterResourceHandler.htm) and [IWebBrowser.UnRegisterResourceHandler](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_WebBrowserExtensions_UnRegisterResourceHandler.htm) extension methods provide a simple means of providing an [IResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResourceHandler.htm) for a given `Url`.
+The [IWebBrowser.RegisterResourceHandler](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_WebBrowserExtensions_RegisterResourceHandler.htm) and [IWebBrowser.UnRegisterResourceHandler](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_WebBrowserExtensions_UnRegisterResourceHandler.htm) extension methods provide a simple means of providing an [IResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResourceHandler.htm) for a given `Url`.
 
 You could for example request a fictitious URL and provide a response just as if the site was real. 
 
 ### ResourceHandler
 
-Both [ISchemeHandlerFactory](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ISchemeHandlerFactory.htm) and [IResourceRequestHandler.GetResourceHandler](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_IResourceRequestHandler_GetResourceHandler.htm) use the [IResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResourceHandler.htm) interface to represent the response (stream + headers + status codes, etc). There is a default implementation of [IResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResourceHandler.htm) which is simply [ResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ResourceHandler.htm).
+Both [ISchemeHandlerFactory](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ISchemeHandlerFactory.htm) and [IResourceRequestHandler.GetResourceHandler](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_IResourceRequestHandler_GetResourceHandler.htm) use the [IResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResourceHandler.htm) interface to represent the response (stream + headers + status codes, etc). There is a default implementation of [IResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResourceHandler.htm) which is simply [ResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ResourceHandler.htm).
 
-[ResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ResourceHandler.htm) contains many static methods for convenience
--  [ResourceHandler.FromString](https://cefsharp.github.io/api/111.2.x/html/Overload_CefSharp_ResourceHandler_FromString.htm)
-- [ResourceHandler.FromByteArray](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_ResourceHandler_FromByteArray.htm)
-- [ResourceHandler.ForErrorMessage](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_ResourceHandler_ForErrorMessage.htm)
-- [ResourceHandler.FromStream](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_ResourceHandler_FromStream.htm)
-- [ResourceHandler.FromFilePath](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_ResourceHandler_FromFilePath.htm)
+[ResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ResourceHandler.htm) contains many static methods for convenience
+-  [ResourceHandler.FromString](https://cefsharp.github.io/api/112.2.x/html/Overload_CefSharp_ResourceHandler_FromString.htm)
+- [ResourceHandler.FromByteArray](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_ResourceHandler_FromByteArray.htm)
+- [ResourceHandler.ForErrorMessage](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_ResourceHandler_ForErrorMessage.htm)
+- [ResourceHandler.FromStream](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_ResourceHandler_FromStream.htm)
+- [ResourceHandler.FromFilePath](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_ResourceHandler_FromFilePath.htm)
 
 A few examples of using the static methods are: 
 
@@ -501,9 +501,9 @@ ResourceHandler.FromString(htmlString, includePreamble:true, mimeType:Cef.GetMim
 ResourceHandler.FromFilePath("CefSharp.Core.xml", mimeType);
 ```
 
-The source contains detailed examples of [ISchemeHandlerFactory](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ISchemeHandlerFactory.htm).
+The source contains detailed examples of [ISchemeHandlerFactory](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ISchemeHandlerFactory.htm).
 
-Examples of how to implement `ResourceHandler.ProcessRequestAsync`. If you require complete control then implement [IResourceHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResourceHandler.htm), however in most cases this is not necessary.
+Examples of how to implement `ResourceHandler.ProcessRequestAsync`. If you require complete control then implement [IResourceHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResourceHandler.htm), however in most cases this is not necessary.
 
 ```c#
 //A simple example of a ResourceHandler that downloads a file from the internet.
@@ -549,7 +549,7 @@ public class ExampleResourceHandler : ResourceHandler
 
 ### Response Filtering
 
-[IResourceRequestHandler.GetResourceResponseFilter()](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_IResourceRequestHandler_GetResourceResponseFilter.htm) supports filtering of data received in response to requests. You can retrieve the raw response data, you can append data to a response, like injecting some custom CSS at the end of a file. You can rewrite a response if required. Can be used to receive the response of any request, AJAX(`XHRHttpRequest`)/POST/GET.
+[IResourceRequestHandler.GetResourceResponseFilter()](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_IResourceRequestHandler_GetResourceResponseFilter.htm) supports filtering of data received in response to requests. You can retrieve the raw response data, you can append data to a response, like injecting some custom CSS at the end of a file. You can rewrite a response if required. Can be used to receive the response of any request, AJAX(`XHRHttpRequest`)/POST/GET.
 
 The basic example of getting the response as a `UTF8` string is:
 ```c#
@@ -596,7 +596,7 @@ public class CustomRequestHandler : CefSharp.Handler.RequestHandler
 browser.RequestHandler = new CustomRequestHandler();
 ```
 
-Currently [StreamResponseFilter](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ResponseFilter_StreamResponseFilter.htm) is the only filter provided as part of the framework.
+Currently [StreamResponseFilter](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ResponseFilter_StreamResponseFilter.htm) is the only filter provided as part of the framework.
 
 A simple response filter that copies dataIn to dataOut. Data is streamed in chunks, typically 64kb in size.
 ```c#
@@ -648,11 +648,11 @@ public class PassThruResponseFilter : IResponseFilter
 }
 ```
 
-See the `CefSharp.Example`project within the source for additional example implementations of [IResourceFilter](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IResponseFilter.htm). This feature is **quite complex** to implement. Make sure you read over and debug the existing examples before asking any questions.
+See the `CefSharp.Example`project within the source for additional example implementations of [IResourceFilter](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IResponseFilter.htm). This feature is **quite complex** to implement. Make sure you read over and debug the existing examples before asking any questions.
 
 ### Loading HTML/CSS/JavaScript/etc from disk/database/embedded resource/stream
 
-There are a few extension methods provided as a convenience in the [CefSharp.WebBrowserExtensions](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_WebBrowserExtensions.htm) class.
+There are a few extension methods provided as a convenience in the [CefSharp.WebBrowserExtensions](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_WebBrowserExtensions.htm) class.
 
 ```c#
 //Load a data encoded Uri
@@ -685,7 +685,7 @@ browser.Load("data:text/html;base64," + base64EncodedHtml);
 
 ### Request Handling
 
-[RequestHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_Handler_RequestHandler.htm) and [ResourceRequestHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_Handler_ResourceRequestHandler.htm)
+[RequestHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_Handler_RequestHandler.htm) and [ResourceRequestHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_Handler_ResourceRequestHandler.htm)
 can be used to intercept network requests, add headers, add post data, read response headers, perform redirects, etc.
 
 For loading resources from memory/disk/database see [Resource Handling](#resource-handling)
@@ -761,8 +761,8 @@ There are two options for configuring a proxy server.
     - See https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage.md#markdown-header-proxy-resolution
 	- If you specify a proxy using command line args you will be unable to change it at runtime using `SetPreference`.
 	- All `ChromiumWebBrowser` instances will share the same proxy
-2. Proxy settings can be set/changed at runtime using [IRequestContext.SetPreference](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_IRequestContext_SetPreference.htm)
-    - [IRequestContext.SetPreference](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_IRequestContext_SetPreference.htm) must be called on the `CEF UI` thread. Use [Cef.UIThreadTaskFactory](https://cefsharp.github.io/api/111.2.x/html/P_CefSharp_Cef_UIThreadTaskFactory.htm) to spawn a task on the `CEF UI Thread`. `IRequestContextHandler` methods are already called on the `CEF UI` thread so you can call `SetPreference` directly. Alternatively call [IRequestContext.SetPreferenceAsync](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_RequestContextExtensions_SetPreferenceAsync.htm) which can be called on any Thread (will invoke onto the CEF UI Thread if required).
+2. Proxy settings can be set/changed at runtime using [IRequestContext.SetPreference](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_IRequestContext_SetPreference.htm)
+    - [IRequestContext.SetPreference](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_IRequestContext_SetPreference.htm) must be called on the `CEF UI` thread. Use [Cef.UIThreadTaskFactory](https://cefsharp.github.io/api/112.2.x/html/P_CefSharp_Cef_UIThreadTaskFactory.htm) to spawn a task on the `CEF UI Thread`. `IRequestContextHandler` methods are already called on the `CEF UI` thread so you can call `SetPreference` directly. Alternatively call [IRequestContext.SetPreferenceAsync](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_RequestContextExtensions_SetPreferenceAsync.htm) which can be called on any Thread (will invoke onto the CEF UI Thread if required).
 	- It is possible to specify the proxy settings on a per `Request Context` basis allowing you to have different `ChromiumWebBrowser` instances using different proxies.
 	- Read the [Request Context](#request-context-browser-isolation) section below for more details and a basic code example.
 
@@ -801,7 +801,7 @@ Some Additional examples of setting proxy using `Preferences` in `CefSharp` are 
 
 ### Proxy Authentication
 
-If the proxy requires authentication the [IRequestHandler.GetAuthCredentials()](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_IRequestHandler_GetAuthCredentials.htm) method will be executed with an `isProxy` value of `true` to retrieve the username and password.
+If the proxy requires authentication the [IRequestHandler.GetAuthCredentials()](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_IRequestHandler_GetAuthCredentials.htm) method will be executed with an `isProxy` value of `true` to retrieve the username and password.
 
 Example of providing UserName/Password for Proxy
 ```c#
@@ -840,12 +840,12 @@ Here are some key points:
 - By default a Global Request Context will be used (settings shared by all browsers)
 - You can change some (not all) settings at run time using `Preferences`
 - Don't use the command line argument if you wish to change the value using `SetPreference`
-- `SetPreference` must be called on the `CEF UI Thread`. Use [Cef.UIThreadTaskFactory](https://cefsharp.github.io/api/111.2.x/html/P_CefSharp_Cef_UIThreadTaskFactory.htm) to spawn a task on the `CEF UI Thread`
+- `SetPreference` must be called on the `CEF UI Thread`. Use [Cef.UIThreadTaskFactory](https://cefsharp.github.io/api/112.2.x/html/P_CefSharp_Cef_UIThreadTaskFactory.htm) to spawn a task on the `CEF UI Thread`
 - `WinForms`: set the `RequestContext` immediately after you create your browser instance
 - `OffScreen`: Pass `RequestContext` into the constructor
 - `WPF`: Set in your `Control`/`Window` constructor after `InitializeComponent()` is called
-- Set [RequestContextSettings.CachePath](https://cefsharp.github.io/api/111.2.x/html/P_CefSharp_RequestContextSettings_CachePath.htm) to persist cookies, data, localStorage, etc
-- [RequestContextSettings.CachePath](https://cefsharp.github.io/api/111.2.x/html/P_CefSharp_RequestContextSettings_CachePath.htm) **must** be equal to or a child of [CefSettings.RootCachePath](https://cefsharp.github.io/api/111.2.x/html/P_CefSharp_AbstractCefSettings_RootCachePath.htm) see https://github.com/cefsharp/CefSharp/issues/3111#issuecomment-629713608
+- Set [RequestContextSettings.CachePath](https://cefsharp.github.io/api/112.2.x/html/P_CefSharp_RequestContextSettings_CachePath.htm) to persist cookies, data, localStorage, etc
+- [RequestContextSettings.CachePath](https://cefsharp.github.io/api/112.2.x/html/P_CefSharp_RequestContextSettings_CachePath.htm) **must** be equal to or a child of [CefSettings.RootCachePath](https://cefsharp.github.io/api/112.2.x/html/P_CefSharp_AbstractCefSettings_RootCachePath.htm) see https://github.com/cefsharp/CefSharp/issues/3111#issuecomment-629713608
 
 ```c#
 //WinForms Examples - WPF and OffScreen are similar, see notes above.
@@ -1017,7 +1017,7 @@ If you project doesn't already have an `app.manifest` use the `Visual Studio New
 
 #### Programmatically 
 
-`WPF` applications by default have an automatically generated `Program.Main` entry point which makes it harder to programmatically set the `DPI`. See https://stackoverflow.com/a/26890426/4583726 for how to create a `Program.Main` then you can call [Cef.EnableHighDPISupport();](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm). This  **must** be called very early on in your application execution, preferably the first call in your custom Program.Main.
+`WPF` applications by default have an automatically generated `Program.Main` entry point which makes it harder to programmatically set the `DPI`. See https://stackoverflow.com/a/26890426/4583726 for how to create a `Program.Main` then you can call [Cef.EnableHighDPISupport();](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm). This  **must** be called very early on in your application execution, preferably the first call in your custom Program.Main.
 
 **Using `app.manifest` is preferred.**
 
@@ -1026,9 +1026,9 @@ If you project doesn't already have an `app.manifest` use the `Visual Studio New
 Add the relevant `app.manifest` entries or call `Cef.EnableHighDPISupport()`.
 
 #### Programmatically 
-Setting High DPI in code you can use the [Cef.EnableHighDPISupport();](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm) helper method. This calls the `Chromium` [base::win::EnableHighDPISupport();](https://cs.chromium.org/search/?q=EnableHighDPISupport()&sq=package:chromium&type=cs) function. You then have exactly the same settings as `Chromium` uses.
+Setting High DPI in code you can use the [Cef.EnableHighDPISupport();](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm) helper method. This calls the `Chromium` [base::win::EnableHighDPISupport();](https://cs.chromium.org/search/?q=EnableHighDPISupport()&sq=package:chromium&type=cs) function. You then have exactly the same settings as `Chromium` uses.
 
-[Cef.EnableHighDPISupport();](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm)  **must** be called very early on in your application execution, preferably in your application entry point (Program.Main).
+[Cef.EnableHighDPISupport();](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_Cef_EnableHighDPISupport.htm)  **must** be called very early on in your application execution, preferably in your application entry point (Program.Main).
 
 ### High DPI Additional Info
 
@@ -1094,7 +1094,7 @@ private void UiThreadTimerTick(object sender, EventArgs e)
 }
 ```
 
-A more advanced option involves setting [CefSettings.ExternalMessagePump = true;](https://cefsharp.github.io/api/111.2.x/html/P_CefSharp_AbstractCefSettings_ExternalMessagePump.htm) and implementing  [IBrowserProcessHandler.OnScheduleMessagePumpWork](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_IBrowserProcessHandler_OnScheduleMessagePumpWork.htm). This allows `CEF` to notify when it needs to perform work, in some instances this may make your application more responsive. See https://github.com/cefsharp/CefSharp/issues/1748 for additional details. There are more advanced/working examples contained within the projects source.
+A more advanced option involves setting [CefSettings.ExternalMessagePump = true;](https://cefsharp.github.io/api/112.2.x/html/P_CefSharp_AbstractCefSettings_ExternalMessagePump.htm) and implementing  [IBrowserProcessHandler.OnScheduleMessagePumpWork](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_IBrowserProcessHandler_OnScheduleMessagePumpWork.htm). This allows `CEF` to notify when it needs to perform work, in some instances this may make your application more responsive. See https://github.com/cefsharp/CefSharp/issues/1748 for additional details. There are more advanced/working examples contained within the projects source.
 
 You can hook the message loop whilst using `MultiThreadedMessageLoop`, though this is quite complex. The project source contains an example at https://github.com/cefsharp/CefSharp/blob/v53.0.0/CefSharp.WinForms.Example/BrowserTabUserControl.cs#L224
 You can use this method to obtain Win32 mouse messages.
@@ -1102,7 +1102,7 @@ You can use this method to obtain Win32 mouse messages.
 ## Popups
 
 A common request is to control popup creation. Implement `ILifeSpanHandler.OnBeforePopup` to control how popups are created. To cancel popup creation altogether simply `return true;`.
-You can use the default [LifeSpanHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_WinForms_Handler_LifeSpanHandler.htm) implemention to avoid implementing the whole interface.
+You can use the default [LifeSpanHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_WinForms_Handler_LifeSpanHandler.htm) implemention to avoid implementing the whole interface.
 
 ```c#
 chromiumWebBrowser.LifeSpanHandler = new LifeSpanHandler();
@@ -1123,7 +1123,7 @@ You can cancel popup creation and open targetUrl in a new `ChromiumWebBrowser` i
 
 ### WinForms - Hosting Popup using TAB Control
 
-For WinForms you can use the build in [LifeSpanHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_WinForms_Handler_LifeSpanHandler.htm) implementation to host a popup browser as a TAB.
+For WinForms you can use the build in [LifeSpanHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_WinForms_Handler_LifeSpanHandler.htm) implementation to host a popup browser as a TAB.
 
 ```c#
 browser.LifeSpanHandler = CefSharp.WinForms.Handler.LifeSpanHandler
@@ -1259,7 +1259,7 @@ JavascriptResponse response = await frame.EvaluateScriptAsync(script);
 JavascriptResponse response = await browser.EvaluateScriptAsPromiseAsync(script);
 ```
 
-JavaScript code is executed asynchronously and as such returns [Task<JavascriptResponse>](https://cefsharp.github.io/api/111.2.x/html/Properties_T_CefSharp_JavascriptResponse.htm) which contains error message, result and a success (`bool`) flag. Here are the fundamentals you need to know when evaluating `JavaScript`
+JavaScript code is executed asynchronously and as such returns [Task<JavascriptResponse>](https://cefsharp.github.io/api/112.2.x/html/Properties_T_CefSharp_JavascriptResponse.htm) which contains error message, result and a success (`bool`) flag. Here are the fundamentals you need to know when evaluating `JavaScript`
 
 - Please **make sure you read** [When can I start executing `JavaScript`?](#when-can-i-start-executing-javascript).
 - Scripts are executed at the Frame level, and every page has at least one frame (`MainFrame`).
@@ -1333,7 +1333,7 @@ var script = @"Array.from(document.getElementsByTagName('a'), x => ({ innerText 
 JavascriptResponse response = await frame.EvaluateScriptAsync(script);
 
 //List of Links, click represents a function pointer which can be used to execute the link click)
-//In .Net the https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IJavascriptCallback.htm is used
+//In .Net the https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IJavascriptCallback.htm is used
 //to represent the function.
 var script = @"Array.from(document.getElementsByTagName('a')).map(x => ({ innerText: x.innerText, click: x.click}));";
 JavascriptResponse response = await frame.EvaluateScriptAsync(script);
@@ -1396,7 +1396,7 @@ JavaScript Binding (`JSB`) allows for communication between `JavaScript` and `.N
 - `Methods` can return simple objects, `structs` and `classes` are supported, only a copy of the `Properties` is transferred to `JavaScript`. Think of it like making a `webservice/ajax` call, you get a response object.
 - Supports `JavaScript callbacks`, through the [IJavascriptCallback](https://github.com/cefsharp/CefSharp/wiki/Advanced-Async-JavaScript-Binding-(JSB)#javascript-callback)
 - All method calls are non blocking and return a standard [JavaScript Promise](https://developers.google.com/web/fundamentals/primers/promises) that can be `awaited`.
-- Method names are transformed to `CamelCase` (the first letter is transformed to lowercase, `MyFunction` becomes `myFunction`) by default. This is configurable by setting [browser.JavascriptObjectRepository.NameConverter](https://cefsharp.github.io/api/111.2.x/html/P_CefSharp_IJavascriptObjectRepository_NameConverter.htm) property before registering your objects, set to null to disable name conversion, detailed example below.
+- Method names are transformed to `CamelCase` (the first letter is transformed to lowercase, `MyFunction` becomes `myFunction`) by default. This is configurable by setting [browser.JavascriptObjectRepository.NameConverter](https://cefsharp.github.io/api/112.2.x/html/P_CefSharp_IJavascriptObjectRepository_NameConverter.htm) property before registering your objects, set to null to disable name conversion, detailed example below.
 - [JavaScript Binding API](https://github.com/cefsharp/CefSharp/wiki/JavaScript-Binding-API) details the different methods available.
 - `Exceptions` in `.Net` are caught and the `Promise` will be `rejected`. 
 
@@ -1437,7 +1437,7 @@ public class BoundObject
 
 **Step 2** Register an instance of your class with the `JavaScriptObjectRepository`
 
-The second part of the process is registering the object with the `JavascriptObjectRepository` (accessible though the [browser.JavascriptObjectRepository](https://cefsharp.github.io/api/111.2.x/html/P_CefSharp_IWebBrowser_JavascriptObjectRepository.htm) property). You have two options for registering an object in `.Net`, the first is registered in advance, this is usually done immediately after you create a `ChromiumWebBrowser` instance. The second options is more flexible and allows objects to be `Resolved` when required.
+The second part of the process is registering the object with the `JavascriptObjectRepository` (accessible though the [browser.JavascriptObjectRepository](https://cefsharp.github.io/api/112.2.x/html/P_CefSharp_IWebBrowser_JavascriptObjectRepository.htm) property). You have two options for registering an object in `.Net`, the first is registered in advance, this is usually done immediately after you create a `ChromiumWebBrowser` instance. The second options is more flexible and allows objects to be `Resolved` when required.
 
 First Option:
 
@@ -1467,7 +1467,7 @@ browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
 };
 ```
 
-To be notified in `.Net` when objects have been bound in `JavaScript` then you can subscribe to [ObjectBoundInJavascript](https://cefsharp.github.io/api/111.2.x/html/E_CefSharp_IJavascriptObjectRepository_ObjectBoundInJavascript.htm) event or the [ObjectsBoundInJavascript](https://cefsharp.github.io/api/111.2.x/html/E_CefSharp_IJavascriptObjectRepository_ObjectsBoundInJavascript.htm) event (both events are very similar obviously).
+To be notified in `.Net` when objects have been bound in `JavaScript` then you can subscribe to [ObjectBoundInJavascript](https://cefsharp.github.io/api/112.2.x/html/E_CefSharp_IJavascriptObjectRepository_ObjectBoundInJavascript.htm) event or the [ObjectsBoundInJavascript](https://cefsharp.github.io/api/112.2.x/html/E_CefSharp_IJavascriptObjectRepository_ObjectsBoundInJavascript.htm) event (both events are very similar obviously).
 
 ```c#
 browser.JavascriptObjectRepository.ObjectBoundInJavascript += (sender, e) =>
@@ -1622,7 +1622,7 @@ browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
 };
 ```
 
-In the actual JS code, you would use the object like this (default is to CamelCase Javascript Names, this is controllable via [JavascriptObjectRepository.NameConverter](https://cefsharp.github.io/api/111.2.x/html/P_CefSharp_IJavascriptObjectRepository_NameConverter.htm), see above for an example).
+In the actual JS code, you would use the object like this (default is to CamelCase Javascript Names, this is controllable via [JavascriptObjectRepository.NameConverter](https://cefsharp.github.io/api/112.2.x/html/P_CefSharp_IJavascriptObjectRepository_NameConverter.htm), see above for an example).
 
 ```javascript
 bound.myProperty; // use this syntax to access the property
@@ -1632,7 +1632,7 @@ bound.testCallback(callback); //Pass a function in to use as a callback
 
 _**Please note:**_
 - **DO NOT REGISTER YOUR FORM/WINDOW/CONTROL**. Create a class and proxy calls if required.
-- By default, methods and properties are changed into _camelCase_ (i.e. the first letter is lower-cased) to make its usage be natural in JavaScript code. To disable set [browser.JavascriptObjectRepository.NameConverter](https://cefsharp.github.io/api/111.2.x/html/P_CefSharp_IJavascriptObjectRepository_NameConverter.htm) to null
+- By default, methods and properties are changed into _camelCase_ (i.e. the first letter is lower-cased) to make its usage be natural in JavaScript code. To disable set [browser.JavascriptObjectRepository.NameConverter](https://cefsharp.github.io/api/112.2.x/html/P_CefSharp_IJavascriptObjectRepository_NameConverter.htm) to null
 - Complex objects are supported for properties (where applicable) so you can now do `bound.subObject.myFunction()` and `bound.subObject.myProperty = 1`.
 - Complex object support for functions is now possible thorugh the `IBinder` interface, you can implement your own or use the `DefaultBinder` e.g. `repo.Register("bound", new BoundObject(), BindingOptions.DefaultBinder);`
 
@@ -1664,7 +1664,7 @@ For the `CefSharp.OffScreen` package, each frame is rendered to a `Bitmap` and e
 
 ## UserAgent
 
-1) You can specify a custom UserAgent by setting the [CefSettings.UserAgent](https://cefsharp.github.io/api/111.2.x/html/P_CefSharp_CefSettingsBase_UserAgent.htm) property. This change is applied globally and will be the default for all browser instances.
+1) You can specify a custom UserAgent by setting the [CefSettings.UserAgent](https://cefsharp.github.io/api/112.2.x/html/P_CefSharp_CefSettingsBase_UserAgent.htm) property. This change is applied globally and will be the default for all browser instances.
 ```c#
 var settings = new CefSettings();
 settings.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.88 Safari/537.36 - Testing 123";
@@ -1717,7 +1717,7 @@ browser.RequestHandler = new CustomRequestHandler();
 
 ## DevTools
 
-The `Chromium DevTools` are available for debugging `Javascript`, you can load `DevTools` programatically using the [chromiumWebBrowser.ShowDevTools()](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_WebBrowserExtensions_ShowDevTools_1.htm) method (there is a corresponding [chromiumWebBrowser.CloseDevTools()](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_WebBrowserExtensions_CloseDevTools_1.htm) method also). Make sure to add `using CefSharp;` to your usings statements.
+The `Chromium DevTools` are available for debugging `Javascript`, you can load `DevTools` programatically using the [chromiumWebBrowser.ShowDevTools()](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_WebBrowserExtensions_ShowDevTools_1.htm) method (there is a corresponding [chromiumWebBrowser.CloseDevTools()](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_WebBrowserExtensions_CloseDevTools_1.htm) method also). Make sure to add `using CefSharp;` to your usings statements.
 If you are new to DevTools check out the official [Chrome guide](https://developers.google.com/web/tools/chrome-devtools/#beginners).
 
 **Make sure you call this after the browser has been initialized.**
@@ -1780,7 +1780,7 @@ Open `http://localhost:8088` in Chrome.
 
 You can capture a screenshot using the DevTools protocol, both PNG (default) and JPG formats are supported. This approach can be used in the WinForms/WPF/OffScreen versions.
 
-- [Page.CaptureScreenshotAsync](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_DevTools_Page_PageClient_CaptureScreenshotAsync.htm)
+- [Page.CaptureScreenshotAsync](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_DevTools_Page_PageClient_CaptureScreenshotAsync.htm)
 - DevTools [Page.captureScreenshot](https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot) API for upstream documentation.
 
 The example below shows capturing with default settings. Additionally you can specify viewport size, quality, and other options.
@@ -1824,7 +1824,7 @@ using (var devToolsClient = chromiumWebBrowser.GetDevToolsClient())
 }
 ```
 
-Additionally the DevTools protocol can be used to stream frames using [Page.screencastFrame](https://chromedevtools.github.io/devtools-protocol/tot/Page/#event-screencastFrame). [Page Domain](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_DevTools_Page_PageClient.htm) API doc for methods/events currently avaliable.
+Additionally the DevTools protocol can be used to stream frames using [Page.screencastFrame](https://chromedevtools.github.io/devtools-protocol/tot/Page/#event-screencastFrame). [Page Domain](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_DevTools_Page_PageClient.htm) API doc for methods/events currently avaliable.
 
 ### OffScreen/WPF
 
@@ -1899,7 +1899,7 @@ browser = new ChromiumWebBrowser("http://httpbin.org/post");
 browser.RequestHandler = new CustomRequestHandler();
 ```
 
-The second method is to use [IFrame.LoadRequest](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_IFrame_LoadRequest.htm), this method can only be used if you have first successfully performed to a domain of the same origin. For example, you must navigate to say http://httpbin.org/ before you can call [IFrame.LoadRequest](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_IFrame_LoadRequest.htm) for http://httpbin.org/post.
+The second method is to use [IFrame.LoadRequest](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_IFrame_LoadRequest.htm), this method can only be used if you have first successfully performed to a domain of the same origin. For example, you must navigate to say http://httpbin.org/ before you can call [IFrame.LoadRequest](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_IFrame_LoadRequest.htm) for http://httpbin.org/post.
 
 ```c#
 public void LoadCustomRequestExample()
@@ -1918,7 +1918,7 @@ public void LoadCustomRequestExample()
 }
 ```
 
-The [browser.LoadUrlWithPostData](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_WebBrowserExtensions_LoadUrlWithPostData.htm) extension method can be used for simple cases, it calls `LoadRequest` and the same restrictions regarding having performed a successful navigation apply.
+The [browser.LoadUrlWithPostData](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_WebBrowserExtensions_LoadUrlWithPostData.htm) extension method can be used for simple cases, it calls `LoadRequest` and the same restrictions regarding having performed a successful navigation apply.
 
 ## Spellchecking
 By default `CefSettings.Locale` will dictate which dictionary is used, the default being `en-US`. It is possible to configure many aspects of spell checking `enable/disable` on the fly, change `dictionary` on the fly, even enable multiple dictionaries. Use `RequestContext.SetPreference` (See the `RequestContext` section of this document for details on how to set a preference).
@@ -1960,11 +1960,11 @@ http://www.ikriv.com/blog/?p=1440
 
 ```c#
 //Perform dependency check to make sure all relevant resources are in our output directory.
-//https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_Cef_Initialize_1.htm
+//https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_Cef_Initialize_1.htm
 Cef.Initialize(settings, performDependencyCheck: true, browserProcessHandler: null);
 
 //Manually check
-//https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_DependencyChecker.htm
+//https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_DependencyChecker.htm
 DependencyChecker.AssertAllDependenciesPresent(cefSettings.Locale, cefSettings.LocalesDirPath, cefSettings.ResourcesDirPath, cefSettings.PackLoadingDisabled, cefSettings.BrowserSubprocessPath);
 ``` 
 
@@ -2019,15 +2019,15 @@ browser.RequestHandler = new CustomRequestHandler();
 
 ## Cookie Manager
 
-It's possible to create/retrieve/update/delete cookies via the [ICookieManager](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ICookieManager.htm). By default all browsers share the same [ICookieManager](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ICookieManager.htm) which can be accessed via
-[Cef.GetGlobalCookieManager](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_Cef_GetGlobalCookieManager.htm).
+It's possible to create/retrieve/update/delete cookies via the [ICookieManager](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ICookieManager.htm). By default all browsers share the same [ICookieManager](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ICookieManager.htm) which can be accessed via
+[Cef.GetGlobalCookieManager](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_Cef_GetGlobalCookieManager.htm).
 The cookie managers storage is created in an async fashion, whilst this method may return a cookie manager instance, there may be a short delay before you can create/retrieve/update/delete cookies.
 
 ### Create/Update Cookie
 
-Using [ICookieManager.SetCookie](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_ICookieManager_SetCookie.htm).
+Using [ICookieManager.SetCookie](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_ICookieManager_SetCookie.htm).
   - Using the name of an existing cookie will update it's value/expiry/etc.
-  - Cookie will be created in an async fashion, see [ICookieManager.SetCookieAsync](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_AsyncExtensions_SetCookieAsync.htm) below if you need to wait for the cookie to be created.
+  - Cookie will be created in an async fashion, see [ICookieManager.SetCookieAsync](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_AsyncExtensions_SetCookieAsync.htm) below if you need to wait for the cookie to be created.
 
 ```c#
 using CefSharp;
@@ -2045,7 +2045,7 @@ var success = cookieManager.SetCookie("custom://cefsharp/home.html", new Cookie
 });
 ```
 
-Cookies are created in an async fashion, using [ICookieManager.SetCookieAsync](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_AsyncExtensions_SetCookieAsync.htm) if you need to make sure the cookie has been created before continuing then use
+Cookies are created in an async fashion, using [ICookieManager.SetCookieAsync](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_AsyncExtensions_SetCookieAsync.htm) if you need to make sure the cookie has been created before continuing then use
 ```c#
 using CefSharp;
 
@@ -2062,7 +2062,7 @@ var success = await cookieManager.SetCookieAsync("custom://cefsharp/home.html", 
 
 ### Delete Cookie(s)
 
-Using [ICookieManager.DeleteCookiesAsync](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_AsyncExtensions_DeleteCookiesAsync.htm) or [ICookieManager.DeleteCookies](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_ICookieManager_DeleteCookies.htm) you can delete just a single cookie by name, all cookies for a Url or all cookies for the [ICookieManager](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ICookieManager.htm)
+Using [ICookieManager.DeleteCookiesAsync](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_AsyncExtensions_DeleteCookiesAsync.htm) or [ICookieManager.DeleteCookies](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_ICookieManager_DeleteCookies.htm) you can delete just a single cookie by name, all cookies for a Url or all cookies for the [ICookieManager](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ICookieManager.htm)
 ```c#
 using CefSharp;
 
@@ -2080,7 +2080,7 @@ await cookieManager.DeleteCookiesAsync();
 
 ### Retrieve Cookies
 
-Get all cookies for a Url using [ICookieManager.VisitUrlCookiesAsync](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_AsyncExtensions_VisitUrlCookiesAsync.htm)
+Get all cookies for a Url using [ICookieManager.VisitUrlCookiesAsync](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_AsyncExtensions_VisitUrlCookiesAsync.htm)
 ```c#
 using CefSharp;
 
@@ -2110,7 +2110,7 @@ cookieManager.VisitUrlCookiesAsync("custom://cefsharp/home.html", includeHttpOnl
 });
 ```
 
-If you are using multiple [RequestContexts](#request-context-browser-isolation) then you can use the [IWebBrowser.GetCookieManager](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_WebBrowserExtensions_GetCookieManager.htm) extension method.
+If you are using multiple [RequestContexts](#request-context-browser-isolation) then you can use the [IWebBrowser.GetCookieManager](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_WebBrowserExtensions_GetCookieManager.htm) extension method.
 (All instances of `ChromiumWebBrowser` implement `IWebBrowser`). This will also work when using the default Global Cookie Manager.
 
 ```c#
@@ -2158,8 +2158,8 @@ var settings = new CefSettings()
 Cef.Initialize(settings, performDependencyCheck: true, browserProcessHandler: new BrowserProcessHandler());
 ```
 
-Alternatively [Cef.GetGlobalCookieManager](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_Cef_GetGlobalCookieManager.htm) takes a [ICompletionCallback](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_ICompletionCallback.htm)
-param which can be used to wait for the cookie store to be initialized. [TaskCompletionCallback](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_TaskCompletionCallback.htm) is a default implement that exposes a Task.
+Alternatively [Cef.GetGlobalCookieManager](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_Cef_GetGlobalCookieManager.htm) takes a [ICompletionCallback](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_ICompletionCallback.htm)
+param which can be used to wait for the cookie store to be initialized. [TaskCompletionCallback](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_TaskCompletionCallback.htm) is a default implement that exposes a Task.
 
 ```c#
 using CefSharp;
@@ -2175,7 +2175,7 @@ return cookieManager;
 ## SSL/TLS Certificate Errors
 
 #### Option 1 (Preferred)
-Implement [IRequestHandler.OnCertificateError](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_IRequestHandler_OnCertificateError.htm) - this method will be called for every invalid certificate. If you only wish to override a few methods of [IRequestHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_IRequestHandler.htm) then you can inherit from [RequestHandler](https://cefsharp.github.io/api/111.2.x/html/T_CefSharp_Handler_RequestHandler.htm) and override the methods you are interested in specifically, in this case [OnCertificateError](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_Handler_RequestHandler_OnCertificateError.htm)
+Implement [IRequestHandler.OnCertificateError](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_IRequestHandler_OnCertificateError.htm) - this method will be called for every invalid certificate. If you only wish to override a few methods of [IRequestHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_IRequestHandler.htm) then you can inherit from [RequestHandler](https://cefsharp.github.io/api/112.2.x/html/T_CefSharp_Handler_RequestHandler.htm) and override the methods you are interested in specifically, in this case [OnCertificateError](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_Handler_RequestHandler_OnCertificateError.htm)
 
 ```c#
 //Make sure you assign your RequestHandler instance to the `ChromiumWebBrowser`
@@ -2226,7 +2226,7 @@ public class ExampleRequestHandler : RequestHandler
 ```
 
 #### Option 2
-Set ignore-certificate-errors command line arg. This will ignore all certificate errors, no calls to [IRequestHandler.OnCertificateError](https://cefsharp.github.io/api/111.2.x/html/M_CefSharp_IRequestHandler_OnCertificateError.htm) will be made.
+Set ignore-certificate-errors command line arg. This will ignore all certificate errors, no calls to [IRequestHandler.OnCertificateError](https://cefsharp.github.io/api/112.2.x/html/M_CefSharp_IRequestHandler_OnCertificateError.htm) will be made.
 
 ```c#
 var settings = new CefSettings();
