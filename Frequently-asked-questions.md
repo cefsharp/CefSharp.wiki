@@ -74,6 +74,12 @@ Version `57.0.0` adds minimal designer support, see https://github.com/cefsharp/
 
 `CefSharp` requires the `Microsoft Visual C++ Runtime`.
 
+For versions **115.3.110** and above
+| CefSharp Nuget Package                         | VC++ Version   | .Net Version             |
+|------------------------------------------------|----------------|--------------------------|
+| WinForms/WPF/OffScreen                         | 2019           | 4.6.2 or higher          |
+| WinForms.NETCore/WPF.NETCore/OffScreen.NETCore | 2019           | .Net Core 3.1 or Net 5.0 |
+
 For versions **91.1.111** and above
 | CefSharp Nuget Package                         | VC++ Version   | .Net Version             |
 |------------------------------------------------|----------------|--------------------------|
