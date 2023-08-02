@@ -341,19 +341,19 @@ See [Requirements](#Requirements) section below.
   </tr>
   <tr>
     <td>CefSharp.Wpf</td>
-    <td>.Net 4.5.2</td>
+    <td>.Net 4.6.2</td>
     <td>VC++ 2019 or greater</td>
     <td><a href="https://support.microsoft.com/en-us/topic/the-latest-supported-visual-c-downloads-2647da03-1eea-4433-9aff-95f26a218cc0">Visual C++ Redistributable Packages for Visual Studio 2019</a></td>
   </tr>
   <tr>
     <td>CefSharp.WinForms</td>
-    <td>.Net 4.5.2</td>
+    <td>.Net 4.6.2</td>
     <td>VC++ 2019 or greater</td>
     <td><a href="https://support.microsoft.com/en-us/topic/the-latest-supported-visual-c-downloads-2647da03-1eea-4433-9aff-95f26a218cc0">Visual C++ Redistributable Packages for Visual Studio 2019</a></td>
   </tr>
   <tr>
     <td>CefSharp.OffScreen</td>
-    <td>.Net 4.5.2</td>
+    <td>.Net 4.6.2</td>
     <td>VC++ 2019 or greater</td>
     <td><a href="https://support.microsoft.com/en-us/topic/the-latest-supported-visual-c-downloads-2647da03-1eea-4433-9aff-95f26a218cc0">Visual C++ Redistributable Packages for Visual Studio 2019</a></td>
   </tr>
