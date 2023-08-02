@@ -6,8 +6,8 @@ To get started with `CefSharp` checkout the [CefSharp.MinimalExample](https://gi
 * [[Frequently Asked Questions]] - Common issues such as JS integration, errors, etc
 * [[Trouble Shooting]] - Common issues such as freezing, graphics/rendering issues, etc
 
-## Installation (MS .Net 4.5.2, .Net 4.6.x, .Net 4.7.x and .Net 4.8)
-Use the instructions at [Quick Start For MS .Net 4.x](https://github.com/cefsharp/CefSharp/wiki/Quick-Start-For-MS-.Net-4.x)
+## Installation (MS .Net 4.6.x, .Net 4.7.x and .Net 4.8)
+Use the instructions at [Quick Start For MS .Net 4.x](https://github.com/cefsharp/CefSharp/wiki/Quick-Start-For-MS-.Net-4.x).
 
 ## Installation (MS .Net Core 3.1/.Net 5.0/.Net 6.0)
 Use the instructions at [Quick Start for .Net 5.0 or greater](https://github.com/cefsharp/CefSharp/wiki/Quick-Start-For-MS-.Net-5.0-or-greater)
