@@ -1,4 +1,6 @@
-For those targeting MS .Net 4.5.2, .Net 4.6.x, .Net 4.7.x and .Net 4.8
+For those targeting MS .Net 4.6.x, .Net 4.7.x and .Net 4.8
+
+**Starting in `M115` `.Net 4.6.2` is the minimum supported version.**
 
 ### 1.0 Install Nuget Packages
 
