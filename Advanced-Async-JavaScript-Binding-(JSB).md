@@ -136,7 +136,7 @@ browser.JavascriptObjectRepository.Register("mathService", new MathService(), op
   //Bind the mathService object we registered in C#
   await CefSharp.BindObjectAsync("mathService");
   //We now have a mathService object available in the global scope, can also be accessed via window.mathService
-  let response = await mathService.multiple(12, 12);
+  let response = await mathService.multiple(({Num1:12,Num2:12}));
   
   //Without specifying browser.JavascriptObjectRepository.NameConverter = new CefSharp.JavascriptBinding.CamelCaseJavascriptNameConverter(); in C# above
   // you would have response.Result as the property name here.
