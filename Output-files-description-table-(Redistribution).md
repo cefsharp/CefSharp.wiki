@@ -19,6 +19,12 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
     <th>Version</th>
   </tr>
   <tr>
+    <td>CefSharp.BrowserSubprocess.dll</td>
+    <td><b>Yes</b></td>
+    <td>Browser SubProcess dll</td>
+    <td>All</td>
+  </tr>
+  <tr>
     <td>CefSharp.BrowserSubprocess.exe</td>
     <td><b>Yes</b></td>
     <td>Browser SubProcess executable</td>
