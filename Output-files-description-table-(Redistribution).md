@@ -20,8 +20,10 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
   </tr>
   <tr>
     <td>CefSharp.BrowserSubprocess.dll</td>
-    <td><b>Yes</b></td>
-    <td>Browser SubProcess dll</td>
+    <td><b>Yes*</b></td>
+    <td>
+      <strong>*Only</strong> when using the <strong>CefSharp.WinForms.NETCore/CefSharp.Wpf.NETCore/CefSharp.OffScreen.NETCore</strong> packages this file is <strong>required</strong>.<br/>
+      Browser SubProcess dll</td>
     <td>All</td>
   </tr>
   <tr>
