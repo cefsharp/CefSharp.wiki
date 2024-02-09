@@ -5,6 +5,8 @@ It is possible and in some cases **required** that you `Self Host` the `BrowserS
 #### General
 
 - You **MUST** set performDependencyCheck to **false**.
+- Add an [Application Manifest](https://learn.microsoft.com/en-us/windows/win32/sbscs/application-manifests) to your exe if you don't already have one, it's required for Windows 10 compatibility, GPU detection, HighDPI support and tooltips. You can review the 
+`CefSharp.BrowserSubProcess.exe` [app.manifest](https://github.com/cefsharp/CefSharp/blob/master/CefSharp.BrowserSubprocess/app.manifest) for a working example.
 - For `.Net Core 3.1/5/6/7` when Publishing a Single file you **must** `Self Host`.
 - Better user experience when it comes to firewall permission prompts.
 - DPI Awareness will match that of your application. 
