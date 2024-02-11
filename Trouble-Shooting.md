@@ -182,9 +182,12 @@ ExternalHandler=CefSharp.BrowserSubprocess.exe
 
 Load one of the following URLs in a `ChromiumWebBrowser` instance to cause a crash:
 
-- Main (browser) process crash: chrome://inducebrowsercrashforrealz
-- Renderer process crash: chrome://crash
-- GPU process crash: chrome://gpucrash
+- Main (browser) process crash: `chrome://inducebrowsercrashforrealz`
+- Renderer process crash: `chrome://crash`
+- GPU process crash: `chrome://gpucrash`
+- Out of memory: `chrome://memory-exhaust/`
+
+<!-- Chromium Source https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/common/chrome_debug_urls.cc;l=38 -->
 
 #### Loading native symbols, for easier diagnosis
 
