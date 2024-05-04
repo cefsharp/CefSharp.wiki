@@ -111,6 +111,14 @@ A brief summary of your options for installing/including `VC++` with your applic
 - Copying over to your project the contents of this folder (**Only present if you have the matching version of Visual Studio installed on your computer and if you have chosen the option `Desktop development with C++` during the installation process**):
 
 ```
+# Visual Studio 2022
+# Example for VC++ 2022 (x64) using VS 2022 Community would look something like:
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Redist\MSVC\14.38.33135\x64\Microsoft.VC143.CRT
+# Example for VC++ 2022 (x86) using VS 2022 Community would look something like:
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Redist\MSVC\14.38.33135\x86\Microsoft.VC143.CRT
+# Example for VC++ 2022 (arm64) using VS 2022 Community would look something like:
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Redist\MSVC\14.38.33135\arm64\Microsoft.VC143.CRT
+
 # Visual Studio 2019
 # Example for VC++ 2019 (x86) using VS 2019 Community would look something like:
 C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Redist\MSVC\14.29.30133\x64\Microsoft.VC142.CRT
