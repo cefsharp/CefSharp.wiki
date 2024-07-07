@@ -15,7 +15,7 @@ It is possible and in some cases **required** that you `Self Host` the `BrowserS
 - If running on `Terminal Server` then make your application [TSAware](https://learn.microsoft.com/en-us/cpp/build/reference/tsaware-create-terminal-server-aware-application?view=msvc-170)
 
 #### WinForms
-`Self Hosting` using `WinForms` is very easy, for `x64/x64` build your `Program.cs` would look something like:
+`Self Hosting` using `WinForms` is very easy, for `x64/x86` build your `Program.cs` would look something like:
 
 ```c#
 public static class Program
