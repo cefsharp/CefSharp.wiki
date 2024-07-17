@@ -5,6 +5,8 @@ Newer `CefSharp` branches have a powershell build script in their root. There is
 ### Powershell build script
 https://github.com/cefsharp/CefSharp/blob/master/build.ps1
 
+By default, the script looks for a Visual Studio **2019** installation, if you're using Visual Studio **2022**, pass `vs2022` as the first parameter of `build.ps1`, like `.\build.ps1 vs2022`
+
 The script will generate `.nupkg` files in `\NuGet` folder.
 
 ### How to use the nupkg files
