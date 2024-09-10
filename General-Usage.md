@@ -88,7 +88,7 @@ Newer versions now support targeting `AnyCPU`, see https://github.com/cefsharp/C
 
 ## Need to Know/Limitations
 
-- Specifying a `CachePath` is required for persistence of cookies, saving of passwords, etc, an `In-Memory` cache is used by default (similar to `Incogneto`). See [Initialize and Shutdown](#initialize-and-shutdown) section below for an example of Initializing CEF with a `CachePath` below.
+- Specifying a `CachePath` is required for persistence of cookies, saving of passwords, etc, an `In-Memory` cache is used by default (similar to `Incognito`). See [Initialize and Shutdown](#initialize-and-shutdown) section below for an example of Initializing CEF with a `CachePath` below.
 - You can clear the disk cache using see [Network.clearBrowserCache](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-clearBrowserCache) see [#3158](https://github.com/cefsharp/CefSharp/issues/3165) for details on executing `DevTools` commands.
 - Add an `app.manifest` to your app for `HiDPI` support, app compatibility (running on `Windows 10`) and tooltips in `WinForms`. The examples contain sample `app.manifest` files. **This is very important** (http://magpcss.org/ceforum/viewtopic.php?f=6&t=14721)
 - An error in the logs similar to `Check failed: fallback_available == base::win::GetVersion() > base::win::VERSION_WIN8 (1 vs. 0)` is a sign your application needs a `app.manifest` with the relevant `compatibility` entries.
