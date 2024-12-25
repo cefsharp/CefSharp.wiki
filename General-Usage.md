@@ -1922,7 +1922,7 @@ The [browser.LoadUrlWithPostData](https://cefsharp.github.io/api/118.6.x/html/M_
 By default `CefSettings.Locale` will dictate which dictionary is used, the default being `en-US`. It is possible to configure many aspects of spell checking `enable/disable` on the fly, change `dictionary` on the fly, even enable multiple dictionaries. Use `RequestContext.SetPreference` (See the `RequestContext` section of this document for details on how to set a preference).
 
 Spellcheck can only be changed dynamically using `spellcheck.dictionaries` preference (important to use the plural version)
-https://bitbucket.org/chromiumembedded/cef/issues/2222/spell-checking-language-cannot-be-changed#comment-38338016
+https://github.com/chromiumembedded/cef/issues/2222#issuecomment-1465009296
 
 Here are some useful links
 
