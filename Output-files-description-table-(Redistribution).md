@@ -115,14 +115,9 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
     <td>All</td>
   </tr>
   <tr>
-    <td>snapshot_blob.bin</td>
-    <td><b>Yes</b></td>
-    <td rowspan="2">V8 snapshot data.</td>
-    <td>All</td>
-  </tr>
-  <tr>
     <td>v8_context_snapshot.bin</td>
     <td><b>Yes</b></td>
+    <td>V8 snapshot data.</td>
     <td>All</td>
   </tr>
   <tr>
@@ -233,6 +228,18 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
     <th>Required</th>
     <th>Description</th>
     <th>Version</th>
+  </tr>
+  <tr>
+    <td><del>snapshot_blob.bin</del></td>
+    <td><del>Yes</del></td>
+    <td>
+      V8 snapshot data.
+      <ul>
+        <li>Version v133.4.x and above this file has been removed.</li>
+        <li>Version v132.3.x and below the file is <b>required</b>.</li>
+      </ul>
+    </td>
+    <td><= 132.3.x</td>
   </tr>
   <tr>
     <td><del>natives_blob.bin</del></td>
