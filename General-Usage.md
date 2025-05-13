@@ -129,7 +129,7 @@ Blink rendering and JavaScript execution occur in a separate `render` process. S
 - `Audio Service` (--type=utility --utility-sub-type=audio.mojom.AudioService) - Playing of audio
 - `CrashPad Handler` (--type=crashpad-handler) - creates crash dumps
 
-By default a spare renderer process may be created on initial browser creation or cross- origin navigation. This spare process may be used with a future cross-origin navigation or discarded on when [Cef.Shutdown](#initialize-and-shutdown) has been called.
+By default a spare renderer process may be created on initial browser creation or cross-origin navigation. This spare process may be used with a future cross-origin navigation or discarded on when [Cef.Shutdown](#initialize-and-shutdown) has been called.
 
 `CefSharp` comes with a process called `CefSharp.BrowserSubProcess.exe` which will be spawned multiple times to represent separate processes as described above.
 Opening `Task Manager` and seeing multiple instances of `CefSharp.BrowserSubProcess.exe` is perfectly  normal and required for the browser to function correctly.
@@ -1460,7 +1460,7 @@ browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
 		//https://github.com/cefsharp/CefSharp/issues/2442
 		//Use the new name converter to bound object method names and property names of returned objects converted to camelCase
 		repo.NameConverter = new CamelCaseJavascriptNameConverter();
-		repo.Register("boundAsync", new BoundObject(), isAsync: true, options: bindingOptions);
+		repo.Register("boundAsync", new BoundObject(), options: bindingOptions);
 	}
 };
 ```
