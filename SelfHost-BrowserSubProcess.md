@@ -7,7 +7,7 @@ It is possible and in some cases **required** that you `Self Host` the `BrowserS
 - You **MUST** set performDependencyCheck to **false**.
 - Add an [Application Manifest](https://learn.microsoft.com/en-us/windows/win32/sbscs/application-manifests) to your exe if you don't already have one, it's required for Windows 10 compatibility, GPU detection, HighDPI support and tooltips. You can review the 
 `CefSharp.BrowserSubProcess.exe` [app.manifest](https://github.com/cefsharp/CefSharp/blob/master/CefSharp.BrowserSubprocess/app.manifest) for a working example.
-- For `.Net Core 3.1/5/6/7` when Publishing a Single file you **must** `Self Host`.
+- For `.Net 6+` when Publishing a Single file you **must** `Self Host`.
 - Better user experience when it comes to firewall permission prompts.
 - DPI Awareness will match that of your application. 
 - `32bit executables` should be made [LargeAddressAware](https://learn.microsoft.com/en-us/cpp/build/reference/largeaddressaware-handle-large-addresses?view=msvc-170). See also https://github.com/cefsharp/CefSharp/wiki/General-Usage#win32-out-of-memory
@@ -59,7 +59,7 @@ Your `proj` file should look something like:
 ```xml
 <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <TargetFramework>net6.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <StartupObject>MyApp.Program</StartupObject>
 </PropertyGroup> 
