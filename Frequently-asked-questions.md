@@ -50,7 +50,7 @@ See [General Usage Guide - How do I expose a .Net class](https://github.com/cefs
 
 This is a common error, typically one of the following
 
-1. *VC++ 2015/2019 Redistributable Package* is required in order to run CefSharp on non developer machines. See FAQ #6 below for more information. You can include the required dlls as part of your application. 
+1. *VC++ 2015/2019/2022 Redistributable Package* is required in order to run CefSharp on non developer machines. See FAQ #6 below for more information. You can include the required dlls as part of your application. 
 2. Not all dependencies are present in the executing folder. `CefSharp` includes `unmanaged` dll's and resources, these are copied to the executing folder via two `.props` file which are included in your project when you install the `Nuget` packages. See list of required files below, make sure the required files are present. 
 3. You packaged your application for distribution via an installer and it doesn't run on the target machine. Installers don't include the `unmanaged` resources by default, you'll need to add them manually. For `ClickOnce`, see #1314 for some pointers and solutions other users have come up with. 
 4. "Generate serialization assembly" is set to "On" or "Auto" in Properties->Build tab.  Setting this to "Off" seems to resolve the issue.
@@ -73,6 +73,12 @@ Version `57.0.0` adds minimal designer support, see https://github.com/cefsharp/
 ### 6. How do I include the [Visual Studio C++ 2012/2013/2015 redistributables](http://support.microsoft.com/kb/2019667) with my application?
 
 `CefSharp` requires the `Microsoft Visual C++ Runtime`.
+
+For versions **138.0.170** and above
+| CefSharp Nuget Package                         | VC++ Version   | .Net Version             |
+|------------------------------------------------|----------------|--------------------------|
+| WinForms/WPF/OffScreen                         | 2022           | 4.6.2 or higher          |
+| WinForms.NETCore/WPF.NETCore/OffScreen.NETCore | 2022           | Net 6.0 or higher        |
 
 For versions **115.3.110** and above
 | CefSharp Nuget Package                         | VC++ Version   | .Net Version             |
@@ -100,7 +106,7 @@ For versions older than **87.1.132**
 | 45.0.0 to 49.0.0                     | 2013         | 4.0.0        |
 | 43.0.0 and below                     | 2012         | 4.0.0        |
 
-&ast; Visual C++ 2015 is the minimum version, VC++ 2017/2019 are backwards compatible.
+&ast; Visual C++ 2015 is the minimum version, VC++ 2017/2019/2022 are backwards compatible.
 
 For `Microsoft's` official guide see [Redistributing Visual C++ Files](https://docs.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files) on `MSDN`. To download visit [Visual Studio C++ redistributables](http://support.microsoft.com/kb/2019667).
 
@@ -132,9 +138,9 @@ C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\redist\x86\Microsoft.VC14
 C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\redist\x64\Microsoft.VC140.CRT
 ```
 
-With the 3rd approach you won't need to install the prerequisite `Visual C++ 2015/2019 Runtime Files` to your client. If you build your own version of `CefSharp` from source what you deploy of course has to match your build environment. For the official `Nuget` releases see the [Releases Branches](https://github.com/cefsharp/CefSharp#release-branches) table for details.
+With the 3rd approach you won't need to install the prerequisite `Visual C++ 2015/2019/2022 Runtime Files` to your client. If you build your own version of `CefSharp` from source what you deploy of course has to match your build environment. For the official `Nuget` releases see the [Releases Branches](https://github.com/cefsharp/CefSharp#release-branches) table for details.
 
-For `VC++ 2015/2019` you may also need to package the `Universal CRT`, see the `Distributing Software that uses the Universal CRT` section  of https://blogs.msdn.microsoft.com/vcblog/2015/03/03/introducing-the-universal-crt/ the last dot point titled `App-local deployment of the Universal CRT is supported` has details. Windows 10 includes the `Universal CRT` as an operating system component and there is no need to copy those files. UPDATE: See also https://docs.microsoft.com/en-us/cpp/windows/universal-crt-deployment?view=vs-2019
+For `VC++ 2015/2019/2022` you may also need to package the `Universal CRT`, see the `Distributing Software that uses the Universal CRT` section  of https://blogs.msdn.microsoft.com/vcblog/2015/03/03/introducing-the-universal-crt/ the last dot point titled `App-local deployment of the Universal CRT is supported` has details. Windows 10 includes the `Universal CRT` as an operating system component and there is no need to copy those files. UPDATE: See also https://docs.microsoft.com/en-us/cpp/windows/universal-crt-deployment?view=vs-2019
 
 **Note** When building from source make sure you compile in `Release` mode when deploying to machines that don't have `Visual Studio` installed. `Visual C++` uses a different set of run-time libraries for Debug and Release builds. The `Debug` run-time libraries are only installed with `Visual Studio`. If you use the official `Nuget packages` they're already built in `Release` mode and you can subsequently build your app in debug mode as only the `Visual C++` projects need to be compiled in `Release` mode.
 
@@ -268,7 +274,7 @@ Visual Studios [Live XAML Debugger](https://docs.microsoft.com/en-us/visualstudi
 
 ### .Net Core 3.1/.Net 5/6/7+ BadImageFormatException
 
-When using `.Net Core 3.1/Net 5/6/7+` a `BadImageFormatException` can be very misleading.
+When using `.Net Core 3.1/Net 5/6/7/8/9+` a `BadImageFormatException` can be very misleading.
 
 > Our diagnostics for mixed-mode assembly loading need a bit of work since they throw a BadImageFormatException for basically every failure.
 
