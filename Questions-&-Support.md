@@ -6,7 +6,7 @@
 
 - What version are you using? (exact version please e.g. 75.1.143, **not** Latest version as that's relative)
 - Are you using `WPF/WinForms/OffScreen`?
-- Are you targeting .Net Core? If yes which version?
+- Are you targeting .Net Core? If yes which version? e.g. .Net 6.0
 - What operating system? e.g. Win 10 or Win 11
 - No images of code/exceptions please, if you have a more than a few lines of code then please use [Gist](http://gist.github.com/), [Pastebin](https://pastebin.com/), [JsFiddle](https://jsfiddle.net/), [ControlC](https://controlc.com/) or similar. Post a link to your relative resource.
 - The [CefSharp.MinimalExample](https://github.com/cefsharp/CefSharp.MinimalExample) is kept up to date with the latest version
