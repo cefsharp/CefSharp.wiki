@@ -78,7 +78,7 @@ By default passing primitive types is supported when passing parameters to metho
 ```c#
 //For .Net 4.x
 browser.JavascriptObjectRepository.Register("mathService", new MathService(), isAsync: true, options: BindingOptions.DefaultBinder);
-//For .Net Core/Net 5.0 (only async object registration is supported)
+//For .Net 6.0+ (only async object registration is supported)
 browser.JavascriptObjectRepository.Register("mathService", new MathService(), options: BindingOptions.DefaultBinder);
 ```
 
@@ -126,7 +126,7 @@ browser.JavascriptObjectRepository.NameConverter = new CefSharp.JavascriptBindin
 
 //For .Net 4.x
 browser.JavascriptObjectRepository.Register("mathService", new MathService(), isAsync: true, options: BindingOptions.DefaultBinder);
-//For .Net Core/Net 5.0 (only async object registration is supported)
+//For .Net 6.0+ (only async object registration is supported)
 browser.JavascriptObjectRepository.Register("mathService", new MathService(), options: BindingOptions.DefaultBinder);
 ```
 
