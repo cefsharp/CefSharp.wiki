@@ -1460,7 +1460,7 @@ browser.JavascriptObjectRepository.ResolveObject += (sender, e) =>
 		//https://github.com/cefsharp/CefSharp/issues/2442
 		//Use the new name converter to bound object method names and property names of returned objects converted to camelCase
 		repo.NameConverter = new CamelCaseJavascriptNameConverter();
-		repo.Register("boundAsync", new BoundObject(), options: bindingOptions);
+		repo.Register("boundAsync", new BoundObject(), isAsync: true, options: bindingOptions);
 	}
 };
 ```
