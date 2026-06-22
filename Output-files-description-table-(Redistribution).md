@@ -285,12 +285,12 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
     <td>&lt;= 89.0.x</td>
   </tr>
   <tr>
-    <td><del>cef_100_percent.pak</del></td>
+    <td><del>chrome_100_percent.pak</del></td>
     <td><del>No</del></td>
     <td>&lt;= 89.0.x</td>
   </tr>
   <tr>
-    <td><del>cef_200_percent.pak</del></td>
+    <td><del>chrome_200_percent.pak</del></td>
     <td><del>No</del></td>
     <td>&lt;= 89.0.x</td>
   </tr>
