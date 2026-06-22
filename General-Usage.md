@@ -1176,7 +1176,7 @@ Simple code may look something like this:
 ```c#
 //There are a number of extension methods that simplify execution, they all work on the main frame
 //They all exists in the CefSharp.WebBrowserExtensions class, make sure you add "using CefSharp;"
-browser.ExecuteScriptAsync("document.body.style.background = 'red';");
+browser.ExecuteJavaScriptAsync("document.body.style.background = 'red';");
 
 // When executing multiple statements, group them together in an IIFE
 // https://developer.mozilla.org/en-US/docs/Glossary/IIFE
@@ -1234,7 +1234,6 @@ browser.FrameLoadEnd += (sender, args) =>
 Some notes about executing `JavaScript`:
 
 - Scripts are executed at the frame level, and every page has at least one frame (`MainFrame`).
-- The `IWebBrowser.ExecuteScriptAsync` extension method is left for backwards compatibility, you can use it as a shortcut to execute `js` on the main frame. 
 - If a frame does not contain JavaScript then no `V8Context` will be created.
 - For a frame that doesn't have a context executing a script once the frame has loaded it's possible to create a V8Context using `IFrame.ExecuteJavaScriptAsync`.
 - The `DOM` won't have finished loading when `OnFrameLoadStart` is fired
