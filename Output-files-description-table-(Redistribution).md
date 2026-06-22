@@ -321,7 +321,7 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
 </table>
 
 This list might be out of date or incomplete, for further reference see:
-- [CEF Redistribution Readme](https://bitbucket.org/chromiumembedded/cef/src/aefb5ccce879f308f0bcc3ac719c86defe2f9715/tools/distrib/win/README.redistrib.txt?at=master)
+- [CEF Redistribution Readme](https://github.com/chromiumembedded/cef/blob/master/tools/distrib/win/README.redistrib.txt)
 - [CefSharp DependencyChecker source](https://github.com/cefsharp/CefSharp/blob/master/CefSharp/DependencyChecker.cs)
 
 ### NOTE:
