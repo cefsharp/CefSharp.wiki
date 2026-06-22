@@ -1383,7 +1383,7 @@ Additional examples see [Gist](https://gist.github.com/amaitland/9d354376960b0cd
 
 ### 3. How do you expose a .NET class to JavaScript?
 
-JavaScript Binding (`JSB`) allows for communication between `JavaScript` and `.Net`. There are two distinct implementations available currently, the `Async` version and the older `Sync` version. The `Sync` version is no longer being actively developed, it relies on `WCF` which is not available in `.Net Core` or the upcoming `.Net 5.0`.
+JavaScript Binding (`JSB`) allows for communication between `JavaScript` and `.Net`. There are two distinct implementations available currently, the `Async` version and the older `Sync` version. The `Sync` version is no longer being actively developed, it relies on `WCF` which is not available in `.NET Core` and in `.NET`.
 
 #### Async JavaScript Binding (JSB)
 
