@@ -1290,7 +1290,7 @@ var onePlusOne = (int)response.Result;
 
 //If your script uses a Promise then you must use the EvaluateScriptAsPromiseAsync method, it differs slightly
 //in that you must return the value.
-//The following will return a Promise that after one second resolves with a simple objec
+//The following will return a Promise that after one second resolves with a simple object
 var script = "return new Promise(function(resolve, reject) { setTimeout(resolve.bind(null, { a: 'CefSharp', b: 42, }), 1000); });"
 JavascriptResponse javascriptResponse = await browser.EvaluateScriptAsPromiseAsync(script);
 //You can access the object using the dynamic keyword for convenience.
