@@ -32,4 +32,4 @@ Check out the [CefSharp Website](http://cefsharp.github.io/) for a quick overvie
 
 * [Multi-threading for CEF/Chromium](https://chromium.googlesource.com/chromium/src/+/master/docs/threading_and_tasks.md)
 * [C++/CLI References](https://github.com/cefsharp/CefSharp/wiki/CPP-.Net-References)
-* [Microsoft Virtual Machines](https://dev.windows.com/en-us/microsoft-edge/tools/vms/windows/)
+* [Microsoft Virtual Machines](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise#Get-started)
