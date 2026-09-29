@@ -178,22 +178,6 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
     <td>All</td>
   </tr>
   <tr>
-    <td>libEGL.dll</td>
-    <td>No</td>
-    <td rowspan="2">
-      <strong>ANGLE</strong> support
-      <br/>
-      Support for rendering of HTML5 content like 2D canvas, 3D CSS and WebGL.
-      Without these files the aforementioned capabilities may fail.
-    </td>
-    <td>All</td>
-  </tr>
-  <tr>
-    <td>libGLESv2.dll</td>
-    <td>No</td>
-    <td>All</td>
-  </tr>
-  <tr>
     <td>vk_swiftshader.dll</td>
     <td>No</td>
     <td rowspan="3">
@@ -228,6 +212,22 @@ Occasionally CEF makes a change and this table becomes out of date, see [CEF REA
     <th>Required</th>
     <th>Description</th>
     <th>Version</th>
+  </tr>
+  <tr>
+    <td><del>libEGL.dll</del></td>
+    <td><del>No</del></td>
+    <td rowspan="2">
+      <strong>ANGLE</strong> support
+      <br/>
+      Support for rendering of HTML5 content like 2D canvas, 3D CSS and WebGL.
+      Without these files the aforementioned capabilities may fail.
+    </td>
+    <td><= 152.0.60</td>
+  </tr>
+  <tr>
+    <td><del>libGLESv2.dll</del></td>
+    <td><del>No</del></td>
+    <td><= 152.0.60</td>
   </tr>
   <tr>
     <td><del>snapshot_blob.bin</del></td>
